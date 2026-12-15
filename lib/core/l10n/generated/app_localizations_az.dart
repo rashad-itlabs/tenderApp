@@ -1,0 +1,1184 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Azerbaijani (`az`).
+class AppLocalizationsAz extends AppLocalizations {
+  AppLocalizationsAz([String locale = 'az']) : super(locale);
+
+  @override
+  String get appName => 'Tender.az';
+
+  @override
+  String get appTagline => 'AĞILLI TENDER MONİTORİNQİ';
+
+  @override
+  String get liveIntegration => 'etender.gov.az ilə 24/7 canlı inteqrasiya';
+
+  @override
+  String get commonRetry => 'Yenidən cəhd et';
+
+  @override
+  String get commonError => 'Xəta baş verdi. Bir az sonra yenidən cəhd edin.';
+
+  @override
+  String get commonNetworkError =>
+      'Serverlə əlaqə qurulmadı. İnterneti yoxlayın.';
+
+  @override
+  String get commonSave => 'Yadda saxla';
+
+  @override
+  String get commonCancel => 'Ləğv et';
+
+  @override
+  String get commonClear => 'Təmizlə';
+
+  @override
+  String get commonReset => 'Sıfırla';
+
+  @override
+  String get commonAll => 'Hamısı';
+
+  @override
+  String get commonEdit => 'Redaktə et';
+
+  @override
+  String get commonChange => 'Dəyiş';
+
+  @override
+  String get commonSkip => 'Keç';
+
+  @override
+  String get commonNext => 'Növbəti';
+
+  @override
+  String get commonComingSoon => 'Bu funksiya tezliklə əlavə olunacaq';
+
+  @override
+  String get commonLinkCopied => 'Keçid kopyalandı';
+
+  @override
+  String get navHome => 'Ana səhifə';
+
+  @override
+  String get navTenders => 'Tenderlər';
+
+  @override
+  String get navNotifications => 'Bildirişlər';
+
+  @override
+  String get navSaved => 'Seçilmişlər';
+
+  @override
+  String get navProfile => 'Kabinet';
+
+  @override
+  String get onbEyebrow1 => 'etender.gov.az ilə 24/7 inteqrasiya';
+
+  @override
+  String get onbTitle1 => 'Dövlət Satınalmalarında Fürsətləri';
+
+  @override
+  String get onbHighlight1 => 'İlk Siz Qazanın';
+
+  @override
+  String get onbBody1 =>
+      'Sizə uyğun tenderlər dərc olunan kimi E-poçt və WhatsApp ilə anında bildiriş alın.';
+
+  @override
+  String get onbEyebrow2 => 'Kateqoriya filtri';
+
+  @override
+  String get onbTitle2 => 'Yalnız Sizə Lazım Olan';
+
+  @override
+  String get onbHighlight2 => 'Tenderləri İzləyin';
+
+  @override
+  String get onbBody2 =>
+      'Fəaliyyət sahənizə uyğun kateqoriyaları seçin — qalanını sistem özü izləyəcək.';
+
+  @override
+  String get onbEyebrow3 => 'Anında bildiriş';
+
+  @override
+  String get onbTitle3 => 'Son Müraciət Tarixini';
+
+  @override
+  String get onbHighlight3 => 'Heç Vaxt Qaçırmayın';
+
+  @override
+  String get onbBody3 =>
+      'Təcili tenderlər, rəsmi sənəd linkləri və geri sayım — hamısı bir tətbiqdə.';
+
+  @override
+  String get onbStart => 'Başlayaq';
+
+  @override
+  String get onbHaveAccount => 'Hesabım var ·';
+
+  @override
+  String get onbLogin => 'Daxil ol';
+
+  @override
+  String get statActiveTenders => 'Aktiv Tender';
+
+  @override
+  String get statAlertSpeedValue => '< 15 dəq';
+
+  @override
+  String get statAlertSpeed => 'Xəbərdarlıq';
+
+  @override
+  String get statOfficialData => 'Rəsmi Məlumat';
+
+  @override
+  String get artLiveTenders => 'Canlı Tenderlər';
+
+  @override
+  String get artNotifTitle => 'Tender.az Bildiriş';
+
+  @override
+  String get artNotifMeta => 'E-poçt • İndi';
+
+  @override
+  String get artNewTender => 'YENİ TENDER ELANI!';
+
+  @override
+  String get artOfficialPortal => 'Rəsmi Dövlət Portalı';
+
+  @override
+  String get artSampleTender => 'Sumqayıt şəhərində əsaslı təmir işləri';
+
+  @override
+  String get artSampleOrg => 'Təşkilat: İcra Hakimiyyəti';
+
+  @override
+  String get artUrgent => '2 gün qalıb';
+
+  @override
+  String get authTabLogin => 'Giriş Et';
+
+  @override
+  String get authTabRegister => 'Yeni Qeydiyyat';
+
+  @override
+  String get loginTitle => 'Hesaba Daxil Olun';
+
+  @override
+  String get loginSubtitle =>
+      'Dövlət satınalmaları monitorinq kabinetinizə daxil olun';
+
+  @override
+  String get fieldEmail => 'E-poçt ünvanı';
+
+  @override
+  String get fieldPassword => 'Şifrə';
+
+  @override
+  String get emailHint => 'eli@sirket.az';
+
+  @override
+  String get passwordHint => 'Ən azı 6 simvol';
+
+  @override
+  String get rememberMe => 'Məni xatırla';
+
+  @override
+  String get forgotPassword => 'Şifrəni unutmusunuz?';
+
+  @override
+  String get loginButton => 'Daxil Ol';
+
+  @override
+  String get orDivider => 'və ya';
+
+  @override
+  String get loginWithSms => 'SMS kodu ilə daxil ol';
+
+  @override
+  String get noAccount => 'Hesabınız yoxdur?';
+
+  @override
+  String get registerLink => 'Qeydiyyatdan Keç';
+
+  @override
+  String get secureNote => 'Məlumatlarınız SSL şifrələmə ilə qorunur';
+
+  @override
+  String get errRequired => 'Bu sahə mütləqdir';
+
+  @override
+  String get errEmailInvalid => 'Düzgün e-poçt ünvanı daxil edin';
+
+  @override
+  String get errPasswordShort => 'Şifrə ən azı 6 simvol olmalıdır';
+
+  @override
+  String get errVoenInvalid => 'VÖEN 10 rəqəmdən ibarət olmalıdır';
+
+  @override
+  String get errVoenNotChecked => 'Əvvəlcə VÖEN-i yoxlayın';
+
+  @override
+  String get errVoenNotFound => 'Bu VÖEN üzrə şirkət tapılmadı';
+
+  @override
+  String get errPhoneInvalid => 'Düzgün mobil nömrə daxil edin';
+
+  @override
+  String get errInvalidCredentials => 'E-poçt və ya şifrə yanlışdır';
+
+  @override
+  String get errEmailTaken => 'Bu e-poçt ilə artıq qeydiyyat var';
+
+  @override
+  String get registerTitle => 'Qeydiyyat';
+
+  @override
+  String get stepInfo => 'Məlumatlar';
+
+  @override
+  String get stepVerify => 'Təsdiq';
+
+  @override
+  String get stepPayment => 'Ödəniş';
+
+  @override
+  String get fieldFullName => 'Ad və Soyad';
+
+  @override
+  String get fullNameHint => 'Rashad Aliyev';
+
+  @override
+  String get fieldVoen => 'VÖEN (10 rəqəm)';
+
+  @override
+  String get voenHint => '1402715001';
+
+  @override
+  String get voenCheck => 'Yoxla';
+
+  @override
+  String get fieldCompany => 'Şirkət / Təşkilat adı';
+
+  @override
+  String get fieldCompanyHint => '(VÖEN-dən avtomatik)';
+
+  @override
+  String get companyPlaceholder => 'VÖEN yoxlandıqda avtomatik gələcək';
+
+  @override
+  String get autoBadge => 'Avto';
+
+  @override
+  String get fieldPhone => 'Mobil nömrə (SMS OTP)';
+
+  @override
+  String get phoneHint => '(50) 123-45-67';
+
+  @override
+  String get pwWeak => 'Zəif şifrə';
+
+  @override
+  String get pwMedium => 'Orta şifrə';
+
+  @override
+  String get pwStrong => 'Güclü şifrə';
+
+  @override
+  String get registerNoteTitle => 'Rəsmi VÖEN və 2 addımlı təsdiq';
+
+  @override
+  String get registerNoteBody =>
+      'VÖEN Vergi bazasından real vaxtda yoxlanılır, sonra SMS və e-poçt təsdiqi tələb olunur.';
+
+  @override
+  String get registerButton => 'Qeydiyyatdan Keç';
+
+  @override
+  String get verifyTitle => 'Hesab Təsdiqi';
+
+  @override
+  String get verifyStatus => 'Təsdiq statusu';
+
+  @override
+  String verifyProgress(int done, int total) {
+    return '$done / $total tamamlandı';
+  }
+
+  @override
+  String get smsCardTitle => 'Mobil Nömrə (SMS OTP)';
+
+  @override
+  String get emailCardTitle => 'E-poçt Ünvanı';
+
+  @override
+  String get statusPending => 'Gözlənilir';
+
+  @override
+  String get statusVerified => 'Təsdiqləndi';
+
+  @override
+  String get otpHint => 'Nömrənizə göndərilən 6 rəqəmli kodu daxil edin';
+
+  @override
+  String otpValidFor(String time) {
+    return 'Kod $time ərzində etibarlıdır';
+  }
+
+  @override
+  String get otpExpired => 'Kodun vaxtı bitdi';
+
+  @override
+  String get otpInvalid => 'Kod yanlışdır, yenidən yoxlayın';
+
+  @override
+  String get resend => 'Yenidən göndər';
+
+  @override
+  String get confirmSms => 'SMS Kodunu Təsdiqlə';
+
+  @override
+  String get resendEmail => 'Yenidən Göndər';
+
+  @override
+  String get checkStatus => 'Statusu Yoxla';
+
+  @override
+  String get codeSent => 'Yeni kod göndərildi';
+
+  @override
+  String get emailSent => 'Təsdiq məktubu göndərildi';
+
+  @override
+  String get emailStillPending => 'E-poçt hələ təsdiqlənməyib';
+
+  @override
+  String get verifyInfo =>
+      'Hər iki təsdiqdən sonra profiliniz əməkdaşlarımız tərəfindən yoxlanılır (adətən 1 iş saatı).';
+
+  @override
+  String get verifyContinue => 'Davam et — paket seçimi';
+
+  @override
+  String get welcomeBack => 'Xoş gəlmisiniz,';
+
+  @override
+  String get searchHint => 'Tender adı, təşkilat, VÖEN və ya №...';
+
+  @override
+  String get statActive => 'Aktiv tender';
+
+  @override
+  String get statNewToday => 'Bugün yeni';
+
+  @override
+  String get statUrgent => 'Təcili';
+
+  @override
+  String planPackage(String plan) {
+    return '$plan paket';
+  }
+
+  @override
+  String daysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gün qalıb',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get myCategories => 'Kateqoriyalarım';
+
+  @override
+  String get recommendedTenders => 'Sizə Uyğun Son Tenderlər';
+
+  @override
+  String get noSubscription => 'Aktiv paket yoxdur';
+
+  @override
+  String get noSubscriptionHint => 'Bildiriş almaq üçün paket seçin';
+
+  @override
+  String get choosePlan => 'Paket seç';
+
+  @override
+  String get noCategoriesYet => 'Hələ kateqoriya seçməmisiniz';
+
+  @override
+  String get addCategories => 'Kateqoriya əlavə et';
+
+  @override
+  String get estimatedBudget => 'Ehtimal olunan büdcə';
+
+  @override
+  String get deadline => 'Son müraciət';
+
+  @override
+  String get budgetUnknown => 'Məlum deyil';
+
+  @override
+  String daysShort(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gün',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get today => 'Bugün';
+
+  @override
+  String get tomorrow => 'Sabah';
+
+  @override
+  String get liveTenders => 'Canlı Tenderlər';
+
+  @override
+  String syncedAgo(int minutes) {
+    return 'etender.gov.az ilə sinxron · $minutes dəq əvvəl';
+  }
+
+  @override
+  String get tenderSearchHint => 'Tender axtar...';
+
+  @override
+  String get foundLabel => 'Tapıldı:';
+
+  @override
+  String tenderCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tender',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get quickActive => 'Aktiv';
+
+  @override
+  String get quickLast3 => 'Son 3 gün';
+
+  @override
+  String get quickToday => 'Bugün';
+
+  @override
+  String get quickLast7 => 'Son 7 gün';
+
+  @override
+  String get quickWithBudget => 'Büdcəli';
+
+  @override
+  String get sortTitle => 'Sıralama';
+
+  @override
+  String get sortNewest => 'Ən yenilər';
+
+  @override
+  String get sortEndingSoon => 'Ən tez bitənlər';
+
+  @override
+  String get sortBudgetDesc => 'Büdcə (yüksəkdən)';
+
+  @override
+  String get sortBudgetAsc => 'Büdcə (aşağıdan)';
+
+  @override
+  String get sortOldest => 'Ən köhnələr';
+
+  @override
+  String get emptyTenders => 'Tender tapılmadı';
+
+  @override
+  String get emptyTendersHint => 'Filtrləri dəyişib yenidən yoxlayın';
+
+  @override
+  String get filtersTitle => 'Filtrlər';
+
+  @override
+  String get filterCategory => 'Kateqoriya';
+
+  @override
+  String filterSelected(int count) {
+    return '$count seçildi';
+  }
+
+  @override
+  String get filterPublished => 'Dərc vaxtı';
+
+  @override
+  String get periodToday => 'Bugün';
+
+  @override
+  String get periodLast3 => 'Son 3 gün';
+
+  @override
+  String get periodLast7 => 'Son 7 gün';
+
+  @override
+  String get periodLast30 => 'Son 30 gün';
+
+  @override
+  String get filterStatus => 'Status';
+
+  @override
+  String get statusActiveOnly => 'Yalnız aktivlər';
+
+  @override
+  String get statusUrgent3 => 'Təcili (3 günə bitir)';
+
+  @override
+  String get statusEnding7 => '7 gün ərzində bitir';
+
+  @override
+  String get statusExpiredFilter => 'Müddəti bitmişlər';
+
+  @override
+  String get filterBudget => 'Ehtimal olunan büdcə';
+
+  @override
+  String get filterType => 'Satınalma növü';
+
+  @override
+  String showResults(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tenderi göstər',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get typeOpen => 'Açıq tender';
+
+  @override
+  String get typeOpenTwoStage => 'Açıq tender (iki mərhələli)';
+
+  @override
+  String get typeQuotation => 'Kotirovka sorğusu';
+
+  @override
+  String get typeProposals => 'Təkliflər sorğusu';
+
+  @override
+  String get typeClosed => 'Qapalı tender';
+
+  @override
+  String get typeSingleSource => 'Bir mənbədən satınalma';
+
+  @override
+  String get catConstruction => 'Tikinti və Təmir';
+
+  @override
+  String get catIt => 'İT və Proqram Təminatı';
+
+  @override
+  String get catMedical => 'Tibb və Əczaçılıq';
+
+  @override
+  String get catTransport => 'Nəqliyyat və Ehtiyat Hissələri';
+
+  @override
+  String get catFood => 'Qida və Kənd Təsərrüfatı';
+
+  @override
+  String get catFurniture => 'Mebel, Dəftərxana və Təsərrüfat';
+
+  @override
+  String get catSecurity => 'Mühafizə və Təhlükəsizlik';
+
+  @override
+  String get catEnergy => 'Energetika və Kommunal';
+
+  @override
+  String get catServices => 'Xidmətlər və Konsaltinq';
+
+  @override
+  String get catOther => 'Digər Mallar və Xidmətlər';
+
+  @override
+  String tenderNumber(String id) {
+    return 'Tender #$id';
+  }
+
+  @override
+  String get statusActive => 'Aktiv';
+
+  @override
+  String get statusUrgent => 'Təcili';
+
+  @override
+  String get statusExpired => 'Bitib';
+
+  @override
+  String get procuringEntity => 'Satınalan təşkilat';
+
+  @override
+  String get timeLeftTitle => 'Son müraciətə qalıb';
+
+  @override
+  String get unitDays => 'gün';
+
+  @override
+  String get unitHours => 'saat';
+
+  @override
+  String get unitMinutes => 'dəq';
+
+  @override
+  String get deadlinePassed => 'Müraciət müddəti bitib';
+
+  @override
+  String get publishedAt => 'Dərc tarixi';
+
+  @override
+  String get openingAt => 'Təkliflərin açılışı';
+
+  @override
+  String get procurementType => 'Satınalma növü';
+
+  @override
+  String get documents => 'Tender sənədləri';
+
+  @override
+  String filesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fayl',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get openOnPortal => 'Rəsmi portalda aç';
+
+  @override
+  String get followOn => 'Bu tender üzrə xatırlatmalar aktivdir';
+
+  @override
+  String get followOff => 'Xatırlatmalar dayandırıldı';
+
+  @override
+  String get savedAdded => 'Seçilmişlərə əlavə edildi';
+
+  @override
+  String get savedRemoved => 'Seçilmişlərdən silindi';
+
+  @override
+  String get downloadStarted => 'Sənəd yüklənir...';
+
+  @override
+  String get notificationsTitle => 'Bildirişlər';
+
+  @override
+  String get markAllRead => 'Oxundu';
+
+  @override
+  String get tabTenders => 'Tenderlər';
+
+  @override
+  String get tabSystem => 'Sistem';
+
+  @override
+  String get groupToday => 'BU GÜN';
+
+  @override
+  String get groupYesterday => 'DÜNƏN';
+
+  @override
+  String get groupEarlier => 'ƏVVƏL';
+
+  @override
+  String get kickerNewTender => 'YENİ TENDER ELANI!';
+
+  @override
+  String get kickerUrgent => 'TƏCİLİ';
+
+  @override
+  String get kickerSubscription => 'ABUNƏLİK';
+
+  @override
+  String get kickerProfile => 'PROFİL';
+
+  @override
+  String notifUrgentTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count izlədiyiniz tenderin müddəti sabah bitir',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notifSubscriptionTitle(String plan) {
+    return '$plan paketiniz aktivləşdirildi';
+  }
+
+  @override
+  String nextPaymentOn(String date) {
+    return 'Növbəti ödəniş: $date';
+  }
+
+  @override
+  String get notifProfileTitle =>
+      'Profiliniz əməkdaşlarımız tərəfindən təsdiqləndi';
+
+  @override
+  String get notifProfileBody => 'İndi kateqoriya seçə bilərsiniz';
+
+  @override
+  String deadlineAt(String date) {
+    return 'Son müraciət: $date';
+  }
+
+  @override
+  String get channelEmail => 'E-poçt';
+
+  @override
+  String get channelWhatsapp => 'WhatsApp';
+
+  @override
+  String minutesAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dəq',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count saat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get emptyNotifications => 'Hələ bildiriş yoxdur';
+
+  @override
+  String get emptyNotificationsHint =>
+      'Yeni tenderlər dərc olunduqda burada görünəcək';
+
+  @override
+  String get savedTitle => 'Seçilmişlər';
+
+  @override
+  String get savedEmpty => 'Seçilmiş tender yoxdur';
+
+  @override
+  String get savedEmptyHint =>
+      'Tender kartındakı əlfəcin ikonuna toxunaraq yadda saxlayın';
+
+  @override
+  String get watchedCategories => 'İzlənən Kateqoriyalar';
+
+  @override
+  String planCategoryLimit(int limit) {
+    String _temp0 = intl.Intl.pluralLogic(
+      limit,
+      locale: localeName,
+      other: '$limit kateqoriyaya qədər seçə bilərsiniz',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get unlimitedCategoriesHint => 'Limitsiz kateqoriya seçə bilərsiniz';
+
+  @override
+  String get categoriesTitle => 'Kateqoriyalar';
+
+  @override
+  String get unlimitedChoice => 'Limitsiz seçim →';
+
+  @override
+  String activeTendersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count aktiv tender',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String saveCategories(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Yadda saxla · $count kateqoriya',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get categoryLimitReached =>
+      'Paketinizin limiti dolub. Limitsiz seçim üçün Korporativ paketə keçin.';
+
+  @override
+  String get categoriesSaved => 'Kateqoriyalar yadda saxlanıldı';
+
+  @override
+  String get pricingTitle => 'Abunəlik Paketləri';
+
+  @override
+  String get pricingEyebrow => 'Şəffaf qiymətlər';
+
+  @override
+  String get pricingHeadline => 'Aylıq və İllik Abunəlik Paketləri';
+
+  @override
+  String get billingMonthly => 'Aylıq Ödəniş';
+
+  @override
+  String get billingYearly => 'İllik Ödəniş';
+
+  @override
+  String get discountBadge => 'Endirimli';
+
+  @override
+  String get mostPopular => 'ƏN ÇOX SEÇİLƏN';
+
+  @override
+  String get planStarter => 'Başlanğıc';
+
+  @override
+  String get planPro => 'Peşəkar';
+
+  @override
+  String get planEnterprise => 'Korporativ';
+
+  @override
+  String get planStarterDesc => 'Fərdi sahibkarlar və kiçik şirkətlər';
+
+  @override
+  String get planProDesc => 'Orta biznes və aktiv tender iştirakçıları';
+
+  @override
+  String get planEnterpriseDesc => 'Böyük şirkətlər və tender şöbələri';
+
+  @override
+  String get perMonth => '/ ay';
+
+  @override
+  String get perYear => '/ il';
+
+  @override
+  String yearlyMonthlyEquivalent(String price) {
+    return 'İllik ödənişdə ayı $price ₼-ə düşür';
+  }
+
+  @override
+  String featEmailAddresses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count e-poçt bildiriş ünvanı',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String featTeamEmails(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Komandanız üçün $count e-poçt ünvanı',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get featDailyCheck => 'Gündəlik fasiləsiz yoxlama';
+
+  @override
+  String featFastCheck(int minutes) {
+    return 'Hər $minutes dəqiqədən bir sürətli yoxlama';
+  }
+
+  @override
+  String get featUnlimitedEmails => 'Limitsiz e-poçt bildirişləri';
+
+  @override
+  String featCategories(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kateqoriya seçimi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get featUnlimitedCategories => 'Limitsiz kateqoriya seçimi';
+
+  @override
+  String get featDirectLinks => 'Tenderə birbaşa keçid linkləri';
+
+  @override
+  String get featExport => 'Excel / CSV ixrac imkanı';
+
+  @override
+  String get featArchive => 'Tarixi tender arxivi (3000+ müsabiqə)';
+
+  @override
+  String get featWhatsapp => 'Anında WhatsApp + E-poçt bildirişləri';
+
+  @override
+  String get featManager => 'Şəxsi menecer və 24/7 dəstək';
+
+  @override
+  String get subscribeMonthly => '1 Aylıq Abunə Ol';
+
+  @override
+  String get subscribeYearly => '1 İllik Abunə Ol';
+
+  @override
+  String get currentPlanBadge => 'Cari paket';
+
+  @override
+  String get paymentTitle => 'Ödəniş';
+
+  @override
+  String get periodMonthly => 'Aylıq';
+
+  @override
+  String get periodYearly => 'İllik';
+
+  @override
+  String get summaryCategories => 'Kateqoriyalar';
+
+  @override
+  String get summaryChannel => 'Bildiriş kanalı';
+
+  @override
+  String get channelEmailUnlimited => 'E-poçt · limitsiz';
+
+  @override
+  String get channelEmailWhatsapp => 'E-poçt + WhatsApp';
+
+  @override
+  String get channelEmailOnly => 'E-poçt';
+
+  @override
+  String get paymentMethod => 'Ödəniş üsulu';
+
+  @override
+  String get methodCard => 'Bank kartı';
+
+  @override
+  String get methodCardHint => 'Visa · Mastercard · 3D Secure';
+
+  @override
+  String get methodInvoice => 'Hesab-faktura (VÖEN ilə)';
+
+  @override
+  String get methodInvoiceHint => 'Şirkət hesabından bank köçürməsi';
+
+  @override
+  String get cardNumber => 'Kart nömrəsi';
+
+  @override
+  String get cardExpiry => 'AA / İİ';
+
+  @override
+  String get cardCvv => 'CVV';
+
+  @override
+  String get priceRow => 'Paket qiyməti';
+
+  @override
+  String get vatRow => 'ƏDV';
+
+  @override
+  String get vatIncluded => 'daxildir';
+
+  @override
+  String get totalRow => 'Cəmi ödəniləcək';
+
+  @override
+  String payButton(String amount) {
+    return '$amount ₼ Ödə';
+  }
+
+  @override
+  String get invoiceButton => 'Hesab-faktura al';
+
+  @override
+  String get secure3d => 'Ödəniş bank tərəfindən 3D Secure ilə qorunur';
+
+  @override
+  String get paymentSuccess => 'Ödəniş uğurla tamamlandı. Paketiniz aktivdir!';
+
+  @override
+  String get invoiceSent => 'Hesab-faktura e-poçt ünvanınıza göndərildi';
+
+  @override
+  String get errCardNumber => 'Kart nömrəsi yanlışdır';
+
+  @override
+  String get errCardExpiry => 'Tarix yanlışdır';
+
+  @override
+  String get errCardCvv => 'CVV yanlışdır';
+
+  @override
+  String get errPaymentDeclined => 'Ödəniş bank tərəfindən rədd edildi';
+
+  @override
+  String get profileTitle => 'Şəxsi Kabinet';
+
+  @override
+  String get currentPackage => 'CARİ PAKET';
+
+  @override
+  String get packageActive => 'Aktiv';
+
+  @override
+  String nextPaymentShort(String date) {
+    return 'Növbəti ödəniş $date';
+  }
+
+  @override
+  String daysUsed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gün istifadə edilib',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get upgradePlan => 'Paketi yüksəlt';
+
+  @override
+  String get statNotifications => 'Bildiriş';
+
+  @override
+  String get statSaved => 'Seçilmiş';
+
+  @override
+  String get statCategories => 'Kateqoriya';
+
+  @override
+  String get menuCategories => 'İzlənən kateqoriyalar';
+
+  @override
+  String get menuChannels => 'Bildiriş kanalları';
+
+  @override
+  String get menuPayments => 'Ödəniş tarixçəsi';
+
+  @override
+  String get menuCompany => 'Şirkət məlumatları';
+
+  @override
+  String get menuLanguage => 'Dil';
+
+  @override
+  String get menuTheme => 'Tema';
+
+  @override
+  String get menuFaq => 'Sual-Cavab';
+
+  @override
+  String get menuLogout => 'Çıxış';
+
+  @override
+  String get logoutConfirmTitle => 'Hesabdan çıxmaq istəyirsiniz?';
+
+  @override
+  String get logoutConfirm => 'Çıxış et';
+
+  @override
+  String voenLabel(String voen) {
+    return 'VÖEN $voen';
+  }
+
+  @override
+  String get languageTitle => 'Dili seçin';
+
+  @override
+  String get themeTitle => 'Temanı seçin';
+
+  @override
+  String get themeSystem => 'Sistem';
+
+  @override
+  String get themeLight => 'İşıqlı';
+
+  @override
+  String get themeDark => 'Tünd';
+
+  @override
+  String get faqTitle => 'Sual-Cavab';
+
+  @override
+  String get faqSearchHint => 'Sualınızı axtarın...';
+
+  @override
+  String get faqHeadline => 'Tez-tez Verilən Suallar';
+
+  @override
+  String get faqTopicNotifications => 'Bildirişlər';
+
+  @override
+  String get faqTopicPayment => 'Ödəniş';
+
+  @override
+  String get faqTopicAccount => 'Hesab';
+
+  @override
+  String get faqTopicData => 'Məlumat';
+
+  @override
+  String get faqHelpTitle => 'Cavab tapmadınız?';
+
+  @override
+  String get faqHelpBody => 'Komandamız 15 dəqiqə ərzində cavab verir';
+
+  @override
+  String get faqWhatsapp => 'WhatsApp';
+
+  @override
+  String get faqEmail => 'E-poçt yaz';
+
+  @override
+  String get faqEmpty => 'Heç nə tapılmadı';
+
+  @override
+  String get errFullName => 'Ad və soyadınızı tam yazın';
+
+  @override
+  String moreCategories(int count) {
+    return '+$count kateqoriya';
+  }
+
+  @override
+  String get tenderNotFound => 'Tender tapılmadı';
+
+  @override
+  String paymentPeriodRange(String from, String to) {
+    return '$from – $to';
+  }
+}

@@ -1,0 +1,200 @@
+// Bütün ekranların real şriftlərlə PNG görüntülərini yaradır (dizaynla vizual müqayisə üçün).
+//
+//   flutter test test/screenshots --update-goldens
+//
+// Nəticə: test/screenshots/goldens/{light,dark,ru}/*.png
+// Adi `flutter test` zamanı bu testlər buraxılır (skip).
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:tender/app/app.dart';
+import 'package:tender/app/di/injection.dart';
+import 'package:tender/app/router/app_routes.dart';
+import 'package:tender/core/storage/local_storage.dart';
+import 'package:tender/features/auth/data/models/user_model.dart';
+import 'package:tender/features/auth/domain/entities/user.dart';
+import 'package:tender/features/subscription/domain/entities/subscription_plan.dart';
+import 'package:tender/features/subscription/presentation/payment_args.dart';
+import 'package:tender/features/tenders/data/services/mock/tender_mock_data.dart';
+import 'package:tender/features/tenders/presentation/bloc/tender_list/tender_list_bloc.dart';
+import 'package:tender/features/tenders/presentation/pages/tender_list_page.dart';
+
+const _flutterMaterialIcons = '/development/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf';
+
+Future<void> _loadFonts() async {
+  for (final family in ['PlusJakartaSans', 'Manrope']) {
+    final loader = FontLoader(family);
+    for (final w in [400, 500, 600, 700, 800]) {
+      loader.addFont(rootBundle.load('assets/fonts/$family-$w.ttf'));
+    }
+    await loader.load();
+  }
+  final icons = FontLoader('MaterialIcons');
+  try {
+    icons.addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'));
+    await icons.load();
+  } catch (_) {
+    final home = Platform.environment['HOME'] ?? '';
+    final bytes = File('$home$_flutterMaterialIcons').readAsBytesSync();
+    final fallback = FontLoader('MaterialIcons')..addFont(Future.value(ByteData.sublistView(bytes)));
+    await fallback.load();
+  }
+}
+
+String _session() => jsonEncode(
+      const AuthResponseModel(
+        token: 'mock-token-1',
+        user: UserModel(
+          id: 'u_1001',
+          fullName: 'Rashad Aliyev',
+          email: 'eli@sirket.az',
+          phone: '+994501234567',
+          voen: '1402715001',
+          companyName: '“Bakı İnşaat Qrupu” MMC',
+          isVerified: true,
+        ),
+      ).toJson(),
+    );
+
+class _Shooter {
+  _Shooter(this.tester, this.folder);
+
+  final WidgetTester tester;
+  final String folder;
+
+  Future<void> boot(Map<String, Object> prefs, {Duration settle = const Duration(seconds: 6)}) async {
+    final view = tester.view
+      ..physicalSize = const Size(1170, 2532)
+      ..devicePixelRatio = 3
+      ..padding = const FakeViewPadding(top: 47 * 3, bottom: 34 * 3)
+      ..viewPadding = const FakeViewPadding(top: 47 * 3, bottom: 34 * 3);
+    addTearDown(view.reset);
+    // Testlərdə kölgələr default olaraq bulanıqlıqsız çəkilir; real görünüş üçün söndürürük.
+    debugDisableShadows = false;
+
+    SharedPreferences.setMockInitialValues(prefs);
+    await sl.reset();
+    await configureDependencies();
+    await tester.pumpWidget(const TenderApp());
+    await wait(settle);
+  }
+
+  Future<void> wait(Duration total) async {
+    const step = Duration(milliseconds: 100);
+    for (var t = Duration.zero; t < total; t += step) {
+      await tester.pump(step);
+    }
+  }
+
+  BuildContext get _ctx => tester.element(find.byType(Scaffold).last);
+
+  Future<void> go(String location, {Object? extra}) async {
+    GoRouter.of(_ctx).go(location, extra: extra);
+    await wait(const Duration(seconds: 2));
+  }
+
+  Future<void> shot(String name) async {
+    await expectLater(find.byType(TenderApp), matchesGoldenFile('goldens/$folder/$name.png'));
+  }
+
+  Future<void> finish() async {
+    await tester.pumpWidget(const SizedBox.shrink());
+    await wait(const Duration(seconds: 2));
+    debugDisableShadows = true;
+  }
+}
+
+void main() {
+  setUpAll(() async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    await _loadFonts();
+  });
+
+  final skip = !autoUpdateGoldenFiles;
+
+  for (final theme in ['light', 'dark']) {
+    testWidgets('$theme: giriş axını', skip: skip, (tester) async {
+      final s = _Shooter(tester, theme);
+      await s.boot({StorageKeys.themeMode: theme, StorageKeys.locale: 'az'}, settle: const Duration(milliseconds: 900));
+      await s.shot('01-splash');
+      await s.wait(const Duration(seconds: 4));
+      await s.shot('02-onboarding');
+      await s.go(AppRoutes.login);
+      await s.shot('03-giris');
+      await s.go(AppRoutes.register);
+      await s.shot('04-qeydiyyat');
+      await s.go(
+        AppRoutes.verification,
+        extra: const RegistrationTicket(id: 'reg_1', email: 'eli@sirket.az', phone: '+994501234567'),
+      );
+      await s.shot('05-tesdiq');
+      await s.finish();
+    });
+
+    testWidgets('$theme: tətbiq', skip: skip, (tester) async {
+      final s = _Shooter(tester, theme);
+      await s.boot({
+        StorageKeys.themeMode: theme,
+        StorageKeys.locale: 'az',
+        StorageKeys.onboardingDone: true,
+        StorageKeys.session: _session(),
+      });
+      await s.shot('06-ana-sehife');
+      await s.go(AppRoutes.tenders);
+      await s.shot('07-canli-tenderler');
+
+      tester.element(find.byType(TenderListPage)).read<TenderListBloc>().add(
+            const TenderListUiRequested(TenderListUiRequest.filters),
+          );
+      await s.wait(const Duration(seconds: 2));
+      await s.shot('08-filtrler');
+      Navigator.of(tester.element(find.byType(BottomSheet))).pop();
+      await s.wait(const Duration(seconds: 1));
+
+      final tender = TenderMockData.all.firstWhere((t) => t.title.startsWith('Müəssisənin'));
+      await s.go(AppRoutes.tender(tender.id));
+      await s.shot('09-tender-detali');
+      await s.go(AppRoutes.notifications);
+      await s.shot('10-bildirisler');
+      await s.go(AppRoutes.categories);
+      await s.shot('11-kateqoriyalar');
+      await s.go(AppRoutes.pricing);
+      await s.shot('12-tarifler');
+      await s.go(
+        AppRoutes.payment,
+        extra: const PaymentArgs(plan: PlanCode.pro, period: BillingPeriod.monthly),
+      );
+      await s.shot('13-odenis');
+      await s.go(AppRoutes.profile);
+      await s.shot('14-sexsi-kabinet');
+      await s.go(AppRoutes.faq);
+      await s.shot('15-sual-cavab');
+      await s.finish();
+    });
+  }
+
+  testWidgets('ru: əsas ekranlar', skip: skip, (tester) async {
+    final s = _Shooter(tester, 'ru');
+    await s.boot({
+      StorageKeys.themeMode: 'light',
+      StorageKeys.locale: 'ru',
+      StorageKeys.onboardingDone: true,
+      StorageKeys.session: _session(),
+    });
+    await s.shot('06-ana-sehife');
+    await s.go(AppRoutes.tenders);
+    await s.shot('07-canli-tenderler');
+    await s.go(AppRoutes.pricing);
+    await s.shot('12-tarifler');
+    await s.go(AppRoutes.profile);
+    await s.shot('14-sexsi-kabinet');
+    await s.go(AppRoutes.login);
+    await s.finish();
+  });
+}

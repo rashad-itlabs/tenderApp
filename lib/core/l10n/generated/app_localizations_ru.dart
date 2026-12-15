@@ -1,0 +1,1212 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Russian (`ru`).
+class AppLocalizationsRu extends AppLocalizations {
+  AppLocalizationsRu([String locale = 'ru']) : super(locale);
+
+  @override
+  String get appName => 'Tender.az';
+
+  @override
+  String get appTagline => 'УМНЫЙ МОНИТОРИНГ ТЕНДЕРОВ';
+
+  @override
+  String get liveIntegration => 'Интеграция с etender.gov.az 24/7';
+
+  @override
+  String get commonRetry => 'Повторить';
+
+  @override
+  String get commonError => 'Произошла ошибка. Попробуйте ещё раз позже.';
+
+  @override
+  String get commonNetworkError => 'Нет связи с сервером. Проверьте интернет.';
+
+  @override
+  String get commonSave => 'Сохранить';
+
+  @override
+  String get commonCancel => 'Отмена';
+
+  @override
+  String get commonClear => 'Очистить';
+
+  @override
+  String get commonReset => 'Сбросить';
+
+  @override
+  String get commonAll => 'Все';
+
+  @override
+  String get commonEdit => 'Изменить';
+
+  @override
+  String get commonChange => 'Изменить';
+
+  @override
+  String get commonSkip => 'Пропустить';
+
+  @override
+  String get commonNext => 'Далее';
+
+  @override
+  String get commonComingSoon => 'Эта функция скоро появится';
+
+  @override
+  String get commonLinkCopied => 'Ссылка скопирована';
+
+  @override
+  String get navHome => 'Главная';
+
+  @override
+  String get navTenders => 'Тендеры';
+
+  @override
+  String get navNotifications => 'Уведомл.';
+
+  @override
+  String get navSaved => 'Избранное';
+
+  @override
+  String get navProfile => 'Кабинет';
+
+  @override
+  String get onbEyebrow1 => 'Интеграция с etender.gov.az 24/7';
+
+  @override
+  String get onbTitle1 => 'Будьте Первыми';
+
+  @override
+  String get onbHighlight1 => 'в Госзакупках';
+
+  @override
+  String get onbBody1 =>
+      'Получайте уведомления по Email и WhatsApp сразу после публикации подходящих тендеров.';
+
+  @override
+  String get onbEyebrow2 => 'Фильтр категорий';
+
+  @override
+  String get onbTitle2 => 'Следите Только за';
+
+  @override
+  String get onbHighlight2 => 'Нужными Тендерами';
+
+  @override
+  String get onbBody2 =>
+      'Выберите категории вашей деятельности — остальное система отследит сама.';
+
+  @override
+  String get onbEyebrow3 => 'Мгновенные уведомления';
+
+  @override
+  String get onbTitle3 => 'Не Пропускайте';
+
+  @override
+  String get onbHighlight3 => 'Сроки Подачи';
+
+  @override
+  String get onbBody3 =>
+      'Срочные тендеры, ссылки на официальные документы и обратный отсчёт — в одном приложении.';
+
+  @override
+  String get onbStart => 'Начать';
+
+  @override
+  String get onbHaveAccount => 'Есть аккаунт ·';
+
+  @override
+  String get onbLogin => 'Войти';
+
+  @override
+  String get statActiveTenders => 'Активных тендеров';
+
+  @override
+  String get statAlertSpeedValue => '< 15 мин';
+
+  @override
+  String get statAlertSpeed => 'Скорость оповещения';
+
+  @override
+  String get statOfficialData => 'Официальные данные';
+
+  @override
+  String get artLiveTenders => 'Тендеры онлайн';
+
+  @override
+  String get artNotifTitle => 'Уведомление Tender.az';
+
+  @override
+  String get artNotifMeta => 'Email • Сейчас';
+
+  @override
+  String get artNewTender => 'НОВЫЙ ТЕНДЕР!';
+
+  @override
+  String get artOfficialPortal => 'Официальный госпортал';
+
+  @override
+  String get artSampleTender => 'Капитальный ремонт в г. Сумгайыт';
+
+  @override
+  String get artSampleOrg => 'Заказчик: Исполнительная власть';
+
+  @override
+  String get artUrgent => 'Осталось 2 дня';
+
+  @override
+  String get authTabLogin => 'Вход';
+
+  @override
+  String get authTabRegister => 'Регистрация';
+
+  @override
+  String get loginTitle => 'Вход в Аккаунт';
+
+  @override
+  String get loginSubtitle => 'Войдите в кабинет мониторинга госзакупок';
+
+  @override
+  String get fieldEmail => 'Email';
+
+  @override
+  String get fieldPassword => 'Пароль';
+
+  @override
+  String get emailHint => 'ali@company.az';
+
+  @override
+  String get passwordHint => 'Минимум 6 символов';
+
+  @override
+  String get rememberMe => 'Запомнить меня';
+
+  @override
+  String get forgotPassword => 'Забыли пароль?';
+
+  @override
+  String get loginButton => 'Войти';
+
+  @override
+  String get orDivider => 'или';
+
+  @override
+  String get loginWithSms => 'Войти по SMS-коду';
+
+  @override
+  String get noAccount => 'Нет аккаунта?';
+
+  @override
+  String get registerLink => 'Зарегистрироваться';
+
+  @override
+  String get secureNote => 'Ваши данные защищены SSL-шифрованием';
+
+  @override
+  String get errRequired => 'Обязательное поле';
+
+  @override
+  String get errEmailInvalid => 'Введите корректный email';
+
+  @override
+  String get errPasswordShort => 'Пароль должен содержать минимум 6 символов';
+
+  @override
+  String get errVoenInvalid => 'ИНН (VÖEN) должен содержать 10 цифр';
+
+  @override
+  String get errVoenNotChecked => 'Сначала проверьте ИНН';
+
+  @override
+  String get errVoenNotFound => 'Компания с таким ИНН не найдена';
+
+  @override
+  String get errPhoneInvalid => 'Введите корректный номер телефона';
+
+  @override
+  String get errInvalidCredentials => 'Неверный email или пароль';
+
+  @override
+  String get errEmailTaken => 'Этот email уже зарегистрирован';
+
+  @override
+  String get registerTitle => 'Регистрация';
+
+  @override
+  String get stepInfo => 'Данные';
+
+  @override
+  String get stepVerify => 'Проверка';
+
+  @override
+  String get stepPayment => 'Оплата';
+
+  @override
+  String get fieldFullName => 'Имя и фамилия';
+
+  @override
+  String get fullNameHint => 'Рашад Алиев';
+
+  @override
+  String get fieldVoen => 'ИНН (VÖEN, 10 цифр)';
+
+  @override
+  String get voenHint => '1402715001';
+
+  @override
+  String get voenCheck => 'Проверить';
+
+  @override
+  String get fieldCompany => 'Компания / Организация';
+
+  @override
+  String get fieldCompanyHint => '(автоматически по ИНН)';
+
+  @override
+  String get companyPlaceholder =>
+      'Заполнится автоматически после проверки ИНН';
+
+  @override
+  String get autoBadge => 'Авто';
+
+  @override
+  String get fieldPhone => 'Мобильный номер (SMS OTP)';
+
+  @override
+  String get phoneHint => '(50) 123-45-67';
+
+  @override
+  String get pwWeak => 'Слабый пароль';
+
+  @override
+  String get pwMedium => 'Средний пароль';
+
+  @override
+  String get pwStrong => 'Надёжный пароль';
+
+  @override
+  String get registerNoteTitle => 'Официальный ИНН и 2-этапная проверка';
+
+  @override
+  String get registerNoteBody =>
+      'ИНН проверяется по налоговой базе в реальном времени, затем подтверждение по SMS и email.';
+
+  @override
+  String get registerButton => 'Зарегистрироваться';
+
+  @override
+  String get verifyTitle => 'Подтверждение';
+
+  @override
+  String get verifyStatus => 'Статус проверки';
+
+  @override
+  String verifyProgress(int done, int total) {
+    return '$done / $total выполнено';
+  }
+
+  @override
+  String get smsCardTitle => 'Мобильный номер (SMS OTP)';
+
+  @override
+  String get emailCardTitle => 'Email';
+
+  @override
+  String get statusPending => 'Ожидается';
+
+  @override
+  String get statusVerified => 'Подтверждено';
+
+  @override
+  String get otpHint => 'Введите 6-значный код, отправленный на ваш номер';
+
+  @override
+  String otpValidFor(String time) {
+    return 'Код действителен $time';
+  }
+
+  @override
+  String get otpExpired => 'Срок действия кода истёк';
+
+  @override
+  String get otpInvalid => 'Неверный код, проверьте ещё раз';
+
+  @override
+  String get resend => 'Отправить снова';
+
+  @override
+  String get confirmSms => 'Подтвердить SMS-код';
+
+  @override
+  String get resendEmail => 'Отправить снова';
+
+  @override
+  String get checkStatus => 'Проверить статус';
+
+  @override
+  String get codeSent => 'Новый код отправлен';
+
+  @override
+  String get emailSent => 'Письмо с подтверждением отправлено';
+
+  @override
+  String get emailStillPending => 'Email ещё не подтверждён';
+
+  @override
+  String get verifyInfo =>
+      'После обоих подтверждений профиль проверяют наши сотрудники (обычно в течение 1 рабочего часа).';
+
+  @override
+  String get verifyContinue => 'Далее — выбор тарифа';
+
+  @override
+  String get welcomeBack => 'С возвращением,';
+
+  @override
+  String get searchHint => 'Название, заказчик, ИНН или №...';
+
+  @override
+  String get statActive => 'Активных';
+
+  @override
+  String get statNewToday => 'Сегодня';
+
+  @override
+  String get statUrgent => 'Срочных';
+
+  @override
+  String planPackage(String plan) {
+    return 'Тариф $plan';
+  }
+
+  @override
+  String daysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Осталось $count дня',
+      many: 'Осталось $count дней',
+      few: 'Осталось $count дня',
+      one: 'Остался $count день',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get myCategories => 'Мои категории';
+
+  @override
+  String get recommendedTenders => 'Подходящие Вам Тендеры';
+
+  @override
+  String get noSubscription => 'Нет активного тарифа';
+
+  @override
+  String get noSubscriptionHint => 'Выберите тариф, чтобы получать уведомления';
+
+  @override
+  String get choosePlan => 'Выбрать тариф';
+
+  @override
+  String get noCategoriesYet => 'Вы ещё не выбрали категории';
+
+  @override
+  String get addCategories => 'Добавить категории';
+
+  @override
+  String get estimatedBudget => 'Ожидаемый бюджет';
+
+  @override
+  String get deadline => 'Срок подачи';
+
+  @override
+  String get budgetUnknown => 'Не указан';
+
+  @override
+  String daysShort(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count дня',
+      many: '$count дней',
+      few: '$count дня',
+      one: '$count день',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get today => 'Сегодня';
+
+  @override
+  String get tomorrow => 'Завтра';
+
+  @override
+  String get liveTenders => 'Тендеры Онлайн';
+
+  @override
+  String syncedAgo(int minutes) {
+    return 'Синхронизация с etender.gov.az · $minutes мин назад';
+  }
+
+  @override
+  String get tenderSearchHint => 'Поиск тендеров...';
+
+  @override
+  String get foundLabel => 'Найдено:';
+
+  @override
+  String tenderCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count тендера',
+      many: '$count тендеров',
+      few: '$count тендера',
+      one: '$count тендер',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get quickActive => 'Активные';
+
+  @override
+  String get quickLast3 => 'За 3 дня';
+
+  @override
+  String get quickToday => 'Сегодня';
+
+  @override
+  String get quickLast7 => 'За 7 дней';
+
+  @override
+  String get quickWithBudget => 'С бюджетом';
+
+  @override
+  String get sortTitle => 'Сортировка';
+
+  @override
+  String get sortNewest => 'Сначала новые';
+
+  @override
+  String get sortEndingSoon => 'Скоро завершатся';
+
+  @override
+  String get sortBudgetDesc => 'Бюджет (по убыванию)';
+
+  @override
+  String get sortBudgetAsc => 'Бюджет (по возрастанию)';
+
+  @override
+  String get sortOldest => 'Сначала старые';
+
+  @override
+  String get emptyTenders => 'Тендеры не найдены';
+
+  @override
+  String get emptyTendersHint => 'Попробуйте изменить фильтры';
+
+  @override
+  String get filtersTitle => 'Фильтры';
+
+  @override
+  String get filterCategory => 'Категория';
+
+  @override
+  String filterSelected(int count) {
+    return 'Выбрано: $count';
+  }
+
+  @override
+  String get filterPublished => 'Дата публикации';
+
+  @override
+  String get periodToday => 'Сегодня';
+
+  @override
+  String get periodLast3 => 'За 3 дня';
+
+  @override
+  String get periodLast7 => 'За 7 дней';
+
+  @override
+  String get periodLast30 => 'За 30 дней';
+
+  @override
+  String get filterStatus => 'Статус';
+
+  @override
+  String get statusActiveOnly => 'Только активные';
+
+  @override
+  String get statusUrgent3 => 'Срочные (до 3 дней)';
+
+  @override
+  String get statusEnding7 => 'Завершаются за 7 дней';
+
+  @override
+  String get statusExpiredFilter => 'Завершённые';
+
+  @override
+  String get filterBudget => 'Ожидаемый бюджет';
+
+  @override
+  String get filterType => 'Тип закупки';
+
+  @override
+  String showResults(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Показать $count тендера',
+      many: 'Показать $count тендеров',
+      few: 'Показать $count тендера',
+      one: 'Показать $count тендер',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get typeOpen => 'Открытый тендер';
+
+  @override
+  String get typeOpenTwoStage => 'Открытый тендер (двухэтапный)';
+
+  @override
+  String get typeQuotation => 'Запрос котировок';
+
+  @override
+  String get typeProposals => 'Запрос предложений';
+
+  @override
+  String get typeClosed => 'Закрытый тендер';
+
+  @override
+  String get typeSingleSource => 'Закупка из одного источника';
+
+  @override
+  String get catConstruction => 'Строительство и ремонт';
+
+  @override
+  String get catIt => 'ИТ и ПО';
+
+  @override
+  String get catMedical => 'Медицина и фармацевтика';
+
+  @override
+  String get catTransport => 'Транспорт и запчасти';
+
+  @override
+  String get catFood => 'Продукты и сельское хозяйство';
+
+  @override
+  String get catFurniture => 'Мебель, канцтовары и хозтовары';
+
+  @override
+  String get catSecurity => 'Охрана и безопасность';
+
+  @override
+  String get catEnergy => 'Энергетика и коммунальные услуги';
+
+  @override
+  String get catServices => 'Услуги и консалтинг';
+
+  @override
+  String get catOther => 'Прочие товары и услуги';
+
+  @override
+  String tenderNumber(String id) {
+    return 'Тендер #$id';
+  }
+
+  @override
+  String get statusActive => 'Активен';
+
+  @override
+  String get statusUrgent => 'Срочно';
+
+  @override
+  String get statusExpired => 'Завершён';
+
+  @override
+  String get procuringEntity => 'Заказчик';
+
+  @override
+  String get timeLeftTitle => 'До окончания подачи';
+
+  @override
+  String get unitDays => 'дн';
+
+  @override
+  String get unitHours => 'ч';
+
+  @override
+  String get unitMinutes => 'мин';
+
+  @override
+  String get deadlinePassed => 'Срок подачи заявок истёк';
+
+  @override
+  String get publishedAt => 'Дата публикации';
+
+  @override
+  String get openingAt => 'Вскрытие предложений';
+
+  @override
+  String get procurementType => 'Тип закупки';
+
+  @override
+  String get documents => 'Тендерная документация';
+
+  @override
+  String filesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count файла',
+      many: '$count файлов',
+      few: '$count файла',
+      one: '$count файл',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get openOnPortal => 'Открыть на портале';
+
+  @override
+  String get followOn => 'Напоминания по тендеру включены';
+
+  @override
+  String get followOff => 'Напоминания отключены';
+
+  @override
+  String get savedAdded => 'Добавлено в избранное';
+
+  @override
+  String get savedRemoved => 'Удалено из избранного';
+
+  @override
+  String get downloadStarted => 'Загрузка документа...';
+
+  @override
+  String get notificationsTitle => 'Уведомления';
+
+  @override
+  String get markAllRead => 'Прочитано';
+
+  @override
+  String get tabTenders => 'Тендеры';
+
+  @override
+  String get tabSystem => 'Система';
+
+  @override
+  String get groupToday => 'СЕГОДНЯ';
+
+  @override
+  String get groupYesterday => 'ВЧЕРА';
+
+  @override
+  String get groupEarlier => 'РАНЕЕ';
+
+  @override
+  String get kickerNewTender => 'НОВЫЙ ТЕНДЕР!';
+
+  @override
+  String get kickerUrgent => 'СРОЧНО';
+
+  @override
+  String get kickerSubscription => 'ПОДПИСКА';
+
+  @override
+  String get kickerProfile => 'ПРОФИЛЬ';
+
+  @override
+  String notifUrgentTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Завтра истекает срок $count отслеживаемых тендеров',
+      many: 'Завтра истекает срок $count отслеживаемых тендеров',
+      few: 'Завтра истекает срок $count отслеживаемых тендеров',
+      one: 'Завтра истекает срок $count отслеживаемого тендера',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notifSubscriptionTitle(String plan) {
+    return 'Тариф $plan активирован';
+  }
+
+  @override
+  String nextPaymentOn(String date) {
+    return 'Следующий платёж: $date';
+  }
+
+  @override
+  String get notifProfileTitle => 'Ваш профиль одобрен нашими сотрудниками';
+
+  @override
+  String get notifProfileBody => 'Теперь вы можете выбрать категории';
+
+  @override
+  String deadlineAt(String date) {
+    return 'Срок подачи: $date';
+  }
+
+  @override
+  String get channelEmail => 'Email';
+
+  @override
+  String get channelWhatsapp => 'WhatsApp';
+
+  @override
+  String minutesAgo(int count) {
+    return '$count мин';
+  }
+
+  @override
+  String hoursAgo(int count) {
+    return '$count ч';
+  }
+
+  @override
+  String get emptyNotifications => 'Уведомлений пока нет';
+
+  @override
+  String get emptyNotificationsHint =>
+      'Новые тендеры появятся здесь сразу после публикации';
+
+  @override
+  String get savedTitle => 'Избранное';
+
+  @override
+  String get savedEmpty => 'Нет избранных тендеров';
+
+  @override
+  String get savedEmptyHint =>
+      'Нажмите на значок закладки в карточке тендера, чтобы сохранить его';
+
+  @override
+  String get watchedCategories => 'Отслеживаемые Категории';
+
+  @override
+  String planCategoryLimit(int limit) {
+    String _temp0 = intl.Intl.pluralLogic(
+      limit,
+      locale: localeName,
+      other: 'Можно выбрать до $limit категорий',
+      many: 'Можно выбрать до $limit категорий',
+      few: 'Можно выбрать до $limit категорий',
+      one: 'Можно выбрать $limit категорию',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get unlimitedCategoriesHint =>
+      'Можно выбрать неограниченное число категорий';
+
+  @override
+  String get categoriesTitle => 'Категории';
+
+  @override
+  String get unlimitedChoice => 'Без лимита →';
+
+  @override
+  String activeTendersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count активных тендера',
+      many: '$count активных тендеров',
+      few: '$count активных тендера',
+      one: '$count активный тендер',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String saveCategories(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Сохранить · $count категории',
+      many: 'Сохранить · $count категорий',
+      few: 'Сохранить · $count категории',
+      one: 'Сохранить · $count категория',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get categoryLimitReached =>
+      'Лимит вашего тарифа исчерпан. Для неограниченного выбора перейдите на тариф Корпоративный.';
+
+  @override
+  String get categoriesSaved => 'Категории сохранены';
+
+  @override
+  String get pricingTitle => 'Тарифы';
+
+  @override
+  String get pricingEyebrow => 'Прозрачные цены';
+
+  @override
+  String get pricingHeadline => 'Месячные и Годовые Тарифы';
+
+  @override
+  String get billingMonthly => 'Помесячно';
+
+  @override
+  String get billingYearly => 'За год';
+
+  @override
+  String get discountBadge => 'Скидка';
+
+  @override
+  String get mostPopular => 'САМЫЙ ПОПУЛЯРНЫЙ';
+
+  @override
+  String get planStarter => 'Стартовый';
+
+  @override
+  String get planPro => 'Профессиональный';
+
+  @override
+  String get planEnterprise => 'Корпоративный';
+
+  @override
+  String get planStarterDesc => 'ИП и небольшие компании';
+
+  @override
+  String get planProDesc => 'Средний бизнес и активные участники тендеров';
+
+  @override
+  String get planEnterpriseDesc => 'Крупные компании и тендерные отделы';
+
+  @override
+  String get perMonth => '/ мес';
+
+  @override
+  String get perYear => '/ год';
+
+  @override
+  String yearlyMonthlyEquivalent(String price) {
+    return 'При оплате за год — $price ₼ в месяц';
+  }
+
+  @override
+  String featEmailAddresses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count адреса для email-уведомлений',
+      many: '$count адресов для email-уведомлений',
+      few: '$count адреса для email-уведомлений',
+      one: '$count адрес для email-уведомлений',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String featTeamEmails(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count email-адреса для вашей команды',
+      many: '$count email-адресов для вашей команды',
+      few: '$count email-адреса для вашей команды',
+      one: '$count email-адрес для вашей команды',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get featDailyCheck => 'Ежедневный непрерывный мониторинг';
+
+  @override
+  String featFastCheck(int minutes) {
+    return 'Быстрая проверка каждые $minutes минут';
+  }
+
+  @override
+  String get featUnlimitedEmails => 'Безлимитные email-уведомления';
+
+  @override
+  String featCategories(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Выбор $count категорий',
+      many: 'Выбор $count категорий',
+      few: 'Выбор $count категорий',
+      one: 'Выбор $count категории',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get featUnlimitedCategories => 'Безлимитный выбор категорий';
+
+  @override
+  String get featDirectLinks => 'Прямые ссылки на тендеры';
+
+  @override
+  String get featExport => 'Экспорт в Excel / CSV';
+
+  @override
+  String get featArchive => 'Архив тендеров (3000+ конкурсов)';
+
+  @override
+  String get featWhatsapp => 'Мгновенные уведомления WhatsApp + Email';
+
+  @override
+  String get featManager => 'Персональный менеджер и поддержка 24/7';
+
+  @override
+  String get subscribeMonthly => 'Подписаться на 1 месяц';
+
+  @override
+  String get subscribeYearly => 'Подписаться на 1 год';
+
+  @override
+  String get currentPlanBadge => 'Текущий тариф';
+
+  @override
+  String get paymentTitle => 'Оплата';
+
+  @override
+  String get periodMonthly => 'Помесячно';
+
+  @override
+  String get periodYearly => 'За год';
+
+  @override
+  String get summaryCategories => 'Категории';
+
+  @override
+  String get summaryChannel => 'Канал уведомлений';
+
+  @override
+  String get channelEmailUnlimited => 'Email · безлимит';
+
+  @override
+  String get channelEmailWhatsapp => 'Email + WhatsApp';
+
+  @override
+  String get channelEmailOnly => 'Email';
+
+  @override
+  String get paymentMethod => 'Способ оплаты';
+
+  @override
+  String get methodCard => 'Банковская карта';
+
+  @override
+  String get methodCardHint => 'Visa · Mastercard · 3D Secure';
+
+  @override
+  String get methodInvoice => 'Счёт-фактура (по ИНН)';
+
+  @override
+  String get methodInvoiceHint => 'Банковский перевод со счёта компании';
+
+  @override
+  String get cardNumber => 'Номер карты';
+
+  @override
+  String get cardExpiry => 'ММ / ГГ';
+
+  @override
+  String get cardCvv => 'CVV';
+
+  @override
+  String get priceRow => 'Стоимость тарифа';
+
+  @override
+  String get vatRow => 'НДС';
+
+  @override
+  String get vatIncluded => 'включён';
+
+  @override
+  String get totalRow => 'Итого к оплате';
+
+  @override
+  String payButton(String amount) {
+    return 'Оплатить $amount ₼';
+  }
+
+  @override
+  String get invoiceButton => 'Получить счёт';
+
+  @override
+  String get secure3d => 'Платёж защищён банком по технологии 3D Secure';
+
+  @override
+  String get paymentSuccess => 'Оплата прошла успешно. Ваш тариф активен!';
+
+  @override
+  String get invoiceSent => 'Счёт-фактура отправлен на ваш email';
+
+  @override
+  String get errCardNumber => 'Неверный номер карты';
+
+  @override
+  String get errCardExpiry => 'Неверная дата';
+
+  @override
+  String get errCardCvv => 'Неверный CVV';
+
+  @override
+  String get errPaymentDeclined => 'Банк отклонил платёж';
+
+  @override
+  String get profileTitle => 'Личный Кабинет';
+
+  @override
+  String get currentPackage => 'ТЕКУЩИЙ ТАРИФ';
+
+  @override
+  String get packageActive => 'Активен';
+
+  @override
+  String nextPaymentShort(String date) {
+    return 'Следующий платёж $date';
+  }
+
+  @override
+  String daysUsed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Использовано $count дня',
+      many: 'Использовано $count дней',
+      few: 'Использовано $count дня',
+      one: 'Использован $count день',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get upgradePlan => 'Повысить тариф';
+
+  @override
+  String get statNotifications => 'Уведомл.';
+
+  @override
+  String get statSaved => 'Избранное';
+
+  @override
+  String get statCategories => 'Категории';
+
+  @override
+  String get menuCategories => 'Отслеживаемые категории';
+
+  @override
+  String get menuChannels => 'Каналы уведомлений';
+
+  @override
+  String get menuPayments => 'История платежей';
+
+  @override
+  String get menuCompany => 'Данные компании';
+
+  @override
+  String get menuLanguage => 'Язык';
+
+  @override
+  String get menuTheme => 'Тема';
+
+  @override
+  String get menuFaq => 'Вопросы и ответы';
+
+  @override
+  String get menuLogout => 'Выйти';
+
+  @override
+  String get logoutConfirmTitle => 'Выйти из аккаунта?';
+
+  @override
+  String get logoutConfirm => 'Выйти';
+
+  @override
+  String voenLabel(String voen) {
+    return 'ИНН $voen';
+  }
+
+  @override
+  String get languageTitle => 'Выберите язык';
+
+  @override
+  String get themeTitle => 'Выберите тему';
+
+  @override
+  String get themeSystem => 'Системная';
+
+  @override
+  String get themeLight => 'Светлая';
+
+  @override
+  String get themeDark => 'Тёмная';
+
+  @override
+  String get faqTitle => 'Вопросы и Ответы';
+
+  @override
+  String get faqSearchHint => 'Найдите свой вопрос...';
+
+  @override
+  String get faqHeadline => 'Часто Задаваемые Вопросы';
+
+  @override
+  String get faqTopicNotifications => 'Уведомления';
+
+  @override
+  String get faqTopicPayment => 'Оплата';
+
+  @override
+  String get faqTopicAccount => 'Аккаунт';
+
+  @override
+  String get faqTopicData => 'Данные';
+
+  @override
+  String get faqHelpTitle => 'Не нашли ответ?';
+
+  @override
+  String get faqHelpBody => 'Наша команда отвечает в течение 15 минут';
+
+  @override
+  String get faqWhatsapp => 'WhatsApp';
+
+  @override
+  String get faqEmail => 'Написать';
+
+  @override
+  String get faqEmpty => 'Ничего не найдено';
+
+  @override
+  String get errFullName => 'Укажите имя и фамилию';
+
+  @override
+  String moreCategories(int count) {
+    return 'Ещё $count';
+  }
+
+  @override
+  String get tenderNotFound => 'Тендер не найден';
+
+  @override
+  String paymentPeriodRange(String from, String to) {
+    return '$from – $to';
+  }
+}

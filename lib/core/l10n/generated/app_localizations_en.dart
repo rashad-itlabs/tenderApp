@@ -1,0 +1,1187 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appName => 'Tender.az';
+
+  @override
+  String get appTagline => 'SMART TENDER MONITORING';
+
+  @override
+  String get liveIntegration => '24/7 live integration with etender.gov.az';
+
+  @override
+  String get commonRetry => 'Try again';
+
+  @override
+  String get commonError => 'Something went wrong. Please try again later.';
+
+  @override
+  String get commonNetworkError =>
+      'Could not reach the server. Check your connection.';
+
+  @override
+  String get commonSave => 'Save';
+
+  @override
+  String get commonCancel => 'Cancel';
+
+  @override
+  String get commonClear => 'Clear';
+
+  @override
+  String get commonReset => 'Reset';
+
+  @override
+  String get commonAll => 'All';
+
+  @override
+  String get commonEdit => 'Edit';
+
+  @override
+  String get commonChange => 'Change';
+
+  @override
+  String get commonSkip => 'Skip';
+
+  @override
+  String get commonNext => 'Next';
+
+  @override
+  String get commonComingSoon => 'This feature is coming soon';
+
+  @override
+  String get commonLinkCopied => 'Link copied';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navTenders => 'Tenders';
+
+  @override
+  String get navNotifications => 'Alerts';
+
+  @override
+  String get navSaved => 'Saved';
+
+  @override
+  String get navProfile => 'Account';
+
+  @override
+  String get onbEyebrow1 => '24/7 integration with etender.gov.az';
+
+  @override
+  String get onbTitle1 => 'Be the First to Win';
+
+  @override
+  String get onbHighlight1 => 'Public Procurement Deals';
+
+  @override
+  String get onbBody1 =>
+      'Get instant Email and WhatsApp alerts the moment matching tenders are published.';
+
+  @override
+  String get onbEyebrow2 => 'Category filter';
+
+  @override
+  String get onbTitle2 => 'Track Only the Tenders';
+
+  @override
+  String get onbHighlight2 => 'That Matter to You';
+
+  @override
+  String get onbBody2 =>
+      'Pick the categories that fit your business — the system watches the rest.';
+
+  @override
+  String get onbEyebrow3 => 'Instant alerts';
+
+  @override
+  String get onbTitle3 => 'Never Miss a';
+
+  @override
+  String get onbHighlight3 => 'Submission Deadline';
+
+  @override
+  String get onbBody3 =>
+      'Urgent tenders, official document links and countdowns — all in one app.';
+
+  @override
+  String get onbStart => 'Get started';
+
+  @override
+  String get onbHaveAccount => 'I have an account ·';
+
+  @override
+  String get onbLogin => 'Log in';
+
+  @override
+  String get statActiveTenders => 'Active tenders';
+
+  @override
+  String get statAlertSpeedValue => '< 15 min';
+
+  @override
+  String get statAlertSpeed => 'Alert speed';
+
+  @override
+  String get statOfficialData => 'Official data';
+
+  @override
+  String get artLiveTenders => 'Live Tenders';
+
+  @override
+  String get artNotifTitle => 'Tender.az Alert';
+
+  @override
+  String get artNotifMeta => 'Email • Now';
+
+  @override
+  String get artNewTender => 'NEW TENDER!';
+
+  @override
+  String get artOfficialPortal => 'Official State Portal';
+
+  @override
+  String get artSampleTender => 'Capital repair works in Sumgayit';
+
+  @override
+  String get artSampleOrg => 'Entity: Executive Authority';
+
+  @override
+  String get artUrgent => '2 days left';
+
+  @override
+  String get authTabLogin => 'Log in';
+
+  @override
+  String get authTabRegister => 'Sign up';
+
+  @override
+  String get loginTitle => 'Log In to Your Account';
+
+  @override
+  String get loginSubtitle =>
+      'Access your public procurement monitoring dashboard';
+
+  @override
+  String get fieldEmail => 'Email address';
+
+  @override
+  String get fieldPassword => 'Password';
+
+  @override
+  String get emailHint => 'ali@company.az';
+
+  @override
+  String get passwordHint => 'At least 6 characters';
+
+  @override
+  String get rememberMe => 'Remember me';
+
+  @override
+  String get forgotPassword => 'Forgot password?';
+
+  @override
+  String get loginButton => 'Log In';
+
+  @override
+  String get orDivider => 'or';
+
+  @override
+  String get loginWithSms => 'Log in with SMS code';
+
+  @override
+  String get noAccount => 'Don\'t have an account?';
+
+  @override
+  String get registerLink => 'Sign up';
+
+  @override
+  String get secureNote => 'Your data is protected with SSL encryption';
+
+  @override
+  String get errRequired => 'This field is required';
+
+  @override
+  String get errEmailInvalid => 'Enter a valid email address';
+
+  @override
+  String get errPasswordShort => 'Password must be at least 6 characters';
+
+  @override
+  String get errVoenInvalid => 'Tax ID (VÖEN) must be 10 digits';
+
+  @override
+  String get errVoenNotChecked => 'Check the Tax ID first';
+
+  @override
+  String get errVoenNotFound => 'No company found for this Tax ID';
+
+  @override
+  String get errPhoneInvalid => 'Enter a valid mobile number';
+
+  @override
+  String get errInvalidCredentials => 'Wrong email or password';
+
+  @override
+  String get errEmailTaken => 'This email is already registered';
+
+  @override
+  String get registerTitle => 'Sign Up';
+
+  @override
+  String get stepInfo => 'Details';
+
+  @override
+  String get stepVerify => 'Verify';
+
+  @override
+  String get stepPayment => 'Payment';
+
+  @override
+  String get fieldFullName => 'Full name';
+
+  @override
+  String get fullNameHint => 'Rashad Aliyev';
+
+  @override
+  String get fieldVoen => 'Tax ID (VÖEN, 10 digits)';
+
+  @override
+  String get voenHint => '1402715001';
+
+  @override
+  String get voenCheck => 'Check';
+
+  @override
+  String get fieldCompany => 'Company / Organization';
+
+  @override
+  String get fieldCompanyHint => '(auto from Tax ID)';
+
+  @override
+  String get companyPlaceholder =>
+      'Filled in automatically after the Tax ID check';
+
+  @override
+  String get autoBadge => 'Auto';
+
+  @override
+  String get fieldPhone => 'Mobile number (SMS OTP)';
+
+  @override
+  String get phoneHint => '(50) 123-45-67';
+
+  @override
+  String get pwWeak => 'Weak password';
+
+  @override
+  String get pwMedium => 'Fair password';
+
+  @override
+  String get pwStrong => 'Strong password';
+
+  @override
+  String get registerNoteTitle => 'Official Tax ID and 2-step verification';
+
+  @override
+  String get registerNoteBody =>
+      'Your Tax ID is checked against the tax database in real time, followed by SMS and email confirmation.';
+
+  @override
+  String get registerButton => 'Sign Up';
+
+  @override
+  String get verifyTitle => 'Verify Account';
+
+  @override
+  String get verifyStatus => 'Verification status';
+
+  @override
+  String verifyProgress(int done, int total) {
+    return '$done / $total completed';
+  }
+
+  @override
+  String get smsCardTitle => 'Mobile number (SMS OTP)';
+
+  @override
+  String get emailCardTitle => 'Email address';
+
+  @override
+  String get statusPending => 'Pending';
+
+  @override
+  String get statusVerified => 'Verified';
+
+  @override
+  String get otpHint => 'Enter the 6-digit code sent to your phone';
+
+  @override
+  String otpValidFor(String time) {
+    return 'Code is valid for $time';
+  }
+
+  @override
+  String get otpExpired => 'The code has expired';
+
+  @override
+  String get otpInvalid => 'Wrong code, please check again';
+
+  @override
+  String get resend => 'Resend';
+
+  @override
+  String get confirmSms => 'Confirm SMS Code';
+
+  @override
+  String get resendEmail => 'Resend';
+
+  @override
+  String get checkStatus => 'Check status';
+
+  @override
+  String get codeSent => 'A new code has been sent';
+
+  @override
+  String get emailSent => 'Confirmation email sent';
+
+  @override
+  String get emailStillPending => 'Email is not confirmed yet';
+
+  @override
+  String get verifyInfo =>
+      'Once both steps are done, our team reviews your profile (usually within 1 business hour).';
+
+  @override
+  String get verifyContinue => 'Continue — choose a plan';
+
+  @override
+  String get welcomeBack => 'Welcome back,';
+
+  @override
+  String get searchHint => 'Tender title, entity, Tax ID or No...';
+
+  @override
+  String get statActive => 'Active';
+
+  @override
+  String get statNewToday => 'New today';
+
+  @override
+  String get statUrgent => 'Urgent';
+
+  @override
+  String planPackage(String plan) {
+    return '$plan plan';
+  }
+
+  @override
+  String daysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days left',
+      one: '1 day left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get myCategories => 'My categories';
+
+  @override
+  String get recommendedTenders => 'Latest Tenders for You';
+
+  @override
+  String get noSubscription => 'No active plan';
+
+  @override
+  String get noSubscriptionHint => 'Choose a plan to start receiving alerts';
+
+  @override
+  String get choosePlan => 'Choose plan';
+
+  @override
+  String get noCategoriesYet => 'You haven\'t selected any categories yet';
+
+  @override
+  String get addCategories => 'Add categories';
+
+  @override
+  String get estimatedBudget => 'Estimated budget';
+
+  @override
+  String get deadline => 'Deadline';
+
+  @override
+  String get budgetUnknown => 'Not disclosed';
+
+  @override
+  String daysShort(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get tomorrow => 'Tomorrow';
+
+  @override
+  String get liveTenders => 'Live Tenders';
+
+  @override
+  String syncedAgo(int minutes) {
+    return 'Synced with etender.gov.az · $minutes min ago';
+  }
+
+  @override
+  String get tenderSearchHint => 'Search tenders...';
+
+  @override
+  String get foundLabel => 'Found:';
+
+  @override
+  String tenderCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tenders',
+      one: '1 tender',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get quickActive => 'Active';
+
+  @override
+  String get quickLast3 => 'Last 3 days';
+
+  @override
+  String get quickToday => 'Today';
+
+  @override
+  String get quickLast7 => 'Last 7 days';
+
+  @override
+  String get quickWithBudget => 'With budget';
+
+  @override
+  String get sortTitle => 'Sort by';
+
+  @override
+  String get sortNewest => 'Newest';
+
+  @override
+  String get sortEndingSoon => 'Ending soonest';
+
+  @override
+  String get sortBudgetDesc => 'Budget (high to low)';
+
+  @override
+  String get sortBudgetAsc => 'Budget (low to high)';
+
+  @override
+  String get sortOldest => 'Oldest';
+
+  @override
+  String get emptyTenders => 'No tenders found';
+
+  @override
+  String get emptyTendersHint => 'Try changing the filters';
+
+  @override
+  String get filtersTitle => 'Filters';
+
+  @override
+  String get filterCategory => 'Category';
+
+  @override
+  String filterSelected(int count) {
+    return '$count selected';
+  }
+
+  @override
+  String get filterPublished => 'Published';
+
+  @override
+  String get periodToday => 'Today';
+
+  @override
+  String get periodLast3 => 'Last 3 days';
+
+  @override
+  String get periodLast7 => 'Last 7 days';
+
+  @override
+  String get periodLast30 => 'Last 30 days';
+
+  @override
+  String get filterStatus => 'Status';
+
+  @override
+  String get statusActiveOnly => 'Active only';
+
+  @override
+  String get statusUrgent3 => 'Urgent (ends in 3 days)';
+
+  @override
+  String get statusEnding7 => 'Ends within 7 days';
+
+  @override
+  String get statusExpiredFilter => 'Expired';
+
+  @override
+  String get filterBudget => 'Estimated budget';
+
+  @override
+  String get filterType => 'Procurement type';
+
+  @override
+  String showResults(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Show $count tenders',
+      one: 'Show 1 tender',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get typeOpen => 'Open tender';
+
+  @override
+  String get typeOpenTwoStage => 'Open tender (two-stage)';
+
+  @override
+  String get typeQuotation => 'Request for quotations';
+
+  @override
+  String get typeProposals => 'Request for proposals';
+
+  @override
+  String get typeClosed => 'Restricted tender';
+
+  @override
+  String get typeSingleSource => 'Single-source procurement';
+
+  @override
+  String get catConstruction => 'Construction & Repair';
+
+  @override
+  String get catIt => 'IT & Software';
+
+  @override
+  String get catMedical => 'Medical & Pharmacy';
+
+  @override
+  String get catTransport => 'Transport & Spare Parts';
+
+  @override
+  String get catFood => 'Food & Agriculture';
+
+  @override
+  String get catFurniture => 'Furniture, Stationery & Supplies';
+
+  @override
+  String get catSecurity => 'Security & Safety';
+
+  @override
+  String get catEnergy => 'Energy & Utilities';
+
+  @override
+  String get catServices => 'Services & Consulting';
+
+  @override
+  String get catOther => 'Other Goods & Services';
+
+  @override
+  String tenderNumber(String id) {
+    return 'Tender #$id';
+  }
+
+  @override
+  String get statusActive => 'Active';
+
+  @override
+  String get statusUrgent => 'Urgent';
+
+  @override
+  String get statusExpired => 'Closed';
+
+  @override
+  String get procuringEntity => 'Procuring entity';
+
+  @override
+  String get timeLeftTitle => 'Time left to apply';
+
+  @override
+  String get unitDays => 'd';
+
+  @override
+  String get unitHours => 'h';
+
+  @override
+  String get unitMinutes => 'min';
+
+  @override
+  String get deadlinePassed => 'The submission deadline has passed';
+
+  @override
+  String get publishedAt => 'Published';
+
+  @override
+  String get openingAt => 'Bid opening';
+
+  @override
+  String get procurementType => 'Procurement type';
+
+  @override
+  String get documents => 'Tender documents';
+
+  @override
+  String filesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count files',
+      one: '1 file',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get openOnPortal => 'Open on official portal';
+
+  @override
+  String get followOn => 'Reminders for this tender are on';
+
+  @override
+  String get followOff => 'Reminders turned off';
+
+  @override
+  String get savedAdded => 'Added to saved';
+
+  @override
+  String get savedRemoved => 'Removed from saved';
+
+  @override
+  String get downloadStarted => 'Downloading document...';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get markAllRead => 'Mark read';
+
+  @override
+  String get tabTenders => 'Tenders';
+
+  @override
+  String get tabSystem => 'System';
+
+  @override
+  String get groupToday => 'TODAY';
+
+  @override
+  String get groupYesterday => 'YESTERDAY';
+
+  @override
+  String get groupEarlier => 'EARLIER';
+
+  @override
+  String get kickerNewTender => 'NEW TENDER!';
+
+  @override
+  String get kickerUrgent => 'URGENT';
+
+  @override
+  String get kickerSubscription => 'SUBSCRIPTION';
+
+  @override
+  String get kickerProfile => 'PROFILE';
+
+  @override
+  String notifUrgentTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tenders you follow close tomorrow',
+      one: '1 tender you follow closes tomorrow',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notifSubscriptionTitle(String plan) {
+    return 'Your $plan plan is now active';
+  }
+
+  @override
+  String nextPaymentOn(String date) {
+    return 'Next payment: $date';
+  }
+
+  @override
+  String get notifProfileTitle => 'Your profile has been approved by our team';
+
+  @override
+  String get notifProfileBody => 'You can now select categories';
+
+  @override
+  String deadlineAt(String date) {
+    return 'Deadline: $date';
+  }
+
+  @override
+  String get channelEmail => 'Email';
+
+  @override
+  String get channelWhatsapp => 'WhatsApp';
+
+  @override
+  String minutesAgo(int count) {
+    return '$count min';
+  }
+
+  @override
+  String hoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hrs',
+      one: '1 hr',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get emptyNotifications => 'No notifications yet';
+
+  @override
+  String get emptyNotificationsHint =>
+      'New tenders will appear here as soon as they are published';
+
+  @override
+  String get savedTitle => 'Saved';
+
+  @override
+  String get savedEmpty => 'No saved tenders';
+
+  @override
+  String get savedEmptyHint =>
+      'Tap the bookmark icon on a tender card to save it';
+
+  @override
+  String get watchedCategories => 'Watched Categories';
+
+  @override
+  String planCategoryLimit(int limit) {
+    String _temp0 = intl.Intl.pluralLogic(
+      limit,
+      locale: localeName,
+      other: 'You can select up to $limit categories',
+      one: 'You can select 1 category',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get unlimitedCategoriesHint => 'You can select unlimited categories';
+
+  @override
+  String get categoriesTitle => 'Categories';
+
+  @override
+  String get unlimitedChoice => 'Unlimited →';
+
+  @override
+  String activeTendersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count active tenders',
+      one: '1 active tender',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String saveCategories(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Save · $count categories',
+      one: 'Save · 1 category',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get categoryLimitReached =>
+      'You\'ve reached your plan\'s limit. Upgrade to Corporate for unlimited categories.';
+
+  @override
+  String get categoriesSaved => 'Categories saved';
+
+  @override
+  String get pricingTitle => 'Subscription Plans';
+
+  @override
+  String get pricingEyebrow => 'Transparent pricing';
+
+  @override
+  String get pricingHeadline => 'Monthly and Yearly Subscription Plans';
+
+  @override
+  String get billingMonthly => 'Monthly';
+
+  @override
+  String get billingYearly => 'Yearly';
+
+  @override
+  String get discountBadge => 'Save';
+
+  @override
+  String get mostPopular => 'MOST POPULAR';
+
+  @override
+  String get planStarter => 'Starter';
+
+  @override
+  String get planPro => 'Professional';
+
+  @override
+  String get planEnterprise => 'Corporate';
+
+  @override
+  String get planStarterDesc => 'Sole traders and small companies';
+
+  @override
+  String get planProDesc => 'Mid-sized businesses and active bidders';
+
+  @override
+  String get planEnterpriseDesc => 'Large companies and tender departments';
+
+  @override
+  String get perMonth => '/ mo';
+
+  @override
+  String get perYear => '/ yr';
+
+  @override
+  String yearlyMonthlyEquivalent(String price) {
+    return 'Billed yearly it\'s $price ₼ per month';
+  }
+
+  @override
+  String featEmailAddresses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count email alert addresses',
+      one: '1 email alert address',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String featTeamEmails(int count) {
+    return '$count email addresses for your team';
+  }
+
+  @override
+  String get featDailyCheck => 'Continuous daily monitoring';
+
+  @override
+  String featFastCheck(int minutes) {
+    return 'Fast check every $minutes minutes';
+  }
+
+  @override
+  String get featUnlimitedEmails => 'Unlimited email alerts';
+
+  @override
+  String featCategories(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count categories',
+      one: '1 category',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get featUnlimitedCategories => 'Unlimited categories';
+
+  @override
+  String get featDirectLinks => 'Direct links to tenders';
+
+  @override
+  String get featExport => 'Excel / CSV export';
+
+  @override
+  String get featArchive => 'Tender history archive (3000+ tenders)';
+
+  @override
+  String get featWhatsapp => 'Instant WhatsApp + Email alerts';
+
+  @override
+  String get featManager => 'Personal manager and 24/7 support';
+
+  @override
+  String get subscribeMonthly => 'Subscribe for 1 month';
+
+  @override
+  String get subscribeYearly => 'Subscribe for 1 year';
+
+  @override
+  String get currentPlanBadge => 'Current plan';
+
+  @override
+  String get paymentTitle => 'Payment';
+
+  @override
+  String get periodMonthly => 'Monthly';
+
+  @override
+  String get periodYearly => 'Yearly';
+
+  @override
+  String get summaryCategories => 'Categories';
+
+  @override
+  String get summaryChannel => 'Alert channel';
+
+  @override
+  String get channelEmailUnlimited => 'Email · unlimited';
+
+  @override
+  String get channelEmailWhatsapp => 'Email + WhatsApp';
+
+  @override
+  String get channelEmailOnly => 'Email';
+
+  @override
+  String get paymentMethod => 'Payment method';
+
+  @override
+  String get methodCard => 'Bank card';
+
+  @override
+  String get methodCardHint => 'Visa · Mastercard · 3D Secure';
+
+  @override
+  String get methodInvoice => 'Invoice (by Tax ID)';
+
+  @override
+  String get methodInvoiceHint => 'Bank transfer from company account';
+
+  @override
+  String get cardNumber => 'Card number';
+
+  @override
+  String get cardExpiry => 'MM / YY';
+
+  @override
+  String get cardCvv => 'CVV';
+
+  @override
+  String get priceRow => 'Plan price';
+
+  @override
+  String get vatRow => 'VAT';
+
+  @override
+  String get vatIncluded => 'included';
+
+  @override
+  String get totalRow => 'Total due';
+
+  @override
+  String payButton(String amount) {
+    return 'Pay $amount ₼';
+  }
+
+  @override
+  String get invoiceButton => 'Get invoice';
+
+  @override
+  String get secure3d => 'Payment is protected by the bank with 3D Secure';
+
+  @override
+  String get paymentSuccess => 'Payment successful. Your plan is active!';
+
+  @override
+  String get invoiceSent => 'The invoice has been sent to your email';
+
+  @override
+  String get errCardNumber => 'Invalid card number';
+
+  @override
+  String get errCardExpiry => 'Invalid date';
+
+  @override
+  String get errCardCvv => 'Invalid CVV';
+
+  @override
+  String get errPaymentDeclined => 'The payment was declined by the bank';
+
+  @override
+  String get profileTitle => 'My Account';
+
+  @override
+  String get currentPackage => 'CURRENT PLAN';
+
+  @override
+  String get packageActive => 'Active';
+
+  @override
+  String nextPaymentShort(String date) {
+    return 'Next payment $date';
+  }
+
+  @override
+  String daysUsed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days used',
+      one: '1 day used',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get upgradePlan => 'Upgrade plan';
+
+  @override
+  String get statNotifications => 'Alerts';
+
+  @override
+  String get statSaved => 'Saved';
+
+  @override
+  String get statCategories => 'Categories';
+
+  @override
+  String get menuCategories => 'Watched categories';
+
+  @override
+  String get menuChannels => 'Alert channels';
+
+  @override
+  String get menuPayments => 'Payment history';
+
+  @override
+  String get menuCompany => 'Company details';
+
+  @override
+  String get menuLanguage => 'Language';
+
+  @override
+  String get menuTheme => 'Theme';
+
+  @override
+  String get menuFaq => 'FAQ';
+
+  @override
+  String get menuLogout => 'Log out';
+
+  @override
+  String get logoutConfirmTitle => 'Log out of your account?';
+
+  @override
+  String get logoutConfirm => 'Log out';
+
+  @override
+  String voenLabel(String voen) {
+    return 'Tax ID $voen';
+  }
+
+  @override
+  String get languageTitle => 'Choose language';
+
+  @override
+  String get themeTitle => 'Choose theme';
+
+  @override
+  String get themeSystem => 'System';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get faqTitle => 'FAQ';
+
+  @override
+  String get faqSearchHint => 'Search your question...';
+
+  @override
+  String get faqHeadline => 'Frequently Asked Questions';
+
+  @override
+  String get faqTopicNotifications => 'Alerts';
+
+  @override
+  String get faqTopicPayment => 'Payment';
+
+  @override
+  String get faqTopicAccount => 'Account';
+
+  @override
+  String get faqTopicData => 'Data';
+
+  @override
+  String get faqHelpTitle => 'Didn\'t find an answer?';
+
+  @override
+  String get faqHelpBody => 'Our team replies within 15 minutes';
+
+  @override
+  String get faqWhatsapp => 'WhatsApp';
+
+  @override
+  String get faqEmail => 'Send email';
+
+  @override
+  String get faqEmpty => 'Nothing found';
+
+  @override
+  String get errFullName => 'Enter your first and last name';
+
+  @override
+  String moreCategories(int count) {
+    return '+$count more';
+  }
+
+  @override
+  String get tenderNotFound => 'Tender not found';
+
+  @override
+  String paymentPeriodRange(String from, String to) {
+    return '$from – $to';
+  }
+}

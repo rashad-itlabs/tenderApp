@@ -1,0 +1,2190 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_az.dart';
+import 'app_localizations_en.dart';
+import 'app_localizations_ru.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'generated/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('az'),
+    Locale('en'),
+    Locale('ru'),
+  ];
+
+  /// No description provided for @appName.
+  ///
+  /// In az, this message translates to:
+  /// **'Tender.az'**
+  String get appName;
+
+  /// No description provided for @appTagline.
+  ///
+  /// In az, this message translates to:
+  /// **'AĞILLI TENDER MONİTORİNQİ'**
+  String get appTagline;
+
+  /// No description provided for @liveIntegration.
+  ///
+  /// In az, this message translates to:
+  /// **'etender.gov.az ilə 24/7 canlı inteqrasiya'**
+  String get liveIntegration;
+
+  /// No description provided for @commonRetry.
+  ///
+  /// In az, this message translates to:
+  /// **'Yenidən cəhd et'**
+  String get commonRetry;
+
+  /// No description provided for @commonError.
+  ///
+  /// In az, this message translates to:
+  /// **'Xəta baş verdi. Bir az sonra yenidən cəhd edin.'**
+  String get commonError;
+
+  /// No description provided for @commonNetworkError.
+  ///
+  /// In az, this message translates to:
+  /// **'Serverlə əlaqə qurulmadı. İnterneti yoxlayın.'**
+  String get commonNetworkError;
+
+  /// No description provided for @commonSave.
+  ///
+  /// In az, this message translates to:
+  /// **'Yadda saxla'**
+  String get commonSave;
+
+  /// No description provided for @commonCancel.
+  ///
+  /// In az, this message translates to:
+  /// **'Ləğv et'**
+  String get commonCancel;
+
+  /// No description provided for @commonClear.
+  ///
+  /// In az, this message translates to:
+  /// **'Təmizlə'**
+  String get commonClear;
+
+  /// No description provided for @commonReset.
+  ///
+  /// In az, this message translates to:
+  /// **'Sıfırla'**
+  String get commonReset;
+
+  /// No description provided for @commonAll.
+  ///
+  /// In az, this message translates to:
+  /// **'Hamısı'**
+  String get commonAll;
+
+  /// No description provided for @commonEdit.
+  ///
+  /// In az, this message translates to:
+  /// **'Redaktə et'**
+  String get commonEdit;
+
+  /// No description provided for @commonChange.
+  ///
+  /// In az, this message translates to:
+  /// **'Dəyiş'**
+  String get commonChange;
+
+  /// No description provided for @commonSkip.
+  ///
+  /// In az, this message translates to:
+  /// **'Keç'**
+  String get commonSkip;
+
+  /// No description provided for @commonNext.
+  ///
+  /// In az, this message translates to:
+  /// **'Növbəti'**
+  String get commonNext;
+
+  /// No description provided for @commonComingSoon.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu funksiya tezliklə əlavə olunacaq'**
+  String get commonComingSoon;
+
+  /// No description provided for @commonLinkCopied.
+  ///
+  /// In az, this message translates to:
+  /// **'Keçid kopyalandı'**
+  String get commonLinkCopied;
+
+  /// No description provided for @navHome.
+  ///
+  /// In az, this message translates to:
+  /// **'Ana səhifə'**
+  String get navHome;
+
+  /// No description provided for @navTenders.
+  ///
+  /// In az, this message translates to:
+  /// **'Tenderlər'**
+  String get navTenders;
+
+  /// No description provided for @navNotifications.
+  ///
+  /// In az, this message translates to:
+  /// **'Bildirişlər'**
+  String get navNotifications;
+
+  /// No description provided for @navSaved.
+  ///
+  /// In az, this message translates to:
+  /// **'Seçilmişlər'**
+  String get navSaved;
+
+  /// No description provided for @navProfile.
+  ///
+  /// In az, this message translates to:
+  /// **'Kabinet'**
+  String get navProfile;
+
+  /// No description provided for @onbEyebrow1.
+  ///
+  /// In az, this message translates to:
+  /// **'etender.gov.az ilə 24/7 inteqrasiya'**
+  String get onbEyebrow1;
+
+  /// No description provided for @onbTitle1.
+  ///
+  /// In az, this message translates to:
+  /// **'Dövlət Satınalmalarında Fürsətləri'**
+  String get onbTitle1;
+
+  /// No description provided for @onbHighlight1.
+  ///
+  /// In az, this message translates to:
+  /// **'İlk Siz Qazanın'**
+  String get onbHighlight1;
+
+  /// No description provided for @onbBody1.
+  ///
+  /// In az, this message translates to:
+  /// **'Sizə uyğun tenderlər dərc olunan kimi E-poçt və WhatsApp ilə anında bildiriş alın.'**
+  String get onbBody1;
+
+  /// No description provided for @onbEyebrow2.
+  ///
+  /// In az, this message translates to:
+  /// **'Kateqoriya filtri'**
+  String get onbEyebrow2;
+
+  /// No description provided for @onbTitle2.
+  ///
+  /// In az, this message translates to:
+  /// **'Yalnız Sizə Lazım Olan'**
+  String get onbTitle2;
+
+  /// No description provided for @onbHighlight2.
+  ///
+  /// In az, this message translates to:
+  /// **'Tenderləri İzləyin'**
+  String get onbHighlight2;
+
+  /// No description provided for @onbBody2.
+  ///
+  /// In az, this message translates to:
+  /// **'Fəaliyyət sahənizə uyğun kateqoriyaları seçin — qalanını sistem özü izləyəcək.'**
+  String get onbBody2;
+
+  /// No description provided for @onbEyebrow3.
+  ///
+  /// In az, this message translates to:
+  /// **'Anında bildiriş'**
+  String get onbEyebrow3;
+
+  /// No description provided for @onbTitle3.
+  ///
+  /// In az, this message translates to:
+  /// **'Son Müraciət Tarixini'**
+  String get onbTitle3;
+
+  /// No description provided for @onbHighlight3.
+  ///
+  /// In az, this message translates to:
+  /// **'Heç Vaxt Qaçırmayın'**
+  String get onbHighlight3;
+
+  /// No description provided for @onbBody3.
+  ///
+  /// In az, this message translates to:
+  /// **'Təcili tenderlər, rəsmi sənəd linkləri və geri sayım — hamısı bir tətbiqdə.'**
+  String get onbBody3;
+
+  /// No description provided for @onbStart.
+  ///
+  /// In az, this message translates to:
+  /// **'Başlayaq'**
+  String get onbStart;
+
+  /// No description provided for @onbHaveAccount.
+  ///
+  /// In az, this message translates to:
+  /// **'Hesabım var ·'**
+  String get onbHaveAccount;
+
+  /// No description provided for @onbLogin.
+  ///
+  /// In az, this message translates to:
+  /// **'Daxil ol'**
+  String get onbLogin;
+
+  /// No description provided for @statActiveTenders.
+  ///
+  /// In az, this message translates to:
+  /// **'Aktiv Tender'**
+  String get statActiveTenders;
+
+  /// No description provided for @statAlertSpeedValue.
+  ///
+  /// In az, this message translates to:
+  /// **'< 15 dəq'**
+  String get statAlertSpeedValue;
+
+  /// No description provided for @statAlertSpeed.
+  ///
+  /// In az, this message translates to:
+  /// **'Xəbərdarlıq'**
+  String get statAlertSpeed;
+
+  /// No description provided for @statOfficialData.
+  ///
+  /// In az, this message translates to:
+  /// **'Rəsmi Məlumat'**
+  String get statOfficialData;
+
+  /// No description provided for @artLiveTenders.
+  ///
+  /// In az, this message translates to:
+  /// **'Canlı Tenderlər'**
+  String get artLiveTenders;
+
+  /// No description provided for @artNotifTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Tender.az Bildiriş'**
+  String get artNotifTitle;
+
+  /// No description provided for @artNotifMeta.
+  ///
+  /// In az, this message translates to:
+  /// **'E-poçt • İndi'**
+  String get artNotifMeta;
+
+  /// No description provided for @artNewTender.
+  ///
+  /// In az, this message translates to:
+  /// **'YENİ TENDER ELANI!'**
+  String get artNewTender;
+
+  /// No description provided for @artOfficialPortal.
+  ///
+  /// In az, this message translates to:
+  /// **'Rəsmi Dövlət Portalı'**
+  String get artOfficialPortal;
+
+  /// No description provided for @artSampleTender.
+  ///
+  /// In az, this message translates to:
+  /// **'Sumqayıt şəhərində əsaslı təmir işləri'**
+  String get artSampleTender;
+
+  /// No description provided for @artSampleOrg.
+  ///
+  /// In az, this message translates to:
+  /// **'Təşkilat: İcra Hakimiyyəti'**
+  String get artSampleOrg;
+
+  /// No description provided for @artUrgent.
+  ///
+  /// In az, this message translates to:
+  /// **'2 gün qalıb'**
+  String get artUrgent;
+
+  /// No description provided for @authTabLogin.
+  ///
+  /// In az, this message translates to:
+  /// **'Giriş Et'**
+  String get authTabLogin;
+
+  /// No description provided for @authTabRegister.
+  ///
+  /// In az, this message translates to:
+  /// **'Yeni Qeydiyyat'**
+  String get authTabRegister;
+
+  /// No description provided for @loginTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Hesaba Daxil Olun'**
+  String get loginTitle;
+
+  /// No description provided for @loginSubtitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Dövlət satınalmaları monitorinq kabinetinizə daxil olun'**
+  String get loginSubtitle;
+
+  /// No description provided for @fieldEmail.
+  ///
+  /// In az, this message translates to:
+  /// **'E-poçt ünvanı'**
+  String get fieldEmail;
+
+  /// No description provided for @fieldPassword.
+  ///
+  /// In az, this message translates to:
+  /// **'Şifrə'**
+  String get fieldPassword;
+
+  /// No description provided for @emailHint.
+  ///
+  /// In az, this message translates to:
+  /// **'eli@sirket.az'**
+  String get emailHint;
+
+  /// No description provided for @passwordHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Ən azı 6 simvol'**
+  String get passwordHint;
+
+  /// No description provided for @rememberMe.
+  ///
+  /// In az, this message translates to:
+  /// **'Məni xatırla'**
+  String get rememberMe;
+
+  /// No description provided for @forgotPassword.
+  ///
+  /// In az, this message translates to:
+  /// **'Şifrəni unutmusunuz?'**
+  String get forgotPassword;
+
+  /// No description provided for @loginButton.
+  ///
+  /// In az, this message translates to:
+  /// **'Daxil Ol'**
+  String get loginButton;
+
+  /// No description provided for @orDivider.
+  ///
+  /// In az, this message translates to:
+  /// **'və ya'**
+  String get orDivider;
+
+  /// No description provided for @loginWithSms.
+  ///
+  /// In az, this message translates to:
+  /// **'SMS kodu ilə daxil ol'**
+  String get loginWithSms;
+
+  /// No description provided for @noAccount.
+  ///
+  /// In az, this message translates to:
+  /// **'Hesabınız yoxdur?'**
+  String get noAccount;
+
+  /// No description provided for @registerLink.
+  ///
+  /// In az, this message translates to:
+  /// **'Qeydiyyatdan Keç'**
+  String get registerLink;
+
+  /// No description provided for @secureNote.
+  ///
+  /// In az, this message translates to:
+  /// **'Məlumatlarınız SSL şifrələmə ilə qorunur'**
+  String get secureNote;
+
+  /// No description provided for @errRequired.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu sahə mütləqdir'**
+  String get errRequired;
+
+  /// No description provided for @errEmailInvalid.
+  ///
+  /// In az, this message translates to:
+  /// **'Düzgün e-poçt ünvanı daxil edin'**
+  String get errEmailInvalid;
+
+  /// No description provided for @errPasswordShort.
+  ///
+  /// In az, this message translates to:
+  /// **'Şifrə ən azı 6 simvol olmalıdır'**
+  String get errPasswordShort;
+
+  /// No description provided for @errVoenInvalid.
+  ///
+  /// In az, this message translates to:
+  /// **'VÖEN 10 rəqəmdən ibarət olmalıdır'**
+  String get errVoenInvalid;
+
+  /// No description provided for @errVoenNotChecked.
+  ///
+  /// In az, this message translates to:
+  /// **'Əvvəlcə VÖEN-i yoxlayın'**
+  String get errVoenNotChecked;
+
+  /// No description provided for @errVoenNotFound.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu VÖEN üzrə şirkət tapılmadı'**
+  String get errVoenNotFound;
+
+  /// No description provided for @errPhoneInvalid.
+  ///
+  /// In az, this message translates to:
+  /// **'Düzgün mobil nömrə daxil edin'**
+  String get errPhoneInvalid;
+
+  /// No description provided for @errInvalidCredentials.
+  ///
+  /// In az, this message translates to:
+  /// **'E-poçt və ya şifrə yanlışdır'**
+  String get errInvalidCredentials;
+
+  /// No description provided for @errEmailTaken.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu e-poçt ilə artıq qeydiyyat var'**
+  String get errEmailTaken;
+
+  /// No description provided for @registerTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Qeydiyyat'**
+  String get registerTitle;
+
+  /// No description provided for @stepInfo.
+  ///
+  /// In az, this message translates to:
+  /// **'Məlumatlar'**
+  String get stepInfo;
+
+  /// No description provided for @stepVerify.
+  ///
+  /// In az, this message translates to:
+  /// **'Təsdiq'**
+  String get stepVerify;
+
+  /// No description provided for @stepPayment.
+  ///
+  /// In az, this message translates to:
+  /// **'Ödəniş'**
+  String get stepPayment;
+
+  /// No description provided for @fieldFullName.
+  ///
+  /// In az, this message translates to:
+  /// **'Ad və Soyad'**
+  String get fieldFullName;
+
+  /// No description provided for @fullNameHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Rashad Aliyev'**
+  String get fullNameHint;
+
+  /// No description provided for @fieldVoen.
+  ///
+  /// In az, this message translates to:
+  /// **'VÖEN (10 rəqəm)'**
+  String get fieldVoen;
+
+  /// No description provided for @voenHint.
+  ///
+  /// In az, this message translates to:
+  /// **'1402715001'**
+  String get voenHint;
+
+  /// No description provided for @voenCheck.
+  ///
+  /// In az, this message translates to:
+  /// **'Yoxla'**
+  String get voenCheck;
+
+  /// No description provided for @fieldCompany.
+  ///
+  /// In az, this message translates to:
+  /// **'Şirkət / Təşkilat adı'**
+  String get fieldCompany;
+
+  /// No description provided for @fieldCompanyHint.
+  ///
+  /// In az, this message translates to:
+  /// **'(VÖEN-dən avtomatik)'**
+  String get fieldCompanyHint;
+
+  /// No description provided for @companyPlaceholder.
+  ///
+  /// In az, this message translates to:
+  /// **'VÖEN yoxlandıqda avtomatik gələcək'**
+  String get companyPlaceholder;
+
+  /// No description provided for @autoBadge.
+  ///
+  /// In az, this message translates to:
+  /// **'Avto'**
+  String get autoBadge;
+
+  /// No description provided for @fieldPhone.
+  ///
+  /// In az, this message translates to:
+  /// **'Mobil nömrə (SMS OTP)'**
+  String get fieldPhone;
+
+  /// No description provided for @phoneHint.
+  ///
+  /// In az, this message translates to:
+  /// **'(50) 123-45-67'**
+  String get phoneHint;
+
+  /// No description provided for @pwWeak.
+  ///
+  /// In az, this message translates to:
+  /// **'Zəif şifrə'**
+  String get pwWeak;
+
+  /// No description provided for @pwMedium.
+  ///
+  /// In az, this message translates to:
+  /// **'Orta şifrə'**
+  String get pwMedium;
+
+  /// No description provided for @pwStrong.
+  ///
+  /// In az, this message translates to:
+  /// **'Güclü şifrə'**
+  String get pwStrong;
+
+  /// No description provided for @registerNoteTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Rəsmi VÖEN və 2 addımlı təsdiq'**
+  String get registerNoteTitle;
+
+  /// No description provided for @registerNoteBody.
+  ///
+  /// In az, this message translates to:
+  /// **'VÖEN Vergi bazasından real vaxtda yoxlanılır, sonra SMS və e-poçt təsdiqi tələb olunur.'**
+  String get registerNoteBody;
+
+  /// No description provided for @registerButton.
+  ///
+  /// In az, this message translates to:
+  /// **'Qeydiyyatdan Keç'**
+  String get registerButton;
+
+  /// No description provided for @verifyTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Hesab Təsdiqi'**
+  String get verifyTitle;
+
+  /// No description provided for @verifyStatus.
+  ///
+  /// In az, this message translates to:
+  /// **'Təsdiq statusu'**
+  String get verifyStatus;
+
+  /// No description provided for @verifyProgress.
+  ///
+  /// In az, this message translates to:
+  /// **'{done} / {total} tamamlandı'**
+  String verifyProgress(int done, int total);
+
+  /// No description provided for @smsCardTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Mobil Nömrə (SMS OTP)'**
+  String get smsCardTitle;
+
+  /// No description provided for @emailCardTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'E-poçt Ünvanı'**
+  String get emailCardTitle;
+
+  /// No description provided for @statusPending.
+  ///
+  /// In az, this message translates to:
+  /// **'Gözlənilir'**
+  String get statusPending;
+
+  /// No description provided for @statusVerified.
+  ///
+  /// In az, this message translates to:
+  /// **'Təsdiqləndi'**
+  String get statusVerified;
+
+  /// No description provided for @otpHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Nömrənizə göndərilən 6 rəqəmli kodu daxil edin'**
+  String get otpHint;
+
+  /// No description provided for @otpValidFor.
+  ///
+  /// In az, this message translates to:
+  /// **'Kod {time} ərzində etibarlıdır'**
+  String otpValidFor(String time);
+
+  /// No description provided for @otpExpired.
+  ///
+  /// In az, this message translates to:
+  /// **'Kodun vaxtı bitdi'**
+  String get otpExpired;
+
+  /// No description provided for @otpInvalid.
+  ///
+  /// In az, this message translates to:
+  /// **'Kod yanlışdır, yenidən yoxlayın'**
+  String get otpInvalid;
+
+  /// No description provided for @resend.
+  ///
+  /// In az, this message translates to:
+  /// **'Yenidən göndər'**
+  String get resend;
+
+  /// No description provided for @confirmSms.
+  ///
+  /// In az, this message translates to:
+  /// **'SMS Kodunu Təsdiqlə'**
+  String get confirmSms;
+
+  /// No description provided for @resendEmail.
+  ///
+  /// In az, this message translates to:
+  /// **'Yenidən Göndər'**
+  String get resendEmail;
+
+  /// No description provided for @checkStatus.
+  ///
+  /// In az, this message translates to:
+  /// **'Statusu Yoxla'**
+  String get checkStatus;
+
+  /// No description provided for @codeSent.
+  ///
+  /// In az, this message translates to:
+  /// **'Yeni kod göndərildi'**
+  String get codeSent;
+
+  /// No description provided for @emailSent.
+  ///
+  /// In az, this message translates to:
+  /// **'Təsdiq məktubu göndərildi'**
+  String get emailSent;
+
+  /// No description provided for @emailStillPending.
+  ///
+  /// In az, this message translates to:
+  /// **'E-poçt hələ təsdiqlənməyib'**
+  String get emailStillPending;
+
+  /// No description provided for @verifyInfo.
+  ///
+  /// In az, this message translates to:
+  /// **'Hər iki təsdiqdən sonra profiliniz əməkdaşlarımız tərəfindən yoxlanılır (adətən 1 iş saatı).'**
+  String get verifyInfo;
+
+  /// No description provided for @verifyContinue.
+  ///
+  /// In az, this message translates to:
+  /// **'Davam et — paket seçimi'**
+  String get verifyContinue;
+
+  /// No description provided for @welcomeBack.
+  ///
+  /// In az, this message translates to:
+  /// **'Xoş gəlmisiniz,'**
+  String get welcomeBack;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Tender adı, təşkilat, VÖEN və ya №...'**
+  String get searchHint;
+
+  /// No description provided for @statActive.
+  ///
+  /// In az, this message translates to:
+  /// **'Aktiv tender'**
+  String get statActive;
+
+  /// No description provided for @statNewToday.
+  ///
+  /// In az, this message translates to:
+  /// **'Bugün yeni'**
+  String get statNewToday;
+
+  /// No description provided for @statUrgent.
+  ///
+  /// In az, this message translates to:
+  /// **'Təcili'**
+  String get statUrgent;
+
+  /// No description provided for @planPackage.
+  ///
+  /// In az, this message translates to:
+  /// **'{plan} paket'**
+  String planPackage(String plan);
+
+  /// No description provided for @daysLeft.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{{count} gün qalıb}}'**
+  String daysLeft(int count);
+
+  /// No description provided for @myCategories.
+  ///
+  /// In az, this message translates to:
+  /// **'Kateqoriyalarım'**
+  String get myCategories;
+
+  /// No description provided for @recommendedTenders.
+  ///
+  /// In az, this message translates to:
+  /// **'Sizə Uyğun Son Tenderlər'**
+  String get recommendedTenders;
+
+  /// No description provided for @noSubscription.
+  ///
+  /// In az, this message translates to:
+  /// **'Aktiv paket yoxdur'**
+  String get noSubscription;
+
+  /// No description provided for @noSubscriptionHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Bildiriş almaq üçün paket seçin'**
+  String get noSubscriptionHint;
+
+  /// No description provided for @choosePlan.
+  ///
+  /// In az, this message translates to:
+  /// **'Paket seç'**
+  String get choosePlan;
+
+  /// No description provided for @noCategoriesYet.
+  ///
+  /// In az, this message translates to:
+  /// **'Hələ kateqoriya seçməmisiniz'**
+  String get noCategoriesYet;
+
+  /// No description provided for @addCategories.
+  ///
+  /// In az, this message translates to:
+  /// **'Kateqoriya əlavə et'**
+  String get addCategories;
+
+  /// No description provided for @estimatedBudget.
+  ///
+  /// In az, this message translates to:
+  /// **'Ehtimal olunan büdcə'**
+  String get estimatedBudget;
+
+  /// No description provided for @deadline.
+  ///
+  /// In az, this message translates to:
+  /// **'Son müraciət'**
+  String get deadline;
+
+  /// No description provided for @budgetUnknown.
+  ///
+  /// In az, this message translates to:
+  /// **'Məlum deyil'**
+  String get budgetUnknown;
+
+  /// No description provided for @daysShort.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{{count} gün}}'**
+  String daysShort(int count);
+
+  /// No description provided for @today.
+  ///
+  /// In az, this message translates to:
+  /// **'Bugün'**
+  String get today;
+
+  /// No description provided for @tomorrow.
+  ///
+  /// In az, this message translates to:
+  /// **'Sabah'**
+  String get tomorrow;
+
+  /// No description provided for @liveTenders.
+  ///
+  /// In az, this message translates to:
+  /// **'Canlı Tenderlər'**
+  String get liveTenders;
+
+  /// No description provided for @syncedAgo.
+  ///
+  /// In az, this message translates to:
+  /// **'etender.gov.az ilə sinxron · {minutes} dəq əvvəl'**
+  String syncedAgo(int minutes);
+
+  /// No description provided for @tenderSearchHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Tender axtar...'**
+  String get tenderSearchHint;
+
+  /// No description provided for @foundLabel.
+  ///
+  /// In az, this message translates to:
+  /// **'Tapıldı:'**
+  String get foundLabel;
+
+  /// No description provided for @tenderCount.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{{count} tender}}'**
+  String tenderCount(int count);
+
+  /// No description provided for @quickActive.
+  ///
+  /// In az, this message translates to:
+  /// **'Aktiv'**
+  String get quickActive;
+
+  /// No description provided for @quickLast3.
+  ///
+  /// In az, this message translates to:
+  /// **'Son 3 gün'**
+  String get quickLast3;
+
+  /// No description provided for @quickToday.
+  ///
+  /// In az, this message translates to:
+  /// **'Bugün'**
+  String get quickToday;
+
+  /// No description provided for @quickLast7.
+  ///
+  /// In az, this message translates to:
+  /// **'Son 7 gün'**
+  String get quickLast7;
+
+  /// No description provided for @quickWithBudget.
+  ///
+  /// In az, this message translates to:
+  /// **'Büdcəli'**
+  String get quickWithBudget;
+
+  /// No description provided for @sortTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Sıralama'**
+  String get sortTitle;
+
+  /// No description provided for @sortNewest.
+  ///
+  /// In az, this message translates to:
+  /// **'Ən yenilər'**
+  String get sortNewest;
+
+  /// No description provided for @sortEndingSoon.
+  ///
+  /// In az, this message translates to:
+  /// **'Ən tez bitənlər'**
+  String get sortEndingSoon;
+
+  /// No description provided for @sortBudgetDesc.
+  ///
+  /// In az, this message translates to:
+  /// **'Büdcə (yüksəkdən)'**
+  String get sortBudgetDesc;
+
+  /// No description provided for @sortBudgetAsc.
+  ///
+  /// In az, this message translates to:
+  /// **'Büdcə (aşağıdan)'**
+  String get sortBudgetAsc;
+
+  /// No description provided for @sortOldest.
+  ///
+  /// In az, this message translates to:
+  /// **'Ən köhnələr'**
+  String get sortOldest;
+
+  /// No description provided for @emptyTenders.
+  ///
+  /// In az, this message translates to:
+  /// **'Tender tapılmadı'**
+  String get emptyTenders;
+
+  /// No description provided for @emptyTendersHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Filtrləri dəyişib yenidən yoxlayın'**
+  String get emptyTendersHint;
+
+  /// No description provided for @filtersTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Filtrlər'**
+  String get filtersTitle;
+
+  /// No description provided for @filterCategory.
+  ///
+  /// In az, this message translates to:
+  /// **'Kateqoriya'**
+  String get filterCategory;
+
+  /// No description provided for @filterSelected.
+  ///
+  /// In az, this message translates to:
+  /// **'{count} seçildi'**
+  String filterSelected(int count);
+
+  /// No description provided for @filterPublished.
+  ///
+  /// In az, this message translates to:
+  /// **'Dərc vaxtı'**
+  String get filterPublished;
+
+  /// No description provided for @periodToday.
+  ///
+  /// In az, this message translates to:
+  /// **'Bugün'**
+  String get periodToday;
+
+  /// No description provided for @periodLast3.
+  ///
+  /// In az, this message translates to:
+  /// **'Son 3 gün'**
+  String get periodLast3;
+
+  /// No description provided for @periodLast7.
+  ///
+  /// In az, this message translates to:
+  /// **'Son 7 gün'**
+  String get periodLast7;
+
+  /// No description provided for @periodLast30.
+  ///
+  /// In az, this message translates to:
+  /// **'Son 30 gün'**
+  String get periodLast30;
+
+  /// No description provided for @filterStatus.
+  ///
+  /// In az, this message translates to:
+  /// **'Status'**
+  String get filterStatus;
+
+  /// No description provided for @statusActiveOnly.
+  ///
+  /// In az, this message translates to:
+  /// **'Yalnız aktivlər'**
+  String get statusActiveOnly;
+
+  /// No description provided for @statusUrgent3.
+  ///
+  /// In az, this message translates to:
+  /// **'Təcili (3 günə bitir)'**
+  String get statusUrgent3;
+
+  /// No description provided for @statusEnding7.
+  ///
+  /// In az, this message translates to:
+  /// **'7 gün ərzində bitir'**
+  String get statusEnding7;
+
+  /// No description provided for @statusExpiredFilter.
+  ///
+  /// In az, this message translates to:
+  /// **'Müddəti bitmişlər'**
+  String get statusExpiredFilter;
+
+  /// No description provided for @filterBudget.
+  ///
+  /// In az, this message translates to:
+  /// **'Ehtimal olunan büdcə'**
+  String get filterBudget;
+
+  /// No description provided for @filterType.
+  ///
+  /// In az, this message translates to:
+  /// **'Satınalma növü'**
+  String get filterType;
+
+  /// No description provided for @showResults.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{{count} tenderi göstər}}'**
+  String showResults(int count);
+
+  /// No description provided for @typeOpen.
+  ///
+  /// In az, this message translates to:
+  /// **'Açıq tender'**
+  String get typeOpen;
+
+  /// No description provided for @typeOpenTwoStage.
+  ///
+  /// In az, this message translates to:
+  /// **'Açıq tender (iki mərhələli)'**
+  String get typeOpenTwoStage;
+
+  /// No description provided for @typeQuotation.
+  ///
+  /// In az, this message translates to:
+  /// **'Kotirovka sorğusu'**
+  String get typeQuotation;
+
+  /// No description provided for @typeProposals.
+  ///
+  /// In az, this message translates to:
+  /// **'Təkliflər sorğusu'**
+  String get typeProposals;
+
+  /// No description provided for @typeClosed.
+  ///
+  /// In az, this message translates to:
+  /// **'Qapalı tender'**
+  String get typeClosed;
+
+  /// No description provided for @typeSingleSource.
+  ///
+  /// In az, this message translates to:
+  /// **'Bir mənbədən satınalma'**
+  String get typeSingleSource;
+
+  /// No description provided for @catConstruction.
+  ///
+  /// In az, this message translates to:
+  /// **'Tikinti və Təmir'**
+  String get catConstruction;
+
+  /// No description provided for @catIt.
+  ///
+  /// In az, this message translates to:
+  /// **'İT və Proqram Təminatı'**
+  String get catIt;
+
+  /// No description provided for @catMedical.
+  ///
+  /// In az, this message translates to:
+  /// **'Tibb və Əczaçılıq'**
+  String get catMedical;
+
+  /// No description provided for @catTransport.
+  ///
+  /// In az, this message translates to:
+  /// **'Nəqliyyat və Ehtiyat Hissələri'**
+  String get catTransport;
+
+  /// No description provided for @catFood.
+  ///
+  /// In az, this message translates to:
+  /// **'Qida və Kənd Təsərrüfatı'**
+  String get catFood;
+
+  /// No description provided for @catFurniture.
+  ///
+  /// In az, this message translates to:
+  /// **'Mebel, Dəftərxana və Təsərrüfat'**
+  String get catFurniture;
+
+  /// No description provided for @catSecurity.
+  ///
+  /// In az, this message translates to:
+  /// **'Mühafizə və Təhlükəsizlik'**
+  String get catSecurity;
+
+  /// No description provided for @catEnergy.
+  ///
+  /// In az, this message translates to:
+  /// **'Energetika və Kommunal'**
+  String get catEnergy;
+
+  /// No description provided for @catServices.
+  ///
+  /// In az, this message translates to:
+  /// **'Xidmətlər və Konsaltinq'**
+  String get catServices;
+
+  /// No description provided for @catOther.
+  ///
+  /// In az, this message translates to:
+  /// **'Digər Mallar və Xidmətlər'**
+  String get catOther;
+
+  /// No description provided for @tenderNumber.
+  ///
+  /// In az, this message translates to:
+  /// **'Tender #{id}'**
+  String tenderNumber(String id);
+
+  /// No description provided for @statusActive.
+  ///
+  /// In az, this message translates to:
+  /// **'Aktiv'**
+  String get statusActive;
+
+  /// No description provided for @statusUrgent.
+  ///
+  /// In az, this message translates to:
+  /// **'Təcili'**
+  String get statusUrgent;
+
+  /// No description provided for @statusExpired.
+  ///
+  /// In az, this message translates to:
+  /// **'Bitib'**
+  String get statusExpired;
+
+  /// No description provided for @procuringEntity.
+  ///
+  /// In az, this message translates to:
+  /// **'Satınalan təşkilat'**
+  String get procuringEntity;
+
+  /// No description provided for @timeLeftTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Son müraciətə qalıb'**
+  String get timeLeftTitle;
+
+  /// No description provided for @unitDays.
+  ///
+  /// In az, this message translates to:
+  /// **'gün'**
+  String get unitDays;
+
+  /// No description provided for @unitHours.
+  ///
+  /// In az, this message translates to:
+  /// **'saat'**
+  String get unitHours;
+
+  /// No description provided for @unitMinutes.
+  ///
+  /// In az, this message translates to:
+  /// **'dəq'**
+  String get unitMinutes;
+
+  /// No description provided for @deadlinePassed.
+  ///
+  /// In az, this message translates to:
+  /// **'Müraciət müddəti bitib'**
+  String get deadlinePassed;
+
+  /// No description provided for @publishedAt.
+  ///
+  /// In az, this message translates to:
+  /// **'Dərc tarixi'**
+  String get publishedAt;
+
+  /// No description provided for @openingAt.
+  ///
+  /// In az, this message translates to:
+  /// **'Təkliflərin açılışı'**
+  String get openingAt;
+
+  /// No description provided for @procurementType.
+  ///
+  /// In az, this message translates to:
+  /// **'Satınalma növü'**
+  String get procurementType;
+
+  /// No description provided for @documents.
+  ///
+  /// In az, this message translates to:
+  /// **'Tender sənədləri'**
+  String get documents;
+
+  /// No description provided for @filesCount.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{{count} fayl}}'**
+  String filesCount(int count);
+
+  /// No description provided for @openOnPortal.
+  ///
+  /// In az, this message translates to:
+  /// **'Rəsmi portalda aç'**
+  String get openOnPortal;
+
+  /// No description provided for @followOn.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu tender üzrə xatırlatmalar aktivdir'**
+  String get followOn;
+
+  /// No description provided for @followOff.
+  ///
+  /// In az, this message translates to:
+  /// **'Xatırlatmalar dayandırıldı'**
+  String get followOff;
+
+  /// No description provided for @savedAdded.
+  ///
+  /// In az, this message translates to:
+  /// **'Seçilmişlərə əlavə edildi'**
+  String get savedAdded;
+
+  /// No description provided for @savedRemoved.
+  ///
+  /// In az, this message translates to:
+  /// **'Seçilmişlərdən silindi'**
+  String get savedRemoved;
+
+  /// No description provided for @downloadStarted.
+  ///
+  /// In az, this message translates to:
+  /// **'Sənəd yüklənir...'**
+  String get downloadStarted;
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Bildirişlər'**
+  String get notificationsTitle;
+
+  /// No description provided for @markAllRead.
+  ///
+  /// In az, this message translates to:
+  /// **'Oxundu'**
+  String get markAllRead;
+
+  /// No description provided for @tabTenders.
+  ///
+  /// In az, this message translates to:
+  /// **'Tenderlər'**
+  String get tabTenders;
+
+  /// No description provided for @tabSystem.
+  ///
+  /// In az, this message translates to:
+  /// **'Sistem'**
+  String get tabSystem;
+
+  /// No description provided for @groupToday.
+  ///
+  /// In az, this message translates to:
+  /// **'BU GÜN'**
+  String get groupToday;
+
+  /// No description provided for @groupYesterday.
+  ///
+  /// In az, this message translates to:
+  /// **'DÜNƏN'**
+  String get groupYesterday;
+
+  /// No description provided for @groupEarlier.
+  ///
+  /// In az, this message translates to:
+  /// **'ƏVVƏL'**
+  String get groupEarlier;
+
+  /// No description provided for @kickerNewTender.
+  ///
+  /// In az, this message translates to:
+  /// **'YENİ TENDER ELANI!'**
+  String get kickerNewTender;
+
+  /// No description provided for @kickerUrgent.
+  ///
+  /// In az, this message translates to:
+  /// **'TƏCİLİ'**
+  String get kickerUrgent;
+
+  /// No description provided for @kickerSubscription.
+  ///
+  /// In az, this message translates to:
+  /// **'ABUNƏLİK'**
+  String get kickerSubscription;
+
+  /// No description provided for @kickerProfile.
+  ///
+  /// In az, this message translates to:
+  /// **'PROFİL'**
+  String get kickerProfile;
+
+  /// No description provided for @notifUrgentTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{{count} izlədiyiniz tenderin müddəti sabah bitir}}'**
+  String notifUrgentTitle(int count);
+
+  /// No description provided for @notifSubscriptionTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'{plan} paketiniz aktivləşdirildi'**
+  String notifSubscriptionTitle(String plan);
+
+  /// No description provided for @nextPaymentOn.
+  ///
+  /// In az, this message translates to:
+  /// **'Növbəti ödəniş: {date}'**
+  String nextPaymentOn(String date);
+
+  /// No description provided for @notifProfileTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Profiliniz əməkdaşlarımız tərəfindən təsdiqləndi'**
+  String get notifProfileTitle;
+
+  /// No description provided for @notifProfileBody.
+  ///
+  /// In az, this message translates to:
+  /// **'İndi kateqoriya seçə bilərsiniz'**
+  String get notifProfileBody;
+
+  /// No description provided for @deadlineAt.
+  ///
+  /// In az, this message translates to:
+  /// **'Son müraciət: {date}'**
+  String deadlineAt(String date);
+
+  /// No description provided for @channelEmail.
+  ///
+  /// In az, this message translates to:
+  /// **'E-poçt'**
+  String get channelEmail;
+
+  /// No description provided for @channelWhatsapp.
+  ///
+  /// In az, this message translates to:
+  /// **'WhatsApp'**
+  String get channelWhatsapp;
+
+  /// No description provided for @minutesAgo.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{{count} dəq}}'**
+  String minutesAgo(int count);
+
+  /// No description provided for @hoursAgo.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{{count} saat}}'**
+  String hoursAgo(int count);
+
+  /// No description provided for @emptyNotifications.
+  ///
+  /// In az, this message translates to:
+  /// **'Hələ bildiriş yoxdur'**
+  String get emptyNotifications;
+
+  /// No description provided for @emptyNotificationsHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Yeni tenderlər dərc olunduqda burada görünəcək'**
+  String get emptyNotificationsHint;
+
+  /// No description provided for @savedTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Seçilmişlər'**
+  String get savedTitle;
+
+  /// No description provided for @savedEmpty.
+  ///
+  /// In az, this message translates to:
+  /// **'Seçilmiş tender yoxdur'**
+  String get savedEmpty;
+
+  /// No description provided for @savedEmptyHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Tender kartındakı əlfəcin ikonuna toxunaraq yadda saxlayın'**
+  String get savedEmptyHint;
+
+  /// No description provided for @watchedCategories.
+  ///
+  /// In az, this message translates to:
+  /// **'İzlənən Kateqoriyalar'**
+  String get watchedCategories;
+
+  /// No description provided for @planCategoryLimit.
+  ///
+  /// In az, this message translates to:
+  /// **'{limit, plural, other{{limit} kateqoriyaya qədər seçə bilərsiniz}}'**
+  String planCategoryLimit(int limit);
+
+  /// No description provided for @unlimitedCategoriesHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Limitsiz kateqoriya seçə bilərsiniz'**
+  String get unlimitedCategoriesHint;
+
+  /// No description provided for @categoriesTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Kateqoriyalar'**
+  String get categoriesTitle;
+
+  /// No description provided for @unlimitedChoice.
+  ///
+  /// In az, this message translates to:
+  /// **'Limitsiz seçim →'**
+  String get unlimitedChoice;
+
+  /// No description provided for @activeTendersCount.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{{count} aktiv tender}}'**
+  String activeTendersCount(int count);
+
+  /// No description provided for @saveCategories.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{Yadda saxla · {count} kateqoriya}}'**
+  String saveCategories(int count);
+
+  /// No description provided for @categoryLimitReached.
+  ///
+  /// In az, this message translates to:
+  /// **'Paketinizin limiti dolub. Limitsiz seçim üçün Korporativ paketə keçin.'**
+  String get categoryLimitReached;
+
+  /// No description provided for @categoriesSaved.
+  ///
+  /// In az, this message translates to:
+  /// **'Kateqoriyalar yadda saxlanıldı'**
+  String get categoriesSaved;
+
+  /// No description provided for @pricingTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Abunəlik Paketləri'**
+  String get pricingTitle;
+
+  /// No description provided for @pricingEyebrow.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəffaf qiymətlər'**
+  String get pricingEyebrow;
+
+  /// No description provided for @pricingHeadline.
+  ///
+  /// In az, this message translates to:
+  /// **'Aylıq və İllik Abunəlik Paketləri'**
+  String get pricingHeadline;
+
+  /// No description provided for @billingMonthly.
+  ///
+  /// In az, this message translates to:
+  /// **'Aylıq Ödəniş'**
+  String get billingMonthly;
+
+  /// No description provided for @billingYearly.
+  ///
+  /// In az, this message translates to:
+  /// **'İllik Ödəniş'**
+  String get billingYearly;
+
+  /// No description provided for @discountBadge.
+  ///
+  /// In az, this message translates to:
+  /// **'Endirimli'**
+  String get discountBadge;
+
+  /// No description provided for @mostPopular.
+  ///
+  /// In az, this message translates to:
+  /// **'ƏN ÇOX SEÇİLƏN'**
+  String get mostPopular;
+
+  /// No description provided for @planStarter.
+  ///
+  /// In az, this message translates to:
+  /// **'Başlanğıc'**
+  String get planStarter;
+
+  /// No description provided for @planPro.
+  ///
+  /// In az, this message translates to:
+  /// **'Peşəkar'**
+  String get planPro;
+
+  /// No description provided for @planEnterprise.
+  ///
+  /// In az, this message translates to:
+  /// **'Korporativ'**
+  String get planEnterprise;
+
+  /// No description provided for @planStarterDesc.
+  ///
+  /// In az, this message translates to:
+  /// **'Fərdi sahibkarlar və kiçik şirkətlər'**
+  String get planStarterDesc;
+
+  /// No description provided for @planProDesc.
+  ///
+  /// In az, this message translates to:
+  /// **'Orta biznes və aktiv tender iştirakçıları'**
+  String get planProDesc;
+
+  /// No description provided for @planEnterpriseDesc.
+  ///
+  /// In az, this message translates to:
+  /// **'Böyük şirkətlər və tender şöbələri'**
+  String get planEnterpriseDesc;
+
+  /// No description provided for @perMonth.
+  ///
+  /// In az, this message translates to:
+  /// **'/ ay'**
+  String get perMonth;
+
+  /// No description provided for @perYear.
+  ///
+  /// In az, this message translates to:
+  /// **'/ il'**
+  String get perYear;
+
+  /// No description provided for @yearlyMonthlyEquivalent.
+  ///
+  /// In az, this message translates to:
+  /// **'İllik ödənişdə ayı {price} ₼-ə düşür'**
+  String yearlyMonthlyEquivalent(String price);
+
+  /// No description provided for @featEmailAddresses.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{{count} e-poçt bildiriş ünvanı}}'**
+  String featEmailAddresses(int count);
+
+  /// No description provided for @featTeamEmails.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{Komandanız üçün {count} e-poçt ünvanı}}'**
+  String featTeamEmails(int count);
+
+  /// No description provided for @featDailyCheck.
+  ///
+  /// In az, this message translates to:
+  /// **'Gündəlik fasiləsiz yoxlama'**
+  String get featDailyCheck;
+
+  /// No description provided for @featFastCheck.
+  ///
+  /// In az, this message translates to:
+  /// **'Hər {minutes} dəqiqədən bir sürətli yoxlama'**
+  String featFastCheck(int minutes);
+
+  /// No description provided for @featUnlimitedEmails.
+  ///
+  /// In az, this message translates to:
+  /// **'Limitsiz e-poçt bildirişləri'**
+  String get featUnlimitedEmails;
+
+  /// No description provided for @featCategories.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{{count} kateqoriya seçimi}}'**
+  String featCategories(int count);
+
+  /// No description provided for @featUnlimitedCategories.
+  ///
+  /// In az, this message translates to:
+  /// **'Limitsiz kateqoriya seçimi'**
+  String get featUnlimitedCategories;
+
+  /// No description provided for @featDirectLinks.
+  ///
+  /// In az, this message translates to:
+  /// **'Tenderə birbaşa keçid linkləri'**
+  String get featDirectLinks;
+
+  /// No description provided for @featExport.
+  ///
+  /// In az, this message translates to:
+  /// **'Excel / CSV ixrac imkanı'**
+  String get featExport;
+
+  /// No description provided for @featArchive.
+  ///
+  /// In az, this message translates to:
+  /// **'Tarixi tender arxivi (3000+ müsabiqə)'**
+  String get featArchive;
+
+  /// No description provided for @featWhatsapp.
+  ///
+  /// In az, this message translates to:
+  /// **'Anında WhatsApp + E-poçt bildirişləri'**
+  String get featWhatsapp;
+
+  /// No description provided for @featManager.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəxsi menecer və 24/7 dəstək'**
+  String get featManager;
+
+  /// No description provided for @subscribeMonthly.
+  ///
+  /// In az, this message translates to:
+  /// **'1 Aylıq Abunə Ol'**
+  String get subscribeMonthly;
+
+  /// No description provided for @subscribeYearly.
+  ///
+  /// In az, this message translates to:
+  /// **'1 İllik Abunə Ol'**
+  String get subscribeYearly;
+
+  /// No description provided for @currentPlanBadge.
+  ///
+  /// In az, this message translates to:
+  /// **'Cari paket'**
+  String get currentPlanBadge;
+
+  /// No description provided for @paymentTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Ödəniş'**
+  String get paymentTitle;
+
+  /// No description provided for @periodMonthly.
+  ///
+  /// In az, this message translates to:
+  /// **'Aylıq'**
+  String get periodMonthly;
+
+  /// No description provided for @periodYearly.
+  ///
+  /// In az, this message translates to:
+  /// **'İllik'**
+  String get periodYearly;
+
+  /// No description provided for @summaryCategories.
+  ///
+  /// In az, this message translates to:
+  /// **'Kateqoriyalar'**
+  String get summaryCategories;
+
+  /// No description provided for @summaryChannel.
+  ///
+  /// In az, this message translates to:
+  /// **'Bildiriş kanalı'**
+  String get summaryChannel;
+
+  /// No description provided for @channelEmailUnlimited.
+  ///
+  /// In az, this message translates to:
+  /// **'E-poçt · limitsiz'**
+  String get channelEmailUnlimited;
+
+  /// No description provided for @channelEmailWhatsapp.
+  ///
+  /// In az, this message translates to:
+  /// **'E-poçt + WhatsApp'**
+  String get channelEmailWhatsapp;
+
+  /// No description provided for @channelEmailOnly.
+  ///
+  /// In az, this message translates to:
+  /// **'E-poçt'**
+  String get channelEmailOnly;
+
+  /// No description provided for @paymentMethod.
+  ///
+  /// In az, this message translates to:
+  /// **'Ödəniş üsulu'**
+  String get paymentMethod;
+
+  /// No description provided for @methodCard.
+  ///
+  /// In az, this message translates to:
+  /// **'Bank kartı'**
+  String get methodCard;
+
+  /// No description provided for @methodCardHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Visa · Mastercard · 3D Secure'**
+  String get methodCardHint;
+
+  /// No description provided for @methodInvoice.
+  ///
+  /// In az, this message translates to:
+  /// **'Hesab-faktura (VÖEN ilə)'**
+  String get methodInvoice;
+
+  /// No description provided for @methodInvoiceHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Şirkət hesabından bank köçürməsi'**
+  String get methodInvoiceHint;
+
+  /// No description provided for @cardNumber.
+  ///
+  /// In az, this message translates to:
+  /// **'Kart nömrəsi'**
+  String get cardNumber;
+
+  /// No description provided for @cardExpiry.
+  ///
+  /// In az, this message translates to:
+  /// **'AA / İİ'**
+  String get cardExpiry;
+
+  /// No description provided for @cardCvv.
+  ///
+  /// In az, this message translates to:
+  /// **'CVV'**
+  String get cardCvv;
+
+  /// No description provided for @priceRow.
+  ///
+  /// In az, this message translates to:
+  /// **'Paket qiyməti'**
+  String get priceRow;
+
+  /// No description provided for @vatRow.
+  ///
+  /// In az, this message translates to:
+  /// **'ƏDV'**
+  String get vatRow;
+
+  /// No description provided for @vatIncluded.
+  ///
+  /// In az, this message translates to:
+  /// **'daxildir'**
+  String get vatIncluded;
+
+  /// No description provided for @totalRow.
+  ///
+  /// In az, this message translates to:
+  /// **'Cəmi ödəniləcək'**
+  String get totalRow;
+
+  /// No description provided for @payButton.
+  ///
+  /// In az, this message translates to:
+  /// **'{amount} ₼ Ödə'**
+  String payButton(String amount);
+
+  /// No description provided for @invoiceButton.
+  ///
+  /// In az, this message translates to:
+  /// **'Hesab-faktura al'**
+  String get invoiceButton;
+
+  /// No description provided for @secure3d.
+  ///
+  /// In az, this message translates to:
+  /// **'Ödəniş bank tərəfindən 3D Secure ilə qorunur'**
+  String get secure3d;
+
+  /// No description provided for @paymentSuccess.
+  ///
+  /// In az, this message translates to:
+  /// **'Ödəniş uğurla tamamlandı. Paketiniz aktivdir!'**
+  String get paymentSuccess;
+
+  /// No description provided for @invoiceSent.
+  ///
+  /// In az, this message translates to:
+  /// **'Hesab-faktura e-poçt ünvanınıza göndərildi'**
+  String get invoiceSent;
+
+  /// No description provided for @errCardNumber.
+  ///
+  /// In az, this message translates to:
+  /// **'Kart nömrəsi yanlışdır'**
+  String get errCardNumber;
+
+  /// No description provided for @errCardExpiry.
+  ///
+  /// In az, this message translates to:
+  /// **'Tarix yanlışdır'**
+  String get errCardExpiry;
+
+  /// No description provided for @errCardCvv.
+  ///
+  /// In az, this message translates to:
+  /// **'CVV yanlışdır'**
+  String get errCardCvv;
+
+  /// No description provided for @errPaymentDeclined.
+  ///
+  /// In az, this message translates to:
+  /// **'Ödəniş bank tərəfindən rədd edildi'**
+  String get errPaymentDeclined;
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəxsi Kabinet'**
+  String get profileTitle;
+
+  /// No description provided for @currentPackage.
+  ///
+  /// In az, this message translates to:
+  /// **'CARİ PAKET'**
+  String get currentPackage;
+
+  /// No description provided for @packageActive.
+  ///
+  /// In az, this message translates to:
+  /// **'Aktiv'**
+  String get packageActive;
+
+  /// No description provided for @nextPaymentShort.
+  ///
+  /// In az, this message translates to:
+  /// **'Növbəti ödəniş {date}'**
+  String nextPaymentShort(String date);
+
+  /// No description provided for @daysUsed.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{{count} gün istifadə edilib}}'**
+  String daysUsed(int count);
+
+  /// No description provided for @upgradePlan.
+  ///
+  /// In az, this message translates to:
+  /// **'Paketi yüksəlt'**
+  String get upgradePlan;
+
+  /// No description provided for @statNotifications.
+  ///
+  /// In az, this message translates to:
+  /// **'Bildiriş'**
+  String get statNotifications;
+
+  /// No description provided for @statSaved.
+  ///
+  /// In az, this message translates to:
+  /// **'Seçilmiş'**
+  String get statSaved;
+
+  /// No description provided for @statCategories.
+  ///
+  /// In az, this message translates to:
+  /// **'Kateqoriya'**
+  String get statCategories;
+
+  /// No description provided for @menuCategories.
+  ///
+  /// In az, this message translates to:
+  /// **'İzlənən kateqoriyalar'**
+  String get menuCategories;
+
+  /// No description provided for @menuChannels.
+  ///
+  /// In az, this message translates to:
+  /// **'Bildiriş kanalları'**
+  String get menuChannels;
+
+  /// No description provided for @menuPayments.
+  ///
+  /// In az, this message translates to:
+  /// **'Ödəniş tarixçəsi'**
+  String get menuPayments;
+
+  /// No description provided for @menuCompany.
+  ///
+  /// In az, this message translates to:
+  /// **'Şirkət məlumatları'**
+  String get menuCompany;
+
+  /// No description provided for @menuLanguage.
+  ///
+  /// In az, this message translates to:
+  /// **'Dil'**
+  String get menuLanguage;
+
+  /// No description provided for @menuTheme.
+  ///
+  /// In az, this message translates to:
+  /// **'Tema'**
+  String get menuTheme;
+
+  /// No description provided for @menuFaq.
+  ///
+  /// In az, this message translates to:
+  /// **'Sual-Cavab'**
+  String get menuFaq;
+
+  /// No description provided for @menuLogout.
+  ///
+  /// In az, this message translates to:
+  /// **'Çıxış'**
+  String get menuLogout;
+
+  /// No description provided for @logoutConfirmTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Hesabdan çıxmaq istəyirsiniz?'**
+  String get logoutConfirmTitle;
+
+  /// No description provided for @logoutConfirm.
+  ///
+  /// In az, this message translates to:
+  /// **'Çıxış et'**
+  String get logoutConfirm;
+
+  /// No description provided for @voenLabel.
+  ///
+  /// In az, this message translates to:
+  /// **'VÖEN {voen}'**
+  String voenLabel(String voen);
+
+  /// No description provided for @languageTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Dili seçin'**
+  String get languageTitle;
+
+  /// No description provided for @themeTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Temanı seçin'**
+  String get themeTitle;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In az, this message translates to:
+  /// **'Sistem'**
+  String get themeSystem;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In az, this message translates to:
+  /// **'İşıqlı'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In az, this message translates to:
+  /// **'Tünd'**
+  String get themeDark;
+
+  /// No description provided for @faqTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Sual-Cavab'**
+  String get faqTitle;
+
+  /// No description provided for @faqSearchHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Sualınızı axtarın...'**
+  String get faqSearchHint;
+
+  /// No description provided for @faqHeadline.
+  ///
+  /// In az, this message translates to:
+  /// **'Tez-tez Verilən Suallar'**
+  String get faqHeadline;
+
+  /// No description provided for @faqTopicNotifications.
+  ///
+  /// In az, this message translates to:
+  /// **'Bildirişlər'**
+  String get faqTopicNotifications;
+
+  /// No description provided for @faqTopicPayment.
+  ///
+  /// In az, this message translates to:
+  /// **'Ödəniş'**
+  String get faqTopicPayment;
+
+  /// No description provided for @faqTopicAccount.
+  ///
+  /// In az, this message translates to:
+  /// **'Hesab'**
+  String get faqTopicAccount;
+
+  /// No description provided for @faqTopicData.
+  ///
+  /// In az, this message translates to:
+  /// **'Məlumat'**
+  String get faqTopicData;
+
+  /// No description provided for @faqHelpTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Cavab tapmadınız?'**
+  String get faqHelpTitle;
+
+  /// No description provided for @faqHelpBody.
+  ///
+  /// In az, this message translates to:
+  /// **'Komandamız 15 dəqiqə ərzində cavab verir'**
+  String get faqHelpBody;
+
+  /// No description provided for @faqWhatsapp.
+  ///
+  /// In az, this message translates to:
+  /// **'WhatsApp'**
+  String get faqWhatsapp;
+
+  /// No description provided for @faqEmail.
+  ///
+  /// In az, this message translates to:
+  /// **'E-poçt yaz'**
+  String get faqEmail;
+
+  /// No description provided for @faqEmpty.
+  ///
+  /// In az, this message translates to:
+  /// **'Heç nə tapılmadı'**
+  String get faqEmpty;
+
+  /// No description provided for @errFullName.
+  ///
+  /// In az, this message translates to:
+  /// **'Ad və soyadınızı tam yazın'**
+  String get errFullName;
+
+  /// No description provided for @moreCategories.
+  ///
+  /// In az, this message translates to:
+  /// **'+{count} kateqoriya'**
+  String moreCategories(int count);
+
+  /// No description provided for @tenderNotFound.
+  ///
+  /// In az, this message translates to:
+  /// **'Tender tapılmadı'**
+  String get tenderNotFound;
+
+  /// No description provided for @paymentPeriodRange.
+  ///
+  /// In az, this message translates to:
+  /// **'{from} – {to}'**
+  String paymentPeriodRange(String from, String to);
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['az', 'en', 'ru'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'az':
+      return AppLocalizationsAz();
+    case 'en':
+      return AppLocalizationsEn();
+    case 'ru':
+      return AppLocalizationsRu();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

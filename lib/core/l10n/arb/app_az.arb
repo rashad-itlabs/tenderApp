@@ -1,0 +1,568 @@
+{
+  "@@locale": "az",
+  "appName": "Tender.az",
+  "appTagline": "AĞILLI TENDER MONİTORİNQİ",
+  "liveIntegration": "etender.gov.az ilə 24/7 canlı inteqrasiya",
+  "commonRetry": "Yenidən cəhd et",
+  "commonError": "Xəta baş verdi. Bir az sonra yenidən cəhd edin.",
+  "commonNetworkError": "Serverlə əlaqə qurulmadı. İnterneti yoxlayın.",
+  "commonSave": "Yadda saxla",
+  "commonCancel": "Ləğv et",
+  "commonClear": "Təmizlə",
+  "commonReset": "Sıfırla",
+  "commonAll": "Hamısı",
+  "commonEdit": "Redaktə et",
+  "commonChange": "Dəyiş",
+  "commonSkip": "Keç",
+  "commonNext": "Növbəti",
+  "commonComingSoon": "Bu funksiya tezliklə əlavə olunacaq",
+  "commonLinkCopied": "Keçid kopyalandı",
+  "navHome": "Ana səhifə",
+  "navTenders": "Tenderlər",
+  "navNotifications": "Bildirişlər",
+  "navSaved": "Seçilmişlər",
+  "navProfile": "Kabinet",
+  "onbEyebrow1": "etender.gov.az ilə 24/7 inteqrasiya",
+  "onbTitle1": "Dövlət Satınalmalarında Fürsətləri",
+  "onbHighlight1": "İlk Siz Qazanın",
+  "onbBody1": "Sizə uyğun tenderlər dərc olunan kimi E-poçt və WhatsApp ilə anında bildiriş alın.",
+  "onbEyebrow2": "Kateqoriya filtri",
+  "onbTitle2": "Yalnız Sizə Lazım Olan",
+  "onbHighlight2": "Tenderləri İzləyin",
+  "onbBody2": "Fəaliyyət sahənizə uyğun kateqoriyaları seçin — qalanını sistem özü izləyəcək.",
+  "onbEyebrow3": "Anında bildiriş",
+  "onbTitle3": "Son Müraciət Tarixini",
+  "onbHighlight3": "Heç Vaxt Qaçırmayın",
+  "onbBody3": "Təcili tenderlər, rəsmi sənəd linkləri və geri sayım — hamısı bir tətbiqdə.",
+  "onbStart": "Başlayaq",
+  "onbHaveAccount": "Hesabım var ·",
+  "onbLogin": "Daxil ol",
+  "statActiveTenders": "Aktiv Tender",
+  "statAlertSpeedValue": "< 15 dəq",
+  "statAlertSpeed": "Xəbərdarlıq",
+  "statOfficialData": "Rəsmi Məlumat",
+  "artLiveTenders": "Canlı Tenderlər",
+  "artNotifTitle": "Tender.az Bildiriş",
+  "artNotifMeta": "E-poçt • İndi",
+  "artNewTender": "YENİ TENDER ELANI!",
+  "artOfficialPortal": "Rəsmi Dövlət Portalı",
+  "artSampleTender": "Sumqayıt şəhərində əsaslı təmir işləri",
+  "artSampleOrg": "Təşkilat: İcra Hakimiyyəti",
+  "artUrgent": "2 gün qalıb",
+  "authTabLogin": "Giriş Et",
+  "authTabRegister": "Yeni Qeydiyyat",
+  "loginTitle": "Hesaba Daxil Olun",
+  "loginSubtitle": "Dövlət satınalmaları monitorinq kabinetinizə daxil olun",
+  "fieldEmail": "E-poçt ünvanı",
+  "fieldPassword": "Şifrə",
+  "emailHint": "eli@sirket.az",
+  "passwordHint": "Ən azı 6 simvol",
+  "rememberMe": "Məni xatırla",
+  "forgotPassword": "Şifrəni unutmusunuz?",
+  "loginButton": "Daxil Ol",
+  "orDivider": "və ya",
+  "loginWithSms": "SMS kodu ilə daxil ol",
+  "noAccount": "Hesabınız yoxdur?",
+  "registerLink": "Qeydiyyatdan Keç",
+  "secureNote": "Məlumatlarınız SSL şifrələmə ilə qorunur",
+  "errRequired": "Bu sahə mütləqdir",
+  "errEmailInvalid": "Düzgün e-poçt ünvanı daxil edin",
+  "errPasswordShort": "Şifrə ən azı 6 simvol olmalıdır",
+  "errVoenInvalid": "VÖEN 10 rəqəmdən ibarət olmalıdır",
+  "errVoenNotChecked": "Əvvəlcə VÖEN-i yoxlayın",
+  "errVoenNotFound": "Bu VÖEN üzrə şirkət tapılmadı",
+  "errPhoneInvalid": "Düzgün mobil nömrə daxil edin",
+  "errInvalidCredentials": "E-poçt və ya şifrə yanlışdır",
+  "errEmailTaken": "Bu e-poçt ilə artıq qeydiyyat var",
+  "registerTitle": "Qeydiyyat",
+  "stepInfo": "Məlumatlar",
+  "stepVerify": "Təsdiq",
+  "stepPayment": "Ödəniş",
+  "fieldFullName": "Ad və Soyad",
+  "fullNameHint": "Rashad Aliyev",
+  "fieldVoen": "VÖEN (10 rəqəm)",
+  "voenHint": "1402715001",
+  "voenCheck": "Yoxla",
+  "fieldCompany": "Şirkət / Təşkilat adı",
+  "fieldCompanyHint": "(VÖEN-dən avtomatik)",
+  "companyPlaceholder": "VÖEN yoxlandıqda avtomatik gələcək",
+  "autoBadge": "Avto",
+  "fieldPhone": "Mobil nömrə (SMS OTP)",
+  "phoneHint": "(50) 123-45-67",
+  "pwWeak": "Zəif şifrə",
+  "pwMedium": "Orta şifrə",
+  "pwStrong": "Güclü şifrə",
+  "registerNoteTitle": "Rəsmi VÖEN və 2 addımlı təsdiq",
+  "registerNoteBody": "VÖEN Vergi bazasından real vaxtda yoxlanılır, sonra SMS və e-poçt təsdiqi tələb olunur.",
+  "registerButton": "Qeydiyyatdan Keç",
+  "verifyTitle": "Hesab Təsdiqi",
+  "verifyStatus": "Təsdiq statusu",
+  "verifyProgress": "{done} / {total} tamamlandı",
+  "@verifyProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "smsCardTitle": "Mobil Nömrə (SMS OTP)",
+  "emailCardTitle": "E-poçt Ünvanı",
+  "statusPending": "Gözlənilir",
+  "statusVerified": "Təsdiqləndi",
+  "otpHint": "Nömrənizə göndərilən 6 rəqəmli kodu daxil edin",
+  "otpValidFor": "Kod {time} ərzində etibarlıdır",
+  "@otpValidFor": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "otpExpired": "Kodun vaxtı bitdi",
+  "otpInvalid": "Kod yanlışdır, yenidən yoxlayın",
+  "resend": "Yenidən göndər",
+  "confirmSms": "SMS Kodunu Təsdiqlə",
+  "resendEmail": "Yenidən Göndər",
+  "checkStatus": "Statusu Yoxla",
+  "codeSent": "Yeni kod göndərildi",
+  "emailSent": "Təsdiq məktubu göndərildi",
+  "emailStillPending": "E-poçt hələ təsdiqlənməyib",
+  "verifyInfo": "Hər iki təsdiqdən sonra profiliniz əməkdaşlarımız tərəfindən yoxlanılır (adətən 1 iş saatı).",
+  "verifyContinue": "Davam et — paket seçimi",
+  "welcomeBack": "Xoş gəlmisiniz,",
+  "searchHint": "Tender adı, təşkilat, VÖEN və ya №...",
+  "statActive": "Aktiv tender",
+  "statNewToday": "Bugün yeni",
+  "statUrgent": "Təcili",
+  "planPackage": "{plan} paket",
+  "@planPackage": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "daysLeft": "{count, plural, other{{count} gün qalıb}}",
+  "@daysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "myCategories": "Kateqoriyalarım",
+  "recommendedTenders": "Sizə Uyğun Son Tenderlər",
+  "noSubscription": "Aktiv paket yoxdur",
+  "noSubscriptionHint": "Bildiriş almaq üçün paket seçin",
+  "choosePlan": "Paket seç",
+  "noCategoriesYet": "Hələ kateqoriya seçməmisiniz",
+  "addCategories": "Kateqoriya əlavə et",
+  "estimatedBudget": "Ehtimal olunan büdcə",
+  "deadline": "Son müraciət",
+  "budgetUnknown": "Məlum deyil",
+  "daysShort": "{count, plural, other{{count} gün}}",
+  "@daysShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "today": "Bugün",
+  "tomorrow": "Sabah",
+  "liveTenders": "Canlı Tenderlər",
+  "syncedAgo": "etender.gov.az ilə sinxron · {minutes} dəq əvvəl",
+  "@syncedAgo": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "tenderSearchHint": "Tender axtar...",
+  "foundLabel": "Tapıldı:",
+  "tenderCount": "{count, plural, other{{count} tender}}",
+  "@tenderCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "quickActive": "Aktiv",
+  "quickLast3": "Son 3 gün",
+  "quickToday": "Bugün",
+  "quickLast7": "Son 7 gün",
+  "quickWithBudget": "Büdcəli",
+  "sortTitle": "Sıralama",
+  "sortNewest": "Ən yenilər",
+  "sortEndingSoon": "Ən tez bitənlər",
+  "sortBudgetDesc": "Büdcə (yüksəkdən)",
+  "sortBudgetAsc": "Büdcə (aşağıdan)",
+  "sortOldest": "Ən köhnələr",
+  "emptyTenders": "Tender tapılmadı",
+  "emptyTendersHint": "Filtrləri dəyişib yenidən yoxlayın",
+  "filtersTitle": "Filtrlər",
+  "filterCategory": "Kateqoriya",
+  "filterSelected": "{count} seçildi",
+  "@filterSelected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filterPublished": "Dərc vaxtı",
+  "periodToday": "Bugün",
+  "periodLast3": "Son 3 gün",
+  "periodLast7": "Son 7 gün",
+  "periodLast30": "Son 30 gün",
+  "filterStatus": "Status",
+  "statusActiveOnly": "Yalnız aktivlər",
+  "statusUrgent3": "Təcili (3 günə bitir)",
+  "statusEnding7": "7 gün ərzində bitir",
+  "statusExpiredFilter": "Müddəti bitmişlər",
+  "filterBudget": "Ehtimal olunan büdcə",
+  "filterType": "Satınalma növü",
+  "showResults": "{count, plural, other{{count} tenderi göstər}}",
+  "@showResults": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "typeOpen": "Açıq tender",
+  "typeOpenTwoStage": "Açıq tender (iki mərhələli)",
+  "typeQuotation": "Kotirovka sorğusu",
+  "typeProposals": "Təkliflər sorğusu",
+  "typeClosed": "Qapalı tender",
+  "typeSingleSource": "Bir mənbədən satınalma",
+  "catConstruction": "Tikinti və Təmir",
+  "catIt": "İT və Proqram Təminatı",
+  "catMedical": "Tibb və Əczaçılıq",
+  "catTransport": "Nəqliyyat və Ehtiyat Hissələri",
+  "catFood": "Qida və Kənd Təsərrüfatı",
+  "catFurniture": "Mebel, Dəftərxana və Təsərrüfat",
+  "catSecurity": "Mühafizə və Təhlükəsizlik",
+  "catEnergy": "Energetika və Kommunal",
+  "catServices": "Xidmətlər və Konsaltinq",
+  "catOther": "Digər Mallar və Xidmətlər",
+  "tenderNumber": "Tender #{id}",
+  "@tenderNumber": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "statusActive": "Aktiv",
+  "statusUrgent": "Təcili",
+  "statusExpired": "Bitib",
+  "procuringEntity": "Satınalan təşkilat",
+  "timeLeftTitle": "Son müraciətə qalıb",
+  "unitDays": "gün",
+  "unitHours": "saat",
+  "unitMinutes": "dəq",
+  "deadlinePassed": "Müraciət müddəti bitib",
+  "publishedAt": "Dərc tarixi",
+  "openingAt": "Təkliflərin açılışı",
+  "procurementType": "Satınalma növü",
+  "documents": "Tender sənədləri",
+  "filesCount": "{count, plural, other{{count} fayl}}",
+  "@filesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "openOnPortal": "Rəsmi portalda aç",
+  "followOn": "Bu tender üzrə xatırlatmalar aktivdir",
+  "followOff": "Xatırlatmalar dayandırıldı",
+  "savedAdded": "Seçilmişlərə əlavə edildi",
+  "savedRemoved": "Seçilmişlərdən silindi",
+  "downloadStarted": "Sənəd yüklənir...",
+  "notificationsTitle": "Bildirişlər",
+  "markAllRead": "Oxundu",
+  "tabTenders": "Tenderlər",
+  "tabSystem": "Sistem",
+  "groupToday": "BU GÜN",
+  "groupYesterday": "DÜNƏN",
+  "groupEarlier": "ƏVVƏL",
+  "kickerNewTender": "YENİ TENDER ELANI!",
+  "kickerUrgent": "TƏCİLİ",
+  "kickerSubscription": "ABUNƏLİK",
+  "kickerProfile": "PROFİL",
+  "notifUrgentTitle": "{count, plural, other{{count} izlədiyiniz tenderin müddəti sabah bitir}}",
+  "@notifUrgentTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notifSubscriptionTitle": "{plan} paketiniz aktivləşdirildi",
+  "@notifSubscriptionTitle": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "nextPaymentOn": "Növbəti ödəniş: {date}",
+  "@nextPaymentOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "notifProfileTitle": "Profiliniz əməkdaşlarımız tərəfindən təsdiqləndi",
+  "notifProfileBody": "İndi kateqoriya seçə bilərsiniz",
+  "deadlineAt": "Son müraciət: {date}",
+  "@deadlineAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "channelEmail": "E-poçt",
+  "channelWhatsapp": "WhatsApp",
+  "minutesAgo": "{count, plural, other{{count} dəq}}",
+  "@minutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursAgo": "{count, plural, other{{count} saat}}",
+  "@hoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "emptyNotifications": "Hələ bildiriş yoxdur",
+  "emptyNotificationsHint": "Yeni tenderlər dərc olunduqda burada görünəcək",
+  "savedTitle": "Seçilmişlər",
+  "savedEmpty": "Seçilmiş tender yoxdur",
+  "savedEmptyHint": "Tender kartındakı əlfəcin ikonuna toxunaraq yadda saxlayın",
+  "watchedCategories": "İzlənən Kateqoriyalar",
+  "planCategoryLimit": "{limit, plural, other{{limit} kateqoriyaya qədər seçə bilərsiniz}}",
+  "@planCategoryLimit": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "unlimitedCategoriesHint": "Limitsiz kateqoriya seçə bilərsiniz",
+  "categoriesTitle": "Kateqoriyalar",
+  "unlimitedChoice": "Limitsiz seçim →",
+  "activeTendersCount": "{count, plural, other{{count} aktiv tender}}",
+  "@activeTendersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "saveCategories": "{count, plural, other{Yadda saxla · {count} kateqoriya}}",
+  "@saveCategories": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "categoryLimitReached": "Paketinizin limiti dolub. Limitsiz seçim üçün Korporativ paketə keçin.",
+  "categoriesSaved": "Kateqoriyalar yadda saxlanıldı",
+  "pricingTitle": "Abunəlik Paketləri",
+  "pricingEyebrow": "Şəffaf qiymətlər",
+  "pricingHeadline": "Aylıq və İllik Abunəlik Paketləri",
+  "billingMonthly": "Aylıq Ödəniş",
+  "billingYearly": "İllik Ödəniş",
+  "discountBadge": "Endirimli",
+  "mostPopular": "ƏN ÇOX SEÇİLƏN",
+  "planStarter": "Başlanğıc",
+  "planPro": "Peşəkar",
+  "planEnterprise": "Korporativ",
+  "planStarterDesc": "Fərdi sahibkarlar və kiçik şirkətlər",
+  "planProDesc": "Orta biznes və aktiv tender iştirakçıları",
+  "planEnterpriseDesc": "Böyük şirkətlər və tender şöbələri",
+  "perMonth": "/ ay",
+  "perYear": "/ il",
+  "yearlyMonthlyEquivalent": "İllik ödənişdə ayı {price} ₼-ə düşür",
+  "@yearlyMonthlyEquivalent": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "featEmailAddresses": "{count, plural, other{{count} e-poçt bildiriş ünvanı}}",
+  "@featEmailAddresses": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "featTeamEmails": "{count, plural, other{Komandanız üçün {count} e-poçt ünvanı}}",
+  "@featTeamEmails": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "featDailyCheck": "Gündəlik fasiləsiz yoxlama",
+  "featFastCheck": "Hər {minutes} dəqiqədən bir sürətli yoxlama",
+  "@featFastCheck": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "featUnlimitedEmails": "Limitsiz e-poçt bildirişləri",
+  "featCategories": "{count, plural, other{{count} kateqoriya seçimi}}",
+  "@featCategories": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "featUnlimitedCategories": "Limitsiz kateqoriya seçimi",
+  "featDirectLinks": "Tenderə birbaşa keçid linkləri",
+  "featExport": "Excel / CSV ixrac imkanı",
+  "featArchive": "Tarixi tender arxivi (3000+ müsabiqə)",
+  "featWhatsapp": "Anında WhatsApp + E-poçt bildirişləri",
+  "featManager": "Şəxsi menecer və 24/7 dəstək",
+  "subscribeMonthly": "1 Aylıq Abunə Ol",
+  "subscribeYearly": "1 İllik Abunə Ol",
+  "currentPlanBadge": "Cari paket",
+  "paymentTitle": "Ödəniş",
+  "periodMonthly": "Aylıq",
+  "periodYearly": "İllik",
+  "summaryCategories": "Kateqoriyalar",
+  "summaryChannel": "Bildiriş kanalı",
+  "channelEmailUnlimited": "E-poçt · limitsiz",
+  "channelEmailWhatsapp": "E-poçt + WhatsApp",
+  "channelEmailOnly": "E-poçt",
+  "paymentMethod": "Ödəniş üsulu",
+  "methodCard": "Bank kartı",
+  "methodCardHint": "Visa · Mastercard · 3D Secure",
+  "methodInvoice": "Hesab-faktura (VÖEN ilə)",
+  "methodInvoiceHint": "Şirkət hesabından bank köçürməsi",
+  "cardNumber": "Kart nömrəsi",
+  "cardExpiry": "AA / İİ",
+  "cardCvv": "CVV",
+  "priceRow": "Paket qiyməti",
+  "vatRow": "ƏDV",
+  "vatIncluded": "daxildir",
+  "totalRow": "Cəmi ödəniləcək",
+  "payButton": "{amount} ₼ Ödə",
+  "@payButton": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceButton": "Hesab-faktura al",
+  "secure3d": "Ödəniş bank tərəfindən 3D Secure ilə qorunur",
+  "paymentSuccess": "Ödəniş uğurla tamamlandı. Paketiniz aktivdir!",
+  "invoiceSent": "Hesab-faktura e-poçt ünvanınıza göndərildi",
+  "errCardNumber": "Kart nömrəsi yanlışdır",
+  "errCardExpiry": "Tarix yanlışdır",
+  "errCardCvv": "CVV yanlışdır",
+  "errPaymentDeclined": "Ödəniş bank tərəfindən rədd edildi",
+  "profileTitle": "Şəxsi Kabinet",
+  "currentPackage": "CARİ PAKET",
+  "packageActive": "Aktiv",
+  "nextPaymentShort": "Növbəti ödəniş {date}",
+  "@nextPaymentShort": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "daysUsed": "{count, plural, other{{count} gün istifadə edilib}}",
+  "@daysUsed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "upgradePlan": "Paketi yüksəlt",
+  "statNotifications": "Bildiriş",
+  "statSaved": "Seçilmiş",
+  "statCategories": "Kateqoriya",
+  "menuCategories": "İzlənən kateqoriyalar",
+  "menuChannels": "Bildiriş kanalları",
+  "menuPayments": "Ödəniş tarixçəsi",
+  "menuCompany": "Şirkət məlumatları",
+  "menuLanguage": "Dil",
+  "menuTheme": "Tema",
+  "menuFaq": "Sual-Cavab",
+  "menuLogout": "Çıxış",
+  "logoutConfirmTitle": "Hesabdan çıxmaq istəyirsiniz?",
+  "logoutConfirm": "Çıxış et",
+  "voenLabel": "VÖEN {voen}",
+  "@voenLabel": {
+    "placeholders": {
+      "voen": {
+        "type": "String"
+      }
+    }
+  },
+  "languageTitle": "Dili seçin",
+  "themeTitle": "Temanı seçin",
+  "themeSystem": "Sistem",
+  "themeLight": "İşıqlı",
+  "themeDark": "Tünd",
+  "faqTitle": "Sual-Cavab",
+  "faqSearchHint": "Sualınızı axtarın...",
+  "faqHeadline": "Tez-tez Verilən Suallar",
+  "faqTopicNotifications": "Bildirişlər",
+  "faqTopicPayment": "Ödəniş",
+  "faqTopicAccount": "Hesab",
+  "faqTopicData": "Məlumat",
+  "faqHelpTitle": "Cavab tapmadınız?",
+  "faqHelpBody": "Komandamız 15 dəqiqə ərzində cavab verir",
+  "faqWhatsapp": "WhatsApp",
+  "faqEmail": "E-poçt yaz",
+  "faqEmpty": "Heç nə tapılmadı",
+  "errFullName": "Ad və soyadınızı tam yazın",
+  "moreCategories": "+{count} kateqoriya",
+  "@moreCategories": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tenderNotFound": "Tender tapılmadı",
+  "paymentPeriodRange": "{from} – {to}",
+  "@paymentPeriodRange": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  }
+}
