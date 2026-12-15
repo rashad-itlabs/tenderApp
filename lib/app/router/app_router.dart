@@ -11,9 +11,13 @@ import '../../features/faq/presentation/pages/faq_page.dart';
 import '../../features/home/presentation/pages/home_page.dart';
 import '../../features/notifications/presentation/pages/notifications_page.dart';
 import '../../features/onboarding/presentation/pages/onboarding_page.dart';
+import '../../features/profile/presentation/pages/profile_edit_page.dart';
 import '../../features/profile/presentation/pages/profile_page.dart';
 import '../../features/splash/presentation/pages/splash_page.dart';
+import '../../features/subscription/domain/entities/payment.dart';
+import '../../features/subscription/presentation/pages/checkout_page.dart';
 import '../../features/subscription/presentation/pages/payment_page.dart';
+import '../../features/subscription/presentation/pages/payments_page.dart';
 import '../../features/subscription/presentation/pages/pricing_page.dart';
 import '../../features/subscription/presentation/payment_args.dart';
 import '../../features/tenders/presentation/pages/saved_page.dart';
@@ -83,6 +87,17 @@ GoRouter createRouter(AuthBloc authBloc) {
         path: AppRoutes.payment,
         redirect: (_, state) => state.extra is PaymentArgs ? null : AppRoutes.pricing,
         builder: (_, state) => PaymentPage(args: state.extra! as PaymentArgs),
+      ),
+      GoRoute(
+        path: AppRoutes.checkout,
+        redirect: (_, state) => state.extra is PaymentOrder ? null : AppRoutes.pricing,
+        builder: (_, state) => CheckoutPage(order: state.extra! as PaymentOrder),
+      ),
+      GoRoute(path: AppRoutes.payments, builder: (_, _) => const PaymentsPage()),
+      GoRoute(
+        path: AppRoutes.profileEdit,
+        redirect: (_, state) => state.extra is User ? null : AppRoutes.profile,
+        builder: (_, state) => ProfileEditPage(user: state.extra! as User),
       ),
       GoRoute(path: AppRoutes.faq, builder: (_, _) => const FaqPage()),
     ],

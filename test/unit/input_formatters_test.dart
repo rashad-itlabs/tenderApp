@@ -16,15 +16,4 @@ void main() {
     const f = AzPhoneInputFormatter();
     expect(_type(f, '(50) 123-', '(50) 123').text, '(50) 12');
   });
-
-  test('kart nömrəsi 4-lük qruplarla', () {
-    expect(_type(const CardNumberInputFormatter(), '', '4242424242424242').text, '4242 4242 4242 4242');
-  });
-
-  test('kartın son tarixi', () {
-    const f = CardExpiryInputFormatter();
-    expect(_type(f, '08', '082').text, '08 / 2');
-    expect(_type(f, '08 / 2', '08 / 28').text, '08 / 28');
-    expect(_type(f, '08 / ', '08 /').text, '0');
-  });
 }

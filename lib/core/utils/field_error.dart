@@ -9,10 +9,7 @@ enum FieldError {
   voen,
   voenNotChecked,
   voenNotFound,
-  phone,
-  cardNumber,
-  cardExpiry,
-  cvv;
+  phone;
 
   String message(AppLocalizations l10n) => switch (this) {
         FieldError.required => l10n.errRequired,
@@ -23,9 +20,6 @@ enum FieldError {
         FieldError.voenNotChecked => l10n.errVoenNotChecked,
         FieldError.voenNotFound => l10n.errVoenNotFound,
         FieldError.phone => l10n.errPhoneInvalid,
-        FieldError.cardNumber => l10n.errCardNumber,
-        FieldError.cardExpiry => l10n.errCardExpiry,
-        FieldError.cvv => l10n.errCardCvv,
       };
 }
 

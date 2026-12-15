@@ -17,13 +17,23 @@ class User extends Equatable {
   final String fullName;
   final String email;
 
-  /// Tam formatda: +994501234567
+  /// Serverdə saxlandığı kimi, adətən +994501234567
   final String phone;
   final String voen;
   final String companyName;
   final bool isVerified;
 
   String get initials => Formatters.initials(fullName);
+
+  User copyWith({String? fullName, String? phone, String? companyName}) => User(
+        id: id,
+        fullName: fullName ?? this.fullName,
+        email: email,
+        phone: phone ?? this.phone,
+        voen: voen,
+        companyName: companyName ?? this.companyName,
+        isVerified: isVerified,
+      );
 
   @override
   List<Object?> get props => [id, fullName, email, phone, voen, companyName, isVerified];
@@ -60,14 +70,64 @@ class RegisterParams extends Equatable {
   List<Object?> get props => [fullName, voen, companyName, email, phone, password];
 }
 
-/// Qeydiyyatdan sonra təsdiq mərhələsi üçün bilet.
+/// Hesabın təsdiq mərhələsi: qeydiyyatdan sonra və ya təsdiqlənməmiş hesabla girişdə açılır.
 class RegistrationTicket extends Equatable {
-  const RegistrationTicket({required this.id, required this.email, required this.phone});
+  const RegistrationTicket({
+    required this.email,
+    required this.maskedPhone,
+    this.smsVerified = false,
+    this.emailVerified = false,
+    this.otpValidFor = Duration.zero,
+    this.resendAfter = Duration.zero,
+  });
 
-  final String id;
+  /// Təsdiq sorğuları hesabı e-poçtla tanıyır.
   final String email;
-  final String phone;
+
+  /// "+994 (50) ***-**-67"
+  final String maskedPhone;
+  final bool smsVerified;
+  final bool emailVerified;
+
+  /// Göndərilmiş kodun qalan etibarlılıq müddəti; sıfır — aktiv kod yoxdur.
+  final Duration otpValidFor;
+
+  /// Yeni kodu nə vaxt istəmək olar.
+  final Duration resendAfter;
 
   @override
-  List<Object?> get props => [id, email, phone];
+  List<Object?> get props => [email, maskedPhone, smsVerified, emailVerified, otpValidFor, resendAfter];
+}
+
+/// Düzgün e-poçt və şifrə ilə girişin nəticəsi.
+sealed class LoginOutcome extends Equatable {
+  const LoginOutcome();
+
+  @override
+  List<Object?> get props => [];
+}
+
+/// Sessiya açıldı.
+final class LoggedIn extends LoginOutcome {
+  const LoggedIn(this.user);
+
+  final User user;
+
+  @override
+  List<Object?> get props => [user];
+}
+
+/// SMS kodu və ya e-poçt hələ təsdiqlənməyib.
+final class NeedsVerification extends LoginOutcome {
+  const NeedsVerification(this.ticket);
+
+  final RegistrationTicket ticket;
+
+  @override
+  List<Object?> get props => [ticket];
+}
+
+/// Təsdiqlər bitib, hesabı tender.az əməkdaşı aktivləşdirməlidir.
+final class AwaitingApproval extends LoginOutcome {
+  const AwaitingApproval();
 }

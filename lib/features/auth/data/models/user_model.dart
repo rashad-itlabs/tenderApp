@@ -1,3 +1,5 @@
+import '../../../../core/utils/formatters.dart';
+import '../../../../core/utils/json_x.dart';
 import '../../domain/entities/user.dart';
 
 class UserModel {
@@ -11,14 +13,14 @@ class UserModel {
     required this.isVerified,
   });
 
-  factory UserModel.fromJson(Map<String, dynamic> json) => UserModel(
+  factory UserModel.fromJson(Json json) => UserModel(
         id: json['id'].toString(),
-        fullName: json['full_name'] as String,
-        email: json['email'] as String,
-        phone: json['phone'] as String,
-        voen: json['voen'] as String,
-        companyName: json['company_name'] as String,
-        isVerified: json['is_verified'] as bool? ?? false,
+        fullName: json.text('full_name') ?? '',
+        email: json.text('email') ?? '',
+        phone: json.text('phone') ?? '',
+        voen: json.text('voen') ?? '',
+        companyName: json.text('company_name') ?? json.text('voen_official_name') ?? '',
+        isVerified: json.flag('is_verified'),
       );
 
   final String id;
@@ -29,7 +31,7 @@ class UserModel {
   final String companyName;
   final bool isVerified;
 
-  Map<String, dynamic> toJson() => {
+  Json toJson() => {
         'id': id,
         'full_name': fullName,
         'email': email,
@@ -50,26 +52,26 @@ class UserModel {
       );
 }
 
-/// `POST /auth/login` cavabı.
+/// `POST /api/auth/mobile/login` cavabı.
 class AuthResponseModel {
   const AuthResponseModel({required this.token, required this.user});
 
-  factory AuthResponseModel.fromJson(Map<String, dynamic> json) => AuthResponseModel(
+  factory AuthResponseModel.fromJson(Json json) => AuthResponseModel(
         token: json['token'] as String,
-        user: UserModel.fromJson(json['user'] as Map<String, dynamic>),
+        user: UserModel.fromJson(json['user'] as Json),
       );
 
   final String token;
   final UserModel user;
-
-  Map<String, dynamic> toJson() => {'token': token, 'user': user.toJson()};
 }
 
 class CompanyInfoModel {
   const CompanyInfoModel({required this.voen, required this.name});
 
-  factory CompanyInfoModel.fromJson(Map<String, dynamic> json) =>
-      CompanyInfoModel(voen: json['voen'] as String, name: json['name'] as String);
+  factory CompanyInfoModel.fromJson(Json json) => CompanyInfoModel(
+        voen: json.text('voen') ?? '',
+        name: json.text('name') ?? '',
+      );
 
   final String voen;
   final String name;
@@ -77,18 +79,49 @@ class CompanyInfoModel {
   CompanyInfo toEntity() => CompanyInfo(voen: voen, name: name);
 }
 
+/// Qeydiyyatın (`POST /api/auth/register`) və ya təsdiqlənməmiş hesabla giriş
+/// cəhdinin (403, `requires_verification`) cavabı.
 class RegistrationTicketModel {
-  const RegistrationTicketModel({required this.id, required this.email, required this.phone});
+  const RegistrationTicketModel({
+    required this.email,
+    required this.maskedPhone,
+    this.smsVerified = false,
+    this.emailVerified = false,
+    this.otpSeconds = 0,
+    this.resendSeconds = 0,
+  });
 
-  factory RegistrationTicketModel.fromJson(Map<String, dynamic> json) => RegistrationTicketModel(
-        id: json['id'] as String,
-        email: json['email'] as String,
-        phone: json['phone'] as String,
+  factory RegistrationTicketModel.fromRegister(Json json, {required String email, required String phone}) =>
+      RegistrationTicketModel(
+        email: json.text('email') ?? email,
+        maskedPhone: json.text('masked_phone') ?? Formatters.maskPhone(phone),
+        // SMS göndərilməyibsə, kodu dərhal yenidən istəmək olar.
+        otpSeconds: json['sms_sent'] == false ? 0 : json.integer('otp_ttl_seconds') ?? 0,
+        resendSeconds: json['sms_sent'] == false ? 0 : json.integer('resend_cooldown_seconds') ?? 0,
       );
 
-  final String id;
-  final String email;
-  final String phone;
+  factory RegistrationTicketModel.fromLogin(Json json, {required String email}) => RegistrationTicketModel(
+        email: json.text('email') ?? email,
+        maskedPhone: json.text('masked_phone') ?? '',
+        smsVerified: json.flag('sms_verified'),
+        emailVerified: json.flag('email_verified'),
+        otpSeconds: json.integer('otp_expires_in_seconds') ?? 0,
+        resendSeconds: json.integer('resend_wait_seconds') ?? 0,
+      );
 
-  RegistrationTicket toEntity() => RegistrationTicket(id: id, email: email, phone: phone);
+  final String email;
+  final String maskedPhone;
+  final bool smsVerified;
+  final bool emailVerified;
+  final int otpSeconds;
+  final int resendSeconds;
+
+  RegistrationTicket toEntity() => RegistrationTicket(
+        email: email,
+        maskedPhone: maskedPhone,
+        smsVerified: smsVerified,
+        emailVerified: emailVerified,
+        otpValidFor: Duration(seconds: otpSeconds),
+        resendAfter: Duration(seconds: resendSeconds),
+      );
 }

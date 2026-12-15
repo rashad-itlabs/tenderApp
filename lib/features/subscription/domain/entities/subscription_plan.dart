@@ -8,7 +8,16 @@ enum PlanCode {
   static PlanCode fromKey(String key) => PlanCode.values.firstWhere((e) => e.name == key, orElse: () => PlanCode.starter);
 }
 
-enum BillingPeriod { monthly, yearly }
+enum BillingPeriod {
+  monthly(Duration(days: 30)),
+  yearly(Duration(days: 365));
+
+  const BillingPeriod(this.length);
+
+  final Duration length;
+
+  static BillingPeriod fromKey(String? key) => key == 'yearly' ? BillingPeriod.yearly : BillingPeriod.monthly;
+}
 
 enum PlanFeatureType {
   emailAddresses,
@@ -22,14 +31,7 @@ enum PlanFeatureType {
   export,
   archive,
   whatsapp,
-  manager;
-
-  static PlanFeatureType? fromKey(String key) {
-    for (final v in values) {
-      if (v.name == key) return v;
-    }
-    return null;
-  }
+  manager,
 }
 
 class PlanFeature extends Equatable {

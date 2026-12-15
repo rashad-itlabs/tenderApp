@@ -1,4 +1,5 @@
 import '../../../../core/result/result.dart';
+import '../entities/payment.dart';
 import '../entities/subscription.dart';
 import '../entities/subscription_plan.dart';
 
@@ -11,7 +12,12 @@ abstract interface class SubscriptionRepository {
   /// Aktiv abunəlik yoxdursa `null`.
   Future<Result<Subscription?>> getCurrent();
 
-  Future<Result<Subscription>> pay(PaymentRequest request);
+  /// Son ödənişlər, yenidən köhnəyə.
+  Future<Result<List<Payment>>> getPayments();
 
-  Future<Result<void>> requestInvoice(PaymentRequest request);
+  Future<Result<PaymentOrder>> createOrder(PaymentRequest request);
+
+  /// Sifarişin serverdəki vəziyyəti. Bankın səhifəsi "uğurlu" desə belə, paketi
+  /// yalnız server aktivləşdirir. Tamamlanıbsa, [changes] siqnal verir.
+  Future<Result<PaymentStatus>> checkOrder(String orderId);
 }

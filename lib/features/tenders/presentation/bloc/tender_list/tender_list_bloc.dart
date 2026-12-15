@@ -19,7 +19,7 @@ part 'tender_list_state.dart';
 
 /// Canlı tenderlər: axtarış, sürətli filtrlər, sıralama, səhifələmə.
 class TenderListBloc extends Bloc<TenderListEvent, TenderListState> {
-  TenderListBloc(this._repository) : super(const TenderListState()) {
+  TenderListBloc(this._repository, {Stream<void>? accessChanges}) : super(const TenderListState()) {
     on<TenderListStarted>(_onStarted, transformer: droppable());
     on<TenderListQueryChanged>(_onQueryChanged, transformer: restartable());
     on<TenderListQuickFilterChanged>((e, emit) => _reload(emit, state.filter.copyWith(quick: e.quick)));
@@ -31,9 +31,12 @@ class TenderListBloc extends Bloc<TenderListEvent, TenderListState> {
     on<TenderListRefreshed>(_onRefreshed, transformer: restartable());
     on<TenderListNextPageRequested>(_onNextPage, transformer: droppable());
     on<TenderListUiRequested>((e, emit) => emit(state.copyWith(uiRequest: Notice(e.request))));
+    // Paket alınanda siyahı açılır.
+    _accessChanges = accessChanges?.listen((_) => add(const TenderListRefreshed()));
   }
 
   final TenderRepository _repository;
+  late final StreamSubscription<void>? _accessChanges;
 
   /// Köhnə sorğuların cavabı yenisinin üstünə yazılmasın deyə.
   int _requestId = 0;
@@ -63,7 +66,8 @@ class TenderListBloc extends Bloc<TenderListEvent, TenderListState> {
 
   Future<void> _reload(Emitter<TenderListState> emit, TenderFilter filter) async {
     final id = ++_requestId;
-    emit(state.copyWith(filter: filter, status: LoadStatus.loading));
+    // Yarımçıq qalan növbəti səhifə artıq lazım deyil; `true` qalsa, səhifələmə dayanar.
+    emit(state.copyWith(filter: filter, status: LoadStatus.loading, loadingMore: false));
     final result = await _repository.getTenders(filter);
     if (id != _requestId || emit.isDone) return;
     switch (result) {
@@ -76,7 +80,15 @@ class TenderListBloc extends Bloc<TenderListEvent, TenderListState> {
           hasMore: value.hasMore,
         ));
       case Err(:final failure):
-        emit(state.copyWith(status: LoadStatus.failure, failure: failure));
+        // Paketin müddəti bitibsə, əvvəlki nəticələr ekranda qalmamalıdır.
+        final locked = failure.code == FailureCode.subscriptionRequired;
+        emit(state.copyWith(
+          status: LoadStatus.failure,
+          failure: failure,
+          tenders: locked ? const [] : null,
+          total: locked ? 0 : null,
+          hasMore: locked ? false : null,
+        ));
     }
   }
 
@@ -98,5 +110,11 @@ class TenderListBloc extends Bloc<TenderListEvent, TenderListState> {
       case Err():
         emit(state.copyWith(loadingMore: false));
     }
+  }
+
+  @override
+  Future<void> close() async {
+    await _accessChanges?.cancel();
+    return super.close();
   }
 }

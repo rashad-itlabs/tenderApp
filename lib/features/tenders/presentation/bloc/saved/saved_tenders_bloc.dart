@@ -16,26 +16,35 @@ part 'saved_tenders_state.dart';
 
 /// Seçilmiş tenderlər (tətbiq səviyyəsində): bütün kartlardakı əlfəcin bu vəziyyəti göstərir.
 class SavedTendersBloc extends Bloc<SavedTendersEvent, SavedTendersState> {
-  SavedTendersBloc(this._repository) : super(const SavedTendersState()) {
+  SavedTendersBloc(this._repository, {Stream<void>? accessChanges}) : super(const SavedTendersState()) {
     on<SavedTendersStarted>(_onLoad, transformer: restartable());
     on<SavedTenderToggled>(_onToggled);
     on<SavedTendersCleared>((e, emit) => emit(const SavedTendersState()));
+    _accessChanges = accessChanges?.listen((_) => add(const SavedTendersStarted()));
   }
 
   final TenderRepository _repository;
+  late final StreamSubscription<void>? _accessChanges;
 
   Future<void> _onLoad(SavedTendersStarted event, Emitter<SavedTendersState> emit) async {
     if (state.tenders.isEmpty) emit(state.copyWith(status: LoadStatus.loading));
-    final result = await _repository.getSavedTenders();
-    switch (result) {
+    final (ids, tenders) = await (_repository.getSavedIds(), _repository.getSavedTenders()).wait;
+    switch (tenders) {
       case Ok(:final value):
         emit(SavedTendersState(
           status: LoadStatus.success,
-          ids: value.map((t) => t.id).toSet(),
+          ids: ids.valueOrNull ?? value.map((t) => t.id).toSet(),
           tenders: value,
         ));
       case Err(:final failure):
-        emit(state.copyWith(status: LoadStatus.failure, failure: failure));
+        // Paket bitibsə, siyahı bağlanır, amma seçilmişlərin özü itmir.
+        final locked = failure.code == FailureCode.subscriptionRequired;
+        emit(state.copyWith(
+          status: LoadStatus.failure,
+          ids: ids.valueOrNull,
+          tenders: locked ? const [] : null,
+          failure: failure,
+        ));
     }
     event.completer?.complete();
   }
@@ -55,5 +64,11 @@ class SavedTendersBloc extends Bloc<SavedTendersEvent, SavedTendersState> {
     if (result case Err(:final failure)) {
       emit(before.copyWith(actionFailure: Notice(failure)));
     }
+  }
+
+  @override
+  Future<void> close() async {
+    await _accessChanges?.cancel();
+    return super.close();
   }
 }

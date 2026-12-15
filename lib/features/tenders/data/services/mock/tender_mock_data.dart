@@ -1,5 +1,7 @@
 import 'dart:math';
 
+import '../../../domain/entities/tender.dart';
+import '../../../domain/entities/tender_category.dart';
 import '../../models/tender_model.dart';
 
 /// Mock verilənlər bazası. Tarixlər tətbiqin işə düşdüyü ana görə hesablanır,
@@ -107,7 +109,7 @@ abstract final class TenderMockData {
     'services': 3,
   };
 
-  static const _types = ['open', 'open', 'open', 'openTwoStage', 'quotation', 'quotation', 'proposals', 'closed', 'singleSource'];
+  static const _types = ['open', 'open', 'open', 'openTwoStage', 'quotation', 'quotation', 'proposals'];
 
   static DateTime _at(int dayOffset, int hour, [int minute = 0]) {
     final d = DateTime(anchor.year, anchor.month, anchor.day).add(Duration(days: dayOffset));
@@ -156,15 +158,24 @@ abstract final class TenderMockData {
             id: id,
             title: x.title,
             organization: x.org,
-            category: x.cat,
-            procurementType: x.type,
+            category: CategoryCode.fromKey(x.cat),
+            type: ProcurementType.fromKey(x.type),
             publishedAt: x.published,
             deadline: x.deadline,
             openingAt: x.deadline.add(const Duration(days: 1)).copyWith(hour: 11, minute: 0),
             budget: x.budget,
             location: _locations[i % _locations.length],
             sourceUrl: 'https://etender.gov.az/main/competition/detail/$id',
+            voen: '${1400000000 + i * 7919}',
+            documentNumber: 'T-$id',
+            viewFee: 50,
+            participationFee: x.budget == null ? null : x.budget! * .01,
             documents: _docs(id, r),
+            contacts: const [
+              TenderContact(name: 'Aytən Quliyeva', position: 'Satınalma üzrə mütəxəssis', phone: '+994125550101'),
+            ],
+            lots: [TenderLot(name: x.title, quantity: '1', unit: 'dəst')],
+            lotCount: 1,
           );
         }(),
     ];

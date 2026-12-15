@@ -11,9 +11,10 @@ import '../../domain/entities/tender.dart';
 
 /// Son müraciətə qalan vaxt (hər 30 saniyədən bir yenilənir).
 class CountdownCard extends StatefulWidget {
-  const CountdownCard({super.key, required this.tender});
+  const CountdownCard({super.key, required this.tender, required this.deadline});
 
   final Tender tender;
+  final DateTime deadline;
 
   @override
   State<CountdownCard> createState() => _CountdownCardState();
@@ -40,8 +41,8 @@ class _CountdownCardState extends State<CountdownCard> {
     final l10n = context.l10n;
     final p = context.palette;
     final t = widget.tender;
-    final left = t.deadline.difference(_now);
-    final expired = left.isNegative;
+    final left = widget.deadline.difference(_now);
+    final expired = t.statusAt(_now) == TenderStatus.expired;
 
     return Container(
       padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
@@ -67,7 +68,7 @@ class _CountdownCardState extends State<CountdownCard> {
                   style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.white),
                 ),
               ),
-              Text(Formatters.dateTime(t.deadline), style: const TextStyle(fontSize: 13, color: AppPalette.onHeaderMuted)),
+              Text(Formatters.dateTime(widget.deadline), style: const TextStyle(fontSize: 13, color: AppPalette.onHeaderMuted)),
             ],
           ),
           const SizedBox(height: 12),

@@ -28,10 +28,20 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not reach the server. Check your connection.';
 
   @override
+  String get errSessionExpired =>
+      'Your session has expired. Please log in again.';
+
+  @override
+  String get errSubscriptionRequired => 'This section requires an active plan.';
+
+  @override
   String get commonSave => 'Save';
 
   @override
   String get commonCancel => 'Cancel';
+
+  @override
+  String get commonOk => 'Got it';
 
   @override
   String get commonClear => 'Clear';
@@ -182,7 +192,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get emailHint => 'ali@company.az';
 
   @override
-  String get passwordHint => 'At least 6 characters';
+  String get passwordHint => 'At least 8 characters';
+
+  @override
+  String get loginPasswordHint => 'Your password';
 
   @override
   String get rememberMe => 'Remember me';
@@ -215,7 +228,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errEmailInvalid => 'Enter a valid email address';
 
   @override
-  String get errPasswordShort => 'Password must be at least 6 characters';
+  String get errPasswordShort => 'Password must be at least 8 characters';
 
   @override
   String get errVoenInvalid => 'Tax ID (VÖEN) must be 10 digits';
@@ -231,9 +244,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errInvalidCredentials => 'Wrong email or password';
-
-  @override
-  String get errEmailTaken => 'This email is already registered';
 
   @override
   String get registerTitle => 'Sign Up';
@@ -341,6 +351,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get resend => 'Resend';
 
   @override
+  String resendIn(String time) {
+    return 'Resend ($time)';
+  }
+
+  @override
   String get confirmSms => 'Confirm SMS Code';
 
   @override
@@ -363,7 +378,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Once both steps are done, our team reviews your profile (usually within 1 business hour).';
 
   @override
-  String get verifyContinue => 'Continue — choose a plan';
+  String get verifyContinue => 'Continue';
+
+  @override
+  String get approvalPendingTitle => 'Your profile is under review';
+
+  @override
+  String get approvalPendingBody =>
+      'Your e-mail and phone are confirmed. You can log in once our team has reviewed your profile — we will e-mail you the result.';
 
   @override
   String get welcomeBack => 'Welcome back,';
@@ -410,6 +432,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get choosePlan => 'Choose plan';
+
+  @override
+  String get lockedTitle => 'An active plan is required';
+
+  @override
+  String get lockedBody =>
+      'Tender lists and details are available with an active plan.';
 
   @override
   String get noCategoriesYet => 'You haven\'t selected any categories yet';
@@ -578,10 +607,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get typeProposals => 'Request for proposals';
 
   @override
-  String get typeClosed => 'Restricted tender';
-
-  @override
-  String get typeSingleSource => 'Single-source procurement';
+  String get typePrivate => 'Private procurement';
 
   @override
   String get catConstruction => 'Construction & Repair';
@@ -672,6 +698,69 @@ class AppLocalizationsEn extends AppLocalizations {
   String get openOnPortal => 'Open on official portal';
 
   @override
+  String get openSource => 'Open source page';
+
+  @override
+  String get tenderDescription => 'Description';
+
+  @override
+  String get showMore => 'Show more';
+
+  @override
+  String get showLess => 'Show less';
+
+  @override
+  String sourceCredit(String credit) {
+    return 'Source: $credit';
+  }
+
+  @override
+  String get documentNumber => 'Document No.';
+
+  @override
+  String get viewFee => 'Viewing fee';
+
+  @override
+  String get participationFee => 'Participation fee';
+
+  @override
+  String get lotsTitle => 'Lots';
+
+  @override
+  String moreLots(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more lots on the official portal',
+      one: '1 more lot on the official portal',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get contactsTitle => 'Contacts';
+
+  @override
+  String get helpButton => 'Help with documents';
+
+  @override
+  String helpBody(String contact) {
+    return 'Send a request and our specialist will contact you: $contact';
+  }
+
+  @override
+  String get helpNote => 'Note (optional)';
+
+  @override
+  String get helpNoteHint => 'What do you need help with?';
+
+  @override
+  String get helpSend => 'Send request';
+
+  @override
+  String get helpSent => 'Your request has been sent';
+
+  @override
   String get followOn => 'Reminders for this tender are on';
 
   @override
@@ -682,9 +771,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get savedRemoved => 'Removed from saved';
-
-  @override
-  String get downloadStarted => 'Downloading document...';
 
   @override
   String get notificationsTitle => 'Notifications';
@@ -736,8 +822,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String nextPaymentOn(String date) {
-    return 'Next payment: $date';
+  String planEndsOn(String date) {
+    return 'Valid until $date';
   }
 
   @override
@@ -812,17 +898,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get unlimitedChoice => 'Unlimited →';
-
-  @override
-  String activeTendersCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count active tenders',
-      one: '1 active tender',
-    );
-    return '$_temp0';
-  }
 
   @override
   String saveCategories(int count) {
@@ -991,19 +1066,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get methodCardHint => 'Visa · Mastercard · 3D Secure';
 
   @override
-  String get methodInvoice => 'Invoice (by Tax ID)';
+  String get methodWallet => 'Portmanat balance';
 
   @override
-  String get methodInvoiceHint => 'Bank transfer from company account';
+  String get methodWalletHint => 'Pay from your Portmanat account';
 
   @override
-  String get cardNumber => 'Card number';
+  String get methodCode => 'Portmanat code';
 
   @override
-  String get cardExpiry => 'MM / YY';
+  String get methodCodeHint => 'With a prepaid payment code';
 
   @override
-  String get cardCvv => 'CVV';
+  String get paymentPending =>
+      'The payment is not confirmed yet. Your plan will start as soon as it is.';
+
+  @override
+  String get paymentStatusCompleted => 'Paid';
+
+  @override
+  String get paymentStatusPending => 'Pending';
+
+  @override
+  String get paymentStatusFailed => 'Failed';
 
   @override
   String get priceRow => 'Plan price';
@@ -1023,25 +1108,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get invoiceButton => 'Get invoice';
-
-  @override
   String get secure3d => 'Payment is protected by the bank with 3D Secure';
 
   @override
   String get paymentSuccess => 'Payment successful. Your plan is active!';
-
-  @override
-  String get invoiceSent => 'The invoice has been sent to your email';
-
-  @override
-  String get errCardNumber => 'Invalid card number';
-
-  @override
-  String get errCardExpiry => 'Invalid date';
-
-  @override
-  String get errCardCvv => 'Invalid CVV';
 
   @override
   String get errPaymentDeclined => 'The payment was declined by the bank';
@@ -1056,8 +1126,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get packageActive => 'Active';
 
   @override
-  String nextPaymentShort(String date) {
-    return 'Next payment $date';
+  String planEndsShort(String date) {
+    return 'until $date';
   }
 
   @override
@@ -1090,10 +1160,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get menuChannels => 'Alert channels';
 
   @override
+  String get testEmailButton => 'Send a test e-mail';
+
+  @override
+  String get testEmailSent => 'Test e-mail sent';
+
+  @override
   String get menuPayments => 'Payment history';
 
   @override
+  String get paymentsEmpty => 'No payments yet';
+
+  @override
+  String get paymentsEmptyHint =>
+      'Payments will appear here once you buy a plan';
+
+  @override
   String get menuCompany => 'Company details';
+
+  @override
+  String get profileSaved => 'Your details have been saved';
 
   @override
   String get menuLanguage => 'Language';

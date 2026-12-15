@@ -9,9 +9,6 @@ enum NotificationType {
   profile;
 
   bool get isTenderRelated => this == newTender || this == deadlineSoon;
-
-  static NotificationType fromKey(String key) =>
-      NotificationType.values.firstWhere((e) => e.name == key, orElse: () => NotificationType.newTender);
 }
 
 enum NotificationChannel { email, whatsapp }
@@ -49,7 +46,7 @@ class AppNotification extends Equatable {
   /// subscription: paket kodu (starter/pro/enterprise).
   final String? planName;
 
-  /// deadlineSoon: son tarix; subscription: növbəti ödəniş.
+  /// deadlineSoon: son tarix; subscription: paketin bitdiyi gün.
   final DateTime? date;
 
   AppNotification copyWith({bool? isRead}) => AppNotification(

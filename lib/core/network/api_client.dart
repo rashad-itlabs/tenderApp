@@ -1,0 +1,51 @@
+import 'package:dio/dio.dart';
+
+import '../config/api_config.dart';
+import '../errors/failure.dart';
+import '../utils/json_x.dart';
+import 'api_error.dart';
+import 'auth_interceptor.dart';
+import 'token_store.dart';
+
+/// Dio üzərində nazik qat: JSON obyekt qaytarır, bütün xətaları [AppException]-a çevirir.
+class ApiClient {
+  const ApiClient(this._dio);
+
+  factory ApiClient.create(TokenStore tokens) => ApiClient(
+        Dio(
+          BaseOptions(
+            baseUrl: ApiConfig.baseUrl,
+            connectTimeout: ApiConfig.connectTimeout,
+            receiveTimeout: ApiConfig.receiveTimeout,
+            headers: const {'Accept': 'application/json'},
+          ),
+        )..interceptors.add(AuthInterceptor(tokens)),
+      );
+
+  final Dio _dio;
+
+  Future<Json> get(String path, {Map<String, String>? query, Duration? timeout}) =>
+      _send('GET', path, query: query, timeout: timeout);
+
+  Future<Json> post(String path, {Json? body}) => _send('POST', path, body: body ?? const {});
+
+  Future<Json> patch(String path, {required Json body}) => _send('PATCH', path, body: body);
+
+  Future<Json> delete(String path) => _send('DELETE', path);
+
+  Future<Json> _send(String method, String path, {Map<String, String>? query, Json? body, Duration? timeout}) async {
+    try {
+      final response = await _dio.request<Object?>(
+        path,
+        data: body,
+        queryParameters: query,
+        options: Options(method: method, receiveTimeout: timeout, connectTimeout: timeout),
+      );
+      final data = response.data;
+      if (data is Json) return data;
+      throw const AppException(FailureCode.server);
+    } on DioException catch (e) {
+      throw ApiError.from(e);
+    }
+  }
+}

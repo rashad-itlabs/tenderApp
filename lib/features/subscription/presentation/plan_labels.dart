@@ -1,4 +1,8 @@
+import 'package:flutter/material.dart';
+
 import '../../../core/l10n/generated/app_localizations.dart';
+import '../../../core/widgets/status_badge.dart';
+import '../domain/entities/payment.dart';
 import '../domain/entities/subscription_plan.dart';
 
 extension PlanCodeUi on PlanCode {
@@ -32,8 +36,6 @@ extension BillingPeriodUi on BillingPeriod {
   String label(AppLocalizations l10n) => this == BillingPeriod.monthly ? l10n.periodMonthly : l10n.periodYearly;
 
   String per(AppLocalizations l10n) => this == BillingPeriod.monthly ? l10n.perMonth : l10n.perYear;
-
-  Duration get length => this == BillingPeriod.monthly ? const Duration(days: 30) : const Duration(days: 365);
 }
 
 extension PlanFeatureUi on PlanFeature {
@@ -60,4 +62,38 @@ extension SubscriptionPlanUi on SubscriptionPlan {
     final unlimited = features.any((f) => f.type == PlanFeatureType.unlimitedEmails);
     return unlimited ? l10n.channelEmailUnlimited : l10n.channelEmailOnly;
   }
+}
+
+extension PaymentMethodUi on PaymentMethod {
+  String label(AppLocalizations l10n) => switch (this) {
+        PaymentMethod.bankCard => l10n.methodCard,
+        PaymentMethod.portmanatWallet => l10n.methodWallet,
+        PaymentMethod.portmanatCode => l10n.methodCode,
+      };
+
+  String hint(AppLocalizations l10n) => switch (this) {
+        PaymentMethod.bankCard => l10n.methodCardHint,
+        PaymentMethod.portmanatWallet => l10n.methodWalletHint,
+        PaymentMethod.portmanatCode => l10n.methodCodeHint,
+      };
+
+  IconData get icon => switch (this) {
+        PaymentMethod.bankCard => Icons.credit_card_rounded,
+        PaymentMethod.portmanatWallet => Icons.account_balance_wallet_outlined,
+        PaymentMethod.portmanatCode => Icons.confirmation_number_outlined,
+      };
+}
+
+extension PaymentStatusUi on PaymentStatus {
+  String label(AppLocalizations l10n) => switch (this) {
+        PaymentStatus.completed => l10n.paymentStatusCompleted,
+        PaymentStatus.pending => l10n.paymentStatusPending,
+        PaymentStatus.failed => l10n.paymentStatusFailed,
+      };
+
+  BadgeTone get tone => switch (this) {
+        PaymentStatus.completed => BadgeTone.success,
+        PaymentStatus.pending => BadgeTone.warning,
+        PaymentStatus.failed => BadgeTone.danger,
+      };
 }

@@ -35,33 +35,3 @@ class AzPhoneInputFormatter extends TextInputFormatter {
     return _value(format(newValue.text));
   }
 }
-
-/// "4169 7388 1234 2481"
-class CardNumberInputFormatter extends TextInputFormatter {
-  const CardNumberInputFormatter();
-
-  @override
-  TextEditingValue formatEditUpdate(TextEditingValue oldValue, TextEditingValue newValue) {
-    final d = _digits(newValue.text, 19);
-    final b = StringBuffer();
-    for (var i = 0; i < d.length; i++) {
-      if (i > 0 && i % 4 == 0) b.write(' ');
-      b.write(d[i]);
-    }
-    return _value(b.toString());
-  }
-}
-
-/// "08 / 28"
-class CardExpiryInputFormatter extends TextInputFormatter {
-  const CardExpiryInputFormatter();
-
-  @override
-  TextEditingValue formatEditUpdate(TextEditingValue oldValue, TextEditingValue newValue) {
-    var d = _digits(newValue.text, 4);
-    if (newValue.text.length < oldValue.text.length && d == _digits(oldValue.text, 4) && d.isNotEmpty) {
-      d = d.substring(0, d.length - 1);
-    }
-    return _value(d.length > 2 ? '${d.substring(0, 2)} / ${d.substring(2)}' : d);
-  }
-}

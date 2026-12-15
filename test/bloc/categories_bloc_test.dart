@@ -52,10 +52,12 @@ void main() {
   );
 
   blocTest<CategoriesBloc, CategoriesState>(
-    'paket yoxdursa limit 1-dir',
+    'limit serverin verdiyi qədərdir',
     build: () {
       subscriptions.current = null;
-      categories.watched = {};
+      categories
+        ..watched = {}
+        ..limit = 1;
       return CategoriesBloc(categories, subscriptions);
     },
     act: (b) async {

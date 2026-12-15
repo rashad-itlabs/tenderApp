@@ -16,6 +16,7 @@ import '../../../../core/widgets/misc.dart';
 import '../../../../core/widgets/status_badge.dart';
 import '../../domain/entities/user.dart';
 import '../bloc/verification/verification_bloc.dart';
+import '../widgets/approval_pending_dialog.dart';
 import '../widgets/auth_header.dart';
 import '../widgets/otp_input.dart';
 
@@ -48,14 +49,55 @@ class VerificationPage extends StatelessWidget {
             },
           ),
           BlocListener<VerificationBloc, VerificationState>(
-            listenWhen: (prev, curr) => curr.completed && !prev.completed,
-            listener: (context, _) => context.go(AppRoutes.pricingFromRegistration),
+            listenWhen: (prev, curr) => curr.completion != null && prev.completion != curr.completion,
+            listener: (context, state) async {
+              switch (state.completion!.value) {
+                case VerificationCompletion.loggedIn:
+                  context.go(AppRoutes.pricingFromRegistration);
+                case VerificationCompletion.awaitingApproval:
+                  await showApprovalPendingDialog(context);
+                  if (context.mounted) context.go(AppRoutes.login);
+                case VerificationCompletion.loginRequired:
+                  context.go(AppRoutes.login);
+              }
+            },
           ),
         ],
-        child: const _VerificationView(),
+        child: const _EmailCheckOnResume(child: _VerificationView()),
       ),
     );
   }
+}
+
+/// İstifadəçi linkə poçt tətbiqində keçir: geri qayıdanda status özü yenilənir.
+class _EmailCheckOnResume extends StatefulWidget {
+  const _EmailCheckOnResume({required this.child});
+
+  final Widget child;
+
+  @override
+  State<_EmailCheckOnResume> createState() => _EmailCheckOnResumeState();
+}
+
+class _EmailCheckOnResumeState extends State<_EmailCheckOnResume> {
+  late final AppLifecycleListener _lifecycle;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle = AppLifecycleListener(
+      onResume: () => context.read<VerificationBloc>().add(const VerificationEmailChecked(silent: true)),
+    );
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
 
 class _VerificationView extends StatelessWidget {
@@ -165,8 +207,7 @@ class _SmsCard extends StatelessWidget {
     final l10n = context.l10n;
     final p = context.palette;
     final bloc = context.read<VerificationBloc>();
-    final canResend = state.secondsLeft <= AppConstants.otpLifetime.inSeconds - 30 &&
-        state.busy != VerificationBusy.resendSms;
+    final canResend = state.canResendSms;
 
     return AppCard(
       child: Column(
@@ -175,7 +216,7 @@ class _SmsCard extends StatelessWidget {
           _CardHeader(
             icon: Icons.sms_rounded,
             title: l10n.smsCardTitle,
-            subtitle: Formatters.maskPhone(state.ticket.phone),
+            subtitle: state.ticket.maskedPhone,
             verified: state.smsVerified,
           ),
           if (!state.smsVerified) ...[
@@ -199,7 +240,7 @@ class _SmsCard extends StatelessWidget {
                       : _TimerText(template: l10n.otpValidFor('\u0000'), time: Formatters.mmss(state.secondsLeft)),
                 ),
                 AppLink(
-                  label: l10n.resend,
+                  label: state.resendSecondsLeft > 0 ? l10n.resendIn(Formatters.mmss(state.resendSecondsLeft)) : l10n.resend,
                   color: canResend ? null : p.textMuted,
                   onTap: canResend ? () => bloc.add(const VerificationSmsResent()) : null,
                 ),

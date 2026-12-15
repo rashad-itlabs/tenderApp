@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import '../../../../core/result/result.dart';
+import '../../domain/entities/payment.dart';
 import '../../domain/entities/subscription.dart';
 import '../../domain/entities/subscription_plan.dart';
 import '../../domain/repositories/subscription_repository.dart';
@@ -21,27 +22,24 @@ class SubscriptionRepositoryImpl implements SubscriptionRepository {
 
   @override
   Future<Result<Subscription?>> getCurrent() => guard(() async {
-        final model = await _service.fetchCurrent();
-        final sub = model?.toEntity();
+        final sub = (await _service.fetchCurrent())?.toEntity();
         if (sub == null || !sub.isActiveAt(DateTime.now())) return null;
         return sub;
       });
 
   @override
-  Future<Result<Subscription>> pay(PaymentRequest r) => guard(() async {
-        final card = r.card!;
-        final model = await _service.payByCard({
-          'plan': r.plan.name,
-          'period': r.period.name,
-          'card_number': card.number,
-          'card_expiry': card.expiry,
-          'card_cvv': card.cvv,
-        });
-        _changes.add(null);
-        return model.toEntity();
-      });
+  Future<Result<List<Payment>>> getPayments() =>
+      guard(() async => (await _service.fetchPayments()).map((m) => m.toEntity()).toList());
 
   @override
-  Future<Result<void>> requestInvoice(PaymentRequest r) =>
-      guard(() => _service.requestInvoice({'plan': r.plan.name, 'period': r.period.name}));
+  Future<Result<PaymentOrder>> createOrder(PaymentRequest request) =>
+      guard(() async => (await _service.createOrder(request)).toEntity());
+
+  @override
+  Future<Result<PaymentStatus>> checkOrder(String orderId) => guard(() async {
+        final payments = await _service.fetchPayments();
+        final status = payments.where((p) => p.orderId == orderId).firstOrNull?.status ?? PaymentStatus.pending;
+        if (status == PaymentStatus.completed) _changes.add(null);
+        return status;
+      });
 }

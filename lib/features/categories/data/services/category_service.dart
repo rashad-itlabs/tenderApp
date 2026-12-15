@@ -1,12 +1,13 @@
-import '../models/category_model.dart';
+import '../../../tenders/domain/entities/tender_category.dart';
+import '../../domain/entities/watched_categories.dart';
 
 abstract interface class CategoryService {
-  /// `GET /categories`
-  Future<List<CategoryModel>> fetchCategories();
+  /// `GET /api/mobile/account` → `category_counts`
+  Future<Map<CategoryCode, int>> fetchCounts();
 
-  /// `GET /me/categories`
-  Future<List<String>> fetchWatched();
+  /// `GET /api/mobile/account` → `categories`, `plan.max_categories`
+  Future<WatchedCategories> fetchWatched();
 
-  /// `PUT /me/categories`
-  Future<void> saveWatched(List<String> codes);
+  /// `POST /api/user/profile`
+  Future<void> saveWatched(List<CategoryCode> codes);
 }

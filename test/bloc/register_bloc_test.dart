@@ -55,7 +55,8 @@ void main() {
     verify: (b) {
       expect(b.state.status, FormStatus.success);
       expect(b.state.phone, '501234567');
-      expect(b.state.ticket?.phone, '+994501234567');
+      expect(b.state.ticket?.email, 'eli@sirket.az');
+      expect(b.state.ticket?.maskedPhone, '+994 (50) ***-**-67');
     },
   );
 }

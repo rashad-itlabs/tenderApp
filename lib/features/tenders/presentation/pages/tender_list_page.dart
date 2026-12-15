@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/bloc/status.dart';
-import '../../../../core/errors/failure_message.dart';
 import '../../../../core/extensions/context_x.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimens.dart';
@@ -16,6 +15,7 @@ import '../../../../core/widgets/gradient_header.dart';
 import '../../../../core/widgets/header_search_field.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../../core/widgets/status_badge.dart';
+import '../../../subscription/presentation/widgets/locked_view.dart';
 import '../../domain/entities/tender_filter.dart';
 import '../bloc/tender_list/tender_list_bloc.dart';
 import '../tender_labels.dart';
@@ -159,7 +159,7 @@ class _TenderListPageState extends State<TenderListPage> {
       return [
         SliverFillRemaining(
           hasScrollBody: false,
-          child: ErrorView(message: state.failure!.localize(l10n), onRetry: _refresh),
+          child: FailureView(failure: state.failure!, onRetry: _refresh),
         ),
       ];
     }

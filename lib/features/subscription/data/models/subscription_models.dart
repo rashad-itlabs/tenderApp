@@ -1,3 +1,5 @@
+import '../../../../core/utils/json_x.dart';
+import '../../../../core/utils/server_time.dart';
 import '../../domain/entities/subscription.dart';
 import '../../domain/entities/subscription_plan.dart';
 
@@ -7,58 +9,73 @@ class PlanModel {
     required this.monthlyPrice,
     required this.yearlyPrice,
     required this.yearlyListPrice,
-    required this.features,
     this.categoryLimit,
     this.whatsapp = false,
-    this.popular = false,
   });
 
-  factory PlanModel.fromJson(Map<String, dynamic> json) => PlanModel(
-        code: json['code'] as String,
-        monthlyPrice: (json['monthly_price'] as num).toDouble(),
-        yearlyPrice: (json['yearly_price'] as num).toDouble(),
-        yearlyListPrice: (json['yearly_list_price'] as num).toDouble(),
-        categoryLimit: (json['category_limit'] as num?)?.toInt(),
-        whatsapp: json['whatsapp'] as bool? ?? false,
-        popular: json['popular'] as bool? ?? false,
-        features: (json['features'] as List<dynamic>).cast<Map<String, dynamic>>(),
-      );
+  factory PlanModel.fromJson(PlanCode code, Json json) {
+    final monthly = json.number('monthly_price') ?? 0;
+    return PlanModel(
+      code: code,
+      monthlyPrice: monthly,
+      yearlyPrice: json.number('yearly_price') ?? 0,
+      yearlyListPrice: json.number('yearly_regular') ?? monthly * 12,
+      categoryLimit: json.integer('max_categories'),
+      whatsapp: json.flag('has_whatsapp'),
+    );
+  }
 
-  final String code;
+  /// Serverin cavabı: `{starter: {...}, pro: {...}, enterprise: {...}}`.
+  static List<PlanModel> listFromJson(Json json) => [
+        for (final code in PlanCode.values)
+          if (json.object(code.name) case final plan?) PlanModel.fromJson(code, plan),
+      ];
+
+  final PlanCode code;
   final double monthlyPrice;
   final double yearlyPrice;
   final double yearlyListPrice;
+
+  /// `null` — limitsiz.
   final int? categoryLimit;
   final bool whatsapp;
-  final bool popular;
 
-  /// `[{type: 'fastCheck', value: 15, highlighted: true}, ...]`
-  final List<Map<String, dynamic>> features;
-
-  Map<String, dynamic> toJson() => {
-        'code': code,
-        'monthly_price': monthlyPrice,
-        'yearly_price': yearlyPrice,
-        'yearly_list_price': yearlyListPrice,
-        'category_limit': categoryLimit,
-        'whatsapp': whatsapp,
-        'popular': popular,
-        'features': features,
+  /// Qiymət və limitlər serverdəndir; üstünlüklərin siyahısı API-də yoxdur.
+  List<PlanFeature> get _features => switch (code) {
+        PlanCode.starter => [
+            const PlanFeature(PlanFeatureType.emailAddresses, value: 1),
+            const PlanFeature(PlanFeatureType.dailyCheck),
+            _categories,
+            const PlanFeature(PlanFeatureType.directLinks),
+          ],
+        PlanCode.pro => [
+            const PlanFeature(PlanFeatureType.fastCheck, value: 15, highlighted: true),
+            const PlanFeature(PlanFeatureType.unlimitedEmails),
+            _categories,
+            const PlanFeature(PlanFeatureType.export),
+            const PlanFeature(PlanFeatureType.archive),
+          ],
+        PlanCode.enterprise => [
+            const PlanFeature(PlanFeatureType.teamEmails, value: 5),
+            if (whatsapp) const PlanFeature(PlanFeatureType.whatsapp, highlighted: true),
+            _categories,
+            const PlanFeature(PlanFeatureType.manager),
+          ],
       };
 
+  PlanFeature get _categories => categoryLimit == null
+      ? const PlanFeature(PlanFeatureType.unlimitedCategories, highlighted: true)
+      : PlanFeature(PlanFeatureType.categories, value: categoryLimit, highlighted: true);
+
   SubscriptionPlan toEntity() => SubscriptionPlan(
-        code: PlanCode.fromKey(code),
+        code: code,
         monthlyPrice: monthlyPrice,
         yearlyPrice: yearlyPrice,
         yearlyListPrice: yearlyListPrice,
         categoryLimit: categoryLimit,
         hasWhatsapp: whatsapp,
-        isPopular: popular,
-        features: [
-          for (final f in features)
-            if (PlanFeatureType.fromKey(f['type'] as String) case final type?)
-              PlanFeature(type, value: (f['value'] as num?)?.toInt(), highlighted: f['highlighted'] as bool? ?? false),
-        ],
+        isPopular: code == PlanCode.pro,
+        features: _features,
       );
 }
 
@@ -70,28 +87,29 @@ class SubscriptionModel {
     required this.expiresAt,
   });
 
-  factory SubscriptionModel.fromJson(Map<String, dynamic> json) => SubscriptionModel(
-        plan: PlanModel.fromJson(json['plan'] as Map<String, dynamic>),
-        period: json['period'] as String,
-        startedAt: DateTime.parse(json['started_at'] as String),
-        expiresAt: DateTime.parse(json['expires_at'] as String),
-      );
+  /// Aktiv abunəlik. Paketin kodu və dövrü cavabın `plan` hissəsindədir.
+  static SubscriptionModel? fromAccount(Json json, {required Json plan, required List<PlanModel> plans}) {
+    final code = PlanCode.fromKey(plan.text('key') ?? '');
+    final model = plans.where((p) => p.code == code).firstOrNull;
+    final expiresAt = ServerTime.baku(json['end_date']);
+    if (model == null || expiresAt == null) return null;
+    final period = BillingPeriod.fromKey(plan.text('cycle'));
+    return SubscriptionModel(
+      plan: model,
+      period: period,
+      startedAt: ServerTime.baku(json['start_date']) ?? expiresAt.subtract(period.length),
+      expiresAt: expiresAt,
+    );
+  }
 
   final PlanModel plan;
-  final String period;
+  final BillingPeriod period;
   final DateTime startedAt;
   final DateTime expiresAt;
 
-  Map<String, dynamic> toJson() => {
-        'plan': plan.toJson(),
-        'period': period,
-        'started_at': startedAt.toIso8601String(),
-        'expires_at': expiresAt.toIso8601String(),
-      };
-
   Subscription toEntity() => Subscription(
         plan: plan.toEntity(),
-        period: period == 'yearly' ? BillingPeriod.yearly : BillingPeriod.monthly,
+        period: period,
         startedAt: startedAt,
         expiresAt: expiresAt,
       );

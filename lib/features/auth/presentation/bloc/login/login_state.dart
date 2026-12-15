@@ -8,6 +8,7 @@ final class LoginState extends Equatable {
     this.showErrors = false,
     this.status = FormStatus.initial,
     this.failure,
+    this.outcome,
   });
 
   final String email;
@@ -18,6 +19,7 @@ final class LoginState extends Equatable {
   final bool showErrors;
   final FormStatus status;
   final Notice<Failure>? failure;
+  final Notice<LoginOutcome>? outcome;
 
   FieldError? get emailError {
     if (email.trim().isEmpty) return FieldError.required;
@@ -26,8 +28,8 @@ final class LoginState extends Equatable {
   }
 
   FieldError? get passwordError {
+    // Uzunluq yalnız qeydiyyatda yoxlanılır: köhnə hesabların şifrəsi qısa ola bilər.
     if (password.isEmpty) return FieldError.required;
-    if (!Validators.password(password)) return FieldError.passwordShort;
     return null;
   }
 
@@ -40,6 +42,7 @@ final class LoginState extends Equatable {
     bool? showErrors,
     FormStatus? status,
     Notice<Failure>? failure,
+    Notice<LoginOutcome>? outcome,
   }) {
     return LoginState(
       email: email ?? this.email,
@@ -48,9 +51,10 @@ final class LoginState extends Equatable {
       showErrors: showErrors ?? this.showErrors,
       status: status ?? this.status,
       failure: failure ?? this.failure,
+      outcome: outcome ?? this.outcome,
     );
   }
 
   @override
-  List<Object?> get props => [email, password, remember, showErrors, status, failure];
+  List<Object?> get props => [email, password, remember, showErrors, status, failure, outcome];
 }

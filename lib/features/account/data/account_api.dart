@@ -1,0 +1,37 @@
+import '../../../core/network/api_client.dart';
+import '../../tenders/data/models/category_names.dart';
+import '../../tenders/domain/entities/tender_category.dart';
+import 'account_model.dart';
+
+/// Kabinet API-si. Paket, kateqoriya, ödəniş və bildiriş servisləri eyni cavabdan
+/// istifadə edir, ona görə eyni vaxtda gedən sorğular birləşdirilir.
+class AccountApi {
+  AccountApi(this._api);
+
+  final ApiClient _api;
+  Future<AccountModel>? _inFlight;
+
+  Future<AccountModel> fetch() => _inFlight ??= _load().whenComplete(() => _inFlight = null);
+
+  Future<AccountModel> _load() async => AccountModel.fromJson(await _api.get('/api/mobile/account'));
+
+  /// `POST /api/user/profile` bütün sahələri birdən yazır: verilməyənlər serverdəki
+  /// cari dəyəri ilə göndərilir ki, silinməsin.
+  Future<void> updateProfile({
+    String? fullName,
+    String? companyName,
+    String? phone,
+    Iterable<CategoryCode>? categories,
+  }) async {
+    final current = await _load();
+    await _api.post('/api/user/profile', body: {
+      'full_name': fullName ?? current.user.fullName,
+      'company_name': companyName ?? current.user.companyName,
+      'phone': phone ?? current.user.phone,
+      'categories': CategoryNames.join(categories ?? current.watched),
+    });
+  }
+
+  /// `POST /api/user/test-email`
+  Future<void> sendTestEmail() => _api.post('/api/user/test-email');
+}

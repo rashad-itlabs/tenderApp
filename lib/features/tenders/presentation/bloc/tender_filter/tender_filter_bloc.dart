@@ -36,7 +36,7 @@ class TenderFilterBloc extends Bloc<TenderFilterEvent, TenderFilterState> {
   Future<void> _onStarted(TenderFilterStarted event, Emitter<TenderFilterState> emit) async {
     add(const _TenderFilterCountRequested(debounce: false));
     final result = await _categories.getCategories();
-    final list = [...?result.valueOrNull]..sort((a, b) => b.activeCount.compareTo(a.activeCount));
+    final list = [...?result.valueOrNull]..sort((a, b) => b.tenderCount.compareTo(a.tenderCount));
     emit(state.copyWith(categories: list));
   }
 

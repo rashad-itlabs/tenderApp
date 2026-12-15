@@ -2,6 +2,7 @@ import 'dart:async';
 
 import '../../../../core/result/result.dart';
 import '../../../tenders/domain/entities/tender_category.dart';
+import '../../domain/entities/watched_categories.dart';
 import '../../domain/repositories/category_repository.dart';
 import '../services/category_service.dart';
 
@@ -15,18 +16,20 @@ class CategoryRepositoryImpl implements CategoryRepository {
   Stream<void> get changes => _changes.stream;
 
   @override
-  Future<Result<List<TenderCategory>>> getCategories() =>
-      guard(() async => (await _service.fetchCategories()).map((m) => m.toEntity()).toList());
+  Future<Result<List<TenderCategory>>> getCategories() => guard(() async {
+        final counts = await _service.fetchCounts();
+        return [
+          for (final code in CategoryCode.values) TenderCategory(code: code, tenderCount: counts[code] ?? 0),
+        ];
+      });
 
   @override
-  Future<Result<Set<CategoryCode>>> getWatched() =>
-      guard(() async => (await _service.fetchWatched()).map(CategoryCode.fromKey).toSet());
+  Future<Result<WatchedCategories>> getWatched() => guard(_service.fetchWatched);
 
   @override
   Future<Result<void>> saveWatched(Set<CategoryCode> codes) => guard(() async {
         // Sabit sıra: enum sırası ilə.
-        final ordered = CategoryCode.values.where(codes.contains).map((e) => e.name).toList();
-        await _service.saveWatched(ordered);
+        await _service.saveWatched(CategoryCode.values.where(codes.contains).toList());
         _changes.add(null);
       });
 }

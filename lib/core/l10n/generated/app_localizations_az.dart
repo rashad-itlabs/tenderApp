@@ -28,10 +28,19 @@ class AppLocalizationsAz extends AppLocalizations {
       'Serverlə əlaqə qurulmadı. İnterneti yoxlayın.';
 
   @override
+  String get errSessionExpired => 'Sessiyanın vaxtı bitib. Yenidən daxil olun.';
+
+  @override
+  String get errSubscriptionRequired => 'Bu bölmə aktiv paket tələb edir.';
+
+  @override
   String get commonSave => 'Yadda saxla';
 
   @override
   String get commonCancel => 'Ləğv et';
+
+  @override
+  String get commonOk => 'Aydındır';
 
   @override
   String get commonClear => 'Təmizlə';
@@ -182,7 +191,10 @@ class AppLocalizationsAz extends AppLocalizations {
   String get emailHint => 'eli@sirket.az';
 
   @override
-  String get passwordHint => 'Ən azı 6 simvol';
+  String get passwordHint => 'Ən azı 8 simvol';
+
+  @override
+  String get loginPasswordHint => 'Şifrəniz';
 
   @override
   String get rememberMe => 'Məni xatırla';
@@ -215,7 +227,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get errEmailInvalid => 'Düzgün e-poçt ünvanı daxil edin';
 
   @override
-  String get errPasswordShort => 'Şifrə ən azı 6 simvol olmalıdır';
+  String get errPasswordShort => 'Şifrə ən azı 8 simvol olmalıdır';
 
   @override
   String get errVoenInvalid => 'VÖEN 10 rəqəmdən ibarət olmalıdır';
@@ -231,9 +243,6 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get errInvalidCredentials => 'E-poçt və ya şifrə yanlışdır';
-
-  @override
-  String get errEmailTaken => 'Bu e-poçt ilə artıq qeydiyyat var';
 
   @override
   String get registerTitle => 'Qeydiyyat';
@@ -340,6 +349,11 @@ class AppLocalizationsAz extends AppLocalizations {
   String get resend => 'Yenidən göndər';
 
   @override
+  String resendIn(String time) {
+    return 'Yenidən göndər ($time)';
+  }
+
+  @override
   String get confirmSms => 'SMS Kodunu Təsdiqlə';
 
   @override
@@ -362,7 +376,14 @@ class AppLocalizationsAz extends AppLocalizations {
       'Hər iki təsdiqdən sonra profiliniz əməkdaşlarımız tərəfindən yoxlanılır (adətən 1 iş saatı).';
 
   @override
-  String get verifyContinue => 'Davam et — paket seçimi';
+  String get verifyContinue => 'Davam et';
+
+  @override
+  String get approvalPendingTitle => 'Profiliniz yoxlanılır';
+
+  @override
+  String get approvalPendingBody =>
+      'E-poçt və telefon təsdiqləndi. Əməkdaşlarımız profilinizi yoxlayan kimi daxil ola biləcəksiniz — nəticəni e-poçtla bildirəcəyik.';
 
   @override
   String get welcomeBack => 'Xoş gəlmisiniz,';
@@ -408,6 +429,13 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get choosePlan => 'Paket seç';
+
+  @override
+  String get lockedTitle => 'Aktiv paket tələb olunur';
+
+  @override
+  String get lockedBody =>
+      'Tenderlərin siyahısı və təfərrüatları paket aktiv olanda açılır.';
 
   @override
   String get noCategoriesYet => 'Hələ kateqoriya seçməmisiniz';
@@ -573,10 +601,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get typeProposals => 'Təkliflər sorğusu';
 
   @override
-  String get typeClosed => 'Qapalı tender';
-
-  @override
-  String get typeSingleSource => 'Bir mənbədən satınalma';
+  String get typePrivate => 'Özəl satınalma';
 
   @override
   String get catConstruction => 'Tikinti və Təmir';
@@ -666,6 +691,68 @@ class AppLocalizationsAz extends AppLocalizations {
   String get openOnPortal => 'Rəsmi portalda aç';
 
   @override
+  String get openSource => 'Mənbədə aç';
+
+  @override
+  String get tenderDescription => 'Təsvir';
+
+  @override
+  String get showMore => 'Hamısını göstər';
+
+  @override
+  String get showLess => 'Yığ';
+
+  @override
+  String sourceCredit(String credit) {
+    return 'Mənbə: $credit';
+  }
+
+  @override
+  String get documentNumber => 'Sənəd №';
+
+  @override
+  String get viewFee => 'Baxış haqqı';
+
+  @override
+  String get participationFee => 'İştirak haqqı';
+
+  @override
+  String get lotsTitle => 'Lotlar';
+
+  @override
+  String moreLots(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Daha $count lot rəsmi portaldadır',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get contactsTitle => 'Əlaqədar şəxslər';
+
+  @override
+  String get helpButton => 'Sənəd hazırlığında kömək';
+
+  @override
+  String helpBody(String contact) {
+    return 'Sorğunu göndərin — mütəxəssisimiz sizinlə əlaqə saxlayacaq: $contact';
+  }
+
+  @override
+  String get helpNote => 'Qeyd (istəyə bağlı)';
+
+  @override
+  String get helpNoteHint => 'Nə ilə bağlı kömək lazımdır?';
+
+  @override
+  String get helpSend => 'Sorğunu göndər';
+
+  @override
+  String get helpSent => 'Sorğunuz göndərildi';
+
+  @override
   String get followOn => 'Bu tender üzrə xatırlatmalar aktivdir';
 
   @override
@@ -676,9 +763,6 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get savedRemoved => 'Seçilmişlərdən silindi';
-
-  @override
-  String get downloadStarted => 'Sənəd yüklənir...';
 
   @override
   String get notificationsTitle => 'Bildirişlər';
@@ -729,8 +813,8 @@ class AppLocalizationsAz extends AppLocalizations {
   }
 
   @override
-  String nextPaymentOn(String date) {
-    return 'Növbəti ödəniş: $date';
+  String planEndsOn(String date) {
+    return 'Bitmə tarixi: $date';
   }
 
   @override
@@ -809,16 +893,6 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get unlimitedChoice => 'Limitsiz seçim →';
-
-  @override
-  String activeTendersCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count aktiv tender',
-    );
-    return '$_temp0';
-  }
 
   @override
   String saveCategories(int count) {
@@ -989,19 +1063,29 @@ class AppLocalizationsAz extends AppLocalizations {
   String get methodCardHint => 'Visa · Mastercard · 3D Secure';
 
   @override
-  String get methodInvoice => 'Hesab-faktura (VÖEN ilə)';
+  String get methodWallet => 'Portmanat balansı';
 
   @override
-  String get methodInvoiceHint => 'Şirkət hesabından bank köçürməsi';
+  String get methodWalletHint => 'Portmanat hesabınızdan ödəniş';
 
   @override
-  String get cardNumber => 'Kart nömrəsi';
+  String get methodCode => 'Portmanat kodu';
 
   @override
-  String get cardExpiry => 'AA / İİ';
+  String get methodCodeHint => 'Aldığınız ödəniş kodu ilə';
 
   @override
-  String get cardCvv => 'CVV';
+  String get paymentPending =>
+      'Ödəniş hələ təsdiqlənməyib. Təsdiqlənən kimi paket aktiv olacaq.';
+
+  @override
+  String get paymentStatusCompleted => 'Ödənilib';
+
+  @override
+  String get paymentStatusPending => 'Gözlənilir';
+
+  @override
+  String get paymentStatusFailed => 'Uğursuz';
 
   @override
   String get priceRow => 'Paket qiyməti';
@@ -1021,25 +1105,10 @@ class AppLocalizationsAz extends AppLocalizations {
   }
 
   @override
-  String get invoiceButton => 'Hesab-faktura al';
-
-  @override
   String get secure3d => 'Ödəniş bank tərəfindən 3D Secure ilə qorunur';
 
   @override
   String get paymentSuccess => 'Ödəniş uğurla tamamlandı. Paketiniz aktivdir!';
-
-  @override
-  String get invoiceSent => 'Hesab-faktura e-poçt ünvanınıza göndərildi';
-
-  @override
-  String get errCardNumber => 'Kart nömrəsi yanlışdır';
-
-  @override
-  String get errCardExpiry => 'Tarix yanlışdır';
-
-  @override
-  String get errCardCvv => 'CVV yanlışdır';
 
   @override
   String get errPaymentDeclined => 'Ödəniş bank tərəfindən rədd edildi';
@@ -1054,8 +1123,8 @@ class AppLocalizationsAz extends AppLocalizations {
   String get packageActive => 'Aktiv';
 
   @override
-  String nextPaymentShort(String date) {
-    return 'Növbəti ödəniş $date';
+  String planEndsShort(String date) {
+    return '$date tarixinədək';
   }
 
   @override
@@ -1087,10 +1156,25 @@ class AppLocalizationsAz extends AppLocalizations {
   String get menuChannels => 'Bildiriş kanalları';
 
   @override
+  String get testEmailButton => 'Yoxlama məktubu göndər';
+
+  @override
+  String get testEmailSent => 'Yoxlama məktubu göndərildi';
+
+  @override
   String get menuPayments => 'Ödəniş tarixçəsi';
 
   @override
+  String get paymentsEmpty => 'Hələ ödəniş yoxdur';
+
+  @override
+  String get paymentsEmptyHint => 'Paket alanda ödənişlər burada görünəcək';
+
+  @override
   String get menuCompany => 'Şirkət məlumatları';
+
+  @override
+  String get profileSaved => 'Məlumatlar yadda saxlanıldı';
 
   @override
   String get menuLanguage => 'Dil';

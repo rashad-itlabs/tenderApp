@@ -1,10 +1,15 @@
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../core/config/api_config.dart';
+import '../../core/network/api_client.dart';
+import '../../core/network/token_store.dart';
 import '../../core/storage/local_storage.dart';
+import '../../features/account/data/account_api.dart';
 import '../../features/auth/data/repositories/auth_repository_impl.dart';
 import '../../features/auth/data/services/auth_service.dart';
 import '../../features/auth/data/services/mock_auth_service.dart';
+import '../../features/auth/data/services/remote_auth_service.dart';
 import '../../features/auth/domain/entities/user.dart';
 import '../../features/auth/domain/repositories/auth_repository.dart';
 import '../../features/auth/presentation/bloc/auth/auth_bloc.dart';
@@ -14,15 +19,17 @@ import '../../features/auth/presentation/bloc/verification/verification_bloc.dar
 import '../../features/categories/data/repositories/category_repository_impl.dart';
 import '../../features/categories/data/services/category_service.dart';
 import '../../features/categories/data/services/mock_category_service.dart';
+import '../../features/categories/data/services/remote_category_service.dart';
 import '../../features/categories/domain/repositories/category_repository.dart';
 import '../../features/categories/presentation/bloc/categories_bloc.dart';
 import '../../features/faq/data/repositories/faq_repository_impl.dart';
 import '../../features/faq/data/services/faq_service.dart';
-import '../../features/faq/data/services/mock_faq_service.dart';
+import '../../features/faq/data/services/local_faq_service.dart';
 import '../../features/faq/domain/repositories/faq_repository.dart';
 import '../../features/faq/presentation/bloc/faq_bloc.dart';
 import '../../features/home/presentation/bloc/home_bloc.dart';
 import '../../features/notifications/data/repositories/notification_repository_impl.dart';
+import '../../features/notifications/data/services/feed_notification_service.dart';
 import '../../features/notifications/data/services/mock_notification_service.dart';
 import '../../features/notifications/data/services/notification_service.dart';
 import '../../features/notifications/domain/repositories/notification_repository.dart';
@@ -30,6 +37,12 @@ import '../../features/notifications/presentation/bloc/notifications_bloc.dart';
 import '../../features/onboarding/data/repositories/onboarding_repository_impl.dart';
 import '../../features/onboarding/domain/repositories/onboarding_repository.dart';
 import '../../features/onboarding/presentation/bloc/onboarding_bloc.dart';
+import '../../features/profile/data/repositories/profile_repository_impl.dart';
+import '../../features/profile/data/services/mock_profile_service.dart';
+import '../../features/profile/data/services/profile_service.dart';
+import '../../features/profile/data/services/remote_profile_service.dart';
+import '../../features/profile/domain/repositories/profile_repository.dart';
+import '../../features/profile/presentation/bloc/edit/profile_edit_bloc.dart';
 import '../../features/profile/presentation/bloc/profile_bloc.dart';
 import '../../features/settings/data/repositories/settings_repository_impl.dart';
 import '../../features/settings/domain/repositories/settings_repository.dart';
@@ -37,13 +50,16 @@ import '../../features/settings/presentation/bloc/settings_bloc.dart';
 import '../../features/splash/presentation/bloc/splash_bloc.dart';
 import '../../features/subscription/data/repositories/subscription_repository_impl.dart';
 import '../../features/subscription/data/services/mock_subscription_service.dart';
+import '../../features/subscription/data/services/remote_subscription_service.dart';
 import '../../features/subscription/data/services/subscription_service.dart';
 import '../../features/subscription/domain/repositories/subscription_repository.dart';
 import '../../features/subscription/presentation/bloc/payment/payment_bloc.dart';
+import '../../features/subscription/presentation/bloc/payments/payments_bloc.dart';
 import '../../features/subscription/presentation/bloc/pricing/pricing_bloc.dart';
 import '../../features/subscription/presentation/payment_args.dart';
 import '../../features/tenders/data/repositories/tender_repository_impl.dart';
 import '../../features/tenders/data/services/mock_tender_service.dart';
+import '../../features/tenders/data/services/remote_tender_service.dart';
 import '../../features/tenders/data/services/tender_service.dart';
 import '../../features/tenders/domain/entities/tender_filter.dart';
 import '../../features/tenders/domain/repositories/tender_repository.dart';
@@ -57,39 +73,38 @@ final sl = GetIt.instance;
 
 /// Asılılıqların qeydiyyatı.
 ///
-/// Real API hazır olanda yalnız **Services** bölməsi dəyişəcək: `Mock…Service`
-/// əvəzinə `Remote…Service` (Dio/http ilə) qeydiyyatdan keçirilir. Repository,
-/// bloc və UI qatları toxunulmaz qalır.
-Future<void> configureDependencies() async {
+/// Servislər tender.az API-si ilə işləyir (`Remote…Service`, Dio). [useMocks] `true`
+/// olduqda onların yerinə `Mock…Service` qeydiyyatdan keçir: testlər və serversiz
+/// nümayiş üçün (`--dart-define=USE_MOCKS=true`).
+Future<void> configureDependencies({bool useMocks = ApiConfig.useMocks}) async {
   final prefs = await SharedPreferences.getInstance();
 
   sl
-    // Core
     ..registerSingleton<LocalStorage>(LocalStorage(prefs))
+    ..registerSingleton<TokenStore>(TokenStore());
 
-    // Services (mock)
-    ..registerLazySingleton<AuthService>(() => MockAuthService(sl()))
-    ..registerLazySingleton<TenderService>(() => MockTenderService(sl()))
-    ..registerLazySingleton<CategoryService>(() => MockCategoryService(sl()))
-    ..registerLazySingleton<NotificationService>(MockNotificationService.new)
-    ..registerLazySingleton<SubscriptionService>(() => MockSubscriptionService(sl()))
-    ..registerLazySingleton<FaqService>(() => const MockFaqService())
+  useMocks ? _registerMockServices() : _registerRemoteServices();
+
+  sl
+    // Serverdə API-si olmayan məzmun
+    ..registerLazySingleton<FaqService>(() => const LocalFaqService())
 
     // Repositories
     ..registerLazySingleton<SettingsRepository>(() => SettingsRepositoryImpl(sl()))
     ..registerLazySingleton<OnboardingRepository>(() => OnboardingRepositoryImpl(sl()))
-    ..registerLazySingleton<AuthRepository>(() => AuthRepositoryImpl(sl(), sl()))
+    ..registerLazySingleton<AuthRepository>(() => AuthRepositoryImpl(sl(), sl(), sl()))
     ..registerLazySingleton<TenderRepository>(() => TenderRepositoryImpl(sl()))
     ..registerLazySingleton<CategoryRepository>(() => CategoryRepositoryImpl(sl()))
     ..registerLazySingleton<NotificationRepository>(() => NotificationRepositoryImpl(sl()))
     ..registerLazySingleton<SubscriptionRepository>(() => SubscriptionRepositoryImpl(sl()))
+    ..registerLazySingleton<ProfileRepository>(() => ProfileRepositoryImpl(sl(), sl()))
     ..registerLazySingleton<FaqRepository>(() => FaqRepositoryImpl(sl()))
 
     // Tətbiq səviyyəli bloc-lar (bütün ekranlar üçün ortaq)
     ..registerLazySingleton<SettingsBloc>(() => SettingsBloc(sl()))
     ..registerLazySingleton<AuthBloc>(() => AuthBloc(sl()))
-    ..registerLazySingleton<SavedTendersBloc>(() => SavedTendersBloc(sl()))
-    ..registerLazySingleton<NotificationsBloc>(() => NotificationsBloc(sl()))
+    ..registerLazySingleton<SavedTendersBloc>(() => SavedTendersBloc(sl(), accessChanges: _accessChanges))
+    ..registerLazySingleton<NotificationsBloc>(() => NotificationsBloc(sl(), accessChanges: _accessChanges))
 
     // Ekran bloc-ları (hər açılışda yenisi)
     ..registerFactory<SplashBloc>(() => SplashBloc(sl(), sl()))
@@ -100,7 +115,7 @@ Future<void> configureDependencies() async {
       (ticket, _) => VerificationBloc(sl(), ticket),
     )
     ..registerFactory<HomeBloc>(() => HomeBloc(sl(), sl(), sl()))
-    ..registerFactory<TenderListBloc>(() => TenderListBloc(sl()))
+    ..registerFactory<TenderListBloc>(() => TenderListBloc(sl(), accessChanges: _accessChanges))
     ..registerFactoryParam<TenderFilterBloc, TenderFilter, void>(
       (filter, _) => TenderFilterBloc(sl(), sl(), filter),
     )
@@ -108,6 +123,33 @@ Future<void> configureDependencies() async {
     ..registerFactory<CategoriesBloc>(() => CategoriesBloc(sl(), sl()))
     ..registerFactory<PricingBloc>(() => PricingBloc(sl()))
     ..registerFactoryParam<PaymentBloc, PaymentArgs, void>((args, _) => PaymentBloc(sl(), sl(), args))
-    ..registerFactory<ProfileBloc>(() => ProfileBloc(sl(), sl()))
+    ..registerFactory<PaymentsBloc>(() => PaymentsBloc(sl()))
+    ..registerFactory<ProfileBloc>(() => ProfileBloc(sl(), sl(), sl()))
+    ..registerFactoryParam<ProfileEditBloc, User, void>((user, _) => ProfileEditBloc(sl(), user))
     ..registerFactory<FaqBloc>(() => FaqBloc(sl()));
+}
+
+/// Paket alınanda bağlı bölmələr yenidən yüklənir.
+Stream<void> get _accessChanges => sl<SubscriptionRepository>().changes;
+
+void _registerRemoteServices() {
+  sl
+    ..registerLazySingleton<ApiClient>(() => ApiClient.create(sl()))
+    ..registerLazySingleton<AccountApi>(() => AccountApi(sl()))
+    ..registerLazySingleton<AuthService>(() => RemoteAuthService(sl()))
+    ..registerLazySingleton<TenderService>(() => RemoteTenderService(sl()))
+    ..registerLazySingleton<CategoryService>(() => RemoteCategoryService(sl()))
+    ..registerLazySingleton<NotificationService>(() => FeedNotificationService(sl(), sl(), sl()))
+    ..registerLazySingleton<SubscriptionService>(() => RemoteSubscriptionService(sl(), sl()))
+    ..registerLazySingleton<ProfileService>(() => RemoteProfileService(sl()));
+}
+
+void _registerMockServices() {
+  sl
+    ..registerLazySingleton<AuthService>(() => MockAuthService(sl()))
+    ..registerLazySingleton<TenderService>(() => MockTenderService(sl()))
+    ..registerLazySingleton<CategoryService>(() => MockCategoryService(sl(), sl()))
+    ..registerLazySingleton<NotificationService>(MockNotificationService.new)
+    ..registerLazySingleton<SubscriptionService>(() => MockSubscriptionService(sl()))
+    ..registerLazySingleton<ProfileService>(() => const MockProfileService());
 }

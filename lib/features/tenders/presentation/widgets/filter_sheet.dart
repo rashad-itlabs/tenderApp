@@ -70,7 +70,7 @@ class _FilterSheet extends StatelessWidget {
                           for (final c in state.visibleCategories)
                             AppChip(
                               label: c.code.label(l10n),
-                              count: c.activeCount,
+                              count: c.tenderCount,
                               style: AppChipStyle.soft,
                               selected: f.categories.contains(c.code),
                               onTap: () => bloc.add(TenderFilterCategoryToggled(c.code)),

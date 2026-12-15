@@ -4,9 +4,14 @@ abstract final class StorageKeys {
   static const themeMode = 'settings.theme_mode';
   static const locale = 'settings.locale';
   static const onboardingDone = 'onboarding.done';
-  static const session = 'auth.session';
 
-  // Mock backend açarları — real API qoşulanda silinəcək.
+  /// Son istifadəçinin profili (şəbəkəsiz açılış üçün). Token burada deyil, `TokenStore`-dadır.
+  static const user = 'auth.user';
+
+  /// Oxunmuş bildirişlər: sonuna istifadəçinin id-si əlavə olunur.
+  static const readNotifications = 'notifications.read.';
+
+  // Yalnız nümunə rejimi (USE_MOCKS) və testlər üçün.
   static const mockSubscription = 'mock.subscription';
   static const mockSeeded = 'mock.seeded';
   static const mockWatchedCategories = 'mock.watched_categories';

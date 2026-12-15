@@ -10,12 +10,14 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tender/app/app.dart';
 import 'package:tender/app/di/injection.dart';
 import 'package:tender/app/router/app_routes.dart';
+import 'package:tender/core/network/token_store.dart';
 import 'package:tender/core/storage/local_storage.dart';
 import 'package:tender/features/auth/data/models/user_model.dart';
 import 'package:tender/features/auth/domain/entities/user.dart';
@@ -47,18 +49,15 @@ Future<void> _loadFonts() async {
   }
 }
 
-String _session() => jsonEncode(
-      const AuthResponseModel(
-        token: 'mock-token-1',
-        user: UserModel(
-          id: 'u_1001',
-          fullName: 'Rashad Aliyev',
-          email: 'eli@sirket.az',
-          phone: '+994501234567',
-          voen: '1402715001',
-          companyName: '“Bakı İnşaat Qrupu” MMC',
-          isVerified: true,
-        ),
+String _user() => jsonEncode(
+      const UserModel(
+        id: '1001',
+        fullName: 'Rashad Aliyev',
+        email: 'eli@sirket.az',
+        phone: '+994501234567',
+        voen: '1402715001',
+        companyName: '“Bakı İnşaat Qrupu” MMC',
+        isVerified: true,
       ).toJson(),
     );
 
@@ -79,8 +78,9 @@ class _Shooter {
     debugDisableShadows = false;
 
     SharedPreferences.setMockInitialValues(prefs);
+    FlutterSecureStorage.setMockInitialValues({if (prefs.containsKey(StorageKeys.user)) TokenStore.key: 'mock-token-1'});
     await sl.reset();
-    await configureDependencies();
+    await configureDependencies(useMocks: true);
     await tester.pumpWidget(const TenderApp());
     await wait(settle);
   }
@@ -131,7 +131,12 @@ void main() {
       await s.shot('04-qeydiyyat');
       await s.go(
         AppRoutes.verification,
-        extra: const RegistrationTicket(id: 'reg_1', email: 'eli@sirket.az', phone: '+994501234567'),
+        extra: const RegistrationTicket(
+          email: 'eli@sirket.az',
+          maskedPhone: '+994 (50) ***-**-67',
+          otpValidFor: Duration(minutes: 5),
+          resendAfter: Duration(minutes: 1),
+        ),
       );
       await s.shot('05-tesdiq');
       await s.finish();
@@ -143,7 +148,7 @@ void main() {
         StorageKeys.themeMode: theme,
         StorageKeys.locale: 'az',
         StorageKeys.onboardingDone: true,
-        StorageKeys.session: _session(),
+        StorageKeys.user: _user(),
       });
       await s.shot('06-ana-sehife');
       await s.go(AppRoutes.tenders);
@@ -175,6 +180,20 @@ void main() {
       await s.shot('14-sexsi-kabinet');
       await s.go(AppRoutes.faq);
       await s.shot('15-sual-cavab');
+      await s.go(AppRoutes.payments);
+      await s.shot('16-odenis-tarixcesi');
+      await s.go(
+        AppRoutes.profileEdit,
+        extra: const User(
+          id: '1001',
+          fullName: 'Rashad Aliyev',
+          email: 'eli@sirket.az',
+          phone: '+994501234567',
+          voen: '1402715001',
+          companyName: '“Bakı İnşaat Qrupu” MMC',
+        ),
+      );
+      await s.shot('17-sirket-melumatlari');
       await s.finish();
     });
   }
@@ -185,7 +204,7 @@ void main() {
       StorageKeys.themeMode: 'light',
       StorageKeys.locale: 'ru',
       StorageKeys.onboardingDone: true,
-      StorageKeys.session: _session(),
+      StorageKeys.user: _user(),
     });
     await s.shot('06-ana-sehife');
     await s.go(AppRoutes.tenders);

@@ -20,34 +20,22 @@ final class PaymentMethodChanged extends PaymentEvent {
   List<Object?> get props => [method];
 }
 
-final class PaymentCardNumberChanged extends PaymentEvent {
-  const PaymentCardNumberChanged(this.value);
-
-  final String value;
-
-  @override
-  List<Object?> get props => [value];
+/// Kateqoriyalar başqa ekranda dəyişdi (daxili).
+final class _PaymentCategoriesChanged extends PaymentEvent {
+  const _PaymentCategoriesChanged();
 }
 
-/// "MM / YY" formatında.
-final class PaymentExpiryChanged extends PaymentEvent {
-  const PaymentExpiryChanged(this.value);
-
-  final String value;
-
-  @override
-  List<Object?> get props => [value];
-}
-
-final class PaymentCvvChanged extends PaymentEvent {
-  const PaymentCvvChanged(this.value);
-
-  final String value;
-
-  @override
-  List<Object?> get props => [value];
-}
-
+/// Sifariş yaradır; ardınca bankın səhifəsi açılır.
 final class PaymentSubmitted extends PaymentEvent {
   const PaymentSubmitted();
+}
+
+/// Bankın səhifəsi bağlandı.
+final class PaymentCheckoutClosed extends PaymentEvent {
+  const PaymentCheckoutClosed(this.result);
+
+  final CheckoutResult result;
+
+  @override
+  List<Object?> get props => [result];
 }

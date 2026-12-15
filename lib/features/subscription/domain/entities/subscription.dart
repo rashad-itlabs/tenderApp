@@ -28,28 +28,3 @@ class Subscription extends Equatable {
   @override
   List<Object?> get props => [plan, period, startedAt, expiresAt];
 }
-
-enum PaymentMethod { card, invoice }
-
-class CardDetails extends Equatable {
-  const CardDetails({required this.number, required this.expiry, required this.cvv});
-
-  final String number;
-  final String expiry;
-  final String cvv;
-
-  @override
-  List<Object?> get props => [number, expiry, cvv];
-}
-
-class PaymentRequest extends Equatable {
-  const PaymentRequest({required this.plan, required this.period, required this.method, this.card});
-
-  final PlanCode plan;
-  final BillingPeriod period;
-  final PaymentMethod method;
-  final CardDetails? card;
-
-  @override
-  List<Object?> get props => [plan, period, method, card];
-}

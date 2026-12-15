@@ -1,9 +1,12 @@
 import 'dart:async';
 
 import 'package:tender/core/result/result.dart';
+import 'package:tender/core/utils/formatters.dart';
 import 'package:tender/features/auth/domain/entities/user.dart';
 import 'package:tender/features/auth/domain/repositories/auth_repository.dart';
+import 'package:tender/features/categories/domain/entities/watched_categories.dart';
 import 'package:tender/features/categories/domain/repositories/category_repository.dart';
+import 'package:tender/features/subscription/domain/entities/payment.dart';
 import 'package:tender/features/subscription/domain/entities/subscription.dart';
 import 'package:tender/features/subscription/domain/entities/subscription_plan.dart';
 import 'package:tender/features/subscription/domain/repositories/subscription_repository.dart';
@@ -21,7 +24,9 @@ const testUser = User(
 class FakeAuthRepository implements AuthRepository {
   final _users = StreamController<User?>.broadcast();
 
-  Result<User> loginResult = const Ok(testUser);
+  Result<LoginOutcome> loginResult = const Ok(LoggedIn(testUser));
+  Result<LoginOutcome?> completeResult = const Ok(LoggedIn(testUser));
+  bool emailVerified = true;
   Result<CompanyInfo> voenResult = const Ok(CompanyInfo(voen: '1402715001', name: '“Bakı İnşaat Qrupu” MMC'));
   final lookups = <String>[];
 
@@ -35,7 +40,7 @@ class FakeAuthRepository implements AuthRepository {
   Future<Result<User?>> restoreSession() async => const Ok(null);
 
   @override
-  Future<Result<User>> login({required String email, required String password, required bool remember}) async =>
+  Future<Result<LoginOutcome>> login({required String email, required String password, required bool remember}) async =>
       loginResult;
 
   @override
@@ -46,31 +51,35 @@ class FakeAuthRepository implements AuthRepository {
 
   @override
   Future<Result<RegistrationTicket>> register(RegisterParams params) async =>
-      Ok(RegistrationTicket(id: 't1', email: params.email, phone: params.phone));
+      Ok(RegistrationTicket(email: params.email, maskedPhone: Formatters.maskPhone(params.phone)));
 
   @override
-  Future<Result<void>> verifySms(String ticketId, String code) async => const Ok(null);
+  Future<Result<void>> verifySms(String email, String code) async => const Ok(null);
 
   @override
-  Future<Result<void>> resendSms(String ticketId) async => const Ok(null);
+  Future<Result<void>> resendSms(String email) async => const Ok(null);
 
   @override
-  Future<Result<void>> resendEmail(String ticketId) async => const Ok(null);
+  Future<Result<void>> resendEmail(String email) async => const Ok(null);
 
   @override
-  Future<Result<bool>> checkEmailVerified(String ticketId) async => const Ok(true);
+  Future<Result<bool>> checkEmailVerified(String email) async => Ok(emailVerified);
 
   @override
-  Future<Result<User>> completeRegistration(String ticketId) async => const Ok(testUser);
+  Future<Result<LoginOutcome?>> completeRegistration(String email) async => completeResult;
+
+  @override
+  Future<void> updateUser(User user) async => _users.add(currentUser = user);
 
   @override
   Future<Result<void>> logout() async => const Ok(null);
 }
 
 class FakeCategoryRepository implements CategoryRepository {
-  FakeCategoryRepository({this.watched = const {}});
+  FakeCategoryRepository({this.watched = const {}, this.limit = 3});
 
   Set<CategoryCode> watched;
+  int? limit;
   Set<CategoryCode>? saved;
 
   @override
@@ -78,11 +87,11 @@ class FakeCategoryRepository implements CategoryRepository {
 
   @override
   Future<Result<List<TenderCategory>>> getCategories() async => Ok([
-        for (final c in CategoryCode.values) TenderCategory(code: c, activeCount: 10),
+        for (final c in CategoryCode.values) TenderCategory(code: c, tenderCount: 10),
       ]);
 
   @override
-  Future<Result<Set<CategoryCode>>> getWatched() async => Ok(watched);
+  Future<Result<WatchedCategories>> getWatched() async => Ok(WatchedCategories(codes: watched, limit: limit));
 
   @override
   Future<Result<void>> saveWatched(Set<CategoryCode> codes) async {
@@ -124,9 +133,21 @@ class FakeSubscriptionRepository implements SubscriptionRepository {
   @override
   Future<Result<Subscription?>> getCurrent() async => Ok(current);
 
-  @override
-  Future<Result<Subscription>> pay(PaymentRequest request) async => Ok(proSubscription());
+  /// Ardıcıl yoxlamaların cavabları; sonuncusu təkrarlanır.
+  List<Result<PaymentStatus>> orderChecks = [const Ok(PaymentStatus.completed)];
+  final orders = <PaymentRequest>[];
+  int checks = 0;
 
   @override
-  Future<Result<void>> requestInvoice(PaymentRequest request) async => const Ok(null);
+  Future<Result<List<Payment>>> getPayments() async => const Ok([]);
+
+  @override
+  Future<Result<PaymentOrder>> createOrder(PaymentRequest request) async {
+    orders.add(request);
+    return const Ok(PaymentOrder(orderId: 'ord-1', amount: 149, actionUrl: 'https://bank.example/pay', fields: {}));
+  }
+
+  @override
+  Future<Result<PaymentStatus>> checkOrder(String orderId) async =>
+      orderChecks[checks++ < orderChecks.length ? checks - 1 : orderChecks.length - 1];
 }

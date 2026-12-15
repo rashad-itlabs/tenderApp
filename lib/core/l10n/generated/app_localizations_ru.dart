@@ -27,10 +27,20 @@ class AppLocalizationsRu extends AppLocalizations {
   String get commonNetworkError => 'Нет связи с сервером. Проверьте интернет.';
 
   @override
+  String get errSessionExpired => 'Сессия истекла. Войдите снова.';
+
+  @override
+  String get errSubscriptionRequired =>
+      'Для этого раздела нужен активный тариф.';
+
+  @override
   String get commonSave => 'Сохранить';
 
   @override
   String get commonCancel => 'Отмена';
+
+  @override
+  String get commonOk => 'Понятно';
 
   @override
   String get commonClear => 'Очистить';
@@ -180,7 +190,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get emailHint => 'ali@company.az';
 
   @override
-  String get passwordHint => 'Минимум 6 символов';
+  String get passwordHint => 'Минимум 8 символов';
+
+  @override
+  String get loginPasswordHint => 'Ваш пароль';
 
   @override
   String get rememberMe => 'Запомнить меня';
@@ -213,7 +226,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get errEmailInvalid => 'Введите корректный email';
 
   @override
-  String get errPasswordShort => 'Пароль должен содержать минимум 6 символов';
+  String get errPasswordShort => 'Пароль должен содержать минимум 8 символов';
 
   @override
   String get errVoenInvalid => 'ИНН (VÖEN) должен содержать 10 цифр';
@@ -229,9 +242,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get errInvalidCredentials => 'Неверный email или пароль';
-
-  @override
-  String get errEmailTaken => 'Этот email уже зарегистрирован';
 
   @override
   String get registerTitle => 'Регистрация';
@@ -339,6 +349,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get resend => 'Отправить снова';
 
   @override
+  String resendIn(String time) {
+    return 'Отправить снова ($time)';
+  }
+
+  @override
   String get confirmSms => 'Подтвердить SMS-код';
 
   @override
@@ -361,7 +376,14 @@ class AppLocalizationsRu extends AppLocalizations {
       'После обоих подтверждений профиль проверяют наши сотрудники (обычно в течение 1 рабочего часа).';
 
   @override
-  String get verifyContinue => 'Далее — выбор тарифа';
+  String get verifyContinue => 'Продолжить';
+
+  @override
+  String get approvalPendingTitle => 'Профиль на проверке';
+
+  @override
+  String get approvalPendingBody =>
+      'E-mail и телефон подтверждены. Вы сможете войти, как только мы проверим профиль, — результат сообщим по e-mail.';
 
   @override
   String get welcomeBack => 'С возвращением,';
@@ -410,6 +432,13 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get choosePlan => 'Выбрать тариф';
+
+  @override
+  String get lockedTitle => 'Нужен активный тариф';
+
+  @override
+  String get lockedBody =>
+      'Список и детали тендеров доступны с активным тарифом.';
 
   @override
   String get noCategoriesYet => 'Вы ещё не выбрали категории';
@@ -584,10 +613,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get typeProposals => 'Запрос предложений';
 
   @override
-  String get typeClosed => 'Закрытый тендер';
-
-  @override
-  String get typeSingleSource => 'Закупка из одного источника';
+  String get typePrivate => 'Частная закупка';
 
   @override
   String get catConstruction => 'Строительство и ремонт';
@@ -680,6 +706,71 @@ class AppLocalizationsRu extends AppLocalizations {
   String get openOnPortal => 'Открыть на портале';
 
   @override
+  String get openSource => 'Открыть источник';
+
+  @override
+  String get tenderDescription => 'Описание';
+
+  @override
+  String get showMore => 'Показать полностью';
+
+  @override
+  String get showLess => 'Свернуть';
+
+  @override
+  String sourceCredit(String credit) {
+    return 'Источник: $credit';
+  }
+
+  @override
+  String get documentNumber => '№ документа';
+
+  @override
+  String get viewFee => 'Плата за просмотр';
+
+  @override
+  String get participationFee => 'Плата за участие';
+
+  @override
+  String get lotsTitle => 'Лоты';
+
+  @override
+  String moreLots(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ещё $count лота на официальном портале',
+      many: 'Ещё $count лотов на официальном портале',
+      few: 'Ещё $count лота на официальном портале',
+      one: 'Ещё $count лот на официальном портале',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get contactsTitle => 'Контактные лица';
+
+  @override
+  String get helpButton => 'Помощь с документами';
+
+  @override
+  String helpBody(String contact) {
+    return 'Отправьте запрос — наш специалист свяжется с вами: $contact';
+  }
+
+  @override
+  String get helpNote => 'Комментарий (необязательно)';
+
+  @override
+  String get helpNoteHint => 'С чем нужна помощь?';
+
+  @override
+  String get helpSend => 'Отправить запрос';
+
+  @override
+  String get helpSent => 'Запрос отправлен';
+
+  @override
   String get followOn => 'Напоминания по тендеру включены';
 
   @override
@@ -690,9 +781,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get savedRemoved => 'Удалено из избранного';
-
-  @override
-  String get downloadStarted => 'Загрузка документа...';
 
   @override
   String get notificationsTitle => 'Уведомления';
@@ -746,8 +834,8 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String nextPaymentOn(String date) {
-    return 'Следующий платёж: $date';
+  String planEndsOn(String date) {
+    return 'Действует до $date';
   }
 
   @override
@@ -819,19 +907,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get unlimitedChoice => 'Без лимита →';
-
-  @override
-  String activeTendersCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count активных тендера',
-      many: '$count активных тендеров',
-      few: '$count активных тендера',
-      one: '$count активный тендер',
-    );
-    return '$_temp0';
-  }
 
   @override
   String saveCategories(int count) {
@@ -1014,19 +1089,29 @@ class AppLocalizationsRu extends AppLocalizations {
   String get methodCardHint => 'Visa · Mastercard · 3D Secure';
 
   @override
-  String get methodInvoice => 'Счёт-фактура (по ИНН)';
+  String get methodWallet => 'Баланс Portmanat';
 
   @override
-  String get methodInvoiceHint => 'Банковский перевод со счёта компании';
+  String get methodWalletHint => 'Оплата со счёта Portmanat';
 
   @override
-  String get cardNumber => 'Номер карты';
+  String get methodCode => 'Код Portmanat';
 
   @override
-  String get cardExpiry => 'ММ / ГГ';
+  String get methodCodeHint => 'Купленным платёжным кодом';
 
   @override
-  String get cardCvv => 'CVV';
+  String get paymentPending =>
+      'Платёж ещё не подтверждён. Тариф включится сразу после подтверждения.';
+
+  @override
+  String get paymentStatusCompleted => 'Оплачено';
+
+  @override
+  String get paymentStatusPending => 'Ожидается';
+
+  @override
+  String get paymentStatusFailed => 'Не прошёл';
 
   @override
   String get priceRow => 'Стоимость тарифа';
@@ -1046,25 +1131,10 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get invoiceButton => 'Получить счёт';
-
-  @override
   String get secure3d => 'Платёж защищён банком по технологии 3D Secure';
 
   @override
   String get paymentSuccess => 'Оплата прошла успешно. Ваш тариф активен!';
-
-  @override
-  String get invoiceSent => 'Счёт-фактура отправлен на ваш email';
-
-  @override
-  String get errCardNumber => 'Неверный номер карты';
-
-  @override
-  String get errCardExpiry => 'Неверная дата';
-
-  @override
-  String get errCardCvv => 'Неверный CVV';
 
   @override
   String get errPaymentDeclined => 'Банк отклонил платёж';
@@ -1079,8 +1149,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get packageActive => 'Активен';
 
   @override
-  String nextPaymentShort(String date) {
-    return 'Следующий платёж $date';
+  String planEndsShort(String date) {
+    return 'до $date';
   }
 
   @override
@@ -1115,10 +1185,25 @@ class AppLocalizationsRu extends AppLocalizations {
   String get menuChannels => 'Каналы уведомлений';
 
   @override
+  String get testEmailButton => 'Отправить проверочное письмо';
+
+  @override
+  String get testEmailSent => 'Проверочное письмо отправлено';
+
+  @override
   String get menuPayments => 'История платежей';
 
   @override
+  String get paymentsEmpty => 'Платежей пока нет';
+
+  @override
+  String get paymentsEmptyHint => 'Платежи появятся здесь после покупки тарифа';
+
+  @override
   String get menuCompany => 'Данные компании';
+
+  @override
+  String get profileSaved => 'Данные сохранены';
 
   @override
   String get menuLanguage => 'Язык';

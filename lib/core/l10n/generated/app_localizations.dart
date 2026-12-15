@@ -136,6 +136,18 @@ abstract class AppLocalizations {
   /// **'Serverlə əlaqə qurulmadı. İnterneti yoxlayın.'**
   String get commonNetworkError;
 
+  /// No description provided for @errSessionExpired.
+  ///
+  /// In az, this message translates to:
+  /// **'Sessiyanın vaxtı bitib. Yenidən daxil olun.'**
+  String get errSessionExpired;
+
+  /// No description provided for @errSubscriptionRequired.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu bölmə aktiv paket tələb edir.'**
+  String get errSubscriptionRequired;
+
   /// No description provided for @commonSave.
   ///
   /// In az, this message translates to:
@@ -147,6 +159,12 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Ləğv et'**
   String get commonCancel;
+
+  /// No description provided for @commonOk.
+  ///
+  /// In az, this message translates to:
+  /// **'Aydındır'**
+  String get commonOk;
 
   /// No description provided for @commonClear.
   ///
@@ -439,8 +457,14 @@ abstract class AppLocalizations {
   /// No description provided for @passwordHint.
   ///
   /// In az, this message translates to:
-  /// **'Ən azı 6 simvol'**
+  /// **'Ən azı 8 simvol'**
   String get passwordHint;
+
+  /// No description provided for @loginPasswordHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Şifrəniz'**
+  String get loginPasswordHint;
 
   /// No description provided for @rememberMe.
   ///
@@ -505,7 +529,7 @@ abstract class AppLocalizations {
   /// No description provided for @errPasswordShort.
   ///
   /// In az, this message translates to:
-  /// **'Şifrə ən azı 6 simvol olmalıdır'**
+  /// **'Şifrə ən azı 8 simvol olmalıdır'**
   String get errPasswordShort;
 
   /// No description provided for @errVoenInvalid.
@@ -537,12 +561,6 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'E-poçt və ya şifrə yanlışdır'**
   String get errInvalidCredentials;
-
-  /// No description provided for @errEmailTaken.
-  ///
-  /// In az, this message translates to:
-  /// **'Bu e-poçt ilə artıq qeydiyyat var'**
-  String get errEmailTaken;
 
   /// No description provided for @registerTitle.
   ///
@@ -742,6 +760,12 @@ abstract class AppLocalizations {
   /// **'Yenidən göndər'**
   String get resend;
 
+  /// No description provided for @resendIn.
+  ///
+  /// In az, this message translates to:
+  /// **'Yenidən göndər ({time})'**
+  String resendIn(String time);
+
   /// No description provided for @confirmSms.
   ///
   /// In az, this message translates to:
@@ -787,8 +811,20 @@ abstract class AppLocalizations {
   /// No description provided for @verifyContinue.
   ///
   /// In az, this message translates to:
-  /// **'Davam et — paket seçimi'**
+  /// **'Davam et'**
   String get verifyContinue;
+
+  /// No description provided for @approvalPendingTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Profiliniz yoxlanılır'**
+  String get approvalPendingTitle;
+
+  /// No description provided for @approvalPendingBody.
+  ///
+  /// In az, this message translates to:
+  /// **'E-poçt və telefon təsdiqləndi. Əməkdaşlarımız profilinizi yoxlayan kimi daxil ola biləcəksiniz — nəticəni e-poçtla bildirəcəyik.'**
+  String get approvalPendingBody;
 
   /// No description provided for @welcomeBack.
   ///
@@ -861,6 +897,18 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Paket seç'**
   String get choosePlan;
+
+  /// No description provided for @lockedTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Aktiv paket tələb olunur'**
+  String get lockedTitle;
+
+  /// No description provided for @lockedBody.
+  ///
+  /// In az, this message translates to:
+  /// **'Tenderlərin siyahısı və təfərrüatları paket aktiv olanda açılır.'**
+  String get lockedBody;
 
   /// No description provided for @noCategoriesYet.
   ///
@@ -1138,17 +1186,11 @@ abstract class AppLocalizations {
   /// **'Təkliflər sorğusu'**
   String get typeProposals;
 
-  /// No description provided for @typeClosed.
+  /// No description provided for @typePrivate.
   ///
   /// In az, this message translates to:
-  /// **'Qapalı tender'**
-  String get typeClosed;
-
-  /// No description provided for @typeSingleSource.
-  ///
-  /// In az, this message translates to:
-  /// **'Bir mənbədən satınalma'**
-  String get typeSingleSource;
+  /// **'Özəl satınalma'**
+  String get typePrivate;
 
   /// No description provided for @catConstruction.
   ///
@@ -1306,6 +1348,108 @@ abstract class AppLocalizations {
   /// **'Rəsmi portalda aç'**
   String get openOnPortal;
 
+  /// No description provided for @openSource.
+  ///
+  /// In az, this message translates to:
+  /// **'Mənbədə aç'**
+  String get openSource;
+
+  /// No description provided for @tenderDescription.
+  ///
+  /// In az, this message translates to:
+  /// **'Təsvir'**
+  String get tenderDescription;
+
+  /// No description provided for @showMore.
+  ///
+  /// In az, this message translates to:
+  /// **'Hamısını göstər'**
+  String get showMore;
+
+  /// No description provided for @showLess.
+  ///
+  /// In az, this message translates to:
+  /// **'Yığ'**
+  String get showLess;
+
+  /// No description provided for @sourceCredit.
+  ///
+  /// In az, this message translates to:
+  /// **'Mənbə: {credit}'**
+  String sourceCredit(String credit);
+
+  /// No description provided for @documentNumber.
+  ///
+  /// In az, this message translates to:
+  /// **'Sənəd №'**
+  String get documentNumber;
+
+  /// No description provided for @viewFee.
+  ///
+  /// In az, this message translates to:
+  /// **'Baxış haqqı'**
+  String get viewFee;
+
+  /// No description provided for @participationFee.
+  ///
+  /// In az, this message translates to:
+  /// **'İştirak haqqı'**
+  String get participationFee;
+
+  /// No description provided for @lotsTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Lotlar'**
+  String get lotsTitle;
+
+  /// No description provided for @moreLots.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{Daha {count} lot rəsmi portaldadır}}'**
+  String moreLots(int count);
+
+  /// No description provided for @contactsTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Əlaqədar şəxslər'**
+  String get contactsTitle;
+
+  /// No description provided for @helpButton.
+  ///
+  /// In az, this message translates to:
+  /// **'Sənəd hazırlığında kömək'**
+  String get helpButton;
+
+  /// No description provided for @helpBody.
+  ///
+  /// In az, this message translates to:
+  /// **'Sorğunu göndərin — mütəxəssisimiz sizinlə əlaqə saxlayacaq: {contact}'**
+  String helpBody(String contact);
+
+  /// No description provided for @helpNote.
+  ///
+  /// In az, this message translates to:
+  /// **'Qeyd (istəyə bağlı)'**
+  String get helpNote;
+
+  /// No description provided for @helpNoteHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Nə ilə bağlı kömək lazımdır?'**
+  String get helpNoteHint;
+
+  /// No description provided for @helpSend.
+  ///
+  /// In az, this message translates to:
+  /// **'Sorğunu göndər'**
+  String get helpSend;
+
+  /// No description provided for @helpSent.
+  ///
+  /// In az, this message translates to:
+  /// **'Sorğunuz göndərildi'**
+  String get helpSent;
+
   /// No description provided for @followOn.
   ///
   /// In az, this message translates to:
@@ -1329,12 +1473,6 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Seçilmişlərdən silindi'**
   String get savedRemoved;
-
-  /// No description provided for @downloadStarted.
-  ///
-  /// In az, this message translates to:
-  /// **'Sənəd yüklənir...'**
-  String get downloadStarted;
 
   /// No description provided for @notificationsTitle.
   ///
@@ -1414,11 +1552,11 @@ abstract class AppLocalizations {
   /// **'{plan} paketiniz aktivləşdirildi'**
   String notifSubscriptionTitle(String plan);
 
-  /// No description provided for @nextPaymentOn.
+  /// No description provided for @planEndsOn.
   ///
   /// In az, this message translates to:
-  /// **'Növbəti ödəniş: {date}'**
-  String nextPaymentOn(String date);
+  /// **'Bitmə tarixi: {date}'**
+  String planEndsOn(String date);
 
   /// No description provided for @notifProfileTitle.
   ///
@@ -1521,12 +1659,6 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Limitsiz seçim →'**
   String get unlimitedChoice;
-
-  /// No description provided for @activeTendersCount.
-  ///
-  /// In az, this message translates to:
-  /// **'{count, plural, other{{count} aktiv tender}}'**
-  String activeTendersCount(int count);
 
   /// No description provided for @saveCategories.
   ///
@@ -1798,35 +1930,53 @@ abstract class AppLocalizations {
   /// **'Visa · Mastercard · 3D Secure'**
   String get methodCardHint;
 
-  /// No description provided for @methodInvoice.
+  /// No description provided for @methodWallet.
   ///
   /// In az, this message translates to:
-  /// **'Hesab-faktura (VÖEN ilə)'**
-  String get methodInvoice;
+  /// **'Portmanat balansı'**
+  String get methodWallet;
 
-  /// No description provided for @methodInvoiceHint.
+  /// No description provided for @methodWalletHint.
   ///
   /// In az, this message translates to:
-  /// **'Şirkət hesabından bank köçürməsi'**
-  String get methodInvoiceHint;
+  /// **'Portmanat hesabınızdan ödəniş'**
+  String get methodWalletHint;
 
-  /// No description provided for @cardNumber.
+  /// No description provided for @methodCode.
   ///
   /// In az, this message translates to:
-  /// **'Kart nömrəsi'**
-  String get cardNumber;
+  /// **'Portmanat kodu'**
+  String get methodCode;
 
-  /// No description provided for @cardExpiry.
+  /// No description provided for @methodCodeHint.
   ///
   /// In az, this message translates to:
-  /// **'AA / İİ'**
-  String get cardExpiry;
+  /// **'Aldığınız ödəniş kodu ilə'**
+  String get methodCodeHint;
 
-  /// No description provided for @cardCvv.
+  /// No description provided for @paymentPending.
   ///
   /// In az, this message translates to:
-  /// **'CVV'**
-  String get cardCvv;
+  /// **'Ödəniş hələ təsdiqlənməyib. Təsdiqlənən kimi paket aktiv olacaq.'**
+  String get paymentPending;
+
+  /// No description provided for @paymentStatusCompleted.
+  ///
+  /// In az, this message translates to:
+  /// **'Ödənilib'**
+  String get paymentStatusCompleted;
+
+  /// No description provided for @paymentStatusPending.
+  ///
+  /// In az, this message translates to:
+  /// **'Gözlənilir'**
+  String get paymentStatusPending;
+
+  /// No description provided for @paymentStatusFailed.
+  ///
+  /// In az, this message translates to:
+  /// **'Uğursuz'**
+  String get paymentStatusFailed;
 
   /// No description provided for @priceRow.
   ///
@@ -1858,12 +2008,6 @@ abstract class AppLocalizations {
   /// **'{amount} ₼ Ödə'**
   String payButton(String amount);
 
-  /// No description provided for @invoiceButton.
-  ///
-  /// In az, this message translates to:
-  /// **'Hesab-faktura al'**
-  String get invoiceButton;
-
   /// No description provided for @secure3d.
   ///
   /// In az, this message translates to:
@@ -1875,30 +2019,6 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Ödəniş uğurla tamamlandı. Paketiniz aktivdir!'**
   String get paymentSuccess;
-
-  /// No description provided for @invoiceSent.
-  ///
-  /// In az, this message translates to:
-  /// **'Hesab-faktura e-poçt ünvanınıza göndərildi'**
-  String get invoiceSent;
-
-  /// No description provided for @errCardNumber.
-  ///
-  /// In az, this message translates to:
-  /// **'Kart nömrəsi yanlışdır'**
-  String get errCardNumber;
-
-  /// No description provided for @errCardExpiry.
-  ///
-  /// In az, this message translates to:
-  /// **'Tarix yanlışdır'**
-  String get errCardExpiry;
-
-  /// No description provided for @errCardCvv.
-  ///
-  /// In az, this message translates to:
-  /// **'CVV yanlışdır'**
-  String get errCardCvv;
 
   /// No description provided for @errPaymentDeclined.
   ///
@@ -1924,11 +2044,11 @@ abstract class AppLocalizations {
   /// **'Aktiv'**
   String get packageActive;
 
-  /// No description provided for @nextPaymentShort.
+  /// No description provided for @planEndsShort.
   ///
   /// In az, this message translates to:
-  /// **'Növbəti ödəniş {date}'**
-  String nextPaymentShort(String date);
+  /// **'{date} tarixinədək'**
+  String planEndsShort(String date);
 
   /// No description provided for @daysUsed.
   ///
@@ -1972,17 +2092,47 @@ abstract class AppLocalizations {
   /// **'Bildiriş kanalları'**
   String get menuChannels;
 
+  /// No description provided for @testEmailButton.
+  ///
+  /// In az, this message translates to:
+  /// **'Yoxlama məktubu göndər'**
+  String get testEmailButton;
+
+  /// No description provided for @testEmailSent.
+  ///
+  /// In az, this message translates to:
+  /// **'Yoxlama məktubu göndərildi'**
+  String get testEmailSent;
+
   /// No description provided for @menuPayments.
   ///
   /// In az, this message translates to:
   /// **'Ödəniş tarixçəsi'**
   String get menuPayments;
 
+  /// No description provided for @paymentsEmpty.
+  ///
+  /// In az, this message translates to:
+  /// **'Hələ ödəniş yoxdur'**
+  String get paymentsEmpty;
+
+  /// No description provided for @paymentsEmptyHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Paket alanda ödənişlər burada görünəcək'**
+  String get paymentsEmptyHint;
+
   /// No description provided for @menuCompany.
   ///
   /// In az, this message translates to:
   /// **'Şirkət məlumatları'**
   String get menuCompany;
+
+  /// No description provided for @profileSaved.
+  ///
+  /// In az, this message translates to:
+  /// **'Məlumatlar yadda saxlanıldı'**
+  String get profileSaved;
 
   /// No description provided for @menuLanguage.
   ///

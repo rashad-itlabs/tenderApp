@@ -1,13 +1,12 @@
-import '../../../../core/constants/app_constants.dart';
 import '../models/faq_item_model.dart';
 import 'faq_service.dart';
 
-class MockFaqService implements FaqService {
-  const MockFaqService();
+/// Mətnlər tətbiqin içindədir: serverdə FAQ API-si yoxdur.
+class LocalFaqService implements FaqService {
+  const LocalFaqService();
 
   @override
   Future<List<FaqItemModel>> fetchFaq(String languageCode) async {
-    await Future<void>.delayed(AppConstants.mockLatency * .6);
     final data = _content[languageCode] ?? _content['az']!;
     return [
       for (var i = 0; i < data.length; i++)
@@ -40,7 +39,7 @@ class MockFaqService implements FaqService {
       (
         'payment',
         'Ödənişi necə edə bilərəm?',
-        'Ödənişi tətbiqdə **bank kartı** ilə (Visa, Mastercard) və ya şirkət hesabından **hesab-faktura** əsasında bank köçürməsi ilə edə bilərsiniz.',
+        'Ödənişi **bank kartı** ilə (Visa, Mastercard), **Portmanat** hesabınızın balansından və ya Portmanat ödəniş kodu ilə edə bilərsiniz. Kart məlumatları bankın təhlükəsiz səhifəsində daxil edilir.',
       ),
       (
         'payment',
@@ -72,7 +71,7 @@ class MockFaqService implements FaqService {
       (
         'payment',
         'How can I pay?',
-        'You can pay in the app by **bank card** (Visa, Mastercard) or by bank transfer from your company account based on an **invoice**.',
+        'You can pay by **bank card** (Visa, Mastercard), from your **Portmanat** balance or with a Portmanat payment code. Card details are entered on the bank’s secure page.',
       ),
       (
         'payment',
@@ -104,7 +103,7 @@ class MockFaqService implements FaqService {
       (
         'payment',
         'Как можно оплатить?',
-        'Оплатить можно в приложении **банковской картой** (Visa, Mastercard) или банковским переводом со счёта компании по **счёту-фактуре**.',
+        'Оплатить можно **банковской картой** (Visa, Mastercard), с баланса **Portmanat** или платёжным кодом Portmanat. Данные карты вводятся на защищённой странице банка.',
       ),
       (
         'payment',

@@ -15,15 +15,17 @@ part 'notifications_state.dart';
 
 /// Tətbiq səviyyəsində: alt menyudakı nişan oxunmamışların sayını göstərir.
 class NotificationsBloc extends Bloc<NotificationsEvent, NotificationsState> {
-  NotificationsBloc(this._repository) : super(const NotificationsState()) {
+  NotificationsBloc(this._repository, {Stream<void>? accessChanges}) : super(const NotificationsState()) {
     on<NotificationsStarted>(_onLoad, transformer: restartable());
     on<NotificationsTabChanged>((e, emit) => emit(state.copyWith(tab: e.tab)));
     on<NotificationOpened>(_onOpened);
     on<NotificationsAllRead>(_onAllRead, transformer: droppable());
     on<NotificationsCleared>((e, emit) => emit(const NotificationsState()));
+    _accessChanges = accessChanges?.listen((_) => add(const NotificationsStarted()));
   }
 
   final NotificationRepository _repository;
+  late final StreamSubscription<void>? _accessChanges;
 
   Future<void> _onLoad(NotificationsStarted event, Emitter<NotificationsState> emit) async {
     if (state.items.isEmpty) emit(state.copyWith(status: LoadStatus.loading));
@@ -50,5 +52,11 @@ class NotificationsBloc extends Bloc<NotificationsEvent, NotificationsState> {
     emit(state.copyWith(items: [for (final n in state.items) n.copyWith(isRead: true)]));
     final result = await _repository.markAllRead();
     if (!result.isOk) emit(state.copyWith(items: before));
+  }
+
+  @override
+  Future<void> close() async {
+    await _accessChanges?.cancel();
+    return super.close();
   }
 }

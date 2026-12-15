@@ -5,7 +5,10 @@ final class ProfileState extends Equatable {
     this.status = LoadStatus.initial,
     this.subscription,
     this.watchedCount = 0,
+    this.categoryLimit,
     this.failure,
+    this.testEmailStatus = FormStatus.initial,
+    this.testEmail,
   });
 
   final LoadStatus status;
@@ -13,16 +16,30 @@ final class ProfileState extends Equatable {
   final int watchedCount;
   final Failure? failure;
 
-  /// `null` — limitsiz; paket yoxdursa 1.
-  int? get categoryLimit => subscription == null ? 1 : subscription!.plan.categoryLimit;
+  /// `null` — limitsiz.
+  final int? categoryLimit;
+  final FormStatus testEmailStatus;
 
-  ProfileState copyWith({LoadStatus? status, Failure? failure}) => ProfileState(
+  /// Yoxlama məktubunun nəticəsi: `null` — göndərildi.
+  final Notice<Failure?>? testEmail;
+
+  ProfileState copyWith({
+    LoadStatus? status,
+    Failure? failure,
+    FormStatus? testEmailStatus,
+    Notice<Failure?>? testEmail,
+  }) =>
+      ProfileState(
         status: status ?? this.status,
         subscription: subscription,
         watchedCount: watchedCount,
+        categoryLimit: categoryLimit,
         failure: failure ?? this.failure,
+        testEmailStatus: testEmailStatus ?? this.testEmailStatus,
+        testEmail: testEmail ?? this.testEmail,
       );
 
   @override
-  List<Object?> get props => [status, subscription, watchedCount, failure];
+  List<Object?> get props =>
+      [status, subscription, watchedCount, categoryLimit, failure, testEmailStatus, testEmail];
 }

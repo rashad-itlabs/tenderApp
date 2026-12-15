@@ -8,12 +8,14 @@ import '../../../../../core/errors/failure.dart';
 import '../../../../../core/result/result.dart';
 import '../../../../../core/utils/field_error.dart';
 import '../../../../../core/utils/validators.dart';
+import '../../../domain/entities/user.dart';
 import '../../../domain/repositories/auth_repository.dart';
 
 part 'login_event.dart';
 part 'login_state.dart';
 
 /// Uğurlu girişdən sonra [AuthBloc] sessiyanı alır, router isə ana səhifəyə keçirir.
+/// Təsdiqlənməmiş və ya yoxlanılan hesab üçün növbəti addımı [LoginState.outcome] bildirir.
 class LoginBloc extends Bloc<LoginEvent, LoginState> {
   LoginBloc(this._repository) : super(const LoginState()) {
     on<LoginEmailChanged>((e, emit) => emit(state.copyWith(email: e.value)));
@@ -35,8 +37,8 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
       remember: state.remember,
     );
     switch (result) {
-      case Ok():
-        emit(state.copyWith(status: FormStatus.success));
+      case Ok(:final value):
+        emit(state.copyWith(status: FormStatus.success, outcome: Notice(value)));
       case Err(:final failure):
         emit(state.copyWith(status: FormStatus.failure, failure: Notice(failure)));
     }

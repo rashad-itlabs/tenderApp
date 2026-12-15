@@ -11,7 +11,6 @@ import '../../../subscription/domain/entities/subscription.dart';
 import '../../../subscription/domain/repositories/subscription_repository.dart';
 import '../../../tenders/domain/entities/tender.dart';
 import '../../../tenders/domain/entities/tender_category.dart';
-import '../../../tenders/domain/entities/tender_filter.dart';
 import '../../../tenders/domain/entities/tender_stats.dart';
 import '../../../tenders/domain/repositories/tender_repository.dart';
 
@@ -43,11 +42,12 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   Future<void> _load(Emitter<HomeState> emit, {required bool silent}) async {
     if (!silent || state.status != LoadStatus.success) emit(state.copyWith(status: LoadStatus.loading));
 
-    final (stats, subscription, categories, watched) = await (
+    final (stats, subscription, categories, watched, tenders) = await (
       _tenders.getStats(),
       _subscriptions.getCurrent(),
       _categories.getCategories(),
       _categories.getWatched(),
+      _tenders.getRecommended(limit: recommendedCount),
     ).wait;
 
     final failure = stats.failureOrNull ?? categories.failureOrNull ?? watched.failureOrNull;
@@ -56,21 +56,19 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       return;
     }
 
-    final watchedCodes = watched.valueOrNull!;
-    final filter = TenderFilter(
-      categories: watchedCodes,
-      status: DeadlineStatus.activeOnly,
-      sort: TenderSort.newest,
-    );
-    final tenders = await _tenders.getTenders(filter, pageSize: recommendedCount);
+    final watchedCodes = watched.valueOrNull!.codes;
+    final tendersFailure = tenders.failureOrNull;
+    // Paketsiz istifadəçiyə də statistika və kateqoriyalar göstərilir.
+    final locked = tendersFailure?.code == FailureCode.subscriptionRequired;
 
     emit(HomeState(
-      status: tenders.isOk ? LoadStatus.success : LoadStatus.failure,
+      status: tenders.isOk || locked ? LoadStatus.success : LoadStatus.failure,
       stats: stats.valueOrNull,
       subscription: subscription.valueOrNull,
       watched: categories.valueOrNull!.where((c) => watchedCodes.contains(c.code)).toList(),
-      tenders: tenders.valueOrNull?.items ?? const [],
-      failure: tenders.failureOrNull,
+      tenders: tenders.valueOrNull ?? const [],
+      tendersLocked: locked,
+      failure: tendersFailure,
     ));
   }
 

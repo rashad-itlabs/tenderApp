@@ -37,8 +37,9 @@ class CategoriesBloc extends Bloc<CategoriesEvent, CategoriesState> {
     emit(CategoriesState(
       status: LoadStatus.success,
       categories: categories.valueOrNull!,
-      selected: watched.valueOrNull!,
-      initial: watched.valueOrNull!,
+      selected: watched.valueOrNull!.codes,
+      initial: watched.valueOrNull!.codes,
+      limit: watched.valueOrNull!.limit,
       subscription: subscription.valueOrNull,
     ));
   }

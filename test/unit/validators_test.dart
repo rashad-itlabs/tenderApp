@@ -24,22 +24,10 @@ void main() {
       expect(Validators.phone('50123456'), isFalse);
     });
 
-    test('kart nömrəsi Luhn ilə', () {
-      expect(Validators.cardNumber('4242 4242 4242 4242'), isTrue);
-      expect(Validators.cardNumber('4242 4242 4242 4241'), isFalse);
-      expect(Validators.cardNumber('4242'), isFalse);
-    });
-
-    test('kartın son tarixi', () {
-      final now = DateTime(2026, 12, 12);
-      expect(Validators.cardExpiry('12 / 26', now: now), isTrue);
-      expect(Validators.cardExpiry('11/26', now: now), isFalse);
-      expect(Validators.cardExpiry('13/30', now: now), isFalse);
-    });
-
     test('şifrənin gücü', () {
       expect(Validators.passwordStrength(''), 0);
       expect(Validators.passwordStrength('abcdef'), 1);
+      expect(Validators.passwordStrength('abcdefgh'), lessThan(3));
       expect(Validators.passwordStrength('Abcdef12!xyz'), 4);
     });
   });

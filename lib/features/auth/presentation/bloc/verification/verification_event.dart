@@ -7,7 +7,7 @@ sealed class VerificationEvent extends Equatable {
   List<Object?> get props => [];
 }
 
-/// OTP geri sayımını başladır.
+/// Kodun müddəti və təkrar göndərmə üçün geri sayımı başladır.
 final class VerificationStarted extends VerificationEvent {
   const VerificationStarted();
 }
@@ -38,10 +38,16 @@ final class VerificationEmailResent extends VerificationEvent {
 }
 
 final class VerificationEmailChecked extends VerificationEvent {
-  const VerificationEmailChecked();
+  const VerificationEmailChecked({this.silent = false});
+
+  /// Tətbiqə qayıdanda avtomatik yoxlama: nəticə yoxdursa, mesaj göstərilmir.
+  final bool silent;
+
+  @override
+  List<Object?> get props => [silent];
 }
 
-/// Hər iki təsdiqdən sonra sessiyanı açır.
+/// Hər iki təsdiqdən sonra daxil olmağa cəhd edir.
 final class VerificationCompleted extends VerificationEvent {
   const VerificationCompleted();
 }

@@ -8,6 +8,7 @@ final class CategoriesState extends Equatable {
     this.categories = const [],
     this.selected = const {},
     this.initial = const {},
+    this.limit,
     this.subscription,
     this.saveStatus = FormStatus.initial,
     this.failure,
@@ -15,25 +16,21 @@ final class CategoriesState extends Equatable {
     this.actionFailure,
   });
 
-  /// Aktiv paket olmadıqda Başlanğıc paketin limiti tətbiq olunur.
-  static const defaultLimit = 1;
-
   final LoadStatus status;
   final List<TenderCategory> categories;
   final Set<CategoryCode> selected;
 
   /// Serverdə saxlanmış seçim.
   final Set<CategoryCode> initial;
+  /// Neçə kateqoriya seçmək olar; `null` — limitsiz.
+  final int? limit;
   final Subscription? subscription;
   final FormStatus saveStatus;
   final Failure? failure;
   final Notice<CategoriesMessage>? message;
   final Notice<Failure>? actionFailure;
 
-  bool get isUnlimited => subscription != null && subscription!.plan.categoryLimit == null;
-
-  /// `null` — limitsiz.
-  int? get limit => subscription == null ? defaultLimit : subscription!.plan.categoryLimit;
+  bool get isUnlimited => limit == null;
 
   bool get isLimitReached => limit != null && selected.length >= limit!;
 
@@ -53,6 +50,7 @@ final class CategoriesState extends Equatable {
       categories: categories,
       selected: selected ?? this.selected,
       initial: initial ?? this.initial,
+      limit: limit,
       subscription: subscription,
       saveStatus: saveStatus ?? this.saveStatus,
       failure: failure ?? this.failure,
@@ -63,5 +61,5 @@ final class CategoriesState extends Equatable {
 
   @override
   List<Object?> get props =>
-      [status, categories, selected, initial, subscription, saveStatus, failure, message, actionFailure];
+      [status, categories, selected, initial, limit, subscription, saveStatus, failure, message, actionFailure];
 }

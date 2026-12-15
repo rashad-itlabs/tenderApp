@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -10,12 +9,9 @@ import '../../../../core/errors/failure_message.dart';
 import '../../../../core/extensions/context_x.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimens.dart';
-import '../../../../core/utils/field_error.dart';
 import '../../../../core/utils/formatters.dart';
-import '../../../../core/utils/input_formatters.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_card.dart';
-import '../../../../core/widgets/app_text_field.dart';
 import '../../../../core/widgets/bottom_action_bar.dart';
 import '../../../../core/widgets/gradient_header.dart';
 import '../../../../core/widgets/misc.dart';
@@ -23,7 +19,7 @@ import '../../../../core/widgets/section_header.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../auth/presentation/widgets/auth_header.dart';
 import '../../../tenders/presentation/tender_labels.dart';
-import '../../domain/entities/subscription.dart';
+import '../../domain/entities/payment.dart';
 import '../bloc/payment/payment_bloc.dart';
 import '../payment_args.dart';
 import '../plan_labels.dart';
@@ -45,13 +41,23 @@ class PaymentPage extends StatelessWidget {
                 context.showSnack(state.actionFailure!.value.localize(context.l10n), tone: SnackTone.error),
           ),
           BlocListener<PaymentBloc, PaymentState>(
+            listenWhen: (prev, curr) => curr.order != null && prev.order != curr.order,
+            listener: (context, state) async {
+              final bloc = context.read<PaymentBloc>();
+              final result = await context.push<CheckoutResult>(AppRoutes.checkout, extra: state.order!.value);
+              if (!bloc.isClosed) bloc.add(PaymentCheckoutClosed(result ?? CheckoutResult.dismissed));
+            },
+          ),
+          BlocListener<PaymentBloc, PaymentState>(
             listenWhen: (prev, curr) => curr.outcome != null && prev.outcome != curr.outcome,
             listener: (context, state) {
               final l10n = context.l10n;
-              context.showSnack(
-                state.outcome == PaymentOutcome.paid ? l10n.paymentSuccess : l10n.invoiceSent,
-                tone: SnackTone.success,
-              );
+              switch (state.outcome!) {
+                case PaymentOutcome.paid:
+                  context.showSnack(l10n.paymentSuccess, tone: SnackTone.success);
+                case PaymentOutcome.pending:
+                  context.showSnack(l10n.paymentPending);
+              }
               context.go(args.fromRegistration ? AppRoutes.home : AppRoutes.profile);
             },
           ),
@@ -73,7 +79,6 @@ class _PaymentView extends StatelessWidget {
     return BlocBuilder<PaymentBloc, PaymentState>(
       builder: (context, state) {
         final bloc = context.read<PaymentBloc>();
-        final card = state.method == PaymentMethod.card;
         return Scaffold(
           extendBody: true,
           body: Column(
@@ -102,23 +107,20 @@ class _PaymentView extends StatelessWidget {
                       children: [
                         _Summary(state: state),
                         SectionHeader(title: l10n.paymentMethod),
-                        _MethodCard(
-                          selected: card,
-                          title: l10n.methodCard,
-                          subtitle: l10n.methodCardHint,
-                          trailing: const _CardBrands(),
-                          onTap: () => bloc.add(const PaymentMethodChanged(PaymentMethod.card)),
-                          child: card ? _CardForm(state: state) : null,
-                        ),
-                        const SizedBox(height: 12),
-                        _MethodCard(
-                          selected: !card,
-                          title: l10n.methodInvoice,
-                          subtitle: l10n.methodInvoiceHint,
-                          trailing: Icon(Icons.receipt_long_rounded, color: context.palette.textMuted),
-                          onTap: () => bloc.add(const PaymentMethodChanged(PaymentMethod.invoice)),
-                        ),
-                        const SizedBox(height: 20),
+                        for (final method in PaymentMethod.values)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 12),
+                            child: _MethodCard(
+                              selected: state.method == method,
+                              title: method.label(l10n),
+                              subtitle: method.hint(l10n),
+                              trailing: method == PaymentMethod.bankCard
+                                  ? const _CardBrands()
+                                  : Icon(method.icon, color: context.palette.textMuted),
+                              onTap: () => bloc.add(PaymentMethodChanged(method)),
+                            ),
+                          ),
+                        const SizedBox(height: 8),
                         _Totals(amount: state.amount),
                       ],
                     ),
@@ -131,17 +133,21 @@ class _PaymentView extends StatelessWidget {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      AppButton(
-                        label: card ? l10n.payButton(Formatters.amount2(state.amount)) : l10n.invoiceButton,
-                        leading: card ? Icons.lock_rounded : Icons.receipt_long_rounded,
-                        loading: state.submitStatus.isSubmitting,
-                        onPressed: () {
-                          FocusScope.of(context).unfocus();
-                          bloc.add(const PaymentSubmitted());
-                        },
-                      ),
+                      if (state.needsCategories)
+                        AppButton(
+                          label: l10n.addCategories,
+                          leading: Icons.category_rounded,
+                          onPressed: () => context.push(AppRoutes.categories),
+                        )
+                      else
+                        AppButton(
+                          label: l10n.payButton(Formatters.amount2(state.amount)),
+                          leading: Icons.lock_rounded,
+                          loading: state.submitStatus.isSubmitting,
+                          onPressed: () => bloc.add(const PaymentSubmitted()),
+                        ),
                       const SizedBox(height: 8),
-                      Text(l10n.secure3d, textAlign: TextAlign.center, style: context.text.bodySmall),
+                      Text(state.needsCategories ? l10n.noCategoriesYet : l10n.secure3d, textAlign: TextAlign.center, style: context.text.bodySmall),
                     ],
                   ),
                 )
@@ -165,7 +171,7 @@ class _Summary extends StatelessWidget {
     final to = from.add(state.period.length).subtract(const Duration(days: 1));
     final categories = state.watched.isEmpty ? '—' : state.watched.map((c) => c.shortLabel(l10n)).join(', ');
 
-    Widget row(String label, String value) => Padding(
+    Widget row(String label, String value, {bool link = false}) => Padding(
           padding: const EdgeInsets.only(top: 10),
           child: Row(
             children: [
@@ -180,6 +186,7 @@ class _Summary extends StatelessWidget {
                   style: context.text.titleSmall,
                 ),
               ),
+              if (link) Icon(Icons.chevron_right_rounded, size: 20, color: context.palette.textMuted),
             ],
           ),
         );
@@ -209,7 +216,11 @@ class _Summary extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Divider(color: context.palette.divider),
-          row(l10n.summaryCategories, categories),
+          InkWell(
+            borderRadius: AppRadius.tileAll,
+            onTap: () => context.push(AppRoutes.categories),
+            child: row(l10n.summaryCategories, categories, link: true),
+          ),
           row(l10n.summaryChannel, plan.channelLabel(l10n)),
         ],
       ),
@@ -224,7 +235,6 @@ class _MethodCard extends StatelessWidget {
     required this.subtitle,
     required this.trailing,
     required this.onTap,
-    this.child,
   });
 
   final bool selected;
@@ -232,7 +242,6 @@ class _MethodCard extends StatelessWidget {
   final String subtitle;
   final Widget trailing;
   final VoidCallback onTap;
-  final Widget? child;
 
   @override
   Widget build(BuildContext context) {
@@ -241,84 +250,22 @@ class _MethodCard extends StatelessWidget {
       onTap: selected ? null : onTap,
       border: Border.all(color: selected ? p.primary : (p.cardBorder ?? Colors.transparent), width: selected ? 2 : 1),
       padding: const EdgeInsets.all(16),
-      child: Column(
+      child: Row(
         children: [
-          Row(
-            children: [
-              AppRadio(selected: selected, size: 24),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(title, style: context.text.titleSmall),
-                    const SizedBox(height: 2),
-                    Text(subtitle, style: context.text.bodySmall),
-                  ],
-                ),
-              ),
-              trailing,
-            ],
+          AppRadio(selected: selected, size: 24),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: context.text.titleSmall),
+                const SizedBox(height: 2),
+                Text(subtitle, style: context.text.bodySmall),
+              ],
+            ),
           ),
-          if (child != null) ...[const SizedBox(height: 14), child!],
-        ],
-      ),
-    );
-  }
-}
-
-class _CardForm extends StatelessWidget {
-  const _CardForm({required this.state});
-
-  final PaymentState state;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final bloc = context.read<PaymentBloc>();
-    String? error(FieldError? e) => e.text(l10n, visible: state.showErrors);
-    return AutofillGroup(
-      child: Column(
-        children: [
-          AppTextField(
-            hint: '0000 0000 0000 0000',
-            prefixIcon: Icons.credit_card_rounded,
-            keyboardType: TextInputType.number,
-            monospace: true,
-            autofillHints: const [AutofillHints.creditCardNumber],
-            inputFormatters: const [CardNumberInputFormatter()],
-            errorText: error(state.cardNumberError),
-            onChanged: (v) => bloc.add(PaymentCardNumberChanged(v)),
-          ),
-          const SizedBox(height: 12),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: AppTextField(
-                  hint: l10n.cardExpiry,
-                  keyboardType: TextInputType.number,
-                  monospace: true,
-                  autofillHints: const [AutofillHints.creditCardExpirationDate],
-                  inputFormatters: const [CardExpiryInputFormatter()],
-                  errorText: error(state.expiryError),
-                  onChanged: (v) => bloc.add(PaymentExpiryChanged(v)),
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: AppTextField(
-                  hint: l10n.cardCvv,
-                  keyboardType: TextInputType.number,
-                  obscure: true,
-                  autofillHints: const [AutofillHints.creditCardSecurityCode],
-                  inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(4)],
-                  errorText: error(state.cvvError),
-                  onChanged: (v) => bloc.add(PaymentCvvChanged(v)),
-                ),
-              ),
-            ],
-          ),
+          const SizedBox(width: 8),
+          trailing,
         ],
       ),
     );

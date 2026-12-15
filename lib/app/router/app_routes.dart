@@ -16,6 +16,9 @@ abstract final class AppRoutes {
   static const categories = '/categories';
   static const pricing = '/pricing';
   static const payment = '/payment';
+  static const checkout = '/checkout';
+  static const payments = '/payments';
+  static const profileEdit = '/profile-edit';
   static const faq = '/faq';
 
   static String tender(String id) => '/tender/$id';

@@ -204,7 +204,7 @@ class _CategoryRow extends StatelessWidget {
                 children: [
                   Text(category.code.label(l10n), style: context.text.titleSmall),
                   const SizedBox(height: 2),
-                  Text(l10n.activeTendersCount(category.activeCount), style: context.text.bodySmall),
+                  Text(l10n.tenderCount(category.tenderCount), style: context.text.bodySmall),
                 ],
               ),
             ),

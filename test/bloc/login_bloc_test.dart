@@ -4,6 +4,7 @@ import 'package:tender/core/bloc/status.dart';
 import 'package:tender/core/errors/failure.dart';
 import 'package:tender/core/result/result.dart';
 import 'package:tender/core/utils/field_error.dart';
+import 'package:tender/features/auth/domain/entities/user.dart';
 import 'package:tender/features/auth/presentation/bloc/login/login_bloc.dart';
 
 import '../helpers/fakes.dart';
@@ -39,8 +40,25 @@ void main() {
     skip: 3,
     expect: () => [
       isA<LoginState>().having((s) => s.status, 'status', FormStatus.submitting),
-      isA<LoginState>().having((s) => s.status, 'status', FormStatus.success),
+      isA<LoginState>()
+          .having((s) => s.status, 'status', FormStatus.success)
+          .having((s) => s.outcome?.value, 'outcome', const LoggedIn(testUser)),
     ],
+  );
+
+  blocTest<LoginBloc, LoginState>(
+    'təsdiqlənməmiş hesab təsdiq mərhələsinə yönəldilir',
+    build: () {
+      repo.loginResult = const Ok(
+        NeedsVerification(RegistrationTicket(email: 'eli@sirket.az', maskedPhone: '+994 (50) ***-**-67')),
+      );
+      return LoginBloc(repo);
+    },
+    act: (b) => b
+      ..add(const LoginEmailChanged('eli@sirket.az'))
+      ..add(const LoginPasswordChanged('secret1'))
+      ..add(const LoginSubmitted()),
+    verify: (b) => expect(b.state.outcome?.value, isA<NeedsVerification>()),
   );
 
   blocTest<LoginBloc, LoginState>(

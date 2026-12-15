@@ -25,6 +25,7 @@ import '../../../auth/presentation/bloc/auth/auth_bloc.dart';
 import '../../../notifications/presentation/bloc/notifications_bloc.dart';
 import '../../../subscription/domain/entities/subscription.dart';
 import '../../../subscription/presentation/plan_labels.dart';
+import '../../../subscription/presentation/widgets/locked_view.dart';
 import '../../../tenders/presentation/bloc/tender_list/tender_list_bloc.dart';
 import '../../../tenders/presentation/tender_labels.dart';
 import '../../../tenders/presentation/widgets/tender_card.dart';
@@ -148,6 +149,15 @@ class _HomeView extends StatelessWidget {
   List<Widget> _tenders(BuildContext context, HomeState state) {
     if (!state.hasData) {
       return [for (var i = 0; i < 2; i++) const Padding(padding: EdgeInsets.only(bottom: 14), child: TenderCardSkeleton())];
+    }
+    if (state.tendersLocked) return const [LockedView()];
+    if (state.tenders.isEmpty && state.status == LoadStatus.failure) {
+      return [
+        ErrorView(
+          message: state.failure!.localize(context.l10n),
+          onRetry: () => context.read<HomeBloc>().add(const HomeStarted()),
+        ),
+      ];
     }
     if (state.tenders.isEmpty) {
       return [EmptyView(icon: Icons.inbox_outlined, title: context.l10n.emptyTenders, subtitle: context.l10n.emptyTendersHint)];
@@ -335,7 +345,7 @@ class _WatchedCategories extends StatelessWidget {
           return AppChip(
             label: c.code.label(l10n),
             icon: c.code.icon,
-            count: c.activeCount,
+            count: c.tenderCount,
             selected: i == 0,
             onTap: () {
               context.read<TenderListBloc>().add(TenderListCategoryOpened(c.code));

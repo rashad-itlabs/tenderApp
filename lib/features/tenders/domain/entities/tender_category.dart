@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 
-/// Saytdakı 10 kateqoriya. Adlar UI-da lokallaşdırılır.
+/// Saytdakı 10 kateqoriya. Adlar UI-da lokallaşdırılır, serverdəki adları `CategoryNames`-dədir.
 enum CategoryCode {
   construction,
   it,
@@ -18,11 +18,11 @@ enum CategoryCode {
 }
 
 class TenderCategory extends Equatable {
-  const TenderCategory({required this.code, required this.activeCount});
+  const TenderCategory({required this.code, required this.tenderCount});
 
   final CategoryCode code;
-  final int activeCount;
+  final int tenderCount;
 
   @override
-  List<Object?> get props => [code, activeCount];
+  List<Object?> get props => [code, tenderCount];
 }

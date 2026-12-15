@@ -14,7 +14,7 @@ final class TenderFilterState extends Equatable {
 
   final TenderFilter draft;
 
-  /// Aktiv tender sayına görə azalan sırada.
+  /// Tender sayına görə azalan sırada.
   final List<TenderCategory> categories;
   final bool showAllCategories;
 

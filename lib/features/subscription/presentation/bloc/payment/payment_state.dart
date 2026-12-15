@@ -1,6 +1,15 @@
 part of 'payment_bloc.dart';
 
-enum PaymentOutcome { paid, invoiceSent }
+/// Bankın səhifəsi necə bağlandı.
+enum CheckoutResult { success, pending, failed, dismissed }
+
+enum PaymentOutcome {
+  /// Paket aktivdir.
+  paid,
+
+  /// Bank və ya server ödənişi hələ təsdiqləməyib.
+  pending,
+}
 
 final class PaymentState extends Equatable {
   const PaymentState({
@@ -9,12 +18,9 @@ final class PaymentState extends Equatable {
     this.status = LoadStatus.initial,
     this.plan,
     this.watched = const [],
-    this.method = PaymentMethod.card,
-    this.cardNumber = '',
-    this.expiry = '',
-    this.cvv = '',
-    this.showErrors = false,
+    this.method = PaymentMethod.bankCard,
     this.submitStatus = FormStatus.initial,
+    this.order,
     this.failure,
     this.actionFailure,
     this.outcome,
@@ -26,49 +32,26 @@ final class PaymentState extends Equatable {
   final SubscriptionPlan? plan;
   final List<CategoryCode> watched;
   final PaymentMethod method;
-
-  /// Yalnız rəqəmlər.
-  final String cardNumber;
-  final String expiry;
-  final String cvv;
-  final bool showErrors;
   final FormStatus submitStatus;
+
+  /// Səhifə bunu dinləyib bankın səhifəsini açır.
+  final Notice<PaymentOrder>? order;
   final Failure? failure;
   final Notice<Failure>? actionFailure;
   final PaymentOutcome? outcome;
 
   double get amount => plan?.price(period) ?? 0;
 
-  FieldError? get cardNumberError {
-    if (cardNumber.isEmpty) return FieldError.required;
-    if (!Validators.cardNumber(cardNumber)) return FieldError.cardNumber;
-    return null;
-  }
-
-  FieldError? get expiryError {
-    if (expiry.trim().isEmpty) return FieldError.required;
-    if (!Validators.cardExpiry(expiry)) return FieldError.cardExpiry;
-    return null;
-  }
-
-  FieldError? get cvvError {
-    if (cvv.isEmpty) return FieldError.required;
-    if (!Validators.cvv(cvv)) return FieldError.cvv;
-    return null;
-  }
-
-  bool get isCardValid => cardNumberError == null && expiryError == null && cvvError == null;
+  /// Server kateqoriyasız sifariş qəbul etmir.
+  bool get needsCategories => watched.isEmpty;
 
   PaymentState copyWith({
     LoadStatus? status,
     SubscriptionPlan? plan,
     List<CategoryCode>? watched,
     PaymentMethod? method,
-    String? cardNumber,
-    String? expiry,
-    String? cvv,
-    bool? showErrors,
     FormStatus? submitStatus,
+    Notice<PaymentOrder>? order,
     Failure? failure,
     Notice<Failure>? actionFailure,
     PaymentOutcome? outcome,
@@ -80,11 +63,8 @@ final class PaymentState extends Equatable {
       plan: plan ?? this.plan,
       watched: watched ?? this.watched,
       method: method ?? this.method,
-      cardNumber: cardNumber ?? this.cardNumber,
-      expiry: expiry ?? this.expiry,
-      cvv: cvv ?? this.cvv,
-      showErrors: showErrors ?? this.showErrors,
       submitStatus: submitStatus ?? this.submitStatus,
+      order: order ?? this.order,
       failure: failure ?? this.failure,
       actionFailure: actionFailure ?? this.actionFailure,
       outcome: outcome ?? this.outcome,
@@ -92,20 +72,6 @@ final class PaymentState extends Equatable {
   }
 
   @override
-  List<Object?> get props => [
-        planCode,
-        period,
-        status,
-        plan,
-        watched,
-        method,
-        cardNumber,
-        expiry,
-        cvv,
-        showErrors,
-        submitStatus,
-        failure,
-        actionFailure,
-        outcome,
-      ];
+  List<Object?> get props =>
+      [planCode, period, status, plan, watched, method, submitStatus, order, failure, actionFailure, outcome];
 }

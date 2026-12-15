@@ -1,5 +1,6 @@
 import '../../../../core/result/result.dart';
 import '../../../tenders/domain/entities/tender_category.dart';
+import '../entities/watched_categories.dart';
 
 abstract interface class CategoryRepository {
   /// İzlənən kateqoriyalar dəyişəndə siqnal verir (ana səhifə yenilənir).
@@ -7,7 +8,7 @@ abstract interface class CategoryRepository {
 
   Future<Result<List<TenderCategory>>> getCategories();
 
-  Future<Result<Set<CategoryCode>>> getWatched();
+  Future<Result<WatchedCategories>> getWatched();
 
   Future<Result<void>> saveWatched(Set<CategoryCode> codes);
 }

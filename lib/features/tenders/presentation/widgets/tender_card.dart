@@ -72,7 +72,7 @@ class TenderCard extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(right: 10),
                   child: Text(
-                    tender.title,
+                    tender.titleFor(Localizations.localeOf(context).languageCode),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: context.text.titleMedium?.copyWith(height: 1.32, color: expired ? p.textSecondary : null),
@@ -126,13 +126,15 @@ class TenderCard extends StatelessWidget {
                           const SizedBox(height: 4),
                           Row(
                             children: [
-                              Icon(Icons.schedule_rounded, size: 16, color: p.textSecondary),
-                              const SizedBox(width: 4),
-                              Text(
-                                Formatters.shortDateTime(tender.deadline),
-                                style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: p.textPrimary),
-                              ),
-                              const SizedBox(width: 8),
+                              if (tender.deadline case final deadline?) ...[
+                                Icon(Icons.schedule_rounded, size: 16, color: p.textSecondary),
+                                const SizedBox(width: 4),
+                                Text(
+                                  Formatters.shortDateTime(deadline),
+                                  style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: p.textPrimary),
+                                ),
+                                const SizedBox(width: 8),
+                              ],
                               StatusBadge(label: badge, tone: tone),
                             ],
                           ),

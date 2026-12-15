@@ -1,34 +1,38 @@
 import '../models/user_model.dart';
 
-/// Autentifikasiya API-si. Hazırda [MockAuthService] istifadə olunur.
+/// Autentifikasiya API-si. Sessiya tokenini `AuthInterceptor` əlavə edir.
 abstract interface class AuthService {
-  /// `POST /auth/login`
+  /// `POST /api/auth/mobile/login`
   Future<AuthResponseModel> login({required String email, required String password});
 
-  /// `GET /auth/me`
-  Future<UserModel> me(String token);
+  /// `GET /api/auth/me`
+  Future<UserModel> me();
 
-  /// `GET /companies/lookup?voen=...` — Vergi bazası.
+  /// `GET /api/voen/verify?voen=...` — Vergi bazası.
   Future<CompanyInfoModel> lookupVoen(String voen);
 
-  /// `POST /auth/register`
-  Future<RegistrationTicketModel> register(Map<String, dynamic> body);
+  /// `POST /api/auth/register`
+  Future<RegistrationTicketModel> register({
+    required String fullName,
+    required String companyName,
+    required String voen,
+    required String email,
+    required String phone,
+    required String password,
+  });
 
-  /// `POST /auth/register/{ticket}/sms/verify`
-  Future<void> verifySms(String ticketId, String code);
+  /// `POST /api/auth/verify-sms-otp`
+  Future<void> verifySms(String email, String code);
 
-  /// `POST /auth/register/{ticket}/sms/resend`
-  Future<void> resendSms(String ticketId);
+  /// `POST /api/auth/send-sms-otp`
+  Future<void> resendSms(String email);
 
-  /// `POST /auth/register/{ticket}/email/resend`
-  Future<void> resendEmail(String ticketId);
+  /// `POST /api/auth/resend-verification`
+  Future<void> resendEmail(String email);
 
-  /// `GET /auth/register/{ticket}/email/status`
-  Future<bool> emailVerified(String ticketId);
+  /// `GET /api/auth/verification-status?email=...`
+  Future<bool> emailVerified(String email);
 
-  /// `POST /auth/register/{ticket}/complete`
-  Future<AuthResponseModel> completeRegistration(String ticketId);
-
-  /// `POST /auth/logout`
-  Future<void> logout(String token);
+  /// `POST /api/auth/logout`
+  Future<void> logout();
 }

@@ -1,33 +1,38 @@
 import '../../../../core/models/paged_result.dart';
+import '../../domain/entities/help_request.dart';
+import '../../domain/entities/tender_filter.dart';
 import '../models/tender_model.dart';
 
-/// Tender API-si ilə əlaqə. Hazırda [MockTenderService] istifadə olunur;
-/// backend hazır olanda `RemoteTenderService` yazılıb DI-da əvəz ediləcək.
+/// Tender API-si. Paketi olmayan istifadəçi üçün server nümunə sətirlər qaytarır
+/// (`locked: true`); servis onları göstərmir, `subscriptionRequired` xətası atır.
 abstract interface class TenderService {
-  /// `GET /tenders`
-  Future<PagedResult<TenderModel>> fetchTenders(Map<String, String> query);
+  /// `GET /api/tenders`
+  Future<PagedResult<TenderModel>> fetchTenders(TenderFilter filter, {required int page, required int pageSize});
 
-  /// `GET /tenders/count`
-  Future<int> countTenders(Map<String, String> query);
+  /// Filtrə uyğun tenderlərin sayı (paketsiz də real ədəddir).
+  Future<int> countTenders(TenderFilter filter);
 
-  /// `GET /tenders/{id}`
+  /// `GET /api/user/matching-tenders` — izlənən kateqoriyalar üzrə ən yenilər.
+  Future<List<TenderModel>> fetchMatching({required int limit});
+
+  /// `GET /api/mobile/tenders/{id}`
   Future<TenderModel> fetchTender(String id);
 
-  /// `GET /tenders/stats`
+  /// `GET /api/stats` və aktiv/təcili sayları
   Future<TenderStatsModel> fetchStats();
 
-  /// `GET /me/saved-tenders/ids`
+  /// `GET /api/user/saved-tenders/ids`
   Future<List<String>> fetchSavedIds();
 
-  /// `GET /me/saved-tenders`
+  /// `GET /api/user/saved-tenders`
   Future<List<TenderModel>> fetchSavedTenders();
 
-  /// `PUT|DELETE /me/saved-tenders/{id}`
+  /// `POST|DELETE /api/user/saved-tenders/{id}`
   Future<void> setSaved(String id, {required bool saved});
 
-  /// `GET /me/followed-tenders/{id}`
-  Future<bool> fetchFollowed(String id);
+  /// `PATCH /api/user/saved-tenders/{id}` — xatırlatma yalnız seçilmiş tenderdə olur.
+  Future<void> setReminder(String id, {required bool on});
 
-  /// `PUT|DELETE /me/followed-tenders/{id}`
-  Future<void> setFollowed(String id, {required bool followed});
+  /// `POST /api/tenders/{id}/help-request`
+  Future<void> requestHelp(HelpRequest request);
 }

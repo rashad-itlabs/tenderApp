@@ -1,15 +1,17 @@
+import '../../domain/entities/payment.dart';
+import '../models/payment_models.dart';
 import '../models/subscription_models.dart';
 
 abstract interface class SubscriptionService {
-  /// `GET /plans`
+  /// `GET /api/mobile/account` → `plans`
   Future<List<PlanModel>> fetchPlans();
 
-  /// `GET /me/subscription` — yoxdursa `null`.
+  /// `GET /api/mobile/account` → `subscription`; yoxdursa `null`.
   Future<SubscriptionModel?> fetchCurrent();
 
-  /// `POST /payments/card`
-  Future<SubscriptionModel> payByCard(Map<String, dynamic> body);
+  /// `GET /api/mobile/account` → `payments`
+  Future<List<PaymentModel>> fetchPayments();
 
-  /// `POST /payments/invoice`
-  Future<void> requestInvoice(Map<String, dynamic> body);
+  /// `POST /api/user/subscribe`
+  Future<PaymentOrderModel> createOrder(PaymentRequest request);
 }

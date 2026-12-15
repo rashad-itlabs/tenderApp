@@ -1,37 +1,42 @@
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/storage/local_storage.dart';
+import '../../../subscription/data/services/subscription_service.dart';
 import '../../../tenders/data/services/mock/tender_mock_data.dart';
 import '../../../tenders/domain/entities/tender_category.dart';
-import '../models/category_model.dart';
+import '../../domain/entities/watched_categories.dart';
 import 'category_service.dart';
 
 class MockCategoryService implements CategoryService {
-  const MockCategoryService(this._storage);
+  const MockCategoryService(this._storage, this._subscriptions);
 
   final LocalStorage _storage;
+  final SubscriptionService _subscriptions;
 
-  static const _defaultWatched = ['construction', 'it'];
+  static const defaultWatched = ['construction', 'it'];
 
   @override
-  Future<List<CategoryModel>> fetchCategories() async {
+  Future<Map<CategoryCode, int>> fetchCounts() async {
     await Future<void>.delayed(AppConstants.mockLatency * .6);
-    final now = DateTime.now();
-    final counts = <String, int>{};
-    for (final t in TenderMockData.all.where((t) => t.deadline.isAfter(now))) {
-      counts.update(t.category, (v) => v + 1, ifAbsent: () => 1);
+    final counts = {for (final code in CategoryCode.values) code: 0};
+    for (final t in TenderMockData.all) {
+      counts.update(t.category, (v) => v + 1);
     }
-    return [for (final c in CategoryCode.values) CategoryModel(code: c.name, activeCount: counts[c.name] ?? 0)];
+    return counts;
   }
 
   @override
-  Future<List<String>> fetchWatched() async {
-    await Future<void>.delayed(AppConstants.mockLatency * .4);
-    return _storage.getStringList(StorageKeys.mockWatchedCategories) ?? _defaultWatched;
+  Future<WatchedCategories> fetchWatched() async {
+    final subscription = await _subscriptions.fetchCurrent();
+    final stored = _storage.getStringList(StorageKeys.mockWatchedCategories) ?? defaultWatched;
+    return WatchedCategories(
+      codes: stored.map(CategoryCode.fromKey).toSet(),
+      limit: subscription == null ? 3 : subscription.plan.categoryLimit,
+    );
   }
 
   @override
-  Future<void> saveWatched(List<String> codes) async {
+  Future<void> saveWatched(List<CategoryCode> codes) async {
     await Future<void>.delayed(AppConstants.mockLatency);
-    await _storage.setStringList(StorageKeys.mockWatchedCategories, codes);
+    await _storage.setStringList(StorageKeys.mockWatchedCategories, codes.map((c) => c.name).toList());
   }
 }

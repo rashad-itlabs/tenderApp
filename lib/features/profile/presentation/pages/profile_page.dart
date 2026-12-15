@@ -6,6 +6,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/di/injection.dart';
 import '../../../../app/router/app_routes.dart';
+import '../../../../core/bloc/status.dart';
+import '../../../../core/errors/failure_message.dart';
 import '../../../../core/extensions/context_x.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimens.dart';
@@ -59,7 +61,15 @@ class _ProfileView extends StatelessWidget {
     final saved = context.select((SavedTendersBloc b) => b.state.ids.length);
 
     return Scaffold(
-      body: BlocBuilder<ProfileBloc, ProfileState>(
+      body: BlocConsumer<ProfileBloc, ProfileState>(
+        listenWhen: (prev, curr) => curr.testEmail != null && prev.testEmail != curr.testEmail,
+        listener: (context, state) {
+          final failure = state.testEmail!.value;
+          context.showSnack(
+            failure?.localize(l10n) ?? l10n.testEmailSent,
+            tone: failure == null ? SnackTone.success : SnackTone.error,
+          );
+        },
         builder: (context, state) {
           return RefreshIndicator(
             onRefresh: () => _refresh(context),
@@ -74,6 +84,8 @@ class _ProfileView extends StatelessWidget {
                     children: [
                       if (state.status.isLoading)
                         const _PackageSkeleton()
+                      else if (state.status == LoadStatus.failure)
+                        ErrorView(message: state.failure!.localize(l10n), onRetry: () => _refresh(context))
                       else
                         _PackageCard(subscription: state.subscription),
                       const SizedBox(height: 14),
@@ -153,7 +165,8 @@ class _Header extends StatelessWidget {
                       style: const TextStyle(fontSize: 14, color: AppPalette.onHeaderMuted),
                     ),
                     const SizedBox(height: 2),
-                    Text(l10n.voenLabel(user.voen), style: const TextStyle(fontSize: 13, color: AppPalette.onHeaderFaint)),
+                    if (user.voen.isNotEmpty)
+                      Text(l10n.voenLabel(user.voen), style: const TextStyle(fontSize: 13, color: AppPalette.onHeaderFaint)),
                   ],
                 ),
               ),
@@ -214,7 +227,7 @@ class _PackageCard extends StatelessWidget {
           Text(
             sub == null
                 ? l10n.noSubscriptionHint
-                : '${Formatters.amount(sub.plan.price(sub.period))} ₼ ${sub.period.per(l10n)} · ${l10n.nextPaymentShort(Formatters.date(sub.expiresAt))}',
+                : '${Formatters.amount(sub.plan.price(sub.period))} ₼ ${sub.period.per(l10n)} · ${l10n.planEndsShort(Formatters.date(sub.expiresAt))}',
             style: const TextStyle(fontSize: 14, color: AppPalette.onHeaderMuted),
           ),
           if (sub != null) ...[
@@ -296,8 +309,9 @@ class _Menu extends StatelessWidget {
     if ((ok ?? false) && context.mounted) context.read<AuthBloc>().add(const AuthLogoutRequested());
   }
 
-  void _showCompany(BuildContext context, User user) {
+  void _showChannels(BuildContext context, User user) {
     final l10n = context.l10n;
+    final bloc = context.read<ProfileBloc>();
     showModalBottomSheet<void>(
       context: context,
       useRootNavigator: true,
@@ -310,26 +324,26 @@ class _Menu extends StatelessWidget {
             children: [
               const Center(child: SheetHandle()),
               const SizedBox(height: 16),
-              Text(l10n.menuCompany, style: sheetContext.text.headlineSmall),
+              Text(l10n.menuChannels, style: sheetContext.text.headlineSmall),
               const SizedBox(height: 8),
-              for (final (label, value) in [
-                (l10n.fieldCompany, user.companyName),
-                (l10n.fieldVoen, user.voen),
-                (l10n.fieldFullName, user.fullName),
-                (l10n.fieldEmail, user.email),
-                (l10n.fieldPhone, user.phone),
-              ])
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(sheetContext.upper(label), style: sheetContext.text.labelSmall),
-                      const SizedBox(height: 3),
-                      SelectableText(value, style: sheetContext.text.titleSmall),
-                    ],
-                  ),
-                ),
+              Text(
+                state.subscription?.plan.channelLabel(l10n) ?? l10n.noSubscriptionHint,
+                style: sheetContext.text.bodyMedium,
+              ),
+              const SizedBox(height: 14),
+              Text(sheetContext.upper(l10n.fieldEmail), style: sheetContext.text.labelSmall),
+              const SizedBox(height: 3),
+              SelectableText(user.email, style: sheetContext.text.titleSmall),
+              const SizedBox(height: 18),
+              AppButton(
+                label: l10n.testEmailButton,
+                variant: AppButtonVariant.secondary,
+                leading: Icons.outgoing_mail,
+                onPressed: () {
+                  bloc.add(const ProfileTestEmailRequested());
+                  Navigator.of(sheetContext).pop();
+                },
+              ),
             ],
           ),
         ),
@@ -358,17 +372,17 @@ class _Menu extends StatelessWidget {
         icon: Icons.notifications_active_outlined,
         label: l10n.menuChannels,
         value: sub == null ? l10n.channelEmailOnly : sub.plan.channelLabel(l10n),
-        onTap: () => context.showSnack(l10n.commonComingSoon),
+        onTap: user == null ? null : () => _showChannels(context, user),
       ),
       _MenuItem(
         icon: Icons.receipt_long_outlined,
         label: l10n.menuPayments,
-        onTap: () => context.showSnack(l10n.commonComingSoon),
+        onTap: () => context.push(AppRoutes.payments),
       ),
       _MenuItem(
         icon: Icons.apartment_rounded,
         label: l10n.menuCompany,
-        onTap: user == null ? null : () => _showCompany(context, user),
+        onTap: user == null ? null : () => context.push(AppRoutes.profileEdit, extra: user),
       ),
       _MenuItem(
         icon: Icons.translate_rounded,

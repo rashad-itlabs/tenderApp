@@ -44,8 +44,6 @@ extension ProcurementTypeUi on ProcurementType {
         ProcurementType.openTwoStage => l10n.typeOpenTwoStage,
         ProcurementType.quotation => l10n.typeQuotation,
         ProcurementType.proposals => l10n.typeProposals,
-        ProcurementType.closed => l10n.typeClosed,
-        ProcurementType.singleSource => l10n.typeSingleSource,
       };
 }
 
@@ -63,11 +61,15 @@ extension TenderStatusUi on TenderStatus {
       };
 }
 
-extension TenderDeadlineUi on Tender {
+extension TenderUi on Tender {
+  /// Özəl elanların satınalma növü olmur.
+  String typeLabel(AppLocalizations l10n) => isPrivate ? l10n.typePrivate : type?.label(l10n) ?? '—';
+
   /// Kartdakı qısa nişan: "18 gün", "Sabah", "Bugün", "Bitib".
   (String, BadgeTone) deadlineBadge(AppLocalizations l10n, DateTime now) {
     if (statusAt(now) == TenderStatus.expired) return (l10n.statusExpired, BadgeTone.neutral);
     final days = calendarDaysLeft(now);
+    if (days == null) return (l10n.statusActive, BadgeTone.success);
     if (days <= 0) return (l10n.today, BadgeTone.danger);
     if (days == 1) return (l10n.tomorrow, BadgeTone.danger);
     return (l10n.daysShort(days), days <= 3 ? BadgeTone.warning : BadgeTone.success);

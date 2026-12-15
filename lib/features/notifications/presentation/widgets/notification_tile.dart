@@ -112,7 +112,7 @@ class NotificationTile extends StatelessWidget {
     return switch (n.type) {
       NotificationType.newTender => [n.category?.label(l10n), n.organization].whereType<String>().join(' · '),
       NotificationType.deadlineSoon => n.date == null ? null : l10n.deadlineAt(Formatters.dateTime(n.date!)),
-      NotificationType.subscription => n.date == null ? null : l10n.nextPaymentOn(Formatters.date(n.date!)),
+      NotificationType.subscription => n.date == null ? null : l10n.planEndsOn(Formatters.date(n.date!)),
       NotificationType.profile => l10n.notifProfileBody,
     };
   }

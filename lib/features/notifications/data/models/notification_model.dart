@@ -6,8 +6,8 @@ class NotificationModel {
     required this.id,
     required this.type,
     required this.createdAt,
-    required this.isRead,
-    this.channels = const [],
+    this.isRead = false,
+    this.channels = const {},
     this.tenderId,
     this.tenderTitle,
     this.category,
@@ -17,29 +17,14 @@ class NotificationModel {
     this.date,
   });
 
-  factory NotificationModel.fromJson(Map<String, dynamic> json) => NotificationModel(
-        id: json['id'] as String,
-        type: json['type'] as String,
-        createdAt: DateTime.parse(json['created_at'] as String),
-        isRead: json['is_read'] as bool? ?? false,
-        channels: (json['channels'] as List<dynamic>? ?? const []).cast<String>(),
-        tenderId: json['tender_id'] as String?,
-        tenderTitle: json['tender_title'] as String?,
-        category: json['category'] as String?,
-        organization: json['organization'] as String?,
-        count: (json['count'] as num?)?.toInt(),
-        planName: json['plan'] as String?,
-        date: json['date'] == null ? null : DateTime.parse(json['date'] as String),
-      );
-
   final String id;
-  final String type;
+  final NotificationType type;
   final DateTime createdAt;
   final bool isRead;
-  final List<String> channels;
+  final Set<NotificationChannel> channels;
   final String? tenderId;
   final String? tenderTitle;
-  final String? category;
+  final CategoryCode? category;
   final String? organization;
   final int? count;
   final String? planName;
@@ -62,16 +47,13 @@ class NotificationModel {
 
   AppNotification toEntity() => AppNotification(
         id: id,
-        type: NotificationType.fromKey(type),
+        type: type,
         createdAt: createdAt,
         isRead: isRead,
-        channels: {
-          for (final c in channels)
-            if (c == 'whatsapp') NotificationChannel.whatsapp else NotificationChannel.email,
-        },
+        channels: channels,
         tenderId: tenderId,
         tenderTitle: tenderTitle,
-        category: category == null ? null : CategoryCode.fromKey(category!),
+        category: category,
         organization: organization,
         count: count,
         planName: planName,

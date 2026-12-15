@@ -6,8 +6,11 @@
   "commonRetry": "Yenidən cəhd et",
   "commonError": "Xəta baş verdi. Bir az sonra yenidən cəhd edin.",
   "commonNetworkError": "Serverlə əlaqə qurulmadı. İnterneti yoxlayın.",
+  "errSessionExpired": "Sessiyanın vaxtı bitib. Yenidən daxil olun.",
+  "errSubscriptionRequired": "Bu bölmə aktiv paket tələb edir.",
   "commonSave": "Yadda saxla",
   "commonCancel": "Ləğv et",
+  "commonOk": "Aydındır",
   "commonClear": "Təmizlə",
   "commonReset": "Sıfırla",
   "commonAll": "Hamısı",
@@ -56,7 +59,8 @@
   "fieldEmail": "E-poçt ünvanı",
   "fieldPassword": "Şifrə",
   "emailHint": "eli@sirket.az",
-  "passwordHint": "Ən azı 6 simvol",
+  "passwordHint": "Ən azı 8 simvol",
+  "loginPasswordHint": "Şifrəniz",
   "rememberMe": "Məni xatırla",
   "forgotPassword": "Şifrəni unutmusunuz?",
   "loginButton": "Daxil Ol",
@@ -67,13 +71,12 @@
   "secureNote": "Məlumatlarınız SSL şifrələmə ilə qorunur",
   "errRequired": "Bu sahə mütləqdir",
   "errEmailInvalid": "Düzgün e-poçt ünvanı daxil edin",
-  "errPasswordShort": "Şifrə ən azı 6 simvol olmalıdır",
+  "errPasswordShort": "Şifrə ən azı 8 simvol olmalıdır",
   "errVoenInvalid": "VÖEN 10 rəqəmdən ibarət olmalıdır",
   "errVoenNotChecked": "Əvvəlcə VÖEN-i yoxlayın",
   "errVoenNotFound": "Bu VÖEN üzrə şirkət tapılmadı",
   "errPhoneInvalid": "Düzgün mobil nömrə daxil edin",
   "errInvalidCredentials": "E-poçt və ya şifrə yanlışdır",
-  "errEmailTaken": "Bu e-poçt ilə artıq qeydiyyat var",
   "registerTitle": "Qeydiyyat",
   "stepInfo": "Məlumatlar",
   "stepVerify": "Təsdiq",
@@ -124,6 +127,14 @@
   "otpExpired": "Kodun vaxtı bitdi",
   "otpInvalid": "Kod yanlışdır, yenidən yoxlayın",
   "resend": "Yenidən göndər",
+  "resendIn": "Yenidən göndər ({time})",
+  "@resendIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "confirmSms": "SMS Kodunu Təsdiqlə",
   "resendEmail": "Yenidən Göndər",
   "checkStatus": "Statusu Yoxla",
@@ -131,7 +142,9 @@
   "emailSent": "Təsdiq məktubu göndərildi",
   "emailStillPending": "E-poçt hələ təsdiqlənməyib",
   "verifyInfo": "Hər iki təsdiqdən sonra profiliniz əməkdaşlarımız tərəfindən yoxlanılır (adətən 1 iş saatı).",
-  "verifyContinue": "Davam et — paket seçimi",
+  "verifyContinue": "Davam et",
+  "approvalPendingTitle": "Profiliniz yoxlanılır",
+  "approvalPendingBody": "E-poçt və telefon təsdiqləndi. Əməkdaşlarımız profilinizi yoxlayan kimi daxil ola biləcəksiniz — nəticəni e-poçtla bildirəcəyik.",
   "welcomeBack": "Xoş gəlmisiniz,",
   "searchHint": "Tender adı, təşkilat, VÖEN və ya №...",
   "statActive": "Aktiv tender",
@@ -158,6 +171,8 @@
   "noSubscription": "Aktiv paket yoxdur",
   "noSubscriptionHint": "Bildiriş almaq üçün paket seçin",
   "choosePlan": "Paket seç",
+  "lockedTitle": "Aktiv paket tələb olunur",
+  "lockedBody": "Tenderlərin siyahısı və təfərrüatları paket aktiv olanda açılır.",
   "noCategoriesYet": "Hələ kateqoriya seçməmisiniz",
   "addCategories": "Kateqoriya əlavə et",
   "estimatedBudget": "Ehtimal olunan büdcə",
@@ -239,8 +254,7 @@
   "typeOpenTwoStage": "Açıq tender (iki mərhələli)",
   "typeQuotation": "Kotirovka sorğusu",
   "typeProposals": "Təkliflər sorğusu",
-  "typeClosed": "Qapalı tender",
-  "typeSingleSource": "Bir mənbədən satınalma",
+  "typePrivate": "Özəl satınalma",
   "catConstruction": "Tikinti və Təmir",
   "catIt": "İT və Proqram Təminatı",
   "catMedical": "Tibb və Əczaçılıq",
@@ -281,11 +295,48 @@
     }
   },
   "openOnPortal": "Rəsmi portalda aç",
+  "openSource": "Mənbədə aç",
+  "tenderDescription": "Təsvir",
+  "showMore": "Hamısını göstər",
+  "showLess": "Yığ",
+  "sourceCredit": "Mənbə: {credit}",
+  "@sourceCredit": {
+    "placeholders": {
+      "credit": {
+        "type": "String"
+      }
+    }
+  },
+  "documentNumber": "Sənəd №",
+  "viewFee": "Baxış haqqı",
+  "participationFee": "İştirak haqqı",
+  "lotsTitle": "Lotlar",
+  "moreLots": "{count, plural, other{Daha {count} lot rəsmi portaldadır}}",
+  "@moreLots": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contactsTitle": "Əlaqədar şəxslər",
+  "helpButton": "Sənəd hazırlığında kömək",
+  "helpBody": "Sorğunu göndərin — mütəxəssisimiz sizinlə əlaqə saxlayacaq: {contact}",
+  "@helpBody": {
+    "placeholders": {
+      "contact": {
+        "type": "String"
+      }
+    }
+  },
+  "helpNote": "Qeyd (istəyə bağlı)",
+  "helpNoteHint": "Nə ilə bağlı kömək lazımdır?",
+  "helpSend": "Sorğunu göndər",
+  "helpSent": "Sorğunuz göndərildi",
   "followOn": "Bu tender üzrə xatırlatmalar aktivdir",
   "followOff": "Xatırlatmalar dayandırıldı",
   "savedAdded": "Seçilmişlərə əlavə edildi",
   "savedRemoved": "Seçilmişlərdən silindi",
-  "downloadStarted": "Sənəd yüklənir...",
   "notificationsTitle": "Bildirişlər",
   "markAllRead": "Oxundu",
   "tabTenders": "Tenderlər",
@@ -313,8 +364,8 @@
       }
     }
   },
-  "nextPaymentOn": "Növbəti ödəniş: {date}",
-  "@nextPaymentOn": {
+  "planEndsOn": "Bitmə tarixi: {date}",
+  "@planEndsOn": {
     "placeholders": {
       "date": {
         "type": "String"
@@ -366,14 +417,6 @@
   "unlimitedCategoriesHint": "Limitsiz kateqoriya seçə bilərsiniz",
   "categoriesTitle": "Kateqoriyalar",
   "unlimitedChoice": "Limitsiz seçim →",
-  "activeTendersCount": "{count, plural, other{{count} aktiv tender}}",
-  "@activeTendersCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "saveCategories": "{count, plural, other{Yadda saxla · {count} kateqoriya}}",
   "@saveCategories": {
     "placeholders": {
@@ -461,11 +504,14 @@
   "paymentMethod": "Ödəniş üsulu",
   "methodCard": "Bank kartı",
   "methodCardHint": "Visa · Mastercard · 3D Secure",
-  "methodInvoice": "Hesab-faktura (VÖEN ilə)",
-  "methodInvoiceHint": "Şirkət hesabından bank köçürməsi",
-  "cardNumber": "Kart nömrəsi",
-  "cardExpiry": "AA / İİ",
-  "cardCvv": "CVV",
+  "methodWallet": "Portmanat balansı",
+  "methodWalletHint": "Portmanat hesabınızdan ödəniş",
+  "methodCode": "Portmanat kodu",
+  "methodCodeHint": "Aldığınız ödəniş kodu ilə",
+  "paymentPending": "Ödəniş hələ təsdiqlənməyib. Təsdiqlənən kimi paket aktiv olacaq.",
+  "paymentStatusCompleted": "Ödənilib",
+  "paymentStatusPending": "Gözlənilir",
+  "paymentStatusFailed": "Uğursuz",
   "priceRow": "Paket qiyməti",
   "vatRow": "ƏDV",
   "vatIncluded": "daxildir",
@@ -478,19 +524,14 @@
       }
     }
   },
-  "invoiceButton": "Hesab-faktura al",
   "secure3d": "Ödəniş bank tərəfindən 3D Secure ilə qorunur",
   "paymentSuccess": "Ödəniş uğurla tamamlandı. Paketiniz aktivdir!",
-  "invoiceSent": "Hesab-faktura e-poçt ünvanınıza göndərildi",
-  "errCardNumber": "Kart nömrəsi yanlışdır",
-  "errCardExpiry": "Tarix yanlışdır",
-  "errCardCvv": "CVV yanlışdır",
   "errPaymentDeclined": "Ödəniş bank tərəfindən rədd edildi",
   "profileTitle": "Şəxsi Kabinet",
   "currentPackage": "CARİ PAKET",
   "packageActive": "Aktiv",
-  "nextPaymentShort": "Növbəti ödəniş {date}",
-  "@nextPaymentShort": {
+  "planEndsShort": "{date} tarixinədək",
+  "@planEndsShort": {
     "placeholders": {
       "date": {
         "type": "String"
@@ -511,8 +552,13 @@
   "statCategories": "Kateqoriya",
   "menuCategories": "İzlənən kateqoriyalar",
   "menuChannels": "Bildiriş kanalları",
+  "testEmailButton": "Yoxlama məktubu göndər",
+  "testEmailSent": "Yoxlama məktubu göndərildi",
   "menuPayments": "Ödəniş tarixçəsi",
+  "paymentsEmpty": "Hələ ödəniş yoxdur",
+  "paymentsEmptyHint": "Paket alanda ödənişlər burada görünəcək",
   "menuCompany": "Şirkət məlumatları",
+  "profileSaved": "Məlumatlar yadda saxlanıldı",
   "menuLanguage": "Dil",
   "menuTheme": "Tema",
   "menuFaq": "Sual-Cavab",

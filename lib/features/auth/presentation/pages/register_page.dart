@@ -16,6 +16,7 @@ import '../../../../core/widgets/bottom_action_bar.dart';
 import '../../../../core/widgets/status_badge.dart';
 import '../bloc/register/register_bloc.dart';
 import '../widgets/auth_header.dart';
+import '../widgets/az_country_code.dart';
 
 class RegisterPage extends StatelessWidget {
   const RegisterPage({super.key});
@@ -151,7 +152,7 @@ class _RegisterView extends StatelessWidget {
                         textInputAction: TextInputAction.next,
                         autofillHints: const [AutofillHints.telephoneNumberNational],
                         inputFormatters: const [AzPhoneInputFormatter()],
-                        prefix: const _CountryCode(),
+                        prefix: const AzCountryCode(),
                         errorText: error(state.phoneError),
                         onChanged: (v) => bloc.add(RegisterPhoneChanged(v)),
                       ),
@@ -190,25 +191,6 @@ class _RegisterView extends StatelessWidget {
           ),
         );
       },
-    );
-  }
-}
-
-class _CountryCode extends StatelessWidget {
-  const _CountryCode();
-
-  @override
-  Widget build(BuildContext context) {
-    final p = context.palette;
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        const Text('🇦🇿', style: TextStyle(fontSize: 16)),
-        const SizedBox(width: 6),
-        Text('+994', style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800, color: p.textPrimary)),
-        const SizedBox(width: 10),
-        Container(width: 1, height: 22, color: p.border),
-      ],
     );
   }
 }

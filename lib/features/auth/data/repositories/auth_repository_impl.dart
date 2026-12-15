@@ -2,22 +2,30 @@ import 'dart:async';
 import 'dart:convert';
 
 import '../../../../core/errors/failure.dart';
+import '../../../../core/network/token_store.dart';
 import '../../../../core/result/result.dart';
 import '../../../../core/storage/local_storage.dart';
+import '../../../../core/utils/json_x.dart';
 import '../../domain/entities/user.dart';
 import '../../domain/repositories/auth_repository.dart';
 import '../models/user_model.dart';
 import '../services/auth_service.dart';
 
 class AuthRepositoryImpl implements AuthRepository {
-  AuthRepositoryImpl(this._service, this._storage);
+  AuthRepositoryImpl(this._service, this._storage, this._tokens) {
+    _tokens.expired.listen((_) => _closeSession());
+  }
 
   final AuthService _service;
   final LocalStorage _storage;
+  final TokenStore _tokens;
   final _controller = StreamController<User?>.broadcast();
 
-  String? _token;
   User? _user;
+  bool _persist = true;
+
+  /// Təsdiq mərhələsindən sonrakı avtomatik giriş üçün; yalnız yaddaşdadır.
+  ({String email, String password, bool remember})? _pending;
 
   @override
   Stream<User?> get userChanges => _controller.stream;
@@ -25,94 +33,136 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   User? get currentUser => _user;
 
-  void _setSession(AuthResponseModel? session, {bool persist = true}) {
-    _token = session?.token;
-    _user = session?.user.toEntity();
-    if (session == null) {
-      _storage.remove(StorageKeys.session);
-    } else if (persist) {
-      _storage.setString(StorageKeys.session, jsonEncode(session.toJson()));
+  Future<void> _openSession(UserModel user, {required bool persist}) async {
+    _persist = persist;
+    _pending = null;
+    if (persist) {
+      await _storage.setString(StorageKeys.user, jsonEncode(user.toJson()));
+    } else {
+      await _storage.remove(StorageKeys.user);
     }
+    _user = user.toEntity();
     _controller.add(_user);
+  }
+
+  Future<void> _closeSession() async {
+    _user = null;
+    _pending = null;
+    _controller.add(null);
+    await _storage.remove(StorageKeys.user);
+    await _tokens.clear();
   }
 
   @override
   Future<Result<User?>> restoreSession() async {
-    final result = await _restore();
+    final result = await guard(_restore);
     // Nə olursa olsun, dinləyicilər sessiyanın vəziyyətini öyrənməlidir.
-    if (!result.isOk) _setSession(null);
+    if (result.valueOrNull == null) await _closeSession();
     return result;
   }
 
-  Future<Result<User?>> _restore() => guard(() async {
-        final raw = _storage.getString(StorageKeys.session);
-        if (raw == null) {
-          _setSession(null);
-          return null;
-        }
-        final saved = AuthResponseModel.fromJson(jsonDecode(raw) as Map<String, dynamic>);
-        try {
-          // Token hələ də keçərlidirmi? (`GET /auth/me`)
-          final user = await _service.me(saved.token);
-          _setSession(AuthResponseModel(token: saved.token, user: user));
-        } on AppException catch (e) {
-          if (e.code == FailureCode.unauthorized) {
-            _setSession(null);
-            return null;
-          }
-          // Şəbəkə yoxdursa, saxlanmış sessiya ilə davam edirik.
-          _setSession(saved);
-        }
-        return _user;
-      });
+  Future<User?> _restore() async {
+    final raw = _storage.getString(StorageKeys.user);
+    // iOS tətbiq silinəndə Keychain-i saxlayır: yenidən qurulmuş tətbiq köhnə
+    // tokenlə başlamasın deyə profil yoxdursa, sessiya da yoxdur.
+    if (raw == null || await _tokens.read() == null) return null;
+
+    UserModel user;
+    try {
+      user = await _service.me();
+    } on AppException catch (e) {
+      if (e.code == FailureCode.unauthorized) return null;
+      // Şəbəkə yoxdursa, saxlanmış profillə davam edirik.
+      user = UserModel.fromJson(jsonDecode(raw) as Json);
+    }
+    await _openSession(user, persist: true);
+    return _user;
+  }
 
   @override
-  Future<Result<User>> login({required String email, required String password, required bool remember}) => guard(() async {
-        final res = await _service.login(email: email.trim(), password: password);
-        _setSession(res, persist: remember);
-        return _user!;
-      });
+  Future<Result<LoginOutcome>> login({required String email, required String password, required bool remember}) =>
+      guard(() => _login(email: email.trim(), password: password, remember: remember));
+
+  Future<LoginOutcome> _login({required String email, required String password, required bool remember}) async {
+    try {
+      final response = await _service.login(email: email, password: password);
+      await _tokens.save(response.token, persist: remember);
+      await _openSession(response.user, persist: remember);
+      return LoggedIn(_user!);
+    } on AppException catch (e) {
+      switch (e.code) {
+        case FailureCode.verificationRequired:
+          final ticket = RegistrationTicketModel.fromLogin(e.data ?? const {}, email: email).toEntity();
+          _pending = (email: ticket.email, password: password, remember: remember);
+          return NeedsVerification(ticket);
+        case FailureCode.pendingApproval:
+          _pending = null;
+          return const AwaitingApproval();
+        default:
+          rethrow;
+      }
+    }
+  }
 
   @override
   Future<Result<CompanyInfo>> lookupVoen(String voen) => guard(() async => (await _service.lookupVoen(voen)).toEntity());
 
   @override
   Future<Result<RegistrationTicket>> register(RegisterParams p) => guard(() async {
-        final ticket = await _service.register({
-          'full_name': p.fullName.trim(),
-          'voen': p.voen,
-          'company_name': p.companyName,
-          'email': p.email.trim(),
-          'email_address': p.email.trim(),
-          'phone': p.phone,
-          'password': p.password,
-        });
-        return ticket.toEntity();
+        final model = await _service.register(
+          fullName: p.fullName.trim(),
+          companyName: p.companyName,
+          voen: p.voen,
+          email: p.email.trim(),
+          phone: p.phone,
+          password: p.password,
+        );
+        final ticket = model.toEntity();
+        _pending = (email: ticket.email, password: p.password, remember: true);
+        return ticket;
       });
 
   @override
-  Future<Result<void>> verifySms(String ticketId, String code) => guard(() => _service.verifySms(ticketId, code));
+  Future<Result<void>> verifySms(String email, String code) => guard(() => _service.verifySms(email, code));
 
   @override
-  Future<Result<void>> resendSms(String ticketId) => guard(() => _service.resendSms(ticketId));
+  Future<Result<void>> resendSms(String email) => guard(() => _service.resendSms(email));
 
   @override
-  Future<Result<void>> resendEmail(String ticketId) => guard(() => _service.resendEmail(ticketId));
+  Future<Result<void>> resendEmail(String email) => guard(() => _service.resendEmail(email));
 
   @override
-  Future<Result<bool>> checkEmailVerified(String ticketId) => guard(() => _service.emailVerified(ticketId));
+  Future<Result<bool>> checkEmailVerified(String email) => guard(() => _service.emailVerified(email));
 
   @override
-  Future<Result<User>> completeRegistration(String ticketId) => guard(() async {
-        final res = await _service.completeRegistration(ticketId);
-        _setSession(res);
-        return _user!;
+  Future<Result<LoginOutcome?>> completeRegistration(String email) => guard(() async {
+        final pending = _pending;
+        if (pending == null || pending.email != email) return null;
+        return _login(email: pending.email, password: pending.password, remember: pending.remember);
       });
+
+  @override
+  Future<void> updateUser(User user) => _openSession(
+        UserModel(
+          id: user.id,
+          fullName: user.fullName,
+          email: user.email,
+          phone: user.phone,
+          voen: user.voen,
+          companyName: user.companyName,
+          isVerified: user.isVerified,
+        ),
+        persist: _persist,
+      );
 
   @override
   Future<Result<void>> logout() => guard(() async {
-        final token = _token;
-        if (token != null) await _service.logout(token);
-        _setSession(null);
+        try {
+          await _service.logout();
+        } on AppException {
+          // Server cavab verməsə belə bu cihazda sessiya bağlanır.
+        } finally {
+          await _closeSession();
+        }
       });
 }

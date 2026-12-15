@@ -16,7 +16,9 @@ import '../../../../core/widgets/app_text_field.dart';
 import '../../../../core/widgets/gradient_header.dart';
 import '../../../../core/widgets/misc.dart';
 import '../../../../core/widgets/segmented_tabs.dart';
+import '../../domain/entities/user.dart';
 import '../bloc/login/login_bloc.dart';
+import '../widgets/approval_pending_dialog.dart';
 
 class LoginPage extends StatelessWidget {
   const LoginPage({super.key});
@@ -25,10 +27,23 @@ class LoginPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) => sl<LoginBloc>(),
-      child: BlocListener<LoginBloc, LoginState>(
-        listenWhen: (prev, curr) => curr.failure != null && prev.failure != curr.failure,
-        listener: (context, state) =>
-            context.showSnack(state.failure!.value.localize(context.l10n), tone: SnackTone.error),
+      child: MultiBlocListener(
+        listeners: [
+          BlocListener<LoginBloc, LoginState>(
+            listenWhen: (prev, curr) => curr.failure != null && prev.failure != curr.failure,
+            listener: (context, state) =>
+                context.showSnack(state.failure!.value.localize(context.l10n), tone: SnackTone.error),
+          ),
+          BlocListener<LoginBloc, LoginState>(
+            listenWhen: (prev, curr) => curr.outcome != null && prev.outcome != curr.outcome,
+            listener: (context, state) => switch (state.outcome!.value) {
+              // Ana səhifəyə router keçirir.
+              LoggedIn() => null,
+              NeedsVerification(:final ticket) => context.push(AppRoutes.verification, extra: ticket),
+              AwaitingApproval() => showApprovalPendingDialog(context),
+            },
+          ),
+        ],
         child: const _LoginView(),
       ),
     );
@@ -169,7 +184,7 @@ class _LoginCard extends StatelessWidget {
                 const SizedBox(height: 14),
                 AppTextField(
                   label: l10n.fieldPassword,
-                  hint: l10n.passwordHint,
+                  hint: l10n.loginPasswordHint,
                   prefixIcon: Icons.lock_outline_rounded,
                   obscure: true,
                   textInputAction: TextInputAction.done,

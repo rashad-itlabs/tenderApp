@@ -6,13 +6,13 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/router/app_routes.dart';
 import '../../../../core/bloc/status.dart';
-import '../../../../core/errors/failure_message.dart';
 import '../../../../core/extensions/context_x.dart';
 import '../../../../core/theme/app_dimens.dart';
 import '../../../../core/theme/app_palette.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/gradient_header.dart';
 import '../../../../core/widgets/state_views.dart';
+import '../../../subscription/presentation/widgets/locked_view.dart';
 import '../bloc/saved/saved_tenders_bloc.dart';
 import '../widgets/tender_card.dart';
 
@@ -39,7 +39,7 @@ class SavedPage extends StatelessWidget {
                   title: l10n.savedTitle,
                   showBack: false,
                   subtitle: Text(
-                    l10n.tenderCount(state.tenders.length),
+                    l10n.tenderCount(state.ids.length),
                     style: const TextStyle(fontSize: 13, color: AppPalette.onHeaderMuted),
                   ),
                 ),
@@ -72,8 +72,8 @@ class SavedPage extends StatelessWidget {
       return ListView(
         padding: padding,
         children: [
-          ErrorView(
-            message: state.failure!.localize(l10n),
+          FailureView(
+            failure: state.failure!,
             onRetry: () => context.read<SavedTendersBloc>().add(const SavedTendersStarted()),
           ),
         ],

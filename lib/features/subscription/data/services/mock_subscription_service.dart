@@ -1,60 +1,47 @@
 import 'dart:convert';
 
+import '../../../../core/config/api_config.dart';
 import '../../../../core/constants/app_constants.dart';
-import '../../../../core/errors/failure.dart';
 import '../../../../core/storage/local_storage.dart';
+import '../../../../core/utils/json_x.dart';
+import '../../domain/entities/payment.dart';
+import '../../domain/entities/subscription_plan.dart';
+import '../models/payment_models.dart';
 import '../models/subscription_models.dart';
 import 'subscription_service.dart';
 
-/// Mock: kart nömrəsi `0000` ilə bitirsə ödəniş rədd edilir.
+/// Mock: ödəniş səhifəsi dərhal "uğurlu" qayıdır və sifariş tamamlanmış sayılır.
 class MockSubscriptionService implements SubscriptionService {
-  const MockSubscriptionService(this._storage);
+  MockSubscriptionService(this._storage);
 
   final LocalStorage _storage;
+  final List<PaymentModel> _payments = [];
 
   static const plans = [
     PlanModel(
-      code: 'starter',
+      code: PlanCode.starter,
       monthlyPrice: 99,
       yearlyPrice: 999,
       yearlyListPrice: 1188,
       categoryLimit: 1,
-      features: [
-        {'type': 'emailAddresses', 'value': 1},
-        {'type': 'dailyCheck'},
-        {'type': 'categories', 'value': 1, 'highlighted': true},
-        {'type': 'directLinks'},
-      ],
     ),
     PlanModel(
-      code: 'pro',
+      code: PlanCode.pro,
       monthlyPrice: 149,
       yearlyPrice: 1499,
       yearlyListPrice: 1788,
       categoryLimit: 3,
-      popular: true,
-      features: [
-        {'type': 'fastCheck', 'value': 15, 'highlighted': true},
-        {'type': 'unlimitedEmails'},
-        {'type': 'categories', 'value': 3, 'highlighted': true},
-        {'type': 'export'},
-        {'type': 'archive'},
-      ],
     ),
     PlanModel(
-      code: 'enterprise',
+      code: PlanCode.enterprise,
       monthlyPrice: 299,
       yearlyPrice: 2999,
       yearlyListPrice: 3588,
       whatsapp: true,
-      features: [
-        {'type': 'teamEmails', 'value': 5},
-        {'type': 'whatsapp', 'highlighted': true},
-        {'type': 'unlimitedCategories', 'highlighted': true},
-        {'type': 'manager'},
-      ],
     ),
   ];
+
+  static PlanModel _plan(PlanCode code) => plans.firstWhere((p) => p.code == code);
 
   @override
   Future<List<PlanModel>> fetchPlans() async {
@@ -66,43 +53,81 @@ class MockSubscriptionService implements SubscriptionService {
   Future<SubscriptionModel?> fetchCurrent() async {
     await Future<void>.delayed(AppConstants.mockLatency * .5);
     final raw = _storage.getString(StorageKeys.mockSubscription);
-    if (raw != null) return SubscriptionModel.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+    if (raw != null) {
+      final json = jsonDecode(raw) as Json;
+      return SubscriptionModel(
+        plan: _plan(PlanCode.fromKey(json['plan'] as String)),
+        period: BillingPeriod.fromKey(json['period'] as String),
+        startedAt: DateTime.parse(json['started_at'] as String),
+        expiresAt: DateTime.parse(json['expires_at'] as String),
+      );
+    }
     if (_storage.getBool(StorageKeys.mockSeeded) ?? false) return null;
 
     // Demo hesab: 12 gün əvvəl alınmış Peşəkar paket.
     final now = DateTime.now();
-    final seeded = SubscriptionModel(
-      plan: plans[1],
-      period: 'monthly',
-      startedAt: now.subtract(const Duration(days: 12)),
-      expiresAt: now.add(const Duration(days: 18)),
+    return _activate(
+      PlanCode.pro,
+      BillingPeriod.monthly,
+      from: now.subtract(const Duration(days: 12)),
     );
-    await _storage.setString(StorageKeys.mockSubscription, jsonEncode(seeded.toJson()));
+  }
+
+  Future<SubscriptionModel> _activate(PlanCode plan, BillingPeriod period, {required DateTime from}) async {
+    final model = SubscriptionModel(
+      plan: _plan(plan),
+      period: period,
+      startedAt: from,
+      expiresAt: from.add(period.length),
+    );
+    await _storage.setString(
+      StorageKeys.mockSubscription,
+      jsonEncode({
+        'plan': plan.name,
+        'period': period.name,
+        'started_at': model.startedAt.toIso8601String(),
+        'expires_at': model.expiresAt.toIso8601String(),
+      }),
+    );
     await _storage.setBool(StorageKeys.mockSeeded, value: true);
-    return seeded;
+    return model;
   }
 
   @override
-  Future<SubscriptionModel> payByCard(Map<String, dynamic> body) async {
-    await Future<void>.delayed(AppConstants.mockLatency * 2.5);
-    final number = (body['card_number'] as String).replaceAll(' ', '');
-    if (number.endsWith('0000')) throw const AppException(FailureCode.paymentDeclined);
-    final plan = plans.firstWhere((p) => p.code == body['plan']);
+  Future<List<PaymentModel>> fetchPayments() async {
+    await Future<void>.delayed(AppConstants.mockLatency * .5);
+    if (_payments.isEmpty) {
+      final current = await fetchCurrent();
+      if (current != null) _addPayment('1000245', current.plan, current.period, current.startedAt);
+    }
+    return _payments.reversed.toList();
+  }
+
+  void _addPayment(String orderId, PlanModel plan, BillingPeriod period, DateTime at) => _payments.add(
+        PaymentModel(
+          orderId: orderId,
+          plan: plan.code,
+          period: period,
+          amount: period == BillingPeriod.yearly ? plan.yearlyPrice : plan.monthlyPrice,
+          status: PaymentStatus.completed,
+          method: PaymentMethod.bankCard,
+          createdAt: at,
+          paidAt: at,
+        ),
+      );
+
+  @override
+  Future<PaymentOrderModel> createOrder(PaymentRequest request) async {
+    await fetchPayments();
     final now = DateTime.now();
-    final yearly = body['period'] == 'yearly';
-    final sub = SubscriptionModel(
-      plan: plan,
-      period: yearly ? 'yearly' : 'monthly',
-      startedAt: now,
-      expiresAt: now.add(Duration(days: yearly ? 365 : 30)),
+    final orderId = '${now.millisecondsSinceEpoch}';
+    final subscription = await _activate(request.plan, request.period, from: now);
+    _addPayment(orderId, subscription.plan, request.period, now);
+    return PaymentOrderModel(
+      orderId: orderId,
+      amount: _payments.last.amount,
+      actionUrl: '${ApiConfig.baseUrl}/my-account?payment=success',
+      fields: const {},
     );
-    await _storage.setString(StorageKeys.mockSubscription, jsonEncode(sub.toJson()));
-    await _storage.setBool(StorageKeys.mockSeeded, value: true);
-    return sub;
-  }
-
-  @override
-  Future<void> requestInvoice(Map<String, dynamic> body) async {
-    await Future<void>.delayed(AppConstants.mockLatency * 1.5);
   }
 }

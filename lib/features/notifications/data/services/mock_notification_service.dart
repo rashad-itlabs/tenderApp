@@ -1,5 +1,6 @@
 import '../../../../core/constants/app_constants.dart';
 import '../../../tenders/data/services/mock/tender_mock_data.dart';
+import '../../domain/entities/app_notification.dart';
 import '../models/notification_model.dart';
 import 'notification_service.dart';
 
@@ -15,10 +16,10 @@ class MockNotificationService implements NotificationService {
       final t = recent[i % recent.length];
       return NotificationModel(
         id: 'n_t$i',
-        type: 'newTender',
+        type: NotificationType.newTender,
         createdAt: now.subtract(ago),
         isRead: read,
-        channels: ['email', if (whatsapp) 'whatsapp'],
+        channels: {NotificationChannel.email, if (whatsapp) NotificationChannel.whatsapp},
         tenderId: t.id,
         tenderTitle: t.title,
         category: t.category,
@@ -32,7 +33,7 @@ class MockNotificationService implements NotificationService {
       tender(1, const Duration(minutes: 32)),
       NotificationModel(
         id: 'n_u1',
-        type: 'deadlineSoon',
+        type: NotificationType.deadlineSoon,
         createdAt: now.subtract(const Duration(hours: 1)),
         isRead: false,
         count: 2,
@@ -40,10 +41,10 @@ class MockNotificationService implements NotificationService {
       ),
       NotificationModel(
         id: 'n_y1',
-        type: 'newTender',
+        type: NotificationType.newTender,
         createdAt: yesterday,
         isRead: true,
-        channels: const ['email'],
+        channels: const {NotificationChannel.email},
         tenderId: recent[2].id,
         tenderTitle: recent[2].title,
         category: recent[2].category,
@@ -51,7 +52,7 @@ class MockNotificationService implements NotificationService {
       ),
       NotificationModel(
         id: 'n_s1',
-        type: 'subscription',
+        type: NotificationType.subscription,
         createdAt: yesterday.subtract(const Duration(hours: 6, minutes: 35)),
         isRead: true,
         planName: 'pro',
@@ -59,7 +60,7 @@ class MockNotificationService implements NotificationService {
       ),
       NotificationModel(
         id: 'n_p1',
-        type: 'profile',
+        type: NotificationType.profile,
         createdAt: now.subtract(const Duration(days: 3, hours: 2)),
         isRead: true,
       ),

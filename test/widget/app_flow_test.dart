@@ -1,9 +1,11 @@
 import 'dart:convert';
 
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tender/app/app.dart';
 import 'package:tender/app/di/injection.dart';
+import 'package:tender/core/network/token_store.dart';
 import 'package:tender/core/storage/local_storage.dart';
 import 'package:tender/features/auth/data/models/user_model.dart';
 import 'package:tender/features/auth/presentation/pages/login_page.dart';
@@ -12,8 +14,9 @@ import 'package:tender/features/onboarding/presentation/pages/onboarding_page.da
 
 Future<void> _boot(WidgetTester tester, Map<String, Object> prefs) async {
   SharedPreferences.setMockInitialValues(prefs);
+  FlutterSecureStorage.setMockInitialValues({if (prefs.containsKey(StorageKeys.user)) TokenStore.key: 'mock-token-1'});
   await sl.reset();
-  await configureDependencies();
+  await configureDependencies(useMocks: true);
   await tester.pumpWidget(const TenderApp());
   // Splash animasiyası + sessiyanın bərpası + ilk məlumatlar.
   for (var i = 0; i < 12; i++) {
@@ -21,18 +24,15 @@ Future<void> _boot(WidgetTester tester, Map<String, Object> prefs) async {
   }
 }
 
-String _session({String fullName = 'Rashad Aliyev'}) => jsonEncode(
-      AuthResponseModel(
-        token: 'mock-token-1',
-        user: UserModel(
-          id: 'u_1001',
-          fullName: fullName,
-          email: 'eli@sirket.az',
-          phone: '+994501234567',
-          voen: '1402715001',
-          companyName: '“Bakı İnşaat Qrupu” MMC',
-          isVerified: true,
-        ),
+String _user({String fullName = 'Rashad Aliyev'}) => jsonEncode(
+      UserModel(
+        id: '1001',
+        fullName: fullName,
+        email: 'eli@sirket.az',
+        phone: '+994501234567',
+        voen: '1402715001',
+        companyName: '“Bakı İnşaat Qrupu” MMC',
+        isVerified: true,
       ).toJson(),
     );
 
@@ -48,7 +48,7 @@ void main() {
   });
 
   testWidgets('saxlanmış sessiya ilə birbaşa ana səhifə açılır', (tester) async {
-    await _boot(tester, {StorageKeys.onboardingDone: true, StorageKeys.session: _session()});
+    await _boot(tester, {StorageKeys.onboardingDone: true, StorageKeys.user: _user()});
     expect(find.byType(HomePage), findsOneWidget);
     expect(find.text('Rashad Aliyev'), findsOneWidget);
   });
@@ -56,7 +56,7 @@ void main() {
   testWidgets('köhnə sessiyadakı ad "serverdən" yenilənir', (tester) async {
     await _boot(tester, {
       StorageKeys.onboardingDone: true,
-      StorageKeys.session: _session(fullName: 'Əli Məmmədov'),
+      StorageKeys.user: _user(fullName: 'Əli Məmmədov'),
     });
     expect(find.byType(HomePage), findsOneWidget);
     expect(find.text('Rashad Aliyev'), findsOneWidget);

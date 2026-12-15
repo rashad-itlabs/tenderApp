@@ -7,7 +7,19 @@ enum FailureCode {
   unauthorized,
   notFound,
   invalidCredentials,
-  emailTaken,
+
+  /// E-poçt linki və ya SMS kodu hələ təsdiqlənməyib ([AppException.data] — vəziyyət).
+  verificationRequired,
+
+  /// Təsdiqlər bitib, hesab əməkdaş yoxlamasını gözləyir.
+  pendingApproval,
+
+  /// Məlumat aktiv paket tələb edir.
+  subscriptionRequired,
+
+  /// Server sorğunu əsaslandırılmış şəkildə rədd etdi; səbəb [Failure.message]-dədir.
+  rejected,
+  rateLimited,
   voenNotFound,
   otpInvalid,
   otpExpired,
@@ -17,10 +29,15 @@ enum FailureCode {
 
 /// Data qatının (service) atdığı istisna.
 class AppException implements Exception {
-  const AppException(this.code, [this.message]);
+  const AppException(this.code, [this.message, this.data]);
 
   final FailureCode code;
+
+  /// Serverin istifadəçi üçün mətni (Azərbaycan dilində).
   final String? message;
+
+  /// Xəta cavabının gövdəsi.
+  final Map<String, dynamic>? data;
 
   @override
   String toString() => 'AppException(${code.name}${message == null ? '' : ': $message'})';
