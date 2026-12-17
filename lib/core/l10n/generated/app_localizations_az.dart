@@ -1698,4 +1698,361 @@ class AppLocalizationsAz extends AppLocalizations {
   String valueBillion(String value) {
     return '$value mlrd';
   }
+
+  @override
+  String get plansTitle => 'Satınalma planları';
+
+  @override
+  String get contractsTitle => 'Müqavilələr';
+
+  @override
+  String get marketLoading =>
+      'Məlumatlar hələ yüklənir. Bir az sonra yenidən baxın.';
+
+  @override
+  String get filterMine => 'Mənim kateqoriyalarım';
+
+  @override
+  String get amountUnknown => 'Məbləğ göstərilməyib';
+
+  @override
+  String get openTenderLink => 'Tenderə bax';
+
+  @override
+  String get plansTabAll => 'Planlar';
+
+  @override
+  String get plansTabFollowed => 'İzlədiklərim';
+
+  @override
+  String get plansSearchHint => 'Satınalma və ya təşkilat...';
+
+  @override
+  String plansPlanned(int count, String value) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Planlaşdırılır: $value satınalma',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String plansInPlan(int count, String value) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Planda var: $value satınalma',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String plansFollowing(int count, String value) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'İzlənilir: $value satınalma',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get plansByMonth => 'Aylar üzrə';
+
+  @override
+  String get plansWholeYear => 'Bütün il';
+
+  @override
+  String get plansTileMine => 'Kateqoriyalarım üzrə';
+
+  @override
+  String get plansTileOpen => 'Hamıya açıq üsulla';
+
+  @override
+  String get plansTileToday => 'Bu gün əlavə olunub';
+
+  @override
+  String get plansTileWeek => 'Son 7 gündə əlavə olunub';
+
+  @override
+  String get plansFreeNote =>
+      'Pulsuz hesabda yalnız ilk satınalmalar göstərilir. Bütün planlar, axtarış və izləmə ödənişli paketlərdədir.';
+
+  @override
+  String get plansFollowedEmpty => 'Hələ heç nə izləmirsiniz';
+
+  @override
+  String get plansFollowedHint =>
+      'Planda sizə lazım olan satınalmanın nişanına toxunun.';
+
+  @override
+  String get planMethodOpenToAll => 'Hamıya açıq üsullar';
+
+  @override
+  String get methodOpenLarge => 'Açıq tender (>3 milyon)';
+
+  @override
+  String get methodSingle => 'Bir mənbədən satınalma';
+
+  @override
+  String get methodDirect => 'Birbaşa müqavilə';
+
+  @override
+  String get methodOther => 'Digər üsul';
+
+  @override
+  String get planAddedTitle => 'Plana əlavə olunub';
+
+  @override
+  String get planAddedAny => 'İstənilən vaxt';
+
+  @override
+  String get planSortMonth => 'Aya görə';
+
+  @override
+  String get planSortNewest => 'Əvvəl yenilər';
+
+  @override
+  String get planSortBuyer => 'Təşkilat üzrə';
+
+  @override
+  String get planStatePlanned => 'Planlaşdırılır';
+
+  @override
+  String get planStateAdded => 'Yeni';
+
+  @override
+  String get planStateLate => 'Hələ elan olunmayıb';
+
+  @override
+  String get planStateAnnounced => 'Elan olunub';
+
+  @override
+  String get planStateGone => 'Plandan çıxarılıb';
+
+  @override
+  String get planMonthUnknown => 'Ay göstərilməyib';
+
+  @override
+  String planAddedOn(String date) {
+    return 'Əlavə olunub: $date';
+  }
+
+  @override
+  String get planFollowed => 'İzləmə siyahısına əlavə olundu';
+
+  @override
+  String get planFollowedAlert =>
+      'İzlənilir. Tender elan olunanda sizə xəbər verəcəyik.';
+
+  @override
+  String get historyTitle => 'Əvvəl necə alınıb';
+
+  @override
+  String get historyBought => 'Əvvəl alınıb';
+
+  @override
+  String get historySimilar => 'Oxşar satınalmalar';
+
+  @override
+  String historyTimes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dəfə',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get historyFirst => 'İlk dəfə';
+
+  @override
+  String get historyPrices => 'Qalib qiymət';
+
+  @override
+  String get historyLeader => 'Ən çox qazanan';
+
+  @override
+  String get historyNotSame =>
+      'Eyni satınalma tapılmadı. Aşağıdakılar yalnız oxşardır.';
+
+  @override
+  String get historyNotSameFree =>
+      'Eyni satınalma tapılmadı, yalnız oxşarlar var.';
+
+  @override
+  String get historyNone =>
+      'Bu sifarişçinin nə eyni, nə də oxşar satınalması tapılmadı.';
+
+  @override
+  String get historyLocked =>
+      'Kim qazanıb və hansı qiymətə: ödənişli paketlərdə görünür.';
+
+  @override
+  String historyAllTenders(int count) {
+    return 'Bu sifarişçinin bütün tenderləri ($count)';
+  }
+
+  @override
+  String get historyContract => 'Müqavilə';
+
+  @override
+  String get contractsTabAll => 'Bütün müqavilələr';
+
+  @override
+  String get contractsTabEnding => 'Tezliklə bitənlər';
+
+  @override
+  String get contractsSearchHint => 'Müqavilənin adı...';
+
+  @override
+  String contractsFreeNote(int days) {
+    return 'Pulsuz hesabda son $days günün müqavilələri göstərilir. Hamısı ödənişli paketlərdədir.';
+  }
+
+  @override
+  String get contractsEndingFreeNote =>
+      'Pulsuz hesabda yalnız ilk müqavilələr göstərilir. Bütün siyahı, axtarış və filtrlər ödənişli paketlərdədir.';
+
+  @override
+  String get contractsTotal => 'Müqavilə sayı';
+
+  @override
+  String get contractsSumNote => 'yalnız manatla olanlar';
+
+  @override
+  String contractsEndingFound(int count, String value) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$value müqavilə üzrə yeni tender ola bilər',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contractsEndingHint(int days, String amount) {
+    return 'Yaxın $days gündə bitir, hər biri ən azı $amount';
+  }
+
+  @override
+  String contractsEndingHintAny(int days) {
+    return 'Yaxın $days gündə bitir, istənilən məbləğ';
+  }
+
+  @override
+  String get contractsMinTitle => 'Ən az məbləğ';
+
+  @override
+  String get contractsMinLabel => 'Məbləğ, ₼';
+
+  @override
+  String get contractsMinHint =>
+      'Bundan kiçik müqavilələr göstərilmir. Seçim hesabınızda qalır.';
+
+  @override
+  String get contractsLetter => 'Həftəlik məktub';
+
+  @override
+  String get contractsLetterHint =>
+      'Bitən müqavilələr hər bazar ertəsi e-poçtunuza gəlir.';
+
+  @override
+  String get contractsLetterOn => 'Məktub hər bazar ertəsi gələcək';
+
+  @override
+  String get contractsLetterOff => 'Məktub dayandırıldı';
+
+  @override
+  String contractsCorrected(String text) {
+    return '“$text” üzrə axtarıldı';
+  }
+
+  @override
+  String get contractWithout => 'Tendersiz';
+
+  @override
+  String get contractNameless => 'Adı göstərilməyib';
+
+  @override
+  String get supplierLabel => 'Təchizatçı';
+
+  @override
+  String contractSigned(String date) {
+    return 'İmzalanıb: $date';
+  }
+
+  @override
+  String contractEnds(String date) {
+    return 'Bitir: $date';
+  }
+
+  @override
+  String contractEnded(String date) {
+    return 'Bitib: $date';
+  }
+
+  @override
+  String contractDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gün qalıb',
+      zero: 'Bu gün bitir',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get contractSortExpected => 'Ən tez gözlənilənlər';
+
+  @override
+  String get reasonAnnounced => 'Artıq elan olunub';
+
+  @override
+  String get reasonPlanned => 'Planda var';
+
+  @override
+  String get reasonRepeats => 'Təkrar alınır';
+
+  @override
+  String get reasonContinuous => 'Davamlı xidmət';
+
+  @override
+  String get reasonOnce => 'Birdəfəlik';
+
+  @override
+  String reasonDeadline(String date) {
+    return 'Təkliflər $date tarixinədək';
+  }
+
+  @override
+  String get reasonContinuousText => 'Xidmət fasiləsizdir';
+
+  @override
+  String get reasonOnceText => 'Təkrar alınacağına dair əlamət yoxdur';
+
+  @override
+  String reasonExpected(String month) {
+    return 'Yeni tender: $month';
+  }
+
+  @override
+  String get reasonPlanLink => 'Plana bax';
+
+  @override
+  String get rhythmOften => 'ildə bir neçə dəfə';
+
+  @override
+  String get rhythmYearly => 'hər il';
+
+  @override
+  String get rhythmTwoYears => 'təxminən 2 ildən bir';
+
+  @override
+  String rhythmMonths(int count) {
+    return 'təxminən $count aydan bir';
+  }
 }

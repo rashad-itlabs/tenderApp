@@ -31,6 +31,10 @@ abstract final class AppRoutes {
   static const buyers = '/intel/buyers';
   static const buyerProfile = '/intel/buyers/profile';
 
+  // Satınalma planları və müqavilələr: filtr `extra` ilə verilir.
+  static const plans = '/purchase-plans';
+  static const contracts = '/contracts';
+
   static String tender(String id) => '/tender/$id';
 
   static String competitor(String key) => _withKey(competitorProfile, key);

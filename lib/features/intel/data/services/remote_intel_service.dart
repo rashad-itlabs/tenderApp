@@ -21,7 +21,7 @@ class RemoteIntelService implements IntelService {
   static const _follows = '/api/intel/follows';
 
   @override
-  Future<bool> isAvailable() async => (await _account.fetch()).intelEnabled;
+  Future<MarketSections> fetchSections() async => (await _account.fetch()).sections;
 
   @override
   Future<IntelPage<PastTender>> fetchPastTenders(PastTenderFilter filter, int page) async =>

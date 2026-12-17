@@ -21,6 +21,11 @@ import 'package:tender/core/network/token_store.dart';
 import 'package:tender/core/storage/local_storage.dart';
 import 'package:tender/features/auth/data/models/user_model.dart';
 import 'package:tender/features/auth/domain/entities/user.dart';
+import 'package:tender/features/market/domain/entities/contract.dart';
+import 'package:tender/features/market/presentation/bloc/market_blocs.dart';
+import 'package:tender/features/market/presentation/widgets/contract_card.dart';
+import 'package:tender/features/market/presentation/widgets/plan_card.dart';
+import 'package:tender/features/market/presentation/widgets/purchase_history_sheet.dart';
 import 'package:tender/features/subscription/domain/entities/subscription_plan.dart';
 import 'package:tender/features/subscription/presentation/payment_args.dart';
 import 'package:tender/features/tenders/data/services/mock/tender_mock_data.dart';
@@ -122,6 +127,28 @@ class _Shooter {
     await wait(const Duration(milliseconds: 200));
   }
 
+  /// Satınalma planları və müqavilələr.
+  Future<void> market() async {
+    tester.view.physicalSize = const Size(1170, 4200);
+    await go(AppRoutes.plans);
+    await shot('24-satinalma-planlari');
+    final bloc = tester.element(find.byType(PlanCard).first).read<PlansBloc>();
+    showPurchaseHistory(tester.element(find.byType(PlanCard).first), bloc.state.items.firstWhere((line) => line.id.isOdd));
+    await wait(const Duration(seconds: 2));
+    await shot('25-evvel-nece-alinib');
+    Navigator.of(tester.element(find.byType(BottomSheet))).pop();
+    await wait(const Duration(seconds: 1));
+    await go(AppRoutes.contracts);
+    await shot('26-muqavileler');
+    tester.element(find.byType(ContractCard).first).read<ContractsBloc>().add(
+          const IntelListFilterChanged(ContractFilter(ending: true)),
+        );
+    await wait(const Duration(seconds: 2));
+    await shot('27-tezlikle-bitenler');
+    tester.view.physicalSize = const Size(1170, 2532);
+    await wait(const Duration(milliseconds: 200));
+  }
+
   Future<void> finish() async {
     await tester.pumpWidget(const SizedBox.shrink());
     await wait(const Duration(seconds: 2));
@@ -214,6 +241,20 @@ void main() {
       );
       await s.shot('17-sirket-melumatlari');
       await s.intel();
+      await s.finish();
+    });
+  }
+
+  for (final (folder, theme, locale) in [('light', 'light', 'az'), ('dark', 'dark', 'az'), ('ru', 'light', 'ru')]) {
+    testWidgets('$folder: planlar və müqavilələr', skip: skip, (tester) async {
+      final s = _Shooter(tester, folder);
+      await s.boot({
+        StorageKeys.themeMode: theme,
+        StorageKeys.locale: locale,
+        StorageKeys.onboardingDone: true,
+        StorageKeys.user: _user(),
+      });
+      await s.market();
       await s.finish();
     });
   }

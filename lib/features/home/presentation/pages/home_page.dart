@@ -19,6 +19,7 @@ import '../../../../core/widgets/glass_icon_button.dart';
 import '../../../../core/widgets/gradient_header.dart';
 import '../../../../core/widgets/header_search_field.dart';
 import '../../../../core/widgets/misc.dart';
+import '../../../../core/widgets/pinned_header_bar.dart';
 import '../../../../core/widgets/section_header.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../auth/presentation/bloc/auth/auth_bloc.dart';
@@ -65,79 +66,83 @@ class _HomeView extends StatelessWidget {
     return Scaffold(
       body: BlocBuilder<HomeBloc, HomeState>(
         builder: (context, state) {
-          return RefreshIndicator(
-            onRefresh: () => _refresh(context),
-            child: CustomScrollView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              slivers: [
-                SliverToBoxAdapter(
-                  child: GradientHeader(
-                    padding: const EdgeInsets.fromLTRB(AppSpacing.page, 12, AppSpacing.page, 22),
-                    child: Column(
-                      children: [
-                        const _Greeting(),
-                        const SizedBox(height: 18),
-                        HeaderSearchField(
-                          hint: l10n.searchHint,
-                          readOnly: true,
-                          onTap: () => _openTenders(context, TenderListUiRequest.search),
-                          trailing: IconButton(
-                            tooltip: l10n.filtersTitle,
-                            onPressed: () => _openTenders(context, TenderListUiRequest.filters),
-                            icon: Icon(Icons.tune_rounded, color: context.palette.primary),
-                          ),
-                        ),
-                        const SizedBox(height: 16),
-                        Row(
-                          children: [
-                            _GlassStat(value: _n(state.stats?.active), label: l10n.statActive, color: AppColors.white),
-                            const SizedBox(width: 10),
-                            _GlassStat(
-                              value: state.stats == null ? '—' : '+${state.stats!.newToday}',
-                              label: l10n.statNewToday,
-                              color: AppColors.emerald300,
+          return PinnedHeaderBar(
+            title: l10n.navHome,
+            actions: const [_NotificationsButton(size: 40)],
+            child: RefreshIndicator(
+              onRefresh: () => _refresh(context),
+              child: CustomScrollView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                slivers: [
+                  SliverToBoxAdapter(
+                    child: GradientHeader(
+                      padding: const EdgeInsets.fromLTRB(AppSpacing.page, 12, AppSpacing.page, 22),
+                      child: Column(
+                        children: [
+                          const _Greeting(),
+                          const SizedBox(height: 18),
+                          HeaderSearchField(
+                            hint: l10n.searchHint,
+                            readOnly: true,
+                            onTap: () => _openTenders(context, TenderListUiRequest.search),
+                            trailing: IconButton(
+                              tooltip: l10n.filtersTitle,
+                              onPressed: () => _openTenders(context, TenderListUiRequest.filters),
+                              icon: Icon(Icons.tune_rounded, color: context.palette.primary),
                             ),
-                            const SizedBox(width: 10),
-                            _GlassStat(value: _n(state.stats?.urgent), label: l10n.statUrgent, color: AppColors.amber300),
-                          ],
-                        ),
-                      ],
+                          ),
+                          const SizedBox(height: 16),
+                          Row(
+                            children: [
+                              _GlassStat(value: _n(state.stats?.active), label: l10n.statActive, color: AppColors.white),
+                              const SizedBox(width: 10),
+                              _GlassStat(
+                                value: state.stats == null ? '—' : '+${state.stats!.newToday}',
+                                label: l10n.statNewToday,
+                                color: AppColors.emerald300,
+                              ),
+                              const SizedBox(width: 10),
+                              _GlassStat(value: _n(state.stats?.urgent), label: l10n.statUrgent, color: AppColors.amber300),
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-                if (state.status == LoadStatus.failure && !state.hasData)
-                  SliverFillRemaining(
-                    hasScrollBody: false,
-                    child: ErrorView(
-                      message: state.failure!.localize(l10n),
-                      onRetry: () => context.read<HomeBloc>().add(const HomeStarted()),
+                  if (state.status == LoadStatus.failure && !state.hasData)
+                    SliverFillRemaining(
+                      hasScrollBody: false,
+                      child: ErrorView(
+                        message: state.failure!.localize(l10n),
+                        onRetry: () => context.read<HomeBloc>().add(const HomeStarted()),
+                      ),
+                    )
+                  else
+                    SliverPadding(
+                      padding: const EdgeInsets.fromLTRB(AppSpacing.page, 18, AppSpacing.page, 120),
+                      sliver: SliverList.list(
+                        children: [
+                          if (!state.hasData)
+                            const AppCard(child: SizedBox(height: 44))
+                          else
+                            _SubscriptionCard(subscription: state.subscription),
+                          SectionHeader(
+                            title: l10n.myCategories,
+                            action: l10n.commonEdit,
+                            onAction: () => context.push(AppRoutes.categories),
+                          ),
+                          _WatchedCategories(state: state),
+                          SectionHeader(
+                            title: l10n.recommendedTenders,
+                            action: l10n.commonAll,
+                            onAction: () => context.go(AppRoutes.tenders),
+                          ),
+                          ..._tenders(context, state),
+                        ],
+                      ),
                     ),
-                  )
-                else
-                  SliverPadding(
-                    padding: const EdgeInsets.fromLTRB(AppSpacing.page, 18, AppSpacing.page, 120),
-                    sliver: SliverList.list(
-                      children: [
-                        if (!state.hasData)
-                          const AppCard(child: SizedBox(height: 44))
-                        else
-                          _SubscriptionCard(subscription: state.subscription),
-                        SectionHeader(
-                          title: l10n.myCategories,
-                          action: l10n.commonEdit,
-                          onAction: () => context.push(AppRoutes.categories),
-                        ),
-                        _WatchedCategories(state: state),
-                        SectionHeader(
-                          title: l10n.recommendedTenders,
-                          action: l10n.commonAll,
-                          onAction: () => context.go(AppRoutes.tenders),
-                        ),
-                        ..._tenders(context, state),
-                      ],
-                    ),
-                  ),
-              ],
+                ],
+              ),
             ),
           );
         },
@@ -175,7 +180,6 @@ class _Greeting extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final user = context.select((AuthBloc b) => b.state.user);
-    final unread = context.select((NotificationsBloc b) => b.state.unreadCount);
     return Row(
       children: [
         UserAvatar(initials: user?.initials ?? '', size: 50),
@@ -195,17 +199,29 @@ class _Greeting extends StatelessWidget {
             ],
           ),
         ),
-        GlassIconButton(
-          icon: Icons.notifications_none_rounded,
-          size: 46,
-          showDot: unread > 0,
-          tooltip: context.l10n.navNotifications,
-          // Bildirişlər alt menyudadırsa, ora keçilir, yoxdursa, üstə açılır.
-          onTap: () => context.read<IntelAvailabilityBloc>().state.enabled
-              ? context.push(AppRoutes.notifications)
-              : context.go(AppRoutes.notificationsTab),
-        ),
+        const _NotificationsButton(size: 46),
       ],
+    );
+  }
+}
+
+class _NotificationsButton extends StatelessWidget {
+  const _NotificationsButton({required this.size});
+
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final unread = context.select((NotificationsBloc b) => b.state.unreadCount);
+    return GlassIconButton(
+      icon: Icons.notifications_none_rounded,
+      size: size,
+      showDot: unread > 0,
+      tooltip: context.l10n.navNotifications,
+      // Bildirişlər alt menyudadırsa, ora keçilir, yoxdursa, üstə açılır.
+      onTap: () => context.read<IntelAvailabilityBloc>().state.enabled
+          ? context.push(AppRoutes.notifications)
+          : context.go(AppRoutes.notificationsTab),
     );
   }
 }

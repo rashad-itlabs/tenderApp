@@ -16,6 +16,10 @@ import '../../features/intel/presentation/pages/buyers_page.dart';
 import '../../features/intel/presentation/pages/competitor_page.dart';
 import '../../features/intel/presentation/pages/competitors_page.dart';
 import '../../features/intel/presentation/pages/past_tenders_page.dart';
+import '../../features/market/domain/entities/contract.dart';
+import '../../features/market/domain/entities/purchase_plan.dart';
+import '../../features/market/presentation/pages/contracts_page.dart';
+import '../../features/market/presentation/pages/plans_page.dart';
 import '../../features/notifications/presentation/pages/notifications_page.dart';
 import '../../features/onboarding/presentation/pages/onboarding_page.dart';
 import '../../features/profile/presentation/pages/profile_edit_page.dart';
@@ -128,6 +132,20 @@ GoRouter createRouter(AuthBloc authBloc) {
       GoRoute(
         path: AppRoutes.buyerProfile,
         builder: (_, state) => BuyerPage(buyerKey: state.uri.queryParameters['key'] ?? ''),
+      ),
+      GoRoute(
+        path: AppRoutes.plans,
+        builder: (_, state) => switch (state.extra) {
+          final PlanFilter filter => PlansPage(filter: filter),
+          _ => const PlansPage(),
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.contracts,
+        builder: (_, state) => switch (state.extra) {
+          final ContractFilter filter => ContractsPage(filter: filter),
+          _ => const ContractsPage(),
+        },
       ),
     ],
   );

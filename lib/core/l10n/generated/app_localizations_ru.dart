@@ -1752,4 +1752,378 @@ class AppLocalizationsRu extends AppLocalizations {
   String valueBillion(String value) {
     return '$value млрд';
   }
+
+  @override
+  String get plansTitle => 'Планы закупок';
+
+  @override
+  String get contractsTitle => 'Договоры';
+
+  @override
+  String get marketLoading => 'Данные ещё загружаются. Зайдите немного позже.';
+
+  @override
+  String get filterMine => 'Мои категории';
+
+  @override
+  String get amountUnknown => 'Сумма не указана';
+
+  @override
+  String get openTenderLink => 'Открыть тендер';
+
+  @override
+  String get plansTabAll => 'Планы';
+
+  @override
+  String get plansTabFollowed => 'Отслеживаемые';
+
+  @override
+  String get plansSearchHint => 'Закупка или организация...';
+
+  @override
+  String plansPlanned(int count, String value) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Планируется: $value закупки',
+      many: 'Планируется: $value закупок',
+      few: 'Планируется: $value закупки',
+      one: 'Планируется: $value закупка',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String plansInPlan(int count, String value) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'В плане: $value закупки',
+      many: 'В плане: $value закупок',
+      few: 'В плане: $value закупки',
+      one: 'В плане: $value закупка',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String plansFollowing(int count, String value) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Отслеживаются: $value закупки',
+      many: 'Отслеживается: $value закупок',
+      few: 'Отслеживаются: $value закупки',
+      one: 'Отслеживается: $value закупка',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get plansByMonth => 'По месяцам';
+
+  @override
+  String get plansWholeYear => 'Весь год';
+
+  @override
+  String get plansTileMine => 'По моим категориям';
+
+  @override
+  String get plansTileOpen => 'Открыты для всех';
+
+  @override
+  String get plansTileToday => 'Добавлено сегодня';
+
+  @override
+  String get plansTileWeek => 'Добавлено за 7 дней';
+
+  @override
+  String get plansFreeNote =>
+      'В бесплатном аккаунте видны только первые закупки. Все планы, поиск и отслеживание доступны в платных тарифах.';
+
+  @override
+  String get plansFollowedEmpty => 'Вы пока ничего не отслеживаете';
+
+  @override
+  String get plansFollowedHint =>
+      'Нажмите на закладку у нужной закупки в плане.';
+
+  @override
+  String get planMethodOpenToAll => 'Открытые для всех способы';
+
+  @override
+  String get methodOpenLarge => 'Открытый тендер (>3 млн)';
+
+  @override
+  String get methodSingle => 'Закупка у одного источника';
+
+  @override
+  String get methodDirect => 'Прямой договор';
+
+  @override
+  String get methodOther => 'Другой способ';
+
+  @override
+  String get planAddedTitle => 'Добавлено в план';
+
+  @override
+  String get planAddedAny => 'За всё время';
+
+  @override
+  String get planSortMonth => 'По месяцам';
+
+  @override
+  String get planSortNewest => 'Сначала новые';
+
+  @override
+  String get planSortBuyer => 'По организациям';
+
+  @override
+  String get planStatePlanned => 'Планируется';
+
+  @override
+  String get planStateAdded => 'Новое';
+
+  @override
+  String get planStateLate => 'Ещё не объявлено';
+
+  @override
+  String get planStateAnnounced => 'Объявлено';
+
+  @override
+  String get planStateGone => 'Исключено из плана';
+
+  @override
+  String get planMonthUnknown => 'Месяц не указан';
+
+  @override
+  String planAddedOn(String date) {
+    return 'Добавлено: $date';
+  }
+
+  @override
+  String get planFollowed => 'Добавлено в отслеживаемые';
+
+  @override
+  String get planFollowedAlert =>
+      'Отслеживается. Сообщим, когда объявят тендер.';
+
+  @override
+  String get historyTitle => 'Как закупали раньше';
+
+  @override
+  String get historyBought => 'Закупали раньше';
+
+  @override
+  String get historySimilar => 'Похожие закупки';
+
+  @override
+  String historyTimes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count раза',
+      many: '$count раз',
+      few: '$count раза',
+      one: '$count раз',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get historyFirst => 'Впервые';
+
+  @override
+  String get historyPrices => 'Цена победителя';
+
+  @override
+  String get historyLeader => 'Побеждает чаще всех';
+
+  @override
+  String get historyNotSame =>
+      'Такой же закупки не нашлось. Ниже только похожие.';
+
+  @override
+  String get historyNotSameFree =>
+      'Такой же закупки не нашлось, есть только похожие.';
+
+  @override
+  String get historyNone =>
+      'Ни такой же, ни похожей закупки у этого заказчика не нашлось.';
+
+  @override
+  String get historyLocked =>
+      'Кто победил и по какой цене, видно в платных тарифах.';
+
+  @override
+  String historyAllTenders(int count) {
+    return 'Все тендеры этого заказчика ($count)';
+  }
+
+  @override
+  String get historyContract => 'Договор';
+
+  @override
+  String get contractsTabAll => 'Все договоры';
+
+  @override
+  String get contractsTabEnding => 'Скоро закончатся';
+
+  @override
+  String get contractsSearchHint => 'Название договора...';
+
+  @override
+  String contractsFreeNote(int days) {
+    return 'В бесплатном аккаунте видны договоры за последние $days дней. Все договоры доступны в платных тарифах.';
+  }
+
+  @override
+  String get contractsEndingFreeNote =>
+      'В бесплатном аккаунте видны только первые договоры. Весь список, поиск и фильтры доступны в платных тарифах.';
+
+  @override
+  String get contractsTotal => 'Количество договоров';
+
+  @override
+  String get contractsSumNote => 'только в манатах';
+
+  @override
+  String contractsEndingFound(int count, String value) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'По $value договора возможен новый тендер',
+      many: 'По $value договорам возможен новый тендер',
+      few: 'По $value договорам возможен новый тендер',
+      one: 'По $value договору возможен новый тендер',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contractsEndingHint(int days, String amount) {
+    return 'Закончатся в ближайшие $days дней, каждый от $amount';
+  }
+
+  @override
+  String contractsEndingHintAny(int days) {
+    return 'Закончатся в ближайшие $days дней, любая сумма';
+  }
+
+  @override
+  String get contractsMinTitle => 'Минимальная сумма';
+
+  @override
+  String get contractsMinLabel => 'Сумма, ₼';
+
+  @override
+  String get contractsMinHint =>
+      'Договоры на меньшую сумму не показываются. Выбор сохраняется в аккаунте.';
+
+  @override
+  String get contractsLetter => 'Еженедельное письмо';
+
+  @override
+  String get contractsLetterHint =>
+      'Каждый понедельник список придёт вам на почту.';
+
+  @override
+  String get contractsLetterOn => 'Письмо будет приходить по понедельникам';
+
+  @override
+  String get contractsLetterOff => 'Рассылка остановлена';
+
+  @override
+  String contractsCorrected(String text) {
+    return 'Показано по запросу «$text»';
+  }
+
+  @override
+  String get contractWithout => 'Без тендера';
+
+  @override
+  String get contractNameless => 'Название не указано';
+
+  @override
+  String get supplierLabel => 'Поставщик';
+
+  @override
+  String contractSigned(String date) {
+    return 'Подписан: $date';
+  }
+
+  @override
+  String contractEnds(String date) {
+    return 'Заканчивается: $date';
+  }
+
+  @override
+  String contractEnded(String date) {
+    return 'Закончился: $date';
+  }
+
+  @override
+  String contractDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Осталось $count дня',
+      many: 'Осталось $count дней',
+      few: 'Осталось $count дня',
+      one: 'Остался $count день',
+      zero: 'Заканчивается сегодня',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get contractSortExpected => 'Сначала ближайшие';
+
+  @override
+  String get reasonAnnounced => 'Уже объявлен';
+
+  @override
+  String get reasonPlanned => 'Есть в плане';
+
+  @override
+  String get reasonRepeats => 'Закупают регулярно';
+
+  @override
+  String get reasonContinuous => 'Постоянная услуга';
+
+  @override
+  String get reasonOnce => 'Разовая закупка';
+
+  @override
+  String reasonDeadline(String date) {
+    return 'Предложения до $date';
+  }
+
+  @override
+  String get reasonContinuousText => 'Услуга нужна без перерыва';
+
+  @override
+  String get reasonOnceText => 'Признаков повторной закупки нет';
+
+  @override
+  String reasonExpected(String month) {
+    return 'Новый тендер: $month';
+  }
+
+  @override
+  String get reasonPlanLink => 'Открыть план';
+
+  @override
+  String get rhythmOften => 'несколько раз в год';
+
+  @override
+  String get rhythmYearly => 'каждый год';
+
+  @override
+  String get rhythmTwoYears => 'примерно раз в 2 года';
+
+  @override
+  String rhythmMonths(int count) {
+    return 'примерно раз в $count мес.';
+  }
 }

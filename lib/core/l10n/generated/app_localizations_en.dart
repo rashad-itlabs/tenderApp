@@ -1712,4 +1712,366 @@ class AppLocalizationsEn extends AppLocalizations {
   String valueBillion(String value) {
     return '${value}B';
   }
+
+  @override
+  String get plansTitle => 'Procurement plans';
+
+  @override
+  String get contractsTitle => 'Contracts';
+
+  @override
+  String get marketLoading =>
+      'The data is still loading. Please check back a little later.';
+
+  @override
+  String get filterMine => 'My categories';
+
+  @override
+  String get amountUnknown => 'Amount not given';
+
+  @override
+  String get openTenderLink => 'View tender';
+
+  @override
+  String get plansTabAll => 'Plans';
+
+  @override
+  String get plansTabFollowed => 'Following';
+
+  @override
+  String get plansSearchHint => 'Purchase or organisation...';
+
+  @override
+  String plansPlanned(int count, String value) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Planned: $value purchases',
+      one: 'Planned: $value purchase',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String plansInPlan(int count, String value) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'In the plan: $value purchases',
+      one: 'In the plan: $value purchase',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String plansFollowing(int count, String value) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Following: $value purchases',
+      one: 'Following: $value purchase',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get plansByMonth => 'By month';
+
+  @override
+  String get plansWholeYear => 'Whole year';
+
+  @override
+  String get plansTileMine => 'In my categories';
+
+  @override
+  String get plansTileOpen => 'Open to everyone';
+
+  @override
+  String get plansTileToday => 'Added today';
+
+  @override
+  String get plansTileWeek => 'Added in the last 7 days';
+
+  @override
+  String get plansFreeNote =>
+      'A free account shows only the first purchases. All plans, search and following come with the paid plans.';
+
+  @override
+  String get plansFollowedEmpty => 'You are not following anything yet';
+
+  @override
+  String get plansFollowedHint => 'Tap the bookmark on a purchase you need.';
+
+  @override
+  String get planMethodOpenToAll => 'Methods open to everyone';
+
+  @override
+  String get methodOpenLarge => 'Open tender (>3 million)';
+
+  @override
+  String get methodSingle => 'Single-source purchase';
+
+  @override
+  String get methodDirect => 'Direct contract';
+
+  @override
+  String get methodOther => 'Other method';
+
+  @override
+  String get planAddedTitle => 'Added to the plan';
+
+  @override
+  String get planAddedAny => 'Any time';
+
+  @override
+  String get planSortMonth => 'By month';
+
+  @override
+  String get planSortNewest => 'Newest first';
+
+  @override
+  String get planSortBuyer => 'By organisation';
+
+  @override
+  String get planStatePlanned => 'Planned';
+
+  @override
+  String get planStateAdded => 'New';
+
+  @override
+  String get planStateLate => 'Not announced yet';
+
+  @override
+  String get planStateAnnounced => 'Announced';
+
+  @override
+  String get planStateGone => 'Removed from the plan';
+
+  @override
+  String get planMonthUnknown => 'Month not given';
+
+  @override
+  String planAddedOn(String date) {
+    return 'Added: $date';
+  }
+
+  @override
+  String get planFollowed => 'Added to your followed purchases';
+
+  @override
+  String get planFollowedAlert =>
+      'Following. We will tell you when the tender is announced.';
+
+  @override
+  String get historyTitle => 'Past purchases';
+
+  @override
+  String get historyBought => 'Bought before';
+
+  @override
+  String get historySimilar => 'Similar purchases';
+
+  @override
+  String historyTimes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count times',
+      one: '$count time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get historyFirst => 'First time';
+
+  @override
+  String get historyPrices => 'Winning price';
+
+  @override
+  String get historyLeader => 'Wins most often';
+
+  @override
+  String get historyNotSame =>
+      'The same purchase was not found. Those below are only similar.';
+
+  @override
+  String get historyNotSameFree =>
+      'The same purchase was not found, only similar ones.';
+
+  @override
+  String get historyNone =>
+      'Neither the same nor a similar purchase by this buyer was found.';
+
+  @override
+  String get historyLocked =>
+      'Who won and at what price is shown in the paid plans.';
+
+  @override
+  String historyAllTenders(int count) {
+    return 'All tenders of this buyer ($count)';
+  }
+
+  @override
+  String get historyContract => 'Contract';
+
+  @override
+  String get contractsTabAll => 'All contracts';
+
+  @override
+  String get contractsTabEnding => 'Ending soon';
+
+  @override
+  String get contractsSearchHint => 'Contract name...';
+
+  @override
+  String contractsFreeNote(int days) {
+    return 'A free account shows the contracts of the last $days days. All of them come with the paid plans.';
+  }
+
+  @override
+  String get contractsEndingFreeNote =>
+      'A free account shows only the first contracts. The whole list, search and filters come with the paid plans.';
+
+  @override
+  String get contractsTotal => 'Number of contracts';
+
+  @override
+  String get contractsSumNote => 'manat contracts only';
+
+  @override
+  String contractsEndingFound(int count, String value) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$value contracts may lead to a new tender',
+      one: '$value contract may lead to a new tender',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contractsEndingHint(int days, String amount) {
+    return 'Ending in the next $days days, each from $amount';
+  }
+
+  @override
+  String contractsEndingHintAny(int days) {
+    return 'Ending in the next $days days, any amount';
+  }
+
+  @override
+  String get contractsMinTitle => 'Minimum amount';
+
+  @override
+  String get contractsMinLabel => 'Amount, ₼';
+
+  @override
+  String get contractsMinHint =>
+      'Smaller contracts are not shown. The choice is kept in your account.';
+
+  @override
+  String get contractsLetter => 'Weekly letter';
+
+  @override
+  String get contractsLetterHint =>
+      'The list comes to your e-mail every Monday.';
+
+  @override
+  String get contractsLetterOn => 'The letter will come every Monday';
+
+  @override
+  String get contractsLetterOff => 'The letter is stopped';
+
+  @override
+  String contractsCorrected(String text) {
+    return 'Showing results for “$text”';
+  }
+
+  @override
+  String get contractWithout => 'Without a tender';
+
+  @override
+  String get contractNameless => 'Name not given';
+
+  @override
+  String get supplierLabel => 'Supplier';
+
+  @override
+  String contractSigned(String date) {
+    return 'Signed: $date';
+  }
+
+  @override
+  String contractEnds(String date) {
+    return 'Ends: $date';
+  }
+
+  @override
+  String contractEnded(String date) {
+    return 'Ended: $date';
+  }
+
+  @override
+  String contractDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days left',
+      one: '$count day left',
+      zero: 'Ends today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get contractSortExpected => 'Expected soonest';
+
+  @override
+  String get reasonAnnounced => 'Already announced';
+
+  @override
+  String get reasonPlanned => 'In the plan';
+
+  @override
+  String get reasonRepeats => 'Bought repeatedly';
+
+  @override
+  String get reasonContinuous => 'Continuous service';
+
+  @override
+  String get reasonOnce => 'One-off';
+
+  @override
+  String reasonDeadline(String date) {
+    return 'Bids until $date';
+  }
+
+  @override
+  String get reasonContinuousText => 'The service runs without a break';
+
+  @override
+  String get reasonOnceText => 'No sign that it will be bought again';
+
+  @override
+  String reasonExpected(String month) {
+    return 'New tender: $month';
+  }
+
+  @override
+  String get reasonPlanLink => 'View plan';
+
+  @override
+  String get rhythmOften => 'several times a year';
+
+  @override
+  String get rhythmYearly => 'every year';
+
+  @override
+  String get rhythmTwoYears => 'about every 2 years';
+
+  @override
+  String rhythmMonths(int count) {
+    return 'about every $count months';
+  }
 }

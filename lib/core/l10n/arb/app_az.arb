@@ -884,5 +884,239 @@
         "type": "String"
       }
     }
+  },
+  "plansTitle": "Satınalma planları",
+  "contractsTitle": "Müqavilələr",
+  "marketLoading": "Məlumatlar hələ yüklənir. Bir az sonra yenidən baxın.",
+  "filterMine": "Mənim kateqoriyalarım",
+  "amountUnknown": "Məbləğ göstərilməyib",
+  "openTenderLink": "Tenderə bax",
+  "plansTabAll": "Planlar",
+  "plansTabFollowed": "İzlədiklərim",
+  "plansSearchHint": "Satınalma və ya təşkilat...",
+  "plansPlanned": "{count, plural, other{Planlaşdırılır: {value} satınalma}}",
+  "@plansPlanned": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "plansInPlan": "{count, plural, other{Planda var: {value} satınalma}}",
+  "@plansInPlan": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "plansFollowing": "{count, plural, other{İzlənilir: {value} satınalma}}",
+  "@plansFollowing": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "plansByMonth": "Aylar üzrə",
+  "plansWholeYear": "Bütün il",
+  "plansTileMine": "Kateqoriyalarım üzrə",
+  "plansTileOpen": "Hamıya açıq üsulla",
+  "plansTileToday": "Bu gün əlavə olunub",
+  "plansTileWeek": "Son 7 gündə əlavə olunub",
+  "plansFreeNote": "Pulsuz hesabda yalnız ilk satınalmalar göstərilir. Bütün planlar, axtarış və izləmə ödənişli paketlərdədir.",
+  "plansFollowedEmpty": "Hələ heç nə izləmirsiniz",
+  "plansFollowedHint": "Planda sizə lazım olan satınalmanın nişanına toxunun.",
+  "planMethodOpenToAll": "Hamıya açıq üsullar",
+  "methodOpenLarge": "Açıq tender (>3 milyon)",
+  "methodSingle": "Bir mənbədən satınalma",
+  "methodDirect": "Birbaşa müqavilə",
+  "methodOther": "Digər üsul",
+  "planAddedTitle": "Plana əlavə olunub",
+  "planAddedAny": "İstənilən vaxt",
+  "planSortMonth": "Aya görə",
+  "planSortNewest": "Əvvəl yenilər",
+  "planSortBuyer": "Təşkilat üzrə",
+  "planStatePlanned": "Planlaşdırılır",
+  "planStateAdded": "Yeni",
+  "planStateLate": "Hələ elan olunmayıb",
+  "planStateAnnounced": "Elan olunub",
+  "planStateGone": "Plandan çıxarılıb",
+  "planMonthUnknown": "Ay göstərilməyib",
+  "planAddedOn": "Əlavə olunub: {date}",
+  "@planAddedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "planFollowed": "İzləmə siyahısına əlavə olundu",
+  "planFollowedAlert": "İzlənilir. Tender elan olunanda sizə xəbər verəcəyik.",
+  "historyTitle": "Əvvəl necə alınıb",
+  "historyBought": "Əvvəl alınıb",
+  "historySimilar": "Oxşar satınalmalar",
+  "historyTimes": "{count, plural, other{{count} dəfə}}",
+  "@historyTimes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "historyFirst": "İlk dəfə",
+  "historyPrices": "Qalib qiymət",
+  "historyLeader": "Ən çox qazanan",
+  "historyNotSame": "Eyni satınalma tapılmadı. Aşağıdakılar yalnız oxşardır.",
+  "historyNotSameFree": "Eyni satınalma tapılmadı, yalnız oxşarlar var.",
+  "historyNone": "Bu sifarişçinin nə eyni, nə də oxşar satınalması tapılmadı.",
+  "historyLocked": "Kim qazanıb və hansı qiymətə: ödənişli paketlərdə görünür.",
+  "historyAllTenders": "Bu sifarişçinin bütün tenderləri ({count})",
+  "@historyAllTenders": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "historyContract": "Müqavilə",
+  "contractsTabAll": "Bütün müqavilələr",
+  "contractsTabEnding": "Tezliklə bitənlər",
+  "contractsSearchHint": "Müqavilənin adı...",
+  "contractsFreeNote": "Pulsuz hesabda son {days} günün müqavilələri göstərilir. Hamısı ödənişli paketlərdədir.",
+  "@contractsFreeNote": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "contractsEndingFreeNote": "Pulsuz hesabda yalnız ilk müqavilələr göstərilir. Bütün siyahı, axtarış və filtrlər ödənişli paketlərdədir.",
+  "contractsTotal": "Müqavilə sayı",
+  "contractsSumNote": "yalnız manatla olanlar",
+  "contractsEndingFound": "{count, plural, other{{value} müqavilə üzrə yeni tender ola bilər}}",
+  "@contractsEndingFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "contractsEndingHint": "Yaxın {days} gündə bitir, hər biri ən azı {amount}",
+  "@contractsEndingHint": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "contractsEndingHintAny": "Yaxın {days} gündə bitir, istənilən məbləğ",
+  "@contractsEndingHintAny": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "contractsMinTitle": "Ən az məbləğ",
+  "contractsMinLabel": "Məbləğ, ₼",
+  "contractsMinHint": "Bundan kiçik müqavilələr göstərilmir. Seçim hesabınızda qalır.",
+  "contractsLetter": "Həftəlik məktub",
+  "contractsLetterHint": "Bitən müqavilələr hər bazar ertəsi e-poçtunuza gəlir.",
+  "contractsLetterOn": "Məktub hər bazar ertəsi gələcək",
+  "contractsLetterOff": "Məktub dayandırıldı",
+  "contractsCorrected": "“{text}” üzrə axtarıldı",
+  "@contractsCorrected": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "contractWithout": "Tendersiz",
+  "contractNameless": "Adı göstərilməyib",
+  "supplierLabel": "Təchizatçı",
+  "contractSigned": "İmzalanıb: {date}",
+  "@contractSigned": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "contractEnds": "Bitir: {date}",
+  "@contractEnds": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "contractEnded": "Bitib: {date}",
+  "@contractEnded": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "contractDaysLeft": "{count, plural, =0{Bu gün bitir} other{{count} gün qalıb}}",
+  "@contractDaysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contractSortExpected": "Ən tez gözlənilənlər",
+  "reasonAnnounced": "Artıq elan olunub",
+  "reasonPlanned": "Planda var",
+  "reasonRepeats": "Təkrar alınır",
+  "reasonContinuous": "Davamlı xidmət",
+  "reasonOnce": "Birdəfəlik",
+  "reasonDeadline": "Təkliflər {date} tarixinədək",
+  "@reasonDeadline": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonContinuousText": "Xidmət fasiləsizdir",
+  "reasonOnceText": "Təkrar alınacağına dair əlamət yoxdur",
+  "reasonExpected": "Yeni tender: {month}",
+  "@reasonExpected": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonPlanLink": "Plana bax",
+  "rhythmOften": "ildə bir neçə dəfə",
+  "rhythmYearly": "hər il",
+  "rhythmTwoYears": "təxminən 2 ildən bir",
+  "rhythmMonths": "təxminən {count} aydan bir",
+  "@rhythmMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

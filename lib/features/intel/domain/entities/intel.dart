@@ -6,6 +6,25 @@ import '../../../tenders/domain/entities/tender_category.dart';
 /// (son [IntelAccess.freeDays] gün).
 enum IntelPeriod { all, year, quarter }
 
+/// Hesaba açıq olan bazar bölmələri (serverdə `features`).
+class MarketSections extends Equatable {
+  const MarketSections({this.intel = false, this.plans = false, this.contracts = false});
+
+  /// Keçmiş tenderlər, rəqiblər, sifarişçilər, bazar analitikası.
+  final bool intel;
+
+  /// Satınalma planları.
+  final bool plans;
+
+  /// Müqavilələr.
+  final bool contracts;
+
+  bool get any => intel || plans || contracts;
+
+  @override
+  List<Object?> get props => [intel, plans, contracts];
+}
+
 /// Hesabın arxivə çıxışı.
 class IntelAccess extends Equatable {
   const IntelAccess({required this.paid, required this.freeDays});

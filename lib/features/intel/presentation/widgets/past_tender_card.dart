@@ -10,6 +10,7 @@ import '../../../../core/widgets/status_badge.dart';
 import '../../../tenders/presentation/tender_labels.dart';
 import '../../domain/entities/past_tender.dart';
 import '../intel_labels.dart';
+import 'party_row.dart';
 
 /// Nəticəsi məlum olan tender. Kart etender.gov.az səhifəsini, tərəflərin adı profillərini açır.
 class PastTenderCard extends StatelessWidget {
@@ -48,18 +49,18 @@ class PastTenderCard extends StatelessWidget {
           Text(t.title, maxLines: 3, overflow: TextOverflow.ellipsis, style: context.text.titleSmall),
           const SizedBox(height: 8),
           if (t.buyerName case final name?)
-            _Party(
+            PartyRow(
               icon: Icons.apartment_rounded,
               name: name,
               onTap: t.buyerKey == null ? null : () => context.push(AppRoutes.buyer(t.buyerKey!)),
             ),
           if (t.winnerName case final name?)
-            _Party(
+            PartyRow(
               icon: Icons.emoji_events_outlined,
               name: name,
               onTap: t.winnerKey == null ? null : () => context.push(AppRoutes.competitor(t.winnerKey!)),
             ),
-          if (t.cancelled && t.cancelReason != null) _Party(icon: Icons.block_rounded, name: t.cancelReason!),
+          if (t.cancelled && t.cancelReason != null) PartyRow(icon: Icons.block_rounded, name: t.cancelReason!),
           const SizedBox(height: 8),
           Row(
             children: [
@@ -80,46 +81,6 @@ class PastTenderCard extends StatelessWidget {
             ],
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _Party extends StatelessWidget {
-  const _Party({required this.icon, required this.name, this.onTap});
-
-  final IconData icon;
-  final String name;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final p = context.palette;
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(8),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 5),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Icon(icon, size: 17, color: p.textMuted),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                name,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: context.text.bodyMedium?.copyWith(
-                  fontSize: 13.5,
-                  height: 1.3,
-                  color: onTap == null ? p.textSecondary : p.primaryStrong,
-                  fontWeight: onTap == null ? null : FontWeight.w600,
-                ),
-              ),
-            ),
-          ],
-        ),
       ),
     );
   }

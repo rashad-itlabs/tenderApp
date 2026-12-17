@@ -16,7 +16,9 @@ import '../../domain/entities/intel.dart';
 import '../bloc/list/intel_list_bloc.dart';
 import 'intel_parts.dart';
 
-/// Keçmiş tenderlər, rəqiblər və sifarişçilərin ortaq quruluşu:
+typedef EmptyNote = ({IconData icon, String title, String? hint});
+
+/// Keçmiş tenderlər, rəqiblər, sifarişçilər, planlar və müqavilələrin ortaq quruluşu:
 /// başlıqda axtarış, filtr və tablar, altında səhifələnən siyahı.
 class IntelListScaffold<T, F extends IntelFilter<F>> extends StatefulWidget {
   const IntelListScaffold({
@@ -29,11 +31,16 @@ class IntelListScaffold<T, F extends IntelFilter<F>> extends StatefulWidget {
     required this.resetFilter,
     required this.summary,
     required this.itemBuilder,
+    this.freeNote,
+    this.searchable,
+    this.empty,
   });
 
   final String title;
   final String searchHint;
-  final Widget Function(IntelListState<T, F> state) tabs;
+
+  /// `null` — bölmələr yoxdur.
+  final Widget? Function(IntelListState<T, F> state) tabs;
 
   /// Filtr düyməsindəki rəqəm.
   final int Function(F filter) activeCount;
@@ -45,6 +52,15 @@ class IntelListScaffold<T, F extends IntelFilter<F>> extends StatefulWidget {
   /// Siyahının üstündəki hissə.
   final List<Widget> Function(IntelListState<T, F> state) summary;
   final Widget Function(T item) itemBuilder;
+
+  /// Paketsiz hesaba nəyin göstərildiyi; verilməyibsə, son günlərin nəticələri.
+  final String Function(IntelPage<T> page)? freeNote;
+
+  /// `false` — axtarış və filtr gizlədilir: server bu halda onlara baxmır.
+  final bool Function(IntelListState<T, F> state)? searchable;
+
+  /// Boş siyahının izahı; `null` — adi "heç nə tapılmadı".
+  final EmptyNote? Function(IntelListState<T, F> state)? empty;
 
   @override
   State<IntelListScaffold<T, F>> createState() => _IntelListScaffoldState<T, F>();
@@ -98,27 +114,27 @@ class _IntelListScaffoldState<T, F extends IntelFilter<F>> extends State<IntelLi
                 children: [
                   HeaderAppBar(title: widget.title),
                   const SizedBox(height: 8),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.page),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: HeaderSearchField(
-                            hint: widget.searchHint,
-                            controller: _search,
-                            onChanged: (q) => _bloc.add(IntelListQueryChanged<F>(q)),
+                  if (widget.searchable?.call(state) ?? true) ...[
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.page),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: HeaderSearchField(
+                              hint: widget.searchHint,
+                              controller: _search,
+                              onChanged: (q) => _bloc.add(IntelListQueryChanged<F>(q)),
+                            ),
                           ),
-                        ),
-                        const SizedBox(width: 10),
-                        FilterButton(count: widget.activeCount(state.filter), onTap: _openFilter),
-                      ],
+                          const SizedBox(width: 10),
+                          FilterButton(count: widget.activeCount(state.filter), onTap: _openFilter),
+                        ],
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 12),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.page),
-                    child: widget.tabs(state),
-                  ),
+                    const SizedBox(height: 12),
+                  ],
+                  if (widget.tabs(state) case final tabs?)
+                    Padding(padding: const EdgeInsets.symmetric(horizontal: AppSpacing.page), child: tabs),
                 ],
               ),
             ),
@@ -147,6 +163,7 @@ class _IntelListScaffoldState<T, F extends IntelFilter<F>> extends State<IntelLi
   List<Widget> _slivers(IntelListState<T, F> state) {
     final l10n = context.l10n;
     final page = state.page;
+    final empty = widget.empty?.call(state);
     if (state.items.isEmpty && state.status.isLoading) {
       return [
         SliverPadding(
@@ -172,7 +189,10 @@ class _IntelListScaffoldState<T, F extends IntelFilter<F>> extends State<IntelLi
         padding: const EdgeInsets.fromLTRB(AppSpacing.page, 14, AppSpacing.page, 14),
         sliver: SliverList.list(
           children: [
-            if (page != null && !page.access.paid) ...[FreeNote(access: page.access), const SizedBox(height: 14)],
+            if (page != null && !page.access.paid) ...[
+              FreeNote(access: page.access, text: widget.freeNote?.call(page)),
+              const SizedBox(height: 14),
+            ],
             ...widget.summary(state),
           ],
         ),
@@ -180,10 +200,14 @@ class _IntelListScaffoldState<T, F extends IntelFilter<F>> extends State<IntelLi
       if (state.items.isEmpty)
         SliverToBoxAdapter(
           child: EmptyView(
-            icon: Icons.search_off_rounded,
-            title: l10n.intelEmpty,
-            subtitle: page != null && !page.ready ? l10n.intelArchiveLoading : l10n.emptyTendersHint,
-            action: state.filter == widget.resetFilter(state.filter)
+            icon: empty?.icon ?? Icons.search_off_rounded,
+            title: empty?.title ?? l10n.intelEmpty,
+            subtitle: empty != null
+                ? empty.hint
+                : page != null && !page.ready
+                    ? l10n.intelArchiveLoading
+                    : l10n.emptyTendersHint,
+            action: empty != null || state.filter == widget.resetFilter(state.filter)
                 ? null
                 : AppButton(
                     label: l10n.commonReset,

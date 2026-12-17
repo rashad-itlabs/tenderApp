@@ -6,8 +6,8 @@ import '../../domain/repositories/intel_repository.dart';
 
 /// "Kəşfiyyat" API-si (docs/MOBILE-API.md, §6).
 abstract interface class IntelService {
-  /// `GET /api/mobile/account` → `features.intel`
-  Future<bool> isAvailable();
+  /// `GET /api/mobile/account` → `features`
+  Future<MarketSections> fetchSections();
 
   /// `GET /api/mobile/intel/past-tenders`
   Future<IntelPage<PastTender>> fetchPastTenders(PastTenderFilter filter, int page);

@@ -18,12 +18,14 @@ import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/glass_icon_button.dart';
 import '../../../../core/widgets/gradient_header.dart';
 import '../../../../core/widgets/misc.dart';
+import '../../../../core/widgets/pinned_header_bar.dart';
 import '../../../../core/widgets/section_header.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../../core/widgets/status_badge.dart';
 import '../../../auth/domain/entities/user.dart';
 import '../../../auth/presentation/bloc/auth/auth_bloc.dart';
 import '../../../home/presentation/widgets/user_avatar.dart';
+import '../../../intel/domain/entities/intel.dart';
 import '../../../intel/presentation/bloc/availability/intel_availability_bloc.dart';
 import '../../../notifications/presentation/bloc/notifications_bloc.dart';
 import '../../../settings/domain/repositories/settings_repository.dart';
@@ -62,7 +64,7 @@ class _ProfileView extends StatelessWidget {
     final user = context.select((AuthBloc b) => b.state.user);
     final notifications = context.select((NotificationsBloc b) => b.state.items.length);
     final saved = context.select((SavedTendersBloc b) => b.state.ids.length);
-    final intelEnabled = context.select((IntelAvailabilityBloc b) => b.state.enabled);
+    final sections = context.select((IntelAvailabilityBloc b) => b.state.sections);
 
     return Scaffold(
       body: BlocConsumer<ProfileBloc, ProfileState>(
@@ -75,40 +77,44 @@ class _ProfileView extends StatelessWidget {
           );
         },
         builder: (context, state) {
-          return RefreshIndicator(
-            onRefresh: () => _refresh(context),
-            child: ListView(
-              padding: EdgeInsets.zero,
-              physics: const AlwaysScrollableScrollPhysics(),
-              children: [
-                if (user != null) _Header(user: user),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(AppSpacing.page, 18, AppSpacing.page, 120),
-                  child: Column(
-                    children: [
-                      if (state.status.isLoading)
-                        const _PackageSkeleton()
-                      else if (state.status == LoadStatus.failure)
-                        ErrorView(message: state.failure!.localize(l10n), onRetry: () => _refresh(context))
-                      else
-                        _PackageCard(subscription: state.subscription),
-                      const SizedBox(height: 14),
-                      Row(
-                        children: [
-                          _StatCard(value: notifications, label: l10n.statNotifications),
-                          const SizedBox(width: 10),
-                          _StatCard(value: saved, label: l10n.statSaved),
-                          const SizedBox(width: 10),
-                          _StatCard(value: state.watchedCount, label: l10n.statCategories),
-                        ],
-                      ),
-                      const SizedBox(height: 14),
-                      if (intelEnabled) ...[const _IntelMenu(), const SizedBox(height: 14)],
-                      _Menu(state: state),
-                    ],
+          return PinnedHeaderBar(
+            title: l10n.profileTitle,
+            actions: const [_SettingsButton(size: 40)],
+            child: RefreshIndicator(
+              onRefresh: () => _refresh(context),
+              child: ListView(
+                padding: EdgeInsets.zero,
+                physics: const AlwaysScrollableScrollPhysics(),
+                children: [
+                  if (user != null) _Header(user: user),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(AppSpacing.page, 18, AppSpacing.page, 120),
+                    child: Column(
+                      children: [
+                        if (state.status.isLoading)
+                          const _PackageSkeleton()
+                        else if (state.status == LoadStatus.failure)
+                          ErrorView(message: state.failure!.localize(l10n), onRetry: () => _refresh(context))
+                        else
+                          _PackageCard(subscription: state.subscription),
+                        const SizedBox(height: 14),
+                        Row(
+                          children: [
+                            _StatCard(value: notifications, label: l10n.statNotifications),
+                            const SizedBox(width: 10),
+                            _StatCard(value: saved, label: l10n.statSaved),
+                            const SizedBox(width: 10),
+                            _StatCard(value: state.watchedCount, label: l10n.statCategories),
+                          ],
+                        ),
+                        const SizedBox(height: 14),
+                        if (sections.any) ...[_IntelMenu(sections: sections), const SizedBox(height: 14)],
+                        _Menu(state: state),
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           );
         },
@@ -134,7 +140,7 @@ class _Header extends StatelessWidget {
               Expanded(
                 child: Text(l10n.profileTitle, style: context.text.headlineMedium?.copyWith(color: AppPalette.onHeader)),
               ),
-              GlassIconButton(icon: Icons.settings_outlined, size: 46, tooltip: l10n.menuTheme, onTap: () => showThemeSheet(context)),
+              const _SettingsButton(size: 46),
             ],
           ),
           const SizedBox(height: 16),
@@ -181,6 +187,20 @@ class _Header extends StatelessWidget {
       ),
     );
   }
+}
+
+class _SettingsButton extends StatelessWidget {
+  const _SettingsButton({required this.size});
+
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => GlassIconButton(
+        icon: Icons.settings_outlined,
+        size: size,
+        tooltip: context.l10n.menuTheme,
+        onTap: () => showThemeSheet(context),
+      );
 }
 
 const _packageGradient = LinearGradient(
@@ -417,9 +437,11 @@ class _Menu extends StatelessWidget {
   }
 }
 
-/// Kəşfiyyat: dövlət satınalmalarının nəticələri üzrə bölmələr.
+/// Dövlət satınalmalarının planları, müqavilələri və nəticələri üzrə bölmələr.
 class _IntelMenu extends StatelessWidget {
-  const _IntelMenu();
+  const _IntelMenu({required this.sections});
+
+  final MarketSections sections;
 
   @override
   Widget build(BuildContext context) {
@@ -431,10 +453,14 @@ class _IntelMenu extends StatelessWidget {
         _MenuCard(
           items: [
             for (final (icon, label, route) in [
-              (Icons.history_rounded, l10n.pastTendersTitle, AppRoutes.pastTenders),
-              (Icons.emoji_events_outlined, l10n.competitorsTitle, AppRoutes.competitors),
-              (Icons.account_balance_outlined, l10n.buyersTitle, AppRoutes.buyers),
-              (Icons.query_stats_rounded, l10n.analyticsTitle, AppRoutes.analytics),
+              if (sections.plans) (Icons.event_note_outlined, l10n.plansTitle, AppRoutes.plans),
+              if (sections.contracts) (Icons.handshake_outlined, l10n.contractsTitle, AppRoutes.contracts),
+              if (sections.intel) ...[
+                (Icons.history_rounded, l10n.pastTendersTitle, AppRoutes.pastTenders),
+                (Icons.emoji_events_outlined, l10n.competitorsTitle, AppRoutes.competitors),
+                (Icons.account_balance_outlined, l10n.buyersTitle, AppRoutes.buyers),
+                (Icons.query_stats_rounded, l10n.analyticsTitle, AppRoutes.analytics),
+              ],
             ])
               _MenuItem(
                 icon: icon,

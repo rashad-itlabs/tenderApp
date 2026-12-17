@@ -12,13 +12,13 @@ typedef CompanyQuery = ({String key, IntelPeriod period});
 typedef AnalyticsQuery = ({IntelPeriod period, CategoryCode? category});
 
 abstract interface class IntelRepository {
-  /// Bölmə bu hesab üçün açıqdırmı.
-  Future<Result<bool>> isAvailable();
+  /// Bu hesab üçün hansı bölmələr açıqdır.
+  Future<Result<MarketSections>> getSections();
 
-  /// [isAvailable]-in bu cihazda saxlanmış son cavabı.
-  bool get lastKnownAvailable;
+  /// [getSections]-in bu cihazda saxlanmış son cavabı.
+  MarketSections get lastKnownSections;
 
-  Future<void> forgetAvailability();
+  Future<void> forgetSections();
 
   Future<Result<IntelPage<PastTender>>> getPastTenders(PastTenderFilter filter, int page);
 

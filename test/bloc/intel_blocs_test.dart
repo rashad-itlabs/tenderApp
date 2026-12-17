@@ -16,6 +16,7 @@ import 'package:tender/features/intel/presentation/bloc/list/intel_list_bloc.dar
 
 const _access = IntelAccess(paid: true, freeDays: 30);
 const _offline = Failure(FailureCode.network);
+const _allSections = MarketSections(intel: true, plans: true, contracts: true);
 
 Future<void> _settle([Duration time = const Duration(milliseconds: 10)]) => Future<void>.delayed(time);
 
@@ -61,20 +62,18 @@ class _FollowsRepository implements IntelRepository {
 }
 
 class _AvailabilityRepository implements IntelRepository {
-  _AvailabilityRepository({this.lastKnownAvailable = false});
+  @override
+  MarketSections lastKnownSections = _allSections;
+  Result<MarketSections> answer = const Ok(_allSections);
 
   @override
-  bool lastKnownAvailable;
-  Result<bool> answer = const Ok(true);
-
-  @override
-  Future<Result<bool>> isAvailable() async {
+  Future<Result<MarketSections>> getSections() async {
     await _settle(const Duration(milliseconds: 5));
     return answer;
   }
 
   @override
-  Future<void> forgetAvailability() async => lastKnownAvailable = false;
+  Future<void> forgetSections() async => lastKnownSections = const MarketSections();
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
@@ -175,17 +174,18 @@ void main() {
 
   group('IntelAvailabilityBloc', () {
     test('son məlum cavabla başlayır, server cavabı onu əvəz edir', () async {
-      final repository = _AvailabilityRepository(lastKnownAvailable: true)..answer = const Ok(false);
+      final repository = _AvailabilityRepository()..answer = const Ok(MarketSections(contracts: true));
       final bloc = IntelAvailabilityBloc(repository);
       addTearDown(bloc.close);
       expect(bloc.state.enabled, isTrue);
       bloc.add(const IntelAvailabilityRequested());
       await _settle();
-      expect(bloc.state.enabled, isFalse);
+      // Hər bölmənin öz açarı var.
+      expect((bloc.state.enabled, bloc.state.sections.plans, bloc.state.sections.contracts), (false, false, true));
     });
 
     test('cavab alınmasa, vəziyyət dəyişmir', () async {
-      final repository = _AvailabilityRepository(lastKnownAvailable: true)..answer = const Err(_offline);
+      final repository = _AvailabilityRepository()..answer = const Err(_offline);
       final bloc = IntelAvailabilityBloc(repository)..add(const IntelAvailabilityRequested());
       addTearDown(bloc.close);
       await _settle();
@@ -193,13 +193,13 @@ void main() {
     });
 
     test('hesabdan çıxanda təmizlənir, gecikmiş cavab yazılmır', () async {
-      final repository = _AvailabilityRepository(lastKnownAvailable: true);
+      final repository = _AvailabilityRepository();
       final bloc = IntelAvailabilityBloc(repository)..add(const IntelAvailabilityRequested());
       addTearDown(bloc.close);
       await _settle(const Duration(milliseconds: 1));
       bloc.add(const IntelAvailabilityCleared());
       await _settle(const Duration(milliseconds: 20));
-      expect((bloc.state.enabled, repository.lastKnownAvailable), (false, false));
+      expect((bloc.state.sections.any, repository.lastKnownSections.any), (false, false));
     });
   });
 

@@ -17,6 +17,7 @@ import '../../../tenders/presentation/tender_labels.dart';
 import '../../domain/entities/intel.dart';
 import '../../domain/entities/market_analytics.dart';
 import '../../domain/repositories/intel_repository.dart';
+import '../bloc/availability/intel_availability_bloc.dart';
 import '../bloc/detail/intel_detail_bloc.dart';
 import '../intel_labels.dart';
 import '../widgets/column_chart.dart';
@@ -158,22 +159,49 @@ class AnalyticsPage extends StatelessWidget {
       );
 }
 
-/// Keçmiş tenderlər, rəqiblər və sifarişçilər.
+/// Keçmiş tenderlər, rəqiblər, sifarişçilər, altında isə planlar və müqavilələr.
 class _Shortcuts extends StatelessWidget {
   const _Shortcuts();
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final sections = context.select((IntelAvailabilityBloc b) => b.state.sections);
+    return Column(
+      children: [
+        _ShortcutRow(
+          items: [
+            (Icons.history_rounded, l10n.pastTendersTitle, AppRoutes.pastTenders),
+            (Icons.emoji_events_outlined, l10n.competitorsTitle, AppRoutes.competitors),
+            (Icons.account_balance_outlined, l10n.buyersTitle, AppRoutes.buyers),
+          ],
+        ),
+        if (sections.plans || sections.contracts) ...[
+          const SizedBox(height: 10),
+          _ShortcutRow(
+            items: [
+              if (sections.plans) (Icons.event_note_outlined, l10n.plansTitle, AppRoutes.plans),
+              if (sections.contracts) (Icons.handshake_outlined, l10n.contractsTitle, AppRoutes.contracts),
+            ],
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _ShortcutRow extends StatelessWidget {
+  const _ShortcutRow({required this.items});
+
+  final List<(IconData, String, String)> items;
+
+  @override
+  Widget build(BuildContext context) {
     return IntrinsicHeight(
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          for (final (i, (icon, label, route)) in [
-            (Icons.history_rounded, l10n.pastTendersTitle, AppRoutes.pastTenders),
-            (Icons.emoji_events_outlined, l10n.competitorsTitle, AppRoutes.competitors),
-            (Icons.account_balance_outlined, l10n.buyersTitle, AppRoutes.buyers),
-          ].indexed) ...[
+          for (final (i, (icon, label, route)) in items.indexed) ...[
             if (i > 0) const SizedBox(width: 10),
             Expanded(
               child: AppCard(

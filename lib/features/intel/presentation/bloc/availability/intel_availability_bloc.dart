@@ -5,16 +5,17 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/result/result.dart';
+import '../../../domain/entities/intel.dart';
 import '../../../domain/repositories/intel_repository.dart';
 
 part 'intel_availability_event.dart';
 part 'intel_availability_state.dart';
 
-/// "Kəşfiyyat" bu hesab üçün açıqdırmı (tətbiq səviyyəsində): alt menyu, ana səhifədəki
+/// Bu hesab üçün hansı bazar bölmələri açıqdır (tətbiq səviyyəsində): alt menyu, ana səhifədəki
 /// zəng və kabinet buna baxır. İlk dəyər son məlum cavabdır ki, menyu açılışda dəyişməsin.
 class IntelAvailabilityBloc extends Bloc<IntelAvailabilityEvent, IntelAvailabilityState> {
   IntelAvailabilityBloc(this._repository, {Stream<void>? accessChanges})
-      : super(IntelAvailabilityState(enabled: _repository.lastKnownAvailable)) {
+      : super(IntelAvailabilityState(sections: _repository.lastKnownSections)) {
     // Bir növbə: hesabdan çıxış gedən sorğunun cavabını ləğv edir.
     on<IntelAvailabilityEvent>(
       (event, emit) => switch (event) {
@@ -31,12 +32,12 @@ class IntelAvailabilityBloc extends Bloc<IntelAvailabilityEvent, IntelAvailabili
 
   Future<void> _onRequested(Emitter<IntelAvailabilityState> emit) async {
     // Cavab alınmasa, əvvəlki vəziyyət qalır.
-    if (await _repository.isAvailable() case Ok(:final value)) emit(IntelAvailabilityState(enabled: value));
+    if (await _repository.getSections() case Ok(:final value)) emit(IntelAvailabilityState(sections: value));
   }
 
   Future<void> _onCleared(Emitter<IntelAvailabilityState> emit) async {
     emit(const IntelAvailabilityState());
-    await _repository.forgetAvailability();
+    await _repository.forgetSections();
   }
 
   @override

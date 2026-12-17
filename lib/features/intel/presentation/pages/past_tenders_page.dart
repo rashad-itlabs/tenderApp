@@ -4,7 +4,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../app/di/injection.dart';
 import '../../../../core/extensions/context_x.dart';
 import '../../../../core/utils/formatters.dart';
-import '../../../../core/widgets/app_chip.dart';
 import '../../../../core/widgets/segmented_tabs.dart';
 import '../../domain/entities/past_tender.dart';
 import '../bloc/list/intel_list_bloc.dart';
@@ -53,7 +52,7 @@ class _PastTendersView extends StatelessWidget {
         if (state.filter.companyName case final name?) ...[
           Align(
             alignment: Alignment.centerLeft,
-            child: _CompanyCondition(
+            child: CompanyCondition(
               name: name,
               onRemove: () => bloc.add(IntelListFilterChanged(state.filter.withoutCompany())),
             ),
@@ -65,25 +64,6 @@ class _PastTendersView extends StatelessWidget {
       itemBuilder: (tender) => PastTenderCard(tender: tender),
     );
   }
-}
-
-/// Yalnız bir şirkətin nəticələri göstərilir; toxunanda şərt götürülür.
-class _CompanyCondition extends StatelessWidget {
-  const _CompanyCondition({required this.name, required this.onRemove});
-
-  final String name;
-  final VoidCallback onRemove;
-
-  @override
-  Widget build(BuildContext context) => Row(
-        children: [
-          Expanded(
-            child: Text(name, maxLines: 2, overflow: TextOverflow.ellipsis, style: context.text.titleSmall),
-          ),
-          const SizedBox(width: 10),
-          AppChip(dense: true, label: context.l10n.commonClear, icon: Icons.close_rounded, onTap: onRemove),
-        ],
-      );
 }
 
 class _Totals extends StatelessWidget {

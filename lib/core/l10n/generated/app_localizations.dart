@@ -2961,6 +2961,564 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'{value} mlrd'**
   String valueBillion(String value);
+
+  /// No description provided for @plansTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Satınalma planları'**
+  String get plansTitle;
+
+  /// No description provided for @contractsTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Müqavilələr'**
+  String get contractsTitle;
+
+  /// No description provided for @marketLoading.
+  ///
+  /// In az, this message translates to:
+  /// **'Məlumatlar hələ yüklənir. Bir az sonra yenidən baxın.'**
+  String get marketLoading;
+
+  /// No description provided for @filterMine.
+  ///
+  /// In az, this message translates to:
+  /// **'Mənim kateqoriyalarım'**
+  String get filterMine;
+
+  /// No description provided for @amountUnknown.
+  ///
+  /// In az, this message translates to:
+  /// **'Məbləğ göstərilməyib'**
+  String get amountUnknown;
+
+  /// No description provided for @openTenderLink.
+  ///
+  /// In az, this message translates to:
+  /// **'Tenderə bax'**
+  String get openTenderLink;
+
+  /// No description provided for @plansTabAll.
+  ///
+  /// In az, this message translates to:
+  /// **'Planlar'**
+  String get plansTabAll;
+
+  /// No description provided for @plansTabFollowed.
+  ///
+  /// In az, this message translates to:
+  /// **'İzlədiklərim'**
+  String get plansTabFollowed;
+
+  /// No description provided for @plansSearchHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Satınalma və ya təşkilat...'**
+  String get plansSearchHint;
+
+  /// No description provided for @plansPlanned.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{Planlaşdırılır: {value} satınalma}}'**
+  String plansPlanned(int count, String value);
+
+  /// No description provided for @plansInPlan.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{Planda var: {value} satınalma}}'**
+  String plansInPlan(int count, String value);
+
+  /// No description provided for @plansFollowing.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{İzlənilir: {value} satınalma}}'**
+  String plansFollowing(int count, String value);
+
+  /// No description provided for @plansByMonth.
+  ///
+  /// In az, this message translates to:
+  /// **'Aylar üzrə'**
+  String get plansByMonth;
+
+  /// No description provided for @plansWholeYear.
+  ///
+  /// In az, this message translates to:
+  /// **'Bütün il'**
+  String get plansWholeYear;
+
+  /// No description provided for @plansTileMine.
+  ///
+  /// In az, this message translates to:
+  /// **'Kateqoriyalarım üzrə'**
+  String get plansTileMine;
+
+  /// No description provided for @plansTileOpen.
+  ///
+  /// In az, this message translates to:
+  /// **'Hamıya açıq üsulla'**
+  String get plansTileOpen;
+
+  /// No description provided for @plansTileToday.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu gün əlavə olunub'**
+  String get plansTileToday;
+
+  /// No description provided for @plansTileWeek.
+  ///
+  /// In az, this message translates to:
+  /// **'Son 7 gündə əlavə olunub'**
+  String get plansTileWeek;
+
+  /// No description provided for @plansFreeNote.
+  ///
+  /// In az, this message translates to:
+  /// **'Pulsuz hesabda yalnız ilk satınalmalar göstərilir. Bütün planlar, axtarış və izləmə ödənişli paketlərdədir.'**
+  String get plansFreeNote;
+
+  /// No description provided for @plansFollowedEmpty.
+  ///
+  /// In az, this message translates to:
+  /// **'Hələ heç nə izləmirsiniz'**
+  String get plansFollowedEmpty;
+
+  /// No description provided for @plansFollowedHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Planda sizə lazım olan satınalmanın nişanına toxunun.'**
+  String get plansFollowedHint;
+
+  /// No description provided for @planMethodOpenToAll.
+  ///
+  /// In az, this message translates to:
+  /// **'Hamıya açıq üsullar'**
+  String get planMethodOpenToAll;
+
+  /// No description provided for @methodOpenLarge.
+  ///
+  /// In az, this message translates to:
+  /// **'Açıq tender (>3 milyon)'**
+  String get methodOpenLarge;
+
+  /// No description provided for @methodSingle.
+  ///
+  /// In az, this message translates to:
+  /// **'Bir mənbədən satınalma'**
+  String get methodSingle;
+
+  /// No description provided for @methodDirect.
+  ///
+  /// In az, this message translates to:
+  /// **'Birbaşa müqavilə'**
+  String get methodDirect;
+
+  /// No description provided for @methodOther.
+  ///
+  /// In az, this message translates to:
+  /// **'Digər üsul'**
+  String get methodOther;
+
+  /// No description provided for @planAddedTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Plana əlavə olunub'**
+  String get planAddedTitle;
+
+  /// No description provided for @planAddedAny.
+  ///
+  /// In az, this message translates to:
+  /// **'İstənilən vaxt'**
+  String get planAddedAny;
+
+  /// No description provided for @planSortMonth.
+  ///
+  /// In az, this message translates to:
+  /// **'Aya görə'**
+  String get planSortMonth;
+
+  /// No description provided for @planSortNewest.
+  ///
+  /// In az, this message translates to:
+  /// **'Əvvəl yenilər'**
+  String get planSortNewest;
+
+  /// No description provided for @planSortBuyer.
+  ///
+  /// In az, this message translates to:
+  /// **'Təşkilat üzrə'**
+  String get planSortBuyer;
+
+  /// No description provided for @planStatePlanned.
+  ///
+  /// In az, this message translates to:
+  /// **'Planlaşdırılır'**
+  String get planStatePlanned;
+
+  /// No description provided for @planStateAdded.
+  ///
+  /// In az, this message translates to:
+  /// **'Yeni'**
+  String get planStateAdded;
+
+  /// No description provided for @planStateLate.
+  ///
+  /// In az, this message translates to:
+  /// **'Hələ elan olunmayıb'**
+  String get planStateLate;
+
+  /// No description provided for @planStateAnnounced.
+  ///
+  /// In az, this message translates to:
+  /// **'Elan olunub'**
+  String get planStateAnnounced;
+
+  /// No description provided for @planStateGone.
+  ///
+  /// In az, this message translates to:
+  /// **'Plandan çıxarılıb'**
+  String get planStateGone;
+
+  /// No description provided for @planMonthUnknown.
+  ///
+  /// In az, this message translates to:
+  /// **'Ay göstərilməyib'**
+  String get planMonthUnknown;
+
+  /// No description provided for @planAddedOn.
+  ///
+  /// In az, this message translates to:
+  /// **'Əlavə olunub: {date}'**
+  String planAddedOn(String date);
+
+  /// No description provided for @planFollowed.
+  ///
+  /// In az, this message translates to:
+  /// **'İzləmə siyahısına əlavə olundu'**
+  String get planFollowed;
+
+  /// No description provided for @planFollowedAlert.
+  ///
+  /// In az, this message translates to:
+  /// **'İzlənilir. Tender elan olunanda sizə xəbər verəcəyik.'**
+  String get planFollowedAlert;
+
+  /// No description provided for @historyTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Əvvəl necə alınıb'**
+  String get historyTitle;
+
+  /// No description provided for @historyBought.
+  ///
+  /// In az, this message translates to:
+  /// **'Əvvəl alınıb'**
+  String get historyBought;
+
+  /// No description provided for @historySimilar.
+  ///
+  /// In az, this message translates to:
+  /// **'Oxşar satınalmalar'**
+  String get historySimilar;
+
+  /// No description provided for @historyTimes.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{{count} dəfə}}'**
+  String historyTimes(int count);
+
+  /// No description provided for @historyFirst.
+  ///
+  /// In az, this message translates to:
+  /// **'İlk dəfə'**
+  String get historyFirst;
+
+  /// No description provided for @historyPrices.
+  ///
+  /// In az, this message translates to:
+  /// **'Qalib qiymət'**
+  String get historyPrices;
+
+  /// No description provided for @historyLeader.
+  ///
+  /// In az, this message translates to:
+  /// **'Ən çox qazanan'**
+  String get historyLeader;
+
+  /// No description provided for @historyNotSame.
+  ///
+  /// In az, this message translates to:
+  /// **'Eyni satınalma tapılmadı. Aşağıdakılar yalnız oxşardır.'**
+  String get historyNotSame;
+
+  /// No description provided for @historyNotSameFree.
+  ///
+  /// In az, this message translates to:
+  /// **'Eyni satınalma tapılmadı, yalnız oxşarlar var.'**
+  String get historyNotSameFree;
+
+  /// No description provided for @historyNone.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu sifarişçinin nə eyni, nə də oxşar satınalması tapılmadı.'**
+  String get historyNone;
+
+  /// No description provided for @historyLocked.
+  ///
+  /// In az, this message translates to:
+  /// **'Kim qazanıb və hansı qiymətə: ödənişli paketlərdə görünür.'**
+  String get historyLocked;
+
+  /// No description provided for @historyAllTenders.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu sifarişçinin bütün tenderləri ({count})'**
+  String historyAllTenders(int count);
+
+  /// No description provided for @historyContract.
+  ///
+  /// In az, this message translates to:
+  /// **'Müqavilə'**
+  String get historyContract;
+
+  /// No description provided for @contractsTabAll.
+  ///
+  /// In az, this message translates to:
+  /// **'Bütün müqavilələr'**
+  String get contractsTabAll;
+
+  /// No description provided for @contractsTabEnding.
+  ///
+  /// In az, this message translates to:
+  /// **'Tezliklə bitənlər'**
+  String get contractsTabEnding;
+
+  /// No description provided for @contractsSearchHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Müqavilənin adı...'**
+  String get contractsSearchHint;
+
+  /// No description provided for @contractsFreeNote.
+  ///
+  /// In az, this message translates to:
+  /// **'Pulsuz hesabda son {days} günün müqavilələri göstərilir. Hamısı ödənişli paketlərdədir.'**
+  String contractsFreeNote(int days);
+
+  /// No description provided for @contractsEndingFreeNote.
+  ///
+  /// In az, this message translates to:
+  /// **'Pulsuz hesabda yalnız ilk müqavilələr göstərilir. Bütün siyahı, axtarış və filtrlər ödənişli paketlərdədir.'**
+  String get contractsEndingFreeNote;
+
+  /// No description provided for @contractsTotal.
+  ///
+  /// In az, this message translates to:
+  /// **'Müqavilə sayı'**
+  String get contractsTotal;
+
+  /// No description provided for @contractsSumNote.
+  ///
+  /// In az, this message translates to:
+  /// **'yalnız manatla olanlar'**
+  String get contractsSumNote;
+
+  /// No description provided for @contractsEndingFound.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{{value} müqavilə üzrə yeni tender ola bilər}}'**
+  String contractsEndingFound(int count, String value);
+
+  /// No description provided for @contractsEndingHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Yaxın {days} gündə bitir, hər biri ən azı {amount}'**
+  String contractsEndingHint(int days, String amount);
+
+  /// No description provided for @contractsEndingHintAny.
+  ///
+  /// In az, this message translates to:
+  /// **'Yaxın {days} gündə bitir, istənilən məbləğ'**
+  String contractsEndingHintAny(int days);
+
+  /// No description provided for @contractsMinTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Ən az məbləğ'**
+  String get contractsMinTitle;
+
+  /// No description provided for @contractsMinLabel.
+  ///
+  /// In az, this message translates to:
+  /// **'Məbləğ, ₼'**
+  String get contractsMinLabel;
+
+  /// No description provided for @contractsMinHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Bundan kiçik müqavilələr göstərilmir. Seçim hesabınızda qalır.'**
+  String get contractsMinHint;
+
+  /// No description provided for @contractsLetter.
+  ///
+  /// In az, this message translates to:
+  /// **'Həftəlik məktub'**
+  String get contractsLetter;
+
+  /// No description provided for @contractsLetterHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Bitən müqavilələr hər bazar ertəsi e-poçtunuza gəlir.'**
+  String get contractsLetterHint;
+
+  /// No description provided for @contractsLetterOn.
+  ///
+  /// In az, this message translates to:
+  /// **'Məktub hər bazar ertəsi gələcək'**
+  String get contractsLetterOn;
+
+  /// No description provided for @contractsLetterOff.
+  ///
+  /// In az, this message translates to:
+  /// **'Məktub dayandırıldı'**
+  String get contractsLetterOff;
+
+  /// No description provided for @contractsCorrected.
+  ///
+  /// In az, this message translates to:
+  /// **'“{text}” üzrə axtarıldı'**
+  String contractsCorrected(String text);
+
+  /// No description provided for @contractWithout.
+  ///
+  /// In az, this message translates to:
+  /// **'Tendersiz'**
+  String get contractWithout;
+
+  /// No description provided for @contractNameless.
+  ///
+  /// In az, this message translates to:
+  /// **'Adı göstərilməyib'**
+  String get contractNameless;
+
+  /// No description provided for @supplierLabel.
+  ///
+  /// In az, this message translates to:
+  /// **'Təchizatçı'**
+  String get supplierLabel;
+
+  /// No description provided for @contractSigned.
+  ///
+  /// In az, this message translates to:
+  /// **'İmzalanıb: {date}'**
+  String contractSigned(String date);
+
+  /// No description provided for @contractEnds.
+  ///
+  /// In az, this message translates to:
+  /// **'Bitir: {date}'**
+  String contractEnds(String date);
+
+  /// No description provided for @contractEnded.
+  ///
+  /// In az, this message translates to:
+  /// **'Bitib: {date}'**
+  String contractEnded(String date);
+
+  /// No description provided for @contractDaysLeft.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, =0{Bu gün bitir} other{{count} gün qalıb}}'**
+  String contractDaysLeft(int count);
+
+  /// No description provided for @contractSortExpected.
+  ///
+  /// In az, this message translates to:
+  /// **'Ən tez gözlənilənlər'**
+  String get contractSortExpected;
+
+  /// No description provided for @reasonAnnounced.
+  ///
+  /// In az, this message translates to:
+  /// **'Artıq elan olunub'**
+  String get reasonAnnounced;
+
+  /// No description provided for @reasonPlanned.
+  ///
+  /// In az, this message translates to:
+  /// **'Planda var'**
+  String get reasonPlanned;
+
+  /// No description provided for @reasonRepeats.
+  ///
+  /// In az, this message translates to:
+  /// **'Təkrar alınır'**
+  String get reasonRepeats;
+
+  /// No description provided for @reasonContinuous.
+  ///
+  /// In az, this message translates to:
+  /// **'Davamlı xidmət'**
+  String get reasonContinuous;
+
+  /// No description provided for @reasonOnce.
+  ///
+  /// In az, this message translates to:
+  /// **'Birdəfəlik'**
+  String get reasonOnce;
+
+  /// No description provided for @reasonDeadline.
+  ///
+  /// In az, this message translates to:
+  /// **'Təkliflər {date} tarixinədək'**
+  String reasonDeadline(String date);
+
+  /// No description provided for @reasonContinuousText.
+  ///
+  /// In az, this message translates to:
+  /// **'Xidmət fasiləsizdir'**
+  String get reasonContinuousText;
+
+  /// No description provided for @reasonOnceText.
+  ///
+  /// In az, this message translates to:
+  /// **'Təkrar alınacağına dair əlamət yoxdur'**
+  String get reasonOnceText;
+
+  /// No description provided for @reasonExpected.
+  ///
+  /// In az, this message translates to:
+  /// **'Yeni tender: {month}'**
+  String reasonExpected(String month);
+
+  /// No description provided for @reasonPlanLink.
+  ///
+  /// In az, this message translates to:
+  /// **'Plana bax'**
+  String get reasonPlanLink;
+
+  /// No description provided for @rhythmOften.
+  ///
+  /// In az, this message translates to:
+  /// **'ildə bir neçə dəfə'**
+  String get rhythmOften;
+
+  /// No description provided for @rhythmYearly.
+  ///
+  /// In az, this message translates to:
+  /// **'hər il'**
+  String get rhythmYearly;
+
+  /// No description provided for @rhythmTwoYears.
+  ///
+  /// In az, this message translates to:
+  /// **'təxminən 2 ildən bir'**
+  String get rhythmTwoYears;
+
+  /// No description provided for @rhythmMonths.
+  ///
+  /// In az, this message translates to:
+  /// **'təxminən {count} aydan bir'**
+  String rhythmMonths(int count);
 }
 
 class _AppLocalizationsDelegate

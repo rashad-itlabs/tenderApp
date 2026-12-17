@@ -1,6 +1,7 @@
 import '../../../core/utils/json_x.dart';
 import '../../../core/utils/server_time.dart';
 import '../../auth/data/models/user_model.dart';
+import '../../intel/domain/entities/intel.dart';
 import '../../subscription/data/models/payment_models.dart';
 import '../../subscription/data/models/subscription_models.dart';
 import '../../tenders/data/models/category_names.dart';
@@ -14,7 +15,7 @@ class AccountModel {
     required this.watched,
     required this.categoryCounts,
     required this.payments,
-    this.intelEnabled = false,
+    this.sections = const MarketSections(),
     this.approvedAt,
     this.subscription,
     this.categoryLimit,
@@ -39,7 +40,15 @@ class AccountModel {
         for (final code in CategoryCode.values) code: counts.integer(code.apiName) ?? 0,
       },
       payments: json.objects('payments').map(PaymentModel.fromJson).toList(),
-      intelEnabled: json.object('features')?.flag('intel') ?? false,
+      sections: switch (json.object('features')) {
+        // Köhnə serverdə yeni bölmələrin adı yoxdur: onda bağlı sayılır.
+        final features? => MarketSections(
+            intel: features.flag('intel'),
+            plans: features.flag('purchase_plans'),
+            contracts: features.flag('contracts'),
+          ),
+        null => const MarketSections(),
+      },
     );
   }
 
@@ -60,6 +69,6 @@ class AccountModel {
   /// Son 10 ödəniş, yenidən köhnəyə.
   final List<PaymentModel> payments;
 
-  /// "Kəşfiyyat" bölməsi (keçmiş tenderlər, rəqiblər və s.) bu hesab üçün açıqdır.
-  final bool intelEnabled;
+  /// Bu hesab üçün açıq olan bazar bölmələri.
+  final MarketSections sections;
 }

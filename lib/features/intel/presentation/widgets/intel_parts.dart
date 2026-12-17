@@ -7,6 +7,7 @@ import '../../../../app/router/app_routes.dart';
 import '../../../../core/extensions/context_x.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_card.dart';
+import '../../../../core/widgets/app_chip.dart';
 import '../../../../core/widgets/misc.dart';
 import '../../../../core/widgets/section_header.dart';
 import '../../../../core/widgets/segmented_tabs.dart';
@@ -52,9 +53,12 @@ class PeriodTabs extends StatelessWidget {
 
 /// Paketsiz hesaba: nəticələrin niyə az olduğu.
 class FreeNote extends StatelessWidget {
-  const FreeNote({super.key, required this.access});
+  const FreeNote({super.key, required this.access, this.text});
 
   final IntelAccess access;
+
+  /// Verilməyibsə, yalnız son günlərin göründüyü yazılır.
+  final String? text;
 
   @override
   Widget build(BuildContext context) {
@@ -69,7 +73,7 @@ class FreeNote extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(context.l10n.intelFreeNote(access.freeDays), style: context.text.bodySmall),
+                Text(text ?? context.l10n.intelFreeNote(access.freeDays), style: context.text.bodySmall),
                 AppLink(label: context.l10n.choosePlan, onTap: () => context.push(AppRoutes.pricing)),
               ],
             ),
@@ -78,6 +82,25 @@ class FreeNote extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Yalnız bir şirkət və ya təşkilat göstərilir; toxunanda şərt götürülür.
+class CompanyCondition extends StatelessWidget {
+  const CompanyCondition({super.key, required this.name, required this.onRemove});
+
+  final String name;
+  final VoidCallback onRemove;
+
+  @override
+  Widget build(BuildContext context) => Row(
+        children: [
+          Expanded(
+            child: Text(name, maxLines: 2, overflow: TextOverflow.ellipsis, style: context.text.titleSmall),
+          ),
+          const SizedBox(width: 10),
+          AppChip(dense: true, label: context.l10n.commonClear, icon: Icons.close_rounded, onTap: onRemove),
+        ],
+      );
 }
 
 class Kpi {

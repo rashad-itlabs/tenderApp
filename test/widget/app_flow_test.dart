@@ -11,33 +11,89 @@ import 'package:tender/app/router/app_routes.dart';
 import 'package:tender/core/network/token_store.dart';
 import 'package:tender/core/storage/local_storage.dart';
 import 'package:tender/core/widgets/floating_nav_bar.dart';
+import 'package:tender/core/widgets/pinned_header_bar.dart';
 import 'package:tender/features/auth/data/models/user_model.dart';
 import 'package:tender/features/auth/presentation/pages/login_page.dart';
 import 'package:tender/features/home/presentation/pages/home_page.dart';
 import 'package:tender/features/intel/data/services/intel_service.dart';
 import 'package:tender/features/intel/data/services/mock_intel_service.dart';
+import 'package:tender/features/intel/domain/entities/intel.dart';
 import 'package:tender/features/intel/presentation/pages/analytics_page.dart';
 import 'package:tender/features/intel/presentation/pages/buyers_page.dart';
 import 'package:tender/features/intel/presentation/pages/competitor_page.dart';
 import 'package:tender/features/intel/presentation/pages/competitors_page.dart';
 import 'package:tender/features/intel/presentation/pages/past_tenders_page.dart';
+import 'package:tender/features/market/data/services/market_service.dart';
+import 'package:tender/features/market/data/services/mock_market_service.dart';
+import 'package:tender/features/market/domain/entities/contract.dart';
+import 'package:tender/features/market/domain/entities/purchase_plan.dart';
+import 'package:tender/features/market/presentation/pages/contracts_page.dart';
+import 'package:tender/features/market/presentation/pages/plans_page.dart';
+import 'package:tender/features/market/presentation/widgets/contract_card.dart';
+import 'package:tender/features/market/presentation/widgets/plan_card.dart';
 import 'package:tender/features/notifications/presentation/pages/notifications_page.dart';
 import 'package:tender/features/onboarding/presentation/pages/onboarding_page.dart';
 
-/// "Kəşfiyyat" bağlı olan hesab.
-class _NoIntelService extends MockIntelService {
+/// Yalnız verilmiş bölmələri açıq olan hesab.
+class _SomeSectionsService extends MockIntelService {
+  _SomeSectionsService(this._sections);
+
+  final MarketSections _sections;
+
   @override
-  Future<bool> isAvailable() async => false;
+  Future<MarketSections> fetchSections() async => _sections;
 }
 
-Future<void> _boot(WidgetTester tester, Map<String, Object> prefs, {bool intel = true}) async {
+/// Paketsiz hesab: planların və bitən müqavilələrin yalnız ilk sətirləri gəlir, şərtlərə baxılmır.
+class _FreeMarketService extends MockMarketService {
+  static const _access = IntelAccess(paid: false, freeDays: 30);
+
+  @override
+  Future<PlanPage> fetchPlans(PlanFilter filter, int page) async {
+    final all = await super.fetchPlans(const PlanFilter(), 1);
+    return PlanPage(
+      items: all.items.take(5).toList(),
+      total: all.total,
+      page: 1,
+      pages: 1,
+      access: _access,
+      year: all.year,
+      years: all.years,
+      months: all.months,
+      tiles: all.tiles,
+    );
+  }
+
+  @override
+  Future<ContractPage> fetchContracts(ContractFilter filter, int page) async {
+    final all = await super.fetchContracts(ContractFilter(ending: filter.ending), 1);
+    return ContractPage(
+      items: all.items.take(5).toList(),
+      total: all.total,
+      page: 1,
+      pages: 1,
+      access: _access,
+      ending: filter.ending,
+      full: !filter.ending,
+      sum: all.sum,
+      kinds: all.kinds,
+      minAmount: all.minAmount,
+    );
+  }
+}
+
+Future<void> _boot(WidgetTester tester, Map<String, Object> prefs, {MarketSections? sections, bool paid = true}) async {
   SharedPreferences.setMockInitialValues(prefs);
   FlutterSecureStorage.setMockInitialValues({if (prefs.containsKey(StorageKeys.user)) TokenStore.key: 'mock-token-1'});
   await sl.reset();
   await configureDependencies(useMocks: true);
-  if (!intel) {
+  if (sections != null) {
     await sl.unregister<IntelService>();
-    sl.registerLazySingleton<IntelService>(_NoIntelService.new);
+    sl.registerLazySingleton<IntelService>(() => _SomeSectionsService(sections));
+  }
+  if (!paid) {
+    await sl.unregister<MarketService>();
+    sl.registerLazySingleton<MarketService>(_FreeMarketService.new);
   }
   await tester.pumpWidget(const TenderApp());
   // Splash animasiyası + sessiyanın bərpası + ilk məlumatlar.
@@ -62,12 +118,26 @@ String _user({String fullName = 'Rashad Aliyev'}) => jsonEncode(
 Finder _nav(String label) =>
     find.descendant(of: find.byType(FloatingNavBar), matching: find.bySemanticsLabel(RegExp('^$label')));
 
-Future<void> _tap(WidgetTester tester, Finder finder) async {
-  await tester.tap(finder);
+Future<void> _settle(WidgetTester tester) async {
   for (var i = 0; i < 10; i++) {
     await tester.pump(const Duration(milliseconds: 200));
   }
+}
+
+Future<void> _tap(WidgetTester tester, Finder finder) async {
+  await tester.tap(finder);
+  await _settle(tester);
   expect(tester.takeException(), isNull);
+}
+
+/// Siyahını ilk uyğun sətrə qədər sürüşdürür; uyğun sətirlər bir neçə ola bilər.
+Future<void> _reveal(WidgetTester tester, Finder finder) async {
+  for (var i = 0; i < 20 && finder.evaluate().isEmpty; i++) {
+    await tester.drag(find.byType(CustomScrollView).last, const Offset(0, -200));
+    await tester.pump();
+  }
+  await Scrollable.ensureVisible(tester.element(finder.first), alignment: .5);
+  await tester.pump();
 }
 
 void main() {
@@ -110,6 +180,8 @@ void main() {
       ('Rəqiblər', CompetitorsPage),
       ('Sifarişçilər', BuyersPage),
       ('Bazar analitikası', AnalyticsPage),
+      ('Satınalma planları', PlansPage),
+      ('Müqavilələr', ContractsPage),
     ]) {
       GoRouter.of(tester.element(find.byType(Scaffold).last)).go(AppRoutes.profile);
       await settle();
@@ -135,6 +207,8 @@ void main() {
       ('Keçmiş tenderlər', PastTendersPage),
       ('Rəqiblər', CompetitorsPage),
       ('Sifarişçilər', BuyersPage),
+      ('Satınalma planları', PlansPage),
+      ('Müqavilələr', ContractsPage),
     ]) {
       await _tap(tester, find.text(label));
       expect(find.byType(page), findsOneWidget, reason: label);
@@ -163,7 +237,7 @@ void main() {
         StorageKeys.locale: 'az',
         StorageKeys.intelAvailable: true,
       },
-      intel: false,
+      sections: const MarketSections(),
     );
     expect(_nav('Analitika'), findsNothing);
     await _tap(tester, _nav('Bildirişlər'));
@@ -179,6 +253,138 @@ void main() {
 
     await _tap(tester, _nav('Kabinet'));
     expect(find.text('Kəşfiyyat', skipOffstage: false), findsNothing);
+  });
+
+  testWidgets('menyuda yalnız açıq olan bölmələr görünür', (tester) async {
+    await _boot(
+      tester,
+      {StorageKeys.onboardingDone: true, StorageKeys.user: _user(), StorageKeys.locale: 'az'},
+      sections: const MarketSections(contracts: true),
+    );
+    await _tap(tester, _nav('Kabinet'));
+    expect(find.text('Müqavilələr', skipOffstage: false), findsOneWidget);
+    expect(find.text('Satınalma planları', skipOffstage: false), findsNothing);
+    expect(find.text('Rəqiblər', skipOffstage: false), findsNothing);
+  });
+
+  group('satınalma planları', () {
+    Future<void> open(WidgetTester tester, {bool paid = true}) async {
+      await _boot(
+        tester,
+        {StorageKeys.onboardingDone: true, StorageKeys.user: _user(), StorageKeys.locale: 'az'},
+        paid: paid,
+      );
+      GoRouter.of(tester.element(find.byType(Scaffold).last)).go(AppRoutes.plans);
+      await _settle(tester);
+      expect(find.byType(PlansPage), findsOneWidget);
+    }
+
+    testWidgets('satınalma izlənir və "İzlədiklərim"də görünür', (tester) async {
+      await open(tester);
+      await _reveal(tester, find.byTooltip('İzlə'));
+      await _tap(tester, find.byTooltip('İzlə').first);
+      expect(find.byType(SnackBar), findsOneWidget);
+
+      await _tap(tester, find.text('İzlədiklərim'));
+      expect(find.byType(PlanCard, skipOffstage: false), findsNWidgets(2));
+      // İzlənənlərdə server şərtlərə baxmır.
+      expect(find.byType(TextField), findsNothing);
+    });
+
+    testWidgets('"Əvvəl necə alınıb" açılır', (tester) async {
+      await open(tester);
+      final link = find.text('Əvvəl necə alınıb');
+      await _reveal(tester, link);
+      await _tap(tester, link.first);
+      expect(find.byType(BottomSheet), findsOneWidget);
+      expect(find.descendant(of: find.byType(BottomSheet), matching: find.textContaining('“Nümunə Tikinti” MMC')), findsWidgets);
+    });
+
+    testWidgets('paketsiz hesab: axtarış və izləmə yoxdur, paket təklif olunur', (tester) async {
+      await open(tester, paid: false);
+      expect(find.text('Paket seç'), findsOneWidget);
+      expect(find.byType(TextField), findsNothing);
+      expect(find.text('İzlədiklərim'), findsNothing);
+      expect(find.byType(PlanCard, skipOffstage: false), findsWidgets);
+    });
+  });
+
+  group('müqavilələr', () {
+    Future<void> open(WidgetTester tester, {bool paid = true}) async {
+      await _boot(
+        tester,
+        {StorageKeys.onboardingDone: true, StorageKeys.user: _user(), StorageKeys.locale: 'az'},
+        paid: paid,
+      );
+      GoRouter.of(tester.element(find.byType(Scaffold).last)).go(AppRoutes.contracts);
+      await _settle(tester);
+      expect(find.byType(ContractsPage), findsOneWidget);
+    }
+
+    testWidgets('"Tezliklə bitənlər": məktub açılır, ən az məbləğ dəyişir', (tester) async {
+      await open(tester);
+      await _tap(tester, find.text('Tezliklə bitənlər'));
+      expect(find.byType(Switch), findsOneWidget);
+      await _tap(tester, find.byType(Switch));
+      expect(tester.widget<Switch>(find.byType(Switch)).value, isTrue);
+      expect(find.byType(SnackBar), findsOneWidget);
+
+      await _tap(tester, find.text('Dəyiş'));
+      expect(find.byType(BottomSheet), findsOneWidget);
+    });
+
+    testWidgets('paketsiz hesab: bitənlərin yalnız ilk sətirləri', (tester) async {
+      await open(tester, paid: false);
+      // Son günlərin müqavilələrində axtarış işləyir.
+      expect(find.byType(TextField), findsOneWidget);
+      await _tap(tester, find.text('Tezliklə bitənlər'));
+      expect(find.byType(TextField), findsNothing);
+      expect(find.byType(Switch), findsNothing);
+      expect(find.text('Dəyiş'), findsNothing);
+      expect(find.text('Paket seç'), findsOneWidget);
+      expect(find.byType(ContractCard, skipOffstage: false), findsWidgets);
+    });
+  });
+
+  testWidgets('kabinetdə siyahı sürüşəndə üst zolaq yaranır və sabit qalır', (tester) async {
+    await _boot(tester, {StorageKeys.onboardingDone: true, StorageKeys.user: _user(), StorageKeys.locale: 'az'});
+    await _tap(tester, _nav('Kabinet'));
+    final bar = find.descendant(
+      of: find.byType(PinnedHeaderBar),
+      matching: find.ancestor(of: find.text('Şəxsi Kabinet'), matching: find.byType(Opacity)),
+    );
+    final list = find.descendant(of: find.byType(PinnedHeaderBar), matching: find.byType(ListView));
+    expect(bar, findsNothing);
+
+    for (var i = 0; i < 2; i++) {
+      await tester.drag(list, const Offset(0, -200));
+      await tester.pump(const Duration(seconds: 1));
+      // Fon və ad tam görünür, fon ekranın ən yuxarısından başlayır.
+      expect(tester.widgetList<Opacity>(bar).map((o) => o.opacity), [1, 1]);
+      expect([for (var b = 0; b < 2; b++) tester.getTopLeft(bar.at(b))], contains(Offset.zero));
+    }
+
+    await tester.drag(list, const Offset(0, 1000));
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+    expect(bar, findsNothing);
+  });
+
+  testWidgets('ana səhifə sürüşəndə üst zolaq yaranır, zəngi işləyir', (tester) async {
+    await _boot(tester, {StorageKeys.onboardingDone: true, StorageKeys.user: _user(), StorageKeys.locale: 'az'});
+    final title = find.descendant(of: find.byType(PinnedHeaderBar), matching: find.text('Ana səhifə'));
+    expect(title, findsNothing);
+
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, -400));
+    await tester.pump(const Duration(seconds: 1));
+    final bar = find.ancestor(of: title, matching: find.byType(Opacity));
+    expect(tester.widgetList<Opacity>(bar).map((o) => o.opacity), [1, 1]);
+
+    await _tap(tester, find.byIcon(Icons.notifications_none_rounded).last);
+    expect(find.byType(NotificationsPage), findsOneWidget);
+    await _tap(tester, find.byIcon(Icons.arrow_back_rounded));
+    expect(title, findsOneWidget);
   });
 
   testWidgets('şirkət izlənir və vəziyyət profildə də görünür', (tester) async {

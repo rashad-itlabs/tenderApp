@@ -14,17 +14,27 @@ class IntelRepositoryImpl implements IntelRepository {
   final LocalStorage _storage;
 
   @override
-  Future<Result<bool>> isAvailable() => guard(() async {
-        final available = await _service.isAvailable();
-        await _storage.setBool(StorageKeys.intelAvailable, value: available);
-        return available;
+  Future<Result<MarketSections>> getSections() => guard(() async {
+        final sections = await _service.fetchSections();
+        await _storage.setBool(StorageKeys.intelAvailable, value: sections.intel);
+        await _storage.setBool(StorageKeys.plansAvailable, value: sections.plans);
+        await _storage.setBool(StorageKeys.contractsAvailable, value: sections.contracts);
+        return sections;
       });
 
   @override
-  bool get lastKnownAvailable => _storage.getBool(StorageKeys.intelAvailable) ?? false;
+  MarketSections get lastKnownSections => MarketSections(
+        intel: _storage.getBool(StorageKeys.intelAvailable) ?? false,
+        plans: _storage.getBool(StorageKeys.plansAvailable) ?? false,
+        contracts: _storage.getBool(StorageKeys.contractsAvailable) ?? false,
+      );
 
   @override
-  Future<void> forgetAvailability() => _storage.remove(StorageKeys.intelAvailable);
+  Future<void> forgetSections() async {
+    for (final key in [StorageKeys.intelAvailable, StorageKeys.plansAvailable, StorageKeys.contractsAvailable]) {
+      await _storage.remove(key);
+    }
+  }
 
   @override
   Future<Result<IntelPage<PastTender>>> getPastTenders(PastTenderFilter filter, int page) =>

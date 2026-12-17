@@ -37,9 +37,17 @@ import '../../features/intel/domain/entities/intel.dart';
 import '../../features/intel/domain/entities/past_tender.dart';
 import '../../features/intel/domain/repositories/intel_repository.dart';
 import '../../features/intel/presentation/bloc/availability/intel_availability_bloc.dart';
-import '../../features/intel/presentation/bloc/detail/intel_detail_bloc.dart';
 import '../../features/intel/presentation/bloc/follows/follows_bloc.dart';
-import '../../features/intel/presentation/bloc/list/intel_list_bloc.dart';
+import '../../features/market/data/repositories/market_repository_impl.dart';
+import '../../features/market/data/services/market_service.dart';
+import '../../features/market/data/services/mock_market_service.dart';
+import '../../features/market/data/services/remote_market_service.dart';
+import '../../features/market/domain/entities/contract.dart';
+import '../../features/market/domain/entities/purchase_plan.dart';
+import '../../features/market/domain/repositories/market_repository.dart';
+import '../../features/market/presentation/bloc/contract_prefs/contract_prefs_bloc.dart';
+import '../../features/market/presentation/bloc/market_blocs.dart';
+import '../../features/market/presentation/bloc/plan_follows/plan_follows_bloc.dart';
 import '../../features/notifications/data/repositories/notification_repository_impl.dart';
 import '../../features/notifications/data/services/feed_notification_service.dart';
 import '../../features/notifications/data/services/mock_notification_service.dart';
@@ -112,6 +120,7 @@ Future<void> configureDependencies({bool useMocks = ApiConfig.useMocks}) async {
     ..registerLazySingleton<ProfileRepository>(() => ProfileRepositoryImpl(sl(), sl()))
     ..registerLazySingleton<FaqRepository>(() => FaqRepositoryImpl(sl()))
     ..registerLazySingleton<IntelRepository>(() => IntelRepositoryImpl(sl(), sl()))
+    ..registerLazySingleton<MarketRepository>(() => MarketRepositoryImpl(sl()))
 
     // Tətbiq səviyyəli bloc-lar (bütün ekranlar üçün ortaq)
     ..registerLazySingleton<SettingsBloc>(() => SettingsBloc(sl()))
@@ -161,7 +170,20 @@ Future<void> configureDependencies({bool useMocks = ApiConfig.useMocks}) async {
     )
     ..registerFactoryParam<AnalyticsBloc, AnalyticsQuery, void>(
       (query, _) => IntelDetailBloc(sl<IntelRepository>().getAnalytics, query, accessChanges: _accessChanges),
-    );
+    )
+
+    // Satınalma planları və müqavilələr
+    ..registerFactoryParam<PlansBloc, PlanFilter, void>(
+      (filter, _) => IntelListBloc(sl<MarketRepository>().getPlans, filter, accessChanges: _accessChanges),
+    )
+    ..registerFactory<PlanFollowsBloc>(() => PlanFollowsBloc(sl()))
+    ..registerFactoryParam<PurchaseHistoryBloc, int, void>(
+      (planId, _) => IntelDetailBloc(sl<MarketRepository>().getPurchaseHistory, planId, accessChanges: _accessChanges),
+    )
+    ..registerFactoryParam<ContractsBloc, ContractFilter, void>(
+      (filter, _) => IntelListBloc(sl<MarketRepository>().getContracts, filter, accessChanges: _accessChanges),
+    )
+    ..registerFactory<ContractPrefsBloc>(() => ContractPrefsBloc(sl()));
 }
 
 /// Paket alınanda bağlı bölmələr yenidən yüklənir.
@@ -177,7 +199,8 @@ void _registerRemoteServices() {
     ..registerLazySingleton<NotificationService>(() => FeedNotificationService(sl(), sl(), sl()))
     ..registerLazySingleton<SubscriptionService>(() => RemoteSubscriptionService(sl(), sl()))
     ..registerLazySingleton<ProfileService>(() => RemoteProfileService(sl()))
-    ..registerLazySingleton<IntelService>(() => RemoteIntelService(sl(), sl()));
+    ..registerLazySingleton<IntelService>(() => RemoteIntelService(sl(), sl()))
+    ..registerLazySingleton<MarketService>(() => RemoteMarketService(sl()));
 }
 
 void _registerMockServices() {
@@ -188,5 +211,6 @@ void _registerMockServices() {
     ..registerLazySingleton<NotificationService>(MockNotificationService.new)
     ..registerLazySingleton<SubscriptionService>(() => MockSubscriptionService(sl()))
     ..registerLazySingleton<ProfileService>(() => const MockProfileService())
-    ..registerLazySingleton<IntelService>(MockIntelService.new);
+    ..registerLazySingleton<IntelService>(MockIntelService.new)
+    ..registerLazySingleton<MarketService>(MockMarketService.new);
 }
