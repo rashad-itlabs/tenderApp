@@ -31,7 +31,7 @@ class ApiClient {
 
   Future<Json> patch(String path, {required Json body}) => _send('PATCH', path, body: body);
 
-  Future<Json> delete(String path) => _send('DELETE', path);
+  Future<Json> delete(String path, {Map<String, String>? query}) => _send('DELETE', path, query: query);
 
   Future<Json> _send(String method, String path, {Map<String, String>? query, Json? body, Duration? timeout}) async {
     try {

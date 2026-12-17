@@ -11,6 +11,9 @@ abstract final class StorageKeys {
   /// Oxunmuş bildirişlər: sonuna istifadəçinin id-si əlavə olunur.
   static const readNotifications = 'notifications.read.';
 
+  /// "Kəşfiyyat" bölməsi haqqında serverin son cavabı.
+  static const intelAvailable = 'intel.available';
+
   // Yalnız nümunə rejimi (USE_MOCKS) və testlər üçün.
   static const mockSubscription = 'mock.subscription';
   static const mockSeeded = 'mock.seeded';

@@ -14,6 +14,7 @@ class AccountModel {
     required this.watched,
     required this.categoryCounts,
     required this.payments,
+    this.intelEnabled = false,
     this.approvedAt,
     this.subscription,
     this.categoryLimit,
@@ -38,6 +39,7 @@ class AccountModel {
         for (final code in CategoryCode.values) code: counts.integer(code.apiName) ?? 0,
       },
       payments: json.objects('payments').map(PaymentModel.fromJson).toList(),
+      intelEnabled: json.object('features')?.flag('intel') ?? false,
     );
   }
 
@@ -57,4 +59,7 @@ class AccountModel {
 
   /// Son 10 ödəniş, yenidən köhnəyə.
   final List<PaymentModel> payments;
+
+  /// "Kəşfiyyat" bölməsi (keçmiş tenderlər, rəqiblər və s.) bu hesab üçün açıqdır.
+  final bool intelEnabled;
 }

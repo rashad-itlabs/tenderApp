@@ -103,6 +103,25 @@ class _Shooter {
     await expectLater(find.byType(TenderApp), matchesGoldenFile('goldens/$folder/$name.png'));
   }
 
+  /// "Kəşfiyyat" bölməsi; uzun ekranlar bütöv görünsün deyə, pəncərə hündürdür.
+  Future<void> intel() async {
+    await go(AppRoutes.pastTenders);
+    await shot('18-kecmis-tenderler');
+    await go(AppRoutes.competitors);
+    await shot('19-reqibler');
+    await go(AppRoutes.buyers);
+    await shot('20-sifarisciler');
+    tester.view.physicalSize = const Size(1170, 8400);
+    await go(AppRoutes.competitor('“Nümunə Tikinti” MMC'));
+    await shot('21-reqib-profili');
+    await go(AppRoutes.buyer('Sınaq Təhsil Mərkəzi'));
+    await shot('22-sifarisci-profili');
+    await go(AppRoutes.analytics);
+    await shot('23-bazar-analitikasi');
+    tester.view.physicalSize = const Size(1170, 2532);
+    await wait(const Duration(milliseconds: 200));
+  }
+
   Future<void> finish() async {
     await tester.pumpWidget(const SizedBox.shrink());
     await wait(const Duration(seconds: 2));
@@ -194,6 +213,7 @@ void main() {
         ),
       );
       await s.shot('17-sirket-melumatlari');
+      await s.intel();
       await s.finish();
     });
   }
@@ -213,6 +233,7 @@ void main() {
     await s.shot('12-tarifler');
     await s.go(AppRoutes.profile);
     await s.shot('14-sexsi-kabinet');
+    await s.intel();
     await s.go(AppRoutes.login);
     await s.finish();
   });

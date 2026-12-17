@@ -76,6 +76,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get navTenders => 'Тендеры';
 
   @override
+  String get navAnalytics => 'Аналитика';
+
+  @override
   String get navNotifications => 'Уведомл.';
 
   @override
@@ -1293,5 +1296,460 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String paymentPeriodRange(String from, String to) {
     return '$from – $to';
+  }
+
+  @override
+  String get intelTitle => 'Разведка рынка';
+
+  @override
+  String get pastTendersTitle => 'Прошедшие тендеры';
+
+  @override
+  String get competitorsTitle => 'Конкуренты';
+
+  @override
+  String get buyersTitle => 'Заказчики';
+
+  @override
+  String get analyticsTitle => 'Аналитика рынка';
+
+  @override
+  String intelFreeNote(int days) {
+    return 'В бесплатном аккаунте видны результаты за последние $days дней. Вся история и отслеживание компаний — в платных тарифах.';
+  }
+
+  @override
+  String get intelSource =>
+      'Данные ежедневно собираются из открытых результатов портала etender.gov.az.';
+
+  @override
+  String get intelArchiveLoading =>
+      'Архив результатов ещё заполняется. Загляните позже.';
+
+  @override
+  String get intelEmpty => 'Ничего не найдено';
+
+  @override
+  String get intelNoResults => 'За выбранный период результатов нет';
+
+  @override
+  String get intelNoResultsFree =>
+      'Более ранние результаты доступны в платных тарифах.';
+
+  @override
+  String get periodAll => 'Весь период';
+
+  @override
+  String get periodYear => '12 месяцев';
+
+  @override
+  String get periodQuarter => '90 дней';
+
+  @override
+  String periodFree(int days) {
+    return '$days дней';
+  }
+
+  @override
+  String get pastCompleted => 'Завершённые';
+
+  @override
+  String get pastCancelled => 'Отменённые';
+
+  @override
+  String get pastSearchHint => 'Название тендера...';
+
+  @override
+  String get competitorSearchHint => 'Название компании...';
+
+  @override
+  String get buyerSearchHint => 'Организация или VÖEN...';
+
+  @override
+  String get winnerLabel => 'Победитель';
+
+  @override
+  String get buyerLabel => 'Заказчик';
+
+  @override
+  String get priceFrom => 'Мин. сумма, ₼';
+
+  @override
+  String get priceTo => 'Макс. сумма, ₼';
+
+  @override
+  String get dateRange => 'Период';
+
+  @override
+  String get dateRangeAny => 'Любая дата';
+
+  @override
+  String get minWins => 'Побед, не меньше';
+
+  @override
+  String get minPurchases => 'Закупок, не меньше';
+
+  @override
+  String get applyFilters => 'Показать';
+
+  @override
+  String get sortPriceDesc => 'Сумма: по убыванию';
+
+  @override
+  String get sortPriceAsc => 'Сумма: по возрастанию';
+
+  @override
+  String get sortSavings => 'Наибольшая экономия';
+
+  @override
+  String get sortTotal => 'Общая сумма';
+
+  @override
+  String get sortWins => 'Число побед';
+
+  @override
+  String get sortAverage => 'Средняя цена';
+
+  @override
+  String get sortLastWin => 'Последняя победа';
+
+  @override
+  String get sortName => 'Название (А–Я)';
+
+  @override
+  String get sortCompleted => 'Число завершённых';
+
+  @override
+  String get sortRate => 'Доля завершённых';
+
+  @override
+  String get sortLastResult => 'Последний результат';
+
+  @override
+  String winsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count победы',
+      many: '$count побед',
+      few: '$count победы',
+      one: '$count победа',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String buyersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count заказчика',
+      many: '$count заказчиков',
+      few: '$count заказчика',
+      one: '$count заказчик',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String suppliersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count поставщика',
+      many: '$count поставщиков',
+      few: '$count поставщика',
+      one: '$count поставщик',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String winnersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count победителя',
+      many: '$count победителей',
+      few: '$count победителя',
+      one: '$count победитель',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String companiesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count компании',
+      many: '$count компаний',
+      few: '$count компании',
+      one: '$count компания',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String organisationsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count организации',
+      many: '$count организаций',
+      few: '$count организации',
+      one: '$count организация',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String categoriesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count категории',
+      many: '$count категорий',
+      few: '$count категории',
+      one: '$count категория',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String lastWinOn(String date) {
+    return 'Последняя победа: $date';
+  }
+
+  @override
+  String lastResultOn(String date) {
+    return 'Последний результат: $date';
+  }
+
+  @override
+  String get kpiWinnersTotal => 'Сумма победителей';
+
+  @override
+  String get kpiWinnersAverage => 'Средняя цена победителя';
+
+  @override
+  String get kpiEstimateTotal => 'Общая смета';
+
+  @override
+  String get kpiEstimateAverage => 'Средняя смета';
+
+  @override
+  String get kpiVsEstimate => 'Разница со сметой';
+
+  @override
+  String kpiSaved(String amount) {
+    return 'Экономия: $amount';
+  }
+
+  @override
+  String kpiMedian(String amount) {
+    return 'Медиана: $amount';
+  }
+
+  @override
+  String kpiAverage(String amount) {
+    return 'Среднее: $amount';
+  }
+
+  @override
+  String get kpiWins => 'Победы';
+
+  @override
+  String get kpiPriceRange => 'Диапазон цен';
+
+  @override
+  String get kpiFirstWin => 'Первая победа';
+
+  @override
+  String get kpiCompleted => 'Завершено';
+
+  @override
+  String get kpiCancelled => 'Отменено';
+
+  @override
+  String get kpiContracts => 'Сумма договоров';
+
+  @override
+  String get kpiAverageContract => 'Средний договор';
+
+  @override
+  String get kpiSuppliers => 'Поставщики';
+
+  @override
+  String kpiTopShare(String percent) {
+    return 'Доля крупнейшего $percent';
+  }
+
+  @override
+  String get kpiCompletedTenders => 'Завершённые тендеры';
+
+  @override
+  String get kpiCancelledTenders => 'Отменённые тендеры';
+
+  @override
+  String kpiCancelShare(String percent) {
+    return 'Доля отмен: $percent';
+  }
+
+  @override
+  String diffOver(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'По $count тендерам',
+      one: 'По $count тендеру',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get estimateUnknown => 'Смета неизвестна';
+
+  @override
+  String get followButton => 'Отслеживать';
+
+  @override
+  String get followingButton => 'Отслеживается';
+
+  @override
+  String get followedCompanies => 'Отслеживаемые компании';
+
+  @override
+  String get followedHint =>
+      'Мы напишем вам, когда эти компании выиграют новый тендер.';
+
+  @override
+  String get followIntro =>
+      'Отслеживайте компанию: сообщим по e-mail о её новых победах.';
+
+  @override
+  String get followAdded => 'Компания отслеживается';
+
+  @override
+  String get followRemoved => 'Отслеживание отключено';
+
+  @override
+  String aliasesNote(String names) {
+    return 'Другие написания: $names';
+  }
+
+  @override
+  String get voenUnknown => 'VÖEN пока неизвестен';
+
+  @override
+  String get chartMonthlyWins => 'Победы по месяцам';
+
+  @override
+  String get chartMonthlyPurchases => 'Закупки по месяцам';
+
+  @override
+  String get chartByDay => 'Завершённые тендеры по дням';
+
+  @override
+  String get chartByWeek => 'Завершённые тендеры по неделям';
+
+  @override
+  String get chartByMonth => 'Завершённые тендеры по месяцам';
+
+  @override
+  String get chartPartial => 'неполный период';
+
+  @override
+  String get chartTable => 'Показать таблицей';
+
+  @override
+  String get seasonTitle => 'Сезонность';
+
+  @override
+  String seasonHint(int from, int to) {
+    return 'Средняя доля каждого месяца в году, $from–$to';
+  }
+
+  @override
+  String seasonAverage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'в среднем $count тендера в год',
+      many: 'в среднем $count тендеров в год',
+      few: 'в среднем $count тендера в год',
+      one: 'в среднем $count тендер в год',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sectionPriceBuckets => 'Диапазоны цен';
+
+  @override
+  String get sectionTopBuyers => 'Основные заказчики';
+
+  @override
+  String get sectionSuppliers => 'Основные поставщики';
+
+  @override
+  String get sectionCancelReasons => 'Причины отмены';
+
+  @override
+  String get sectionRecentWins => 'Последние победы';
+
+  @override
+  String get sectionRecentResults => 'Последние результаты';
+
+  @override
+  String get sectionOpenTenders => 'Открытые тендеры';
+
+  @override
+  String get openTendersLocked =>
+      'Список открытых тендеров доступен в платных тарифах.';
+
+  @override
+  String get sectionFields => 'По отраслям';
+
+  @override
+  String get sectionWinnerPrices => 'Диапазоны цен победителей';
+
+  @override
+  String get shareByCount => 'По числу';
+
+  @override
+  String get shareByAmount => 'По сумме';
+
+  @override
+  String unpricedNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'У $count тендеров цена победителя неизвестна, они не учтены.',
+      one: 'У $count тендера цена победителя неизвестна, он не учтён.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sectionLargestBuyers => 'Крупнейшие заказчики';
+
+  @override
+  String get sectionTopWinners => 'Компании с наибольшими победами';
+
+  @override
+  String get allCategories => 'Все отрасли';
+
+  @override
+  String get showAll => 'Все';
+
+  @override
+  String valueMillion(String value) {
+    return '$value млн';
+  }
+
+  @override
+  String valueBillion(String value) {
+    return '$value млрд';
   }
 }

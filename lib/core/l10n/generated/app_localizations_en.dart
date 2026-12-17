@@ -77,6 +77,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navTenders => 'Tenders';
 
   @override
+  String get navAnalytics => 'Analytics';
+
+  @override
   String get navNotifications => 'Alerts';
 
   @override
@@ -1269,5 +1272,444 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String paymentPeriodRange(String from, String to) {
     return '$from – $to';
+  }
+
+  @override
+  String get intelTitle => 'Market intelligence';
+
+  @override
+  String get pastTendersTitle => 'Past tenders';
+
+  @override
+  String get competitorsTitle => 'Competitors';
+
+  @override
+  String get buyersTitle => 'Buyers';
+
+  @override
+  String get analyticsTitle => 'Market analytics';
+
+  @override
+  String intelFreeNote(int days) {
+    return 'A free account shows the last $days days of results. The full history and company tracking come with a paid plan.';
+  }
+
+  @override
+  String get intelSource =>
+      'Data is collected daily from the public results on etender.gov.az.';
+
+  @override
+  String get intelArchiveLoading =>
+      'The results archive is still being filled. Please check back later.';
+
+  @override
+  String get intelEmpty => 'Nothing found';
+
+  @override
+  String get intelNoResults => 'No results for the selected period';
+
+  @override
+  String get intelNoResultsFree =>
+      'Earlier results are available with a paid plan.';
+
+  @override
+  String get periodAll => 'All time';
+
+  @override
+  String get periodYear => '12 months';
+
+  @override
+  String get periodQuarter => '90 days';
+
+  @override
+  String periodFree(int days) {
+    return '$days days';
+  }
+
+  @override
+  String get pastCompleted => 'Completed';
+
+  @override
+  String get pastCancelled => 'Cancelled';
+
+  @override
+  String get pastSearchHint => 'Tender name...';
+
+  @override
+  String get competitorSearchHint => 'Company name...';
+
+  @override
+  String get buyerSearchHint => 'Organisation name or VÖEN...';
+
+  @override
+  String get winnerLabel => 'Winner';
+
+  @override
+  String get buyerLabel => 'Buyer';
+
+  @override
+  String get priceFrom => 'Min. amount, ₼';
+
+  @override
+  String get priceTo => 'Max. amount, ₼';
+
+  @override
+  String get dateRange => 'Date range';
+
+  @override
+  String get dateRangeAny => 'Any date';
+
+  @override
+  String get minWins => 'Wins, at least';
+
+  @override
+  String get minPurchases => 'Purchases, at least';
+
+  @override
+  String get applyFilters => 'Show';
+
+  @override
+  String get sortPriceDesc => 'Amount: high to low';
+
+  @override
+  String get sortPriceAsc => 'Amount: low to high';
+
+  @override
+  String get sortSavings => 'Biggest saving';
+
+  @override
+  String get sortTotal => 'Total amount';
+
+  @override
+  String get sortWins => 'Number of wins';
+
+  @override
+  String get sortAverage => 'Average price';
+
+  @override
+  String get sortLastWin => 'Latest win';
+
+  @override
+  String get sortName => 'Name (A–Z)';
+
+  @override
+  String get sortCompleted => 'Number completed';
+
+  @override
+  String get sortRate => 'Completion rate';
+
+  @override
+  String get sortLastResult => 'Latest result';
+
+  @override
+  String winsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count wins',
+      one: '1 win',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String buyersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count buyers',
+      one: '1 buyer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String suppliersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count suppliers',
+      one: '1 supplier',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String winnersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count winners',
+      one: '1 winner',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String companiesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count companies',
+      one: '1 company',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String organisationsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count organisations',
+      one: '1 organisation',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String categoriesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count categories',
+      one: '1 category',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String lastWinOn(String date) {
+    return 'Latest win: $date';
+  }
+
+  @override
+  String lastResultOn(String date) {
+    return 'Latest result: $date';
+  }
+
+  @override
+  String get kpiWinnersTotal => 'Winners’ total';
+
+  @override
+  String get kpiWinnersAverage => 'Average winning price';
+
+  @override
+  String get kpiEstimateTotal => 'Total estimate';
+
+  @override
+  String get kpiEstimateAverage => 'Average estimate';
+
+  @override
+  String get kpiVsEstimate => 'Against the estimate';
+
+  @override
+  String kpiSaved(String amount) {
+    return 'Saved: $amount';
+  }
+
+  @override
+  String kpiMedian(String amount) {
+    return 'Median: $amount';
+  }
+
+  @override
+  String kpiAverage(String amount) {
+    return 'Average: $amount';
+  }
+
+  @override
+  String get kpiWins => 'Wins';
+
+  @override
+  String get kpiPriceRange => 'Price range';
+
+  @override
+  String get kpiFirstWin => 'First win';
+
+  @override
+  String get kpiCompleted => 'Completed';
+
+  @override
+  String get kpiCancelled => 'Cancelled';
+
+  @override
+  String get kpiContracts => 'Contract total';
+
+  @override
+  String get kpiAverageContract => 'Average contract';
+
+  @override
+  String get kpiSuppliers => 'Suppliers';
+
+  @override
+  String kpiTopShare(String percent) {
+    return 'Largest has $percent';
+  }
+
+  @override
+  String get kpiCompletedTenders => 'Completed tenders';
+
+  @override
+  String get kpiCancelledTenders => 'Cancelled tenders';
+
+  @override
+  String kpiCancelShare(String percent) {
+    return 'Cancelled share: $percent';
+  }
+
+  @override
+  String diffOver(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Over $count tenders',
+      one: 'Over 1 tender',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get estimateUnknown => 'Estimate unknown';
+
+  @override
+  String get followButton => 'Follow';
+
+  @override
+  String get followingButton => 'Following';
+
+  @override
+  String get followedCompanies => 'Companies you follow';
+
+  @override
+  String get followedHint =>
+      'We e-mail you when these companies win a new tender.';
+
+  @override
+  String get followIntro =>
+      'Follow a company and we will e-mail you when it wins a new tender.';
+
+  @override
+  String get followAdded => 'You now follow this company';
+
+  @override
+  String get followRemoved => 'You no longer follow this company';
+
+  @override
+  String aliasesNote(String names) {
+    return 'Also written as: $names';
+  }
+
+  @override
+  String get voenUnknown => 'VÖEN not known yet';
+
+  @override
+  String get chartMonthlyWins => 'Wins by month';
+
+  @override
+  String get chartMonthlyPurchases => 'Purchases by month';
+
+  @override
+  String get chartByDay => 'Completed tenders by day';
+
+  @override
+  String get chartByWeek => 'Completed tenders by week';
+
+  @override
+  String get chartByMonth => 'Completed tenders by month';
+
+  @override
+  String get chartPartial => 'partial period';
+
+  @override
+  String get chartTable => 'Show as a table';
+
+  @override
+  String get seasonTitle => 'Seasonality';
+
+  @override
+  String seasonHint(int from, int to) {
+    return 'Average share of each month in a year, $from–$to';
+  }
+
+  @override
+  String seasonAverage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tenders a year on average',
+      one: '1 tender a year on average',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sectionPriceBuckets => 'Price ranges';
+
+  @override
+  String get sectionTopBuyers => 'Main buyers';
+
+  @override
+  String get sectionSuppliers => 'Main suppliers';
+
+  @override
+  String get sectionCancelReasons => 'Cancellation reasons';
+
+  @override
+  String get sectionRecentWins => 'Latest wins';
+
+  @override
+  String get sectionRecentResults => 'Latest results';
+
+  @override
+  String get sectionOpenTenders => 'Open tenders';
+
+  @override
+  String get openTendersLocked =>
+      'The list of open tenders comes with a paid plan.';
+
+  @override
+  String get sectionFields => 'By category';
+
+  @override
+  String get sectionWinnerPrices => 'Winning price ranges';
+
+  @override
+  String get shareByCount => 'By count';
+
+  @override
+  String get shareByAmount => 'By amount';
+
+  @override
+  String unpricedNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tenders have no known winning price and are left out.',
+      one: '1 tender has no known winning price and is left out.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sectionLargestBuyers => 'Largest buyers';
+
+  @override
+  String get sectionTopWinners => 'Top winning companies';
+
+  @override
+  String get allCategories => 'All categories';
+
+  @override
+  String get showAll => 'See all';
+
+  @override
+  String valueMillion(String value) {
+    return '${value}M';
+  }
+
+  @override
+  String valueBillion(String value) {
+    return '${value}B';
   }
 }

@@ -9,6 +9,7 @@ import '../../../../core/theme/app_dimens.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_chip.dart';
+import '../../../../core/widgets/filter_section.dart';
 import '../../../../core/widgets/misc.dart';
 import '../../domain/entities/tender.dart';
 import '../../domain/entities/tender_filter.dart';
@@ -62,10 +63,10 @@ class _FilterSheet extends StatelessWidget {
                 child: ListView(
                   padding: const EdgeInsets.fromLTRB(AppSpacing.page, 8, AppSpacing.page, 24),
                   children: [
-                    _Section(
+                    FilterSection(
                       title: l10n.filterCategory,
                       trailing: f.categories.isEmpty ? null : l10n.filterSelected(f.categories.length),
-                      child: _Chips(
+                      child: ChipWrap(
                         children: [
                           for (final c in state.visibleCategories)
                             AppChip(
@@ -84,9 +85,9 @@ class _FilterSheet extends StatelessWidget {
                         ],
                       ),
                     ),
-                    _Section(
+                    FilterSection(
                       title: l10n.filterPublished,
-                      child: _Chips(
+                      child: ChipWrap(
                         children: [
                           for (final v in PublishedPeriod.values)
                             AppChip(
@@ -98,9 +99,9 @@ class _FilterSheet extends StatelessWidget {
                         ],
                       ),
                     ),
-                    _Section(
+                    FilterSection(
                       title: l10n.filterStatus,
-                      child: _Chips(
+                      child: ChipWrap(
                         children: [
                           for (final v in DeadlineStatus.values)
                             AppChip(
@@ -112,7 +113,7 @@ class _FilterSheet extends StatelessWidget {
                         ],
                       ),
                     ),
-                    _Section(
+                    FilterSection(
                       title: l10n.filterBudget,
                       trailing: _budgetLabel(budget),
                       child: Column(
@@ -147,9 +148,9 @@ class _FilterSheet extends StatelessWidget {
                         ],
                       ),
                     ),
-                    _Section(
+                    FilterSection(
                       title: l10n.filterType,
-                      child: _Chips(
+                      child: ChipWrap(
                         children: [
                           for (final v in ProcurementType.values)
                             AppChip(
@@ -208,42 +209,4 @@ class _FilterSheet extends StatelessWidget {
         : Formatters.amount(v.end);
     return '${Formatters.amount(v.start)} – $end ₼';
   }
-}
-
-class _Section extends StatelessWidget {
-  const _Section({required this.title, required this.child, this.trailing});
-
-  final String title;
-  final String? trailing;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(top: 18),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Expanded(child: Text(context.upper(title), style: context.text.labelSmall)),
-              if (trailing != null)
-                Text(trailing!, style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800, color: context.palette.primary)),
-            ],
-          ),
-          const SizedBox(height: 12),
-          child,
-        ],
-      ),
-    );
-  }
-}
-
-class _Chips extends StatelessWidget {
-  const _Chips({required this.children});
-
-  final List<Widget> children;
-
-  @override
-  Widget build(BuildContext context) => Wrap(spacing: 8, runSpacing: 8, children: children);
 }

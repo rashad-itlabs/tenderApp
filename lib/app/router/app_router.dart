@@ -9,6 +9,13 @@ import '../../features/auth/presentation/pages/verification_page.dart';
 import '../../features/categories/presentation/pages/categories_page.dart';
 import '../../features/faq/presentation/pages/faq_page.dart';
 import '../../features/home/presentation/pages/home_page.dart';
+import '../../features/intel/domain/entities/past_tender.dart';
+import '../../features/intel/presentation/pages/analytics_page.dart';
+import '../../features/intel/presentation/pages/buyer_page.dart';
+import '../../features/intel/presentation/pages/buyers_page.dart';
+import '../../features/intel/presentation/pages/competitor_page.dart';
+import '../../features/intel/presentation/pages/competitors_page.dart';
+import '../../features/intel/presentation/pages/past_tenders_page.dart';
 import '../../features/notifications/presentation/pages/notifications_page.dart';
 import '../../features/onboarding/presentation/pages/onboarding_page.dart';
 import '../../features/profile/presentation/pages/profile_edit_page.dart';
@@ -64,16 +71,21 @@ GoRouter createRouter(AuthBloc authBloc) {
       ),
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => MainShell(shell: shell),
+        // Sırası `ShellTab` ilə eynidir.
         branches: [
           StatefulShellBranch(routes: [GoRoute(path: AppRoutes.home, builder: (_, _) => const HomePage())]),
           StatefulShellBranch(routes: [GoRoute(path: AppRoutes.tenders, builder: (_, _) => const TenderListPage())]),
+          StatefulShellBranch(routes: [GoRoute(path: AppRoutes.analytics, builder: (_, _) => const AnalyticsPage())]),
           StatefulShellBranch(
-            routes: [GoRoute(path: AppRoutes.notifications, builder: (_, _) => const NotificationsPage())],
+            routes: [
+              GoRoute(path: AppRoutes.notificationsTab, builder: (_, _) => const NotificationsPage(isTab: true)),
+            ],
           ),
           StatefulShellBranch(routes: [GoRoute(path: AppRoutes.saved, builder: (_, _) => const SavedPage())]),
           StatefulShellBranch(routes: [GoRoute(path: AppRoutes.profile, builder: (_, _) => const ProfilePage())]),
         ],
       ),
+      GoRoute(path: AppRoutes.notifications, builder: (_, _) => const NotificationsPage()),
       GoRoute(
         path: AppRoutes.tenderDetail,
         builder: (_, state) => TenderDetailPage(id: state.pathParameters['id']!),
@@ -100,6 +112,23 @@ GoRouter createRouter(AuthBloc authBloc) {
         builder: (_, state) => ProfileEditPage(user: state.extra! as User),
       ),
       GoRoute(path: AppRoutes.faq, builder: (_, _) => const FaqPage()),
+      GoRoute(
+        path: AppRoutes.pastTenders,
+        builder: (_, state) => switch (state.extra) {
+          final PastTenderFilter filter => PastTendersPage(filter: filter),
+          _ => const PastTendersPage(),
+        },
+      ),
+      GoRoute(path: AppRoutes.competitors, builder: (_, _) => const CompetitorsPage()),
+      GoRoute(
+        path: AppRoutes.competitorProfile,
+        builder: (_, state) => CompetitorPage(companyKey: state.uri.queryParameters['key'] ?? ''),
+      ),
+      GoRoute(path: AppRoutes.buyers, builder: (_, _) => const BuyersPage()),
+      GoRoute(
+        path: AppRoutes.buyerProfile,
+        builder: (_, state) => BuyerPage(buyerKey: state.uri.queryParameters['key'] ?? ''),
+      ),
     ],
   );
 }

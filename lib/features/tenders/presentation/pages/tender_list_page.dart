@@ -10,6 +10,7 @@ import '../../../../core/theme/app_dimens.dart';
 import '../../../../core/theme/app_palette.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_chip.dart';
+import '../../../../core/widgets/filter_button.dart';
 import '../../../../core/widgets/glass_icon_button.dart';
 import '../../../../core/widgets/gradient_header.dart';
 import '../../../../core/widgets/header_search_field.dart';
@@ -291,7 +292,7 @@ class _Header extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 10),
-                _FilterButton(count: state.filter.activeCount, onTap: onFilters),
+                FilterButton(count: state.filter.activeCount, onTap: onFilters),
               ],
             ),
           ),
@@ -320,37 +321,6 @@ class _Header extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _FilterButton extends StatelessWidget {
-  const _FilterButton({required this.count, required this.onTap});
-
-  final int count;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final p = context.palette;
-    return Badge(
-      isLabelVisible: count > 0,
-      label: Text('$count'),
-      backgroundColor: AppColors.red500,
-      offset: const Offset(-2, 2),
-      child: Material(
-        color: p.surface,
-        borderRadius: AppRadius.inputAll,
-        child: InkWell(
-          borderRadius: AppRadius.inputAll,
-          onTap: onTap,
-          child: SizedBox(
-            width: 50,
-            height: 50,
-            child: Icon(Icons.tune_rounded, color: p.primary),
-          ),
-        ),
       ),
     );
   }

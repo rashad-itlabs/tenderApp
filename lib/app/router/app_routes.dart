@@ -5,13 +5,16 @@ abstract final class AppRoutes {
   static const register = '/register';
   static const verification = '/verification';
 
-  // Alt menyunun 5 bölməsi.
+  // Alt menyunun bölmələri: üçüncü yerdə analitika, o bağlıdırsa, bildirişlər durur.
   static const home = '/home';
   static const tenders = '/tenders';
-  static const notifications = '/notifications';
+  static const analytics = '/intel/analytics';
+  static const notificationsTab = '/notifications-tab';
   static const saved = '/saved';
   static const profile = '/profile';
 
+  /// Ana səhifədəki zəngdən, alt menyusuz.
+  static const notifications = '/notifications';
   static const tenderDetail = '/tender/:id';
   static const categories = '/categories';
   static const pricing = '/pricing';
@@ -21,7 +24,20 @@ abstract final class AppRoutes {
   static const profileEdit = '/profile-edit';
   static const faq = '/faq';
 
+  // Kəşfiyyat.
+  static const pastTenders = '/intel/past-tenders';
+  static const competitors = '/intel/competitors';
+  static const competitorProfile = '/intel/competitors/profile';
+  static const buyers = '/intel/buyers';
+  static const buyerProfile = '/intel/buyers/profile';
+
   static String tender(String id) => '/tender/$id';
+
+  static String competitor(String key) => _withKey(competitorProfile, key);
+
+  static String buyer(String key) => _withKey(buyerProfile, key);
+
+  static String _withKey(String path, String key) => Uri(path: path, queryParameters: {'key': key}).toString();
 
   /// Qeydiyyatın 3-cü addımı kimi açılan paket seçimi.
   static const pricingFromRegistration = '$pricing?flow=register';

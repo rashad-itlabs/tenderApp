@@ -76,6 +76,9 @@ class AppLocalizationsAz extends AppLocalizations {
   String get navTenders => 'Tenderlər';
 
   @override
+  String get navAnalytics => 'Analitika';
+
+  @override
   String get navNotifications => 'Bildirişlər';
 
   @override
@@ -1264,5 +1267,435 @@ class AppLocalizationsAz extends AppLocalizations {
   @override
   String paymentPeriodRange(String from, String to) {
     return '$from – $to';
+  }
+
+  @override
+  String get intelTitle => 'Analitika';
+
+  @override
+  String get pastTendersTitle => 'Keçmiş tenderlər';
+
+  @override
+  String get competitorsTitle => 'Rəqiblər';
+
+  @override
+  String get buyersTitle => 'Sifarişçilər';
+
+  @override
+  String get analyticsTitle => 'Bazar analitikası';
+
+  @override
+  String intelFreeNote(int days) {
+    return 'Pulsuz hesabda son $days günün nəticələri göstərilir. Bütün tarixçə və şirkət izləmə ödənişli paketlərdədir.';
+  }
+
+  @override
+  String get intelSource =>
+      'Məlumatlar etender.gov.az portalının açıq nəticələrindən gündəlik toplanır.';
+
+  @override
+  String get intelArchiveLoading =>
+      'Nəticələr arxivi hələ doldurulur. Bir az sonra yenidən baxın.';
+
+  @override
+  String get intelEmpty => 'Heç nə tapılmadı';
+
+  @override
+  String get intelNoResults => 'Seçilmiş dövrdə nəticə yoxdur';
+
+  @override
+  String get intelNoResultsFree =>
+      'Daha əvvəlki nəticələr ödənişli paketlərdə görünür.';
+
+  @override
+  String get periodAll => 'Bütün dövr';
+
+  @override
+  String get periodYear => 'Son 12 ay';
+
+  @override
+  String get periodQuarter => 'Son 90 gün';
+
+  @override
+  String periodFree(int days) {
+    return 'Son $days gün';
+  }
+
+  @override
+  String get pastCompleted => 'Başa çatmış';
+
+  @override
+  String get pastCancelled => 'Ləğv edilmiş';
+
+  @override
+  String get pastSearchHint => 'Tender adı...';
+
+  @override
+  String get competitorSearchHint => 'Şirkət adı...';
+
+  @override
+  String get buyerSearchHint => 'Təşkilat adı və ya VÖEN...';
+
+  @override
+  String get winnerLabel => 'Qalib şirkət';
+
+  @override
+  String get buyerLabel => 'Sifarişçi';
+
+  @override
+  String get priceFrom => 'Min. məbləğ, ₼';
+
+  @override
+  String get priceTo => 'Maks. məbləğ, ₼';
+
+  @override
+  String get dateRange => 'Tarix aralığı';
+
+  @override
+  String get dateRangeAny => 'İstənilən tarix';
+
+  @override
+  String get minWins => 'Qələbə sayı, ən azı';
+
+  @override
+  String get minPurchases => 'Satınalma sayı, ən azı';
+
+  @override
+  String get applyFilters => 'Göstər';
+
+  @override
+  String get sortPriceDesc => 'Məbləğ: çoxdan aza';
+
+  @override
+  String get sortPriceAsc => 'Məbləğ: azdan çoxa';
+
+  @override
+  String get sortSavings => 'Ən böyük qənaət';
+
+  @override
+  String get sortTotal => 'Ümumi məbləğ';
+
+  @override
+  String get sortWins => 'Qələbə sayı';
+
+  @override
+  String get sortAverage => 'Orta qiymət';
+
+  @override
+  String get sortLastWin => 'Son qələbə';
+
+  @override
+  String get sortName => 'Ad (A–Z)';
+
+  @override
+  String get sortCompleted => 'Tamamlanan say';
+
+  @override
+  String get sortRate => 'Tamamlanma faizi';
+
+  @override
+  String get sortLastResult => 'Son nəticə';
+
+  @override
+  String winsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count qələbə',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String buyersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sifarişçi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String suppliersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count təchizatçı',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String winnersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count qalib şirkət',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String companiesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count şirkət',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String organisationsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count təşkilat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String categoriesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kateqoriya',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String lastWinOn(String date) {
+    return 'Son qələbə: $date';
+  }
+
+  @override
+  String lastResultOn(String date) {
+    return 'Son nəticə: $date';
+  }
+
+  @override
+  String get kpiWinnersTotal => 'Qaliblərin ümumi məbləği';
+
+  @override
+  String get kpiWinnersAverage => 'Orta qalib qiyməti';
+
+  @override
+  String get kpiEstimateTotal => 'Ümumi smeta';
+
+  @override
+  String get kpiEstimateAverage => 'Orta smeta';
+
+  @override
+  String get kpiVsEstimate => 'Smetaya görə fərq';
+
+  @override
+  String kpiSaved(String amount) {
+    return 'Qənaət: $amount';
+  }
+
+  @override
+  String kpiMedian(String amount) {
+    return 'Median: $amount';
+  }
+
+  @override
+  String kpiAverage(String amount) {
+    return 'Orta: $amount';
+  }
+
+  @override
+  String get kpiWins => 'Qələbə';
+
+  @override
+  String get kpiPriceRange => 'Qiymət aralığı';
+
+  @override
+  String get kpiFirstWin => 'İlk qələbə';
+
+  @override
+  String get kpiCompleted => 'Tamamlanan';
+
+  @override
+  String get kpiCancelled => 'Ləğv edilən';
+
+  @override
+  String get kpiContracts => 'Müqavilə məbləği';
+
+  @override
+  String get kpiAverageContract => 'Orta müqavilə';
+
+  @override
+  String get kpiSuppliers => 'Təchizatçı';
+
+  @override
+  String kpiTopShare(String percent) {
+    return 'Ən böyüyünün payı $percent';
+  }
+
+  @override
+  String get kpiCompletedTenders => 'Başa çatmış tender';
+
+  @override
+  String get kpiCancelledTenders => 'Ləğv edilmiş tender';
+
+  @override
+  String kpiCancelShare(String percent) {
+    return 'Ləğv payı: $percent';
+  }
+
+  @override
+  String diffOver(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tender üzrə',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get estimateUnknown => 'Smeta məlum deyil';
+
+  @override
+  String get followButton => 'İzlə';
+
+  @override
+  String get followingButton => 'İzlənilir';
+
+  @override
+  String get followedCompanies => 'İzlədiyiniz şirkətlər';
+
+  @override
+  String get followedHint =>
+      'Bu şirkətlər yeni tender qazananda sizə e-poçt göndəririk.';
+
+  @override
+  String get followIntro =>
+      'Şirkəti izləyin: o yeni tender qazananda sizə e-poçtla xəbər verək.';
+
+  @override
+  String get followAdded => 'Şirkət izlənilir';
+
+  @override
+  String get followRemoved => 'İzləmə dayandırıldı';
+
+  @override
+  String aliasesNote(String names) {
+    return 'Başqa yazılışları: $names';
+  }
+
+  @override
+  String get voenUnknown => 'VÖEN hələ məlum deyil';
+
+  @override
+  String get chartMonthlyWins => 'Aylıq qələbələr';
+
+  @override
+  String get chartMonthlyPurchases => 'Aylıq satınalmalar';
+
+  @override
+  String get chartByDay => 'Başa çatmış tenderlər: günlər üzrə';
+
+  @override
+  String get chartByWeek => 'Başa çatmış tenderlər: həftələr üzrə';
+
+  @override
+  String get chartByMonth => 'Başa çatmış tenderlər: aylar üzrə';
+
+  @override
+  String get chartPartial => 'natamam dövr';
+
+  @override
+  String get chartTable => 'Cədvəl kimi göstər';
+
+  @override
+  String get seasonTitle => 'Mövsümlük';
+
+  @override
+  String seasonHint(int from, int to) {
+    return 'Hər ayın ildəki orta payı, $from–$to';
+  }
+
+  @override
+  String seasonAverage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ildə orta hesabla $count tender',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sectionPriceBuckets => 'Qiymət aralıqları';
+
+  @override
+  String get sectionTopBuyers => 'Əsas sifarişçilər';
+
+  @override
+  String get sectionSuppliers => 'Əsas təchizatçılar';
+
+  @override
+  String get sectionCancelReasons => 'Ləğv səbəbləri';
+
+  @override
+  String get sectionRecentWins => 'Son qələbələr';
+
+  @override
+  String get sectionRecentResults => 'Son nəticələr';
+
+  @override
+  String get sectionOpenTenders => 'Açıq tenderlər';
+
+  @override
+  String get openTendersLocked =>
+      'Açıq tenderlərin siyahısı ödənişli paketlərdə görünür.';
+
+  @override
+  String get sectionFields => 'Sahələr üzrə';
+
+  @override
+  String get sectionWinnerPrices => 'Qalib qiymət aralıqları';
+
+  @override
+  String get shareByCount => 'Sayca';
+
+  @override
+  String get shareByAmount => 'Məbləğcə';
+
+  @override
+  String unpricedNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count tenderin qalib qiyməti məlum deyil, aralıqlara daxil edilməyib.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sectionLargestBuyers => 'Ən böyük sifarişçilər';
+
+  @override
+  String get sectionTopWinners => 'Ən çox qazanan şirkətlər';
+
+  @override
+  String get allCategories => 'Bütün sahələr';
+
+  @override
+  String get showAll => 'Hamısı';
+
+  @override
+  String valueMillion(String value) {
+    return '$value mln';
+  }
+
+  @override
+  String valueBillion(String value) {
+    return '$value mlrd';
   }
 }

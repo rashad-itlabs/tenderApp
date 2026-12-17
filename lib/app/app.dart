@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 import '../core/l10n/generated/app_localizations.dart';
 import '../core/theme/app_theme.dart';
 import '../features/auth/presentation/bloc/auth/auth_bloc.dart';
+import '../features/intel/presentation/bloc/availability/intel_availability_bloc.dart';
+import '../features/intel/presentation/bloc/follows/follows_bloc.dart';
 import '../features/notifications/presentation/bloc/notifications_bloc.dart';
 import '../features/settings/domain/repositories/settings_repository.dart';
 import '../features/settings/presentation/bloc/settings_bloc.dart';
@@ -37,6 +39,8 @@ class _TenderAppState extends State<TenderApp> {
         BlocProvider.value(value: _auth),
         BlocProvider.value(value: sl<SavedTendersBloc>()),
         BlocProvider.value(value: sl<NotificationsBloc>()),
+        BlocProvider.value(value: sl<FollowsBloc>()),
+        BlocProvider.value(value: sl<IntelAvailabilityBloc>()),
       ],
       child: BlocListener<AuthBloc, AuthState>(
         listenWhen: (prev, curr) => prev.status != curr.status,
@@ -44,12 +48,17 @@ class _TenderAppState extends State<TenderApp> {
           // Sessiyaya bağlı ortaq məlumatlar.
           final saved = context.read<SavedTendersBloc>();
           final notifications = context.read<NotificationsBloc>();
+          final intel = context.read<IntelAvailabilityBloc>();
           if (state.isAuthenticated) {
             saved.add(const SavedTendersStarted());
             notifications.add(const NotificationsStarted());
+            intel.add(const IntelAvailabilityRequested());
           } else {
             saved.add(const SavedTendersCleared());
             notifications.add(const NotificationsCleared());
+            intel.add(const IntelAvailabilityCleared());
+            // İzlənən şirkətlər "Rəqiblər" açılanda yüklənir.
+            context.read<FollowsBloc>().add(const FollowsCleared());
           }
         },
         child: BlocBuilder<SettingsBloc, SettingsState>(

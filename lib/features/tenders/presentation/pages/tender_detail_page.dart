@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../app/di/injection.dart';
 import '../../../../core/bloc/status.dart';
@@ -9,6 +8,7 @@ import '../../../../core/config/api_config.dart';
 import '../../../../core/errors/failure.dart';
 import '../../../../core/errors/failure_message.dart';
 import '../../../../core/extensions/context_x.dart';
+import '../../../../core/extensions/link_x.dart';
 import '../../../../core/l10n/generated/app_localizations.dart';
 import '../../../../core/theme/app_dimens.dart';
 import '../../../../core/utils/formatters.dart';
@@ -85,11 +85,6 @@ class _DetailView extends StatelessWidget {
 
   static String _link(Tender tender) => tender.sourceUrl ?? '${ApiConfig.baseUrl}/tender/${tender.id}';
 
-  Future<void> _open(BuildContext context, String url) async {
-    final ok = await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
-    if (!ok && context.mounted) context.showSnack(context.l10n.commonError, tone: SnackTone.error);
-  }
-
   Future<void> _share(BuildContext context, Tender tender) async {
     await Clipboard.setData(ClipboardData(text: _link(tender)));
     if (context.mounted) context.showSnack(context.l10n.commonLinkCopied, tone: SnackTone.success);
@@ -132,7 +127,7 @@ class _DetailView extends StatelessWidget {
                         ),
                   LoadStatus.success => _Content(
                       tender: tender!,
-                      onOpen: (url) => _open(context, url),
+                      onOpen: (url) => context.openLink(url),
                       helpSending: state.helpStatus.isSubmitting,
                     ),
                 },
@@ -153,7 +148,7 @@ class _DetailView extends StatelessWidget {
                         child: AppButton(
                           label: tender.isPrivate ? l10n.openSource : l10n.openOnPortal,
                           trailing: Icons.open_in_new_rounded,
-                          onPressed: () => _open(context, _link(tender)),
+                          onPressed: () => context.openLink(_link(tender)),
                         ),
                       ),
                     ],

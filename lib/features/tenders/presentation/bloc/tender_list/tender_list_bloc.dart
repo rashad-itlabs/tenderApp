@@ -53,7 +53,8 @@ class TenderListBloc extends Bloc<TenderListEvent, TenderListState> {
 
   Future<void> _onQueryChanged(TenderListQueryChanged event, Emitter<TenderListState> emit) async {
     final query = event.query.trim();
-    if (query == state.filter.query) return;
+    // Eyni mətn yalnız cavabı gəlibsə buraxılır: yeni hərf əvvəlki sorğunu dayandırır.
+    if (query == state.filter.query && state.status != LoadStatus.loading) return;
     await Future<void>.delayed(AppConstants.searchDebounce);
     await _reload(emit, state.filter.copyWith(query: query));
   }

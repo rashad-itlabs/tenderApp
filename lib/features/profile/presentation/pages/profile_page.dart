@@ -18,11 +18,13 @@ import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/glass_icon_button.dart';
 import '../../../../core/widgets/gradient_header.dart';
 import '../../../../core/widgets/misc.dart';
+import '../../../../core/widgets/section_header.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../../core/widgets/status_badge.dart';
 import '../../../auth/domain/entities/user.dart';
 import '../../../auth/presentation/bloc/auth/auth_bloc.dart';
 import '../../../home/presentation/widgets/user_avatar.dart';
+import '../../../intel/presentation/bloc/availability/intel_availability_bloc.dart';
 import '../../../notifications/presentation/bloc/notifications_bloc.dart';
 import '../../../settings/domain/repositories/settings_repository.dart';
 import '../../../settings/presentation/bloc/settings_bloc.dart';
@@ -50,6 +52,7 @@ class _ProfileView extends StatelessWidget {
   Future<void> _refresh(BuildContext context) {
     final completer = Completer<void>();
     context.read<ProfileBloc>().add(ProfileStarted(completer: completer));
+    context.read<IntelAvailabilityBloc>().add(const IntelAvailabilityRequested());
     return completer.future;
   }
 
@@ -59,6 +62,7 @@ class _ProfileView extends StatelessWidget {
     final user = context.select((AuthBloc b) => b.state.user);
     final notifications = context.select((NotificationsBloc b) => b.state.items.length);
     final saved = context.select((SavedTendersBloc b) => b.state.ids.length);
+    final intelEnabled = context.select((IntelAvailabilityBloc b) => b.state.enabled);
 
     return Scaffold(
       body: BlocConsumer<ProfileBloc, ProfileState>(
@@ -99,6 +103,7 @@ class _ProfileView extends StatelessWidget {
                         ],
                       ),
                       const SizedBox(height: 14),
+                      if (intelEnabled) ...[const _IntelMenu(), const SizedBox(height: 14)],
                       _Menu(state: state),
                     ],
                   ),
@@ -354,7 +359,6 @@ class _Menu extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final p = context.palette;
     final user = context.select((AuthBloc b) => b.state.user);
     final settings = context.watch<SettingsBloc>().state;
     final languageCode = Localizations.localeOf(context).languageCode;
@@ -409,18 +413,59 @@ class _Menu extends StatelessWidget {
       ),
     ];
 
-    return AppCard(
-      padding: EdgeInsets.zero,
-      child: Column(
-        children: [
-          for (var i = 0; i < items.length; i++) ...[
-            if (i > 0) Divider(color: p.divider, height: 1),
-            items[i],
+    return _MenuCard(items: items);
+  }
+}
+
+/// Kəşfiyyat: dövlət satınalmalarının nəticələri üzrə bölmələr.
+class _IntelMenu extends StatelessWidget {
+  const _IntelMenu();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SectionHeader(title: l10n.intelTitle, padding: const EdgeInsets.only(top: 8, bottom: 10)),
+        _MenuCard(
+          items: [
+            for (final (icon, label, route) in [
+              (Icons.history_rounded, l10n.pastTendersTitle, AppRoutes.pastTenders),
+              (Icons.emoji_events_outlined, l10n.competitorsTitle, AppRoutes.competitors),
+              (Icons.account_balance_outlined, l10n.buyersTitle, AppRoutes.buyers),
+              (Icons.query_stats_rounded, l10n.analyticsTitle, AppRoutes.analytics),
+            ])
+              _MenuItem(
+                icon: icon,
+                label: label,
+                // Analitika alt menyunun bölməsidir, ona görə üstə açılmır, ora keçilir.
+                onTap: () => route == AppRoutes.analytics ? context.go(route) : context.push(route),
+              ),
           ],
-        ],
-      ),
+        ),
+      ],
     );
   }
+}
+
+class _MenuCard extends StatelessWidget {
+  const _MenuCard({required this.items});
+
+  final List<_MenuItem> items;
+
+  @override
+  Widget build(BuildContext context) => AppCard(
+        padding: EdgeInsets.zero,
+        child: Column(
+          children: [
+            for (final (i, item) in items.indexed) ...[
+              if (i > 0) Divider(color: context.palette.divider, height: 1),
+              item,
+            ],
+          ],
+        ),
+      );
 }
 
 class _MenuItem extends StatelessWidget {

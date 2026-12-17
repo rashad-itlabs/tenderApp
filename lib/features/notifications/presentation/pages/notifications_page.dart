@@ -19,7 +19,10 @@ import '../bloc/notifications_bloc.dart';
 import '../widgets/notification_tile.dart';
 
 class NotificationsPage extends StatelessWidget {
-  const NotificationsPage({super.key});
+  const NotificationsPage({super.key, this.isTab = false});
+
+  /// Alt menyunun bölməsidir: geri düyməsi yoxdur, siyahının altında menyuya yer qalır.
+  final bool isTab;
 
   Future<void> _refresh(BuildContext context) {
     final completer = Completer<void>();
@@ -58,7 +61,7 @@ class NotificationsPage extends StatelessWidget {
                   children: [
                     HeaderAppBar(
                       title: l10n.notificationsTitle,
-                      showBack: false,
+                      showBack: !isTab,
                       actions: [
                         TextButton.icon(
                           onPressed: state.unreadCount == 0 ? null : () => bloc.add(const NotificationsAllRead()),
@@ -103,7 +106,7 @@ class NotificationsPage extends StatelessWidget {
 
   Widget _body(BuildContext context, NotificationsState state) {
     final l10n = context.l10n;
-    const padding = EdgeInsets.fromLTRB(AppSpacing.page, 6, AppSpacing.page, 120);
+    final padding = EdgeInsets.fromLTRB(AppSpacing.page, 6, AppSpacing.page, isTab ? 120 : 40);
     if (state.items.isEmpty && state.status.isLoading) return const LoadingView();
     if (state.items.isEmpty && state.status == LoadStatus.failure) {
       return ListView(

@@ -232,6 +232,12 @@ abstract class AppLocalizations {
   /// **'Tenderlər'**
   String get navTenders;
 
+  /// No description provided for @navAnalytics.
+  ///
+  /// In az, this message translates to:
+  /// **'Analitika'**
+  String get navAnalytics;
+
   /// No description provided for @navNotifications.
   ///
   /// In az, this message translates to:
@@ -2301,6 +2307,660 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'{from} – {to}'**
   String paymentPeriodRange(String from, String to);
+
+  /// No description provided for @intelTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Analitika'**
+  String get intelTitle;
+
+  /// No description provided for @pastTendersTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Keçmiş tenderlər'**
+  String get pastTendersTitle;
+
+  /// No description provided for @competitorsTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Rəqiblər'**
+  String get competitorsTitle;
+
+  /// No description provided for @buyersTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Sifarişçilər'**
+  String get buyersTitle;
+
+  /// No description provided for @analyticsTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Bazar analitikası'**
+  String get analyticsTitle;
+
+  /// No description provided for @intelFreeNote.
+  ///
+  /// In az, this message translates to:
+  /// **'Pulsuz hesabda son {days} günün nəticələri göstərilir. Bütün tarixçə və şirkət izləmə ödənişli paketlərdədir.'**
+  String intelFreeNote(int days);
+
+  /// No description provided for @intelSource.
+  ///
+  /// In az, this message translates to:
+  /// **'Məlumatlar etender.gov.az portalının açıq nəticələrindən gündəlik toplanır.'**
+  String get intelSource;
+
+  /// No description provided for @intelArchiveLoading.
+  ///
+  /// In az, this message translates to:
+  /// **'Nəticələr arxivi hələ doldurulur. Bir az sonra yenidən baxın.'**
+  String get intelArchiveLoading;
+
+  /// No description provided for @intelEmpty.
+  ///
+  /// In az, this message translates to:
+  /// **'Heç nə tapılmadı'**
+  String get intelEmpty;
+
+  /// No description provided for @intelNoResults.
+  ///
+  /// In az, this message translates to:
+  /// **'Seçilmiş dövrdə nəticə yoxdur'**
+  String get intelNoResults;
+
+  /// No description provided for @intelNoResultsFree.
+  ///
+  /// In az, this message translates to:
+  /// **'Daha əvvəlki nəticələr ödənişli paketlərdə görünür.'**
+  String get intelNoResultsFree;
+
+  /// No description provided for @periodAll.
+  ///
+  /// In az, this message translates to:
+  /// **'Bütün dövr'**
+  String get periodAll;
+
+  /// No description provided for @periodYear.
+  ///
+  /// In az, this message translates to:
+  /// **'Son 12 ay'**
+  String get periodYear;
+
+  /// No description provided for @periodQuarter.
+  ///
+  /// In az, this message translates to:
+  /// **'Son 90 gün'**
+  String get periodQuarter;
+
+  /// No description provided for @periodFree.
+  ///
+  /// In az, this message translates to:
+  /// **'Son {days} gün'**
+  String periodFree(int days);
+
+  /// No description provided for @pastCompleted.
+  ///
+  /// In az, this message translates to:
+  /// **'Başa çatmış'**
+  String get pastCompleted;
+
+  /// No description provided for @pastCancelled.
+  ///
+  /// In az, this message translates to:
+  /// **'Ləğv edilmiş'**
+  String get pastCancelled;
+
+  /// No description provided for @pastSearchHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Tender adı...'**
+  String get pastSearchHint;
+
+  /// No description provided for @competitorSearchHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Şirkət adı...'**
+  String get competitorSearchHint;
+
+  /// No description provided for @buyerSearchHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Təşkilat adı və ya VÖEN...'**
+  String get buyerSearchHint;
+
+  /// No description provided for @winnerLabel.
+  ///
+  /// In az, this message translates to:
+  /// **'Qalib şirkət'**
+  String get winnerLabel;
+
+  /// No description provided for @buyerLabel.
+  ///
+  /// In az, this message translates to:
+  /// **'Sifarişçi'**
+  String get buyerLabel;
+
+  /// No description provided for @priceFrom.
+  ///
+  /// In az, this message translates to:
+  /// **'Min. məbləğ, ₼'**
+  String get priceFrom;
+
+  /// No description provided for @priceTo.
+  ///
+  /// In az, this message translates to:
+  /// **'Maks. məbləğ, ₼'**
+  String get priceTo;
+
+  /// No description provided for @dateRange.
+  ///
+  /// In az, this message translates to:
+  /// **'Tarix aralığı'**
+  String get dateRange;
+
+  /// No description provided for @dateRangeAny.
+  ///
+  /// In az, this message translates to:
+  /// **'İstənilən tarix'**
+  String get dateRangeAny;
+
+  /// No description provided for @minWins.
+  ///
+  /// In az, this message translates to:
+  /// **'Qələbə sayı, ən azı'**
+  String get minWins;
+
+  /// No description provided for @minPurchases.
+  ///
+  /// In az, this message translates to:
+  /// **'Satınalma sayı, ən azı'**
+  String get minPurchases;
+
+  /// No description provided for @applyFilters.
+  ///
+  /// In az, this message translates to:
+  /// **'Göstər'**
+  String get applyFilters;
+
+  /// No description provided for @sortPriceDesc.
+  ///
+  /// In az, this message translates to:
+  /// **'Məbləğ: çoxdan aza'**
+  String get sortPriceDesc;
+
+  /// No description provided for @sortPriceAsc.
+  ///
+  /// In az, this message translates to:
+  /// **'Məbləğ: azdan çoxa'**
+  String get sortPriceAsc;
+
+  /// No description provided for @sortSavings.
+  ///
+  /// In az, this message translates to:
+  /// **'Ən böyük qənaət'**
+  String get sortSavings;
+
+  /// No description provided for @sortTotal.
+  ///
+  /// In az, this message translates to:
+  /// **'Ümumi məbləğ'**
+  String get sortTotal;
+
+  /// No description provided for @sortWins.
+  ///
+  /// In az, this message translates to:
+  /// **'Qələbə sayı'**
+  String get sortWins;
+
+  /// No description provided for @sortAverage.
+  ///
+  /// In az, this message translates to:
+  /// **'Orta qiymət'**
+  String get sortAverage;
+
+  /// No description provided for @sortLastWin.
+  ///
+  /// In az, this message translates to:
+  /// **'Son qələbə'**
+  String get sortLastWin;
+
+  /// No description provided for @sortName.
+  ///
+  /// In az, this message translates to:
+  /// **'Ad (A–Z)'**
+  String get sortName;
+
+  /// No description provided for @sortCompleted.
+  ///
+  /// In az, this message translates to:
+  /// **'Tamamlanan say'**
+  String get sortCompleted;
+
+  /// No description provided for @sortRate.
+  ///
+  /// In az, this message translates to:
+  /// **'Tamamlanma faizi'**
+  String get sortRate;
+
+  /// No description provided for @sortLastResult.
+  ///
+  /// In az, this message translates to:
+  /// **'Son nəticə'**
+  String get sortLastResult;
+
+  /// No description provided for @winsCount.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{{count} qələbə}}'**
+  String winsCount(int count);
+
+  /// No description provided for @buyersCount.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{{count} sifarişçi}}'**
+  String buyersCount(int count);
+
+  /// No description provided for @suppliersCount.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{{count} təchizatçı}}'**
+  String suppliersCount(int count);
+
+  /// No description provided for @winnersCount.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{{count} qalib şirkət}}'**
+  String winnersCount(int count);
+
+  /// No description provided for @companiesCount.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{{count} şirkət}}'**
+  String companiesCount(int count);
+
+  /// No description provided for @organisationsCount.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{{count} təşkilat}}'**
+  String organisationsCount(int count);
+
+  /// No description provided for @categoriesCount.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{{count} kateqoriya}}'**
+  String categoriesCount(int count);
+
+  /// No description provided for @lastWinOn.
+  ///
+  /// In az, this message translates to:
+  /// **'Son qələbə: {date}'**
+  String lastWinOn(String date);
+
+  /// No description provided for @lastResultOn.
+  ///
+  /// In az, this message translates to:
+  /// **'Son nəticə: {date}'**
+  String lastResultOn(String date);
+
+  /// No description provided for @kpiWinnersTotal.
+  ///
+  /// In az, this message translates to:
+  /// **'Qaliblərin ümumi məbləği'**
+  String get kpiWinnersTotal;
+
+  /// No description provided for @kpiWinnersAverage.
+  ///
+  /// In az, this message translates to:
+  /// **'Orta qalib qiyməti'**
+  String get kpiWinnersAverage;
+
+  /// No description provided for @kpiEstimateTotal.
+  ///
+  /// In az, this message translates to:
+  /// **'Ümumi smeta'**
+  String get kpiEstimateTotal;
+
+  /// No description provided for @kpiEstimateAverage.
+  ///
+  /// In az, this message translates to:
+  /// **'Orta smeta'**
+  String get kpiEstimateAverage;
+
+  /// No description provided for @kpiVsEstimate.
+  ///
+  /// In az, this message translates to:
+  /// **'Smetaya görə fərq'**
+  String get kpiVsEstimate;
+
+  /// No description provided for @kpiSaved.
+  ///
+  /// In az, this message translates to:
+  /// **'Qənaət: {amount}'**
+  String kpiSaved(String amount);
+
+  /// No description provided for @kpiMedian.
+  ///
+  /// In az, this message translates to:
+  /// **'Median: {amount}'**
+  String kpiMedian(String amount);
+
+  /// No description provided for @kpiAverage.
+  ///
+  /// In az, this message translates to:
+  /// **'Orta: {amount}'**
+  String kpiAverage(String amount);
+
+  /// No description provided for @kpiWins.
+  ///
+  /// In az, this message translates to:
+  /// **'Qələbə'**
+  String get kpiWins;
+
+  /// No description provided for @kpiPriceRange.
+  ///
+  /// In az, this message translates to:
+  /// **'Qiymət aralığı'**
+  String get kpiPriceRange;
+
+  /// No description provided for @kpiFirstWin.
+  ///
+  /// In az, this message translates to:
+  /// **'İlk qələbə'**
+  String get kpiFirstWin;
+
+  /// No description provided for @kpiCompleted.
+  ///
+  /// In az, this message translates to:
+  /// **'Tamamlanan'**
+  String get kpiCompleted;
+
+  /// No description provided for @kpiCancelled.
+  ///
+  /// In az, this message translates to:
+  /// **'Ləğv edilən'**
+  String get kpiCancelled;
+
+  /// No description provided for @kpiContracts.
+  ///
+  /// In az, this message translates to:
+  /// **'Müqavilə məbləği'**
+  String get kpiContracts;
+
+  /// No description provided for @kpiAverageContract.
+  ///
+  /// In az, this message translates to:
+  /// **'Orta müqavilə'**
+  String get kpiAverageContract;
+
+  /// No description provided for @kpiSuppliers.
+  ///
+  /// In az, this message translates to:
+  /// **'Təchizatçı'**
+  String get kpiSuppliers;
+
+  /// No description provided for @kpiTopShare.
+  ///
+  /// In az, this message translates to:
+  /// **'Ən böyüyünün payı {percent}'**
+  String kpiTopShare(String percent);
+
+  /// No description provided for @kpiCompletedTenders.
+  ///
+  /// In az, this message translates to:
+  /// **'Başa çatmış tender'**
+  String get kpiCompletedTenders;
+
+  /// No description provided for @kpiCancelledTenders.
+  ///
+  /// In az, this message translates to:
+  /// **'Ləğv edilmiş tender'**
+  String get kpiCancelledTenders;
+
+  /// No description provided for @kpiCancelShare.
+  ///
+  /// In az, this message translates to:
+  /// **'Ləğv payı: {percent}'**
+  String kpiCancelShare(String percent);
+
+  /// No description provided for @diffOver.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{{count} tender üzrə}}'**
+  String diffOver(int count);
+
+  /// No description provided for @estimateUnknown.
+  ///
+  /// In az, this message translates to:
+  /// **'Smeta məlum deyil'**
+  String get estimateUnknown;
+
+  /// No description provided for @followButton.
+  ///
+  /// In az, this message translates to:
+  /// **'İzlə'**
+  String get followButton;
+
+  /// No description provided for @followingButton.
+  ///
+  /// In az, this message translates to:
+  /// **'İzlənilir'**
+  String get followingButton;
+
+  /// No description provided for @followedCompanies.
+  ///
+  /// In az, this message translates to:
+  /// **'İzlədiyiniz şirkətlər'**
+  String get followedCompanies;
+
+  /// No description provided for @followedHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu şirkətlər yeni tender qazananda sizə e-poçt göndəririk.'**
+  String get followedHint;
+
+  /// No description provided for @followIntro.
+  ///
+  /// In az, this message translates to:
+  /// **'Şirkəti izləyin: o yeni tender qazananda sizə e-poçtla xəbər verək.'**
+  String get followIntro;
+
+  /// No description provided for @followAdded.
+  ///
+  /// In az, this message translates to:
+  /// **'Şirkət izlənilir'**
+  String get followAdded;
+
+  /// No description provided for @followRemoved.
+  ///
+  /// In az, this message translates to:
+  /// **'İzləmə dayandırıldı'**
+  String get followRemoved;
+
+  /// No description provided for @aliasesNote.
+  ///
+  /// In az, this message translates to:
+  /// **'Başqa yazılışları: {names}'**
+  String aliasesNote(String names);
+
+  /// No description provided for @voenUnknown.
+  ///
+  /// In az, this message translates to:
+  /// **'VÖEN hələ məlum deyil'**
+  String get voenUnknown;
+
+  /// No description provided for @chartMonthlyWins.
+  ///
+  /// In az, this message translates to:
+  /// **'Aylıq qələbələr'**
+  String get chartMonthlyWins;
+
+  /// No description provided for @chartMonthlyPurchases.
+  ///
+  /// In az, this message translates to:
+  /// **'Aylıq satınalmalar'**
+  String get chartMonthlyPurchases;
+
+  /// No description provided for @chartByDay.
+  ///
+  /// In az, this message translates to:
+  /// **'Başa çatmış tenderlər: günlər üzrə'**
+  String get chartByDay;
+
+  /// No description provided for @chartByWeek.
+  ///
+  /// In az, this message translates to:
+  /// **'Başa çatmış tenderlər: həftələr üzrə'**
+  String get chartByWeek;
+
+  /// No description provided for @chartByMonth.
+  ///
+  /// In az, this message translates to:
+  /// **'Başa çatmış tenderlər: aylar üzrə'**
+  String get chartByMonth;
+
+  /// No description provided for @chartPartial.
+  ///
+  /// In az, this message translates to:
+  /// **'natamam dövr'**
+  String get chartPartial;
+
+  /// No description provided for @chartTable.
+  ///
+  /// In az, this message translates to:
+  /// **'Cədvəl kimi göstər'**
+  String get chartTable;
+
+  /// No description provided for @seasonTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Mövsümlük'**
+  String get seasonTitle;
+
+  /// No description provided for @seasonHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Hər ayın ildəki orta payı, {from}–{to}'**
+  String seasonHint(int from, int to);
+
+  /// No description provided for @seasonAverage.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{ildə orta hesabla {count} tender}}'**
+  String seasonAverage(int count);
+
+  /// No description provided for @sectionPriceBuckets.
+  ///
+  /// In az, this message translates to:
+  /// **'Qiymət aralıqları'**
+  String get sectionPriceBuckets;
+
+  /// No description provided for @sectionTopBuyers.
+  ///
+  /// In az, this message translates to:
+  /// **'Əsas sifarişçilər'**
+  String get sectionTopBuyers;
+
+  /// No description provided for @sectionSuppliers.
+  ///
+  /// In az, this message translates to:
+  /// **'Əsas təchizatçılar'**
+  String get sectionSuppliers;
+
+  /// No description provided for @sectionCancelReasons.
+  ///
+  /// In az, this message translates to:
+  /// **'Ləğv səbəbləri'**
+  String get sectionCancelReasons;
+
+  /// No description provided for @sectionRecentWins.
+  ///
+  /// In az, this message translates to:
+  /// **'Son qələbələr'**
+  String get sectionRecentWins;
+
+  /// No description provided for @sectionRecentResults.
+  ///
+  /// In az, this message translates to:
+  /// **'Son nəticələr'**
+  String get sectionRecentResults;
+
+  /// No description provided for @sectionOpenTenders.
+  ///
+  /// In az, this message translates to:
+  /// **'Açıq tenderlər'**
+  String get sectionOpenTenders;
+
+  /// No description provided for @openTendersLocked.
+  ///
+  /// In az, this message translates to:
+  /// **'Açıq tenderlərin siyahısı ödənişli paketlərdə görünür.'**
+  String get openTendersLocked;
+
+  /// No description provided for @sectionFields.
+  ///
+  /// In az, this message translates to:
+  /// **'Sahələr üzrə'**
+  String get sectionFields;
+
+  /// No description provided for @sectionWinnerPrices.
+  ///
+  /// In az, this message translates to:
+  /// **'Qalib qiymət aralıqları'**
+  String get sectionWinnerPrices;
+
+  /// No description provided for @shareByCount.
+  ///
+  /// In az, this message translates to:
+  /// **'Sayca'**
+  String get shareByCount;
+
+  /// No description provided for @shareByAmount.
+  ///
+  /// In az, this message translates to:
+  /// **'Məbləğcə'**
+  String get shareByAmount;
+
+  /// No description provided for @unpricedNote.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{{count} tenderin qalib qiyməti məlum deyil, aralıqlara daxil edilməyib.}}'**
+  String unpricedNote(int count);
+
+  /// No description provided for @sectionLargestBuyers.
+  ///
+  /// In az, this message translates to:
+  /// **'Ən böyük sifarişçilər'**
+  String get sectionLargestBuyers;
+
+  /// No description provided for @sectionTopWinners.
+  ///
+  /// In az, this message translates to:
+  /// **'Ən çox qazanan şirkətlər'**
+  String get sectionTopWinners;
+
+  /// No description provided for @allCategories.
+  ///
+  /// In az, this message translates to:
+  /// **'Bütün sahələr'**
+  String get allCategories;
+
+  /// No description provided for @showAll.
+  ///
+  /// In az, this message translates to:
+  /// **'Hamısı'**
+  String get showAll;
+
+  /// No description provided for @valueMillion.
+  ///
+  /// In az, this message translates to:
+  /// **'{value} mln'**
+  String valueMillion(String value);
+
+  /// No description provided for @valueBillion.
+  ///
+  /// In az, this message translates to:
+  /// **'{value} mlrd'**
+  String valueBillion(String value);
 }
 
 class _AppLocalizationsDelegate

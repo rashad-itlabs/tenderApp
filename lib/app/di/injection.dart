@@ -28,6 +28,18 @@ import '../../features/faq/data/services/local_faq_service.dart';
 import '../../features/faq/domain/repositories/faq_repository.dart';
 import '../../features/faq/presentation/bloc/faq_bloc.dart';
 import '../../features/home/presentation/bloc/home_bloc.dart';
+import '../../features/intel/data/repositories/intel_repository_impl.dart';
+import '../../features/intel/data/services/intel_service.dart';
+import '../../features/intel/data/services/mock_intel_service.dart';
+import '../../features/intel/data/services/remote_intel_service.dart';
+import '../../features/intel/domain/entities/company.dart';
+import '../../features/intel/domain/entities/intel.dart';
+import '../../features/intel/domain/entities/past_tender.dart';
+import '../../features/intel/domain/repositories/intel_repository.dart';
+import '../../features/intel/presentation/bloc/availability/intel_availability_bloc.dart';
+import '../../features/intel/presentation/bloc/detail/intel_detail_bloc.dart';
+import '../../features/intel/presentation/bloc/follows/follows_bloc.dart';
+import '../../features/intel/presentation/bloc/list/intel_list_bloc.dart';
 import '../../features/notifications/data/repositories/notification_repository_impl.dart';
 import '../../features/notifications/data/services/feed_notification_service.dart';
 import '../../features/notifications/data/services/mock_notification_service.dart';
@@ -99,12 +111,15 @@ Future<void> configureDependencies({bool useMocks = ApiConfig.useMocks}) async {
     ..registerLazySingleton<SubscriptionRepository>(() => SubscriptionRepositoryImpl(sl()))
     ..registerLazySingleton<ProfileRepository>(() => ProfileRepositoryImpl(sl(), sl()))
     ..registerLazySingleton<FaqRepository>(() => FaqRepositoryImpl(sl()))
+    ..registerLazySingleton<IntelRepository>(() => IntelRepositoryImpl(sl(), sl()))
 
     // Tətbiq səviyyəli bloc-lar (bütün ekranlar üçün ortaq)
     ..registerLazySingleton<SettingsBloc>(() => SettingsBloc(sl()))
     ..registerLazySingleton<AuthBloc>(() => AuthBloc(sl()))
     ..registerLazySingleton<SavedTendersBloc>(() => SavedTendersBloc(sl(), accessChanges: _accessChanges))
     ..registerLazySingleton<NotificationsBloc>(() => NotificationsBloc(sl(), accessChanges: _accessChanges))
+    ..registerLazySingleton<FollowsBloc>(() => FollowsBloc(sl(), accessChanges: _accessChanges))
+    ..registerLazySingleton<IntelAvailabilityBloc>(() => IntelAvailabilityBloc(sl(), accessChanges: _accessChanges))
 
     // Ekran bloc-ları (hər açılışda yenisi)
     ..registerFactory<SplashBloc>(() => SplashBloc(sl(), sl()))
@@ -126,7 +141,27 @@ Future<void> configureDependencies({bool useMocks = ApiConfig.useMocks}) async {
     ..registerFactory<PaymentsBloc>(() => PaymentsBloc(sl()))
     ..registerFactory<ProfileBloc>(() => ProfileBloc(sl(), sl(), sl()))
     ..registerFactoryParam<ProfileEditBloc, User, void>((user, _) => ProfileEditBloc(sl(), user))
-    ..registerFactory<FaqBloc>(() => FaqBloc(sl()));
+    ..registerFactory<FaqBloc>(() => FaqBloc(sl()))
+
+    // Kəşfiyyat
+    ..registerFactoryParam<PastTendersBloc, PastTenderFilter, void>(
+      (filter, _) => IntelListBloc(sl<IntelRepository>().getPastTenders, filter, accessChanges: _accessChanges),
+    )
+    ..registerFactoryParam<CompetitorsBloc, CompanyFilter<CompetitorSort>, void>(
+      (filter, _) => IntelListBloc(sl<IntelRepository>().getCompetitors, filter, accessChanges: _accessChanges),
+    )
+    ..registerFactoryParam<BuyersBloc, CompanyFilter<BuyerSort>, void>(
+      (filter, _) => IntelListBloc(sl<IntelRepository>().getBuyers, filter, accessChanges: _accessChanges),
+    )
+    ..registerFactoryParam<CompetitorBloc, CompanyQuery, void>(
+      (query, _) => IntelDetailBloc(sl<IntelRepository>().getCompetitor, query, accessChanges: _accessChanges),
+    )
+    ..registerFactoryParam<BuyerBloc, CompanyQuery, void>(
+      (query, _) => IntelDetailBloc(sl<IntelRepository>().getBuyer, query, accessChanges: _accessChanges),
+    )
+    ..registerFactoryParam<AnalyticsBloc, AnalyticsQuery, void>(
+      (query, _) => IntelDetailBloc(sl<IntelRepository>().getAnalytics, query, accessChanges: _accessChanges),
+    );
 }
 
 /// Paket alınanda bağlı bölmələr yenidən yüklənir.
@@ -141,7 +176,8 @@ void _registerRemoteServices() {
     ..registerLazySingleton<CategoryService>(() => RemoteCategoryService(sl()))
     ..registerLazySingleton<NotificationService>(() => FeedNotificationService(sl(), sl(), sl()))
     ..registerLazySingleton<SubscriptionService>(() => RemoteSubscriptionService(sl(), sl()))
-    ..registerLazySingleton<ProfileService>(() => RemoteProfileService(sl()));
+    ..registerLazySingleton<ProfileService>(() => RemoteProfileService(sl()))
+    ..registerLazySingleton<IntelService>(() => RemoteIntelService(sl(), sl()));
 }
 
 void _registerMockServices() {
@@ -151,5 +187,6 @@ void _registerMockServices() {
     ..registerLazySingleton<CategoryService>(() => MockCategoryService(sl(), sl()))
     ..registerLazySingleton<NotificationService>(MockNotificationService.new)
     ..registerLazySingleton<SubscriptionService>(() => MockSubscriptionService(sl()))
-    ..registerLazySingleton<ProfileService>(() => const MockProfileService());
+    ..registerLazySingleton<ProfileService>(() => const MockProfileService())
+    ..registerLazySingleton<IntelService>(MockIntelService.new);
 }

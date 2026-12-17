@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tender/core/bloc/status.dart';
+import 'package:tender/core/constants/app_constants.dart';
 import 'package:tender/core/models/paged_result.dart';
 import 'package:tender/core/result/result.dart';
 import 'package:tender/features/tenders/data/services/mock/tender_mock_data.dart';
@@ -16,10 +17,11 @@ class _PagedRepository implements TenderRepository {
   static final _all = TenderMockData.all.take(30).map((t) => t.toEntity()).toList();
 
   Completer<void>? gate;
+  Completer<void>? firstPageGate;
 
   @override
   Future<Result<PagedResult<Tender>>> getTenders(TenderFilter filter, {int page = 1, int? pageSize}) async {
-    if (page > 1) await gate?.future;
+    await (page > 1 ? gate : firstPageGate)?.future;
     return Ok(PagedResult(
       items: _all.skip((page - 1) * 10).take(10).toList(),
       total: _all.length,
@@ -76,5 +78,19 @@ void main() {
     bloc.add(const TenderListNextPageRequested());
     await _settle();
     expect(bloc.state.tenders, hasLength(20));
+  });
+
+  test('cavab gələnə qədər mətn dəyişib geri qayıdanda yüklənmə ilişmir', () async {
+    final gate = repository.firstPageGate = Completer<void>();
+    bloc.add(const TenderListQueryChanged('nasos'));
+    await Future<void>.delayed(AppConstants.searchDebounce * 1.5);
+    expect(bloc.state.status, LoadStatus.loading);
+    bloc
+      ..add(const TenderListQueryChanged('nasosl'))
+      ..add(const TenderListQueryChanged('nasos'));
+    await _settle();
+    gate.complete();
+    await Future<void>.delayed(AppConstants.searchDebounce * 1.5);
+    expect((bloc.state.status, bloc.state.filter.query), (LoadStatus.success, 'nasos'));
   });
 }

@@ -22,6 +22,7 @@
   "commonLinkCopied": "Keçid kopyalandı",
   "navHome": "Ana səhifə",
   "navTenders": "Tenderlər",
+  "navAnalytics": "Analitika",
   "navNotifications": "Bildirişlər",
   "navSaved": "Seçilmişlər",
   "navProfile": "Kabinet",
@@ -607,6 +608,279 @@
         "type": "String"
       },
       "to": {
+        "type": "String"
+      }
+    }
+  },
+  "intelTitle": "Analitika",
+  "pastTendersTitle": "Keçmiş tenderlər",
+  "competitorsTitle": "Rəqiblər",
+  "buyersTitle": "Sifarişçilər",
+  "analyticsTitle": "Bazar analitikası",
+  "intelFreeNote": "Pulsuz hesabda son {days} günün nəticələri göstərilir. Bütün tarixçə və şirkət izləmə ödənişli paketlərdədir.",
+  "@intelFreeNote": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "intelSource": "Məlumatlar etender.gov.az portalının açıq nəticələrindən gündəlik toplanır.",
+  "intelArchiveLoading": "Nəticələr arxivi hələ doldurulur. Bir az sonra yenidən baxın.",
+  "intelEmpty": "Heç nə tapılmadı",
+  "intelNoResults": "Seçilmiş dövrdə nəticə yoxdur",
+  "intelNoResultsFree": "Daha əvvəlki nəticələr ödənişli paketlərdə görünür.",
+  "periodAll": "Bütün dövr",
+  "periodYear": "Son 12 ay",
+  "periodQuarter": "Son 90 gün",
+  "periodFree": "Son {days} gün",
+  "@periodFree": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "pastCompleted": "Başa çatmış",
+  "pastCancelled": "Ləğv edilmiş",
+  "pastSearchHint": "Tender adı...",
+  "competitorSearchHint": "Şirkət adı...",
+  "buyerSearchHint": "Təşkilat adı və ya VÖEN...",
+  "winnerLabel": "Qalib şirkət",
+  "buyerLabel": "Sifarişçi",
+  "priceFrom": "Min. məbləğ, ₼",
+  "priceTo": "Maks. məbləğ, ₼",
+  "dateRange": "Tarix aralığı",
+  "dateRangeAny": "İstənilən tarix",
+  "minWins": "Qələbə sayı, ən azı",
+  "minPurchases": "Satınalma sayı, ən azı",
+  "applyFilters": "Göstər",
+  "sortPriceDesc": "Məbləğ: çoxdan aza",
+  "sortPriceAsc": "Məbləğ: azdan çoxa",
+  "sortSavings": "Ən böyük qənaət",
+  "sortTotal": "Ümumi məbləğ",
+  "sortWins": "Qələbə sayı",
+  "sortAverage": "Orta qiymət",
+  "sortLastWin": "Son qələbə",
+  "sortName": "Ad (A–Z)",
+  "sortCompleted": "Tamamlanan say",
+  "sortRate": "Tamamlanma faizi",
+  "sortLastResult": "Son nəticə",
+  "winsCount": "{count, plural, other{{count} qələbə}}",
+  "@winsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "buyersCount": "{count, plural, other{{count} sifarişçi}}",
+  "@buyersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "suppliersCount": "{count, plural, other{{count} təchizatçı}}",
+  "@suppliersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "winnersCount": "{count, plural, other{{count} qalib şirkət}}",
+  "@winnersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "companiesCount": "{count, plural, other{{count} şirkət}}",
+  "@companiesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "organisationsCount": "{count, plural, other{{count} təşkilat}}",
+  "@organisationsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "categoriesCount": "{count, plural, other{{count} kateqoriya}}",
+  "@categoriesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lastWinOn": "Son qələbə: {date}",
+  "@lastWinOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "lastResultOn": "Son nəticə: {date}",
+  "@lastResultOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiWinnersTotal": "Qaliblərin ümumi məbləği",
+  "kpiWinnersAverage": "Orta qalib qiyməti",
+  "kpiEstimateTotal": "Ümumi smeta",
+  "kpiEstimateAverage": "Orta smeta",
+  "kpiVsEstimate": "Smetaya görə fərq",
+  "kpiSaved": "Qənaət: {amount}",
+  "@kpiSaved": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiMedian": "Median: {amount}",
+  "@kpiMedian": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiAverage": "Orta: {amount}",
+  "@kpiAverage": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiWins": "Qələbə",
+  "kpiPriceRange": "Qiymət aralığı",
+  "kpiFirstWin": "İlk qələbə",
+  "kpiCompleted": "Tamamlanan",
+  "kpiCancelled": "Ləğv edilən",
+  "kpiContracts": "Müqavilə məbləği",
+  "kpiAverageContract": "Orta müqavilə",
+  "kpiSuppliers": "Təchizatçı",
+  "kpiTopShare": "Ən böyüyünün payı {percent}",
+  "@kpiTopShare": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "kpiCompletedTenders": "Başa çatmış tender",
+  "kpiCancelledTenders": "Ləğv edilmiş tender",
+  "kpiCancelShare": "Ləğv payı: {percent}",
+  "@kpiCancelShare": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "diffOver": "{count, plural, other{{count} tender üzrə}}",
+  "@diffOver": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "estimateUnknown": "Smeta məlum deyil",
+  "followButton": "İzlə",
+  "followingButton": "İzlənilir",
+  "followedCompanies": "İzlədiyiniz şirkətlər",
+  "followedHint": "Bu şirkətlər yeni tender qazananda sizə e-poçt göndəririk.",
+  "followIntro": "Şirkəti izləyin: o yeni tender qazananda sizə e-poçtla xəbər verək.",
+  "followAdded": "Şirkət izlənilir",
+  "followRemoved": "İzləmə dayandırıldı",
+  "aliasesNote": "Başqa yazılışları: {names}",
+  "@aliasesNote": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "voenUnknown": "VÖEN hələ məlum deyil",
+  "chartMonthlyWins": "Aylıq qələbələr",
+  "chartMonthlyPurchases": "Aylıq satınalmalar",
+  "chartByDay": "Başa çatmış tenderlər: günlər üzrə",
+  "chartByWeek": "Başa çatmış tenderlər: həftələr üzrə",
+  "chartByMonth": "Başa çatmış tenderlər: aylar üzrə",
+  "chartPartial": "natamam dövr",
+  "chartTable": "Cədvəl kimi göstər",
+  "seasonTitle": "Mövsümlük",
+  "seasonHint": "Hər ayın ildəki orta payı, {from}–{to}",
+  "@seasonHint": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonAverage": "{count, plural, other{ildə orta hesabla {count} tender}}",
+  "@seasonAverage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sectionPriceBuckets": "Qiymət aralıqları",
+  "sectionTopBuyers": "Əsas sifarişçilər",
+  "sectionSuppliers": "Əsas təchizatçılar",
+  "sectionCancelReasons": "Ləğv səbəbləri",
+  "sectionRecentWins": "Son qələbələr",
+  "sectionRecentResults": "Son nəticələr",
+  "sectionOpenTenders": "Açıq tenderlər",
+  "openTendersLocked": "Açıq tenderlərin siyahısı ödənişli paketlərdə görünür.",
+  "sectionFields": "Sahələr üzrə",
+  "sectionWinnerPrices": "Qalib qiymət aralıqları",
+  "shareByCount": "Sayca",
+  "shareByAmount": "Məbləğcə",
+  "unpricedNote": "{count, plural, other{{count} tenderin qalib qiyməti məlum deyil, aralıqlara daxil edilməyib.}}",
+  "@unpricedNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sectionLargestBuyers": "Ən böyük sifarişçilər",
+  "sectionTopWinners": "Ən çox qazanan şirkətlər",
+  "allCategories": "Bütün sahələr",
+  "showAll": "Hamısı",
+  "valueMillion": "{value} mln",
+  "@valueMillion": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "valueBillion": "{value} mlrd",
+  "@valueBillion": {
+    "placeholders": {
+      "value": {
         "type": "String"
       }
     }

@@ -22,6 +22,7 @@ import '../../../../core/widgets/misc.dart';
 import '../../../../core/widgets/section_header.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../auth/presentation/bloc/auth/auth_bloc.dart';
+import '../../../intel/presentation/bloc/availability/intel_availability_bloc.dart';
 import '../../../notifications/presentation/bloc/notifications_bloc.dart';
 import '../../../subscription/domain/entities/subscription.dart';
 import '../../../subscription/presentation/plan_labels.dart';
@@ -199,7 +200,10 @@ class _Greeting extends StatelessWidget {
           size: 46,
           showDot: unread > 0,
           tooltip: context.l10n.navNotifications,
-          onTap: () => context.go(AppRoutes.notifications),
+          // Bildirişlər alt menyudadırsa, ora keçilir, yoxdursa, üstə açılır.
+          onTap: () => context.read<IntelAvailabilityBloc>().state.enabled
+              ? context.push(AppRoutes.notifications)
+              : context.go(AppRoutes.notificationsTab),
         ),
       ],
     );
