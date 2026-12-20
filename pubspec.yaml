@@ -35,6 +35,22 @@ dev_dependencies:
     sdk: flutter
   flutter_lints: ^6.0.0
   bloc_test: ^10.0.1
+  flutter_launcher_icons: ^0.14.4
+
+# Tətbiq ikonu. Mənbə şəkilləri dəyişəndə: dart run flutter_launcher_icons
+# Diqqət: paket project.pbxproj-da GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS dəyərini
+# səhvən "AppIcon" edir; işə saldıqdan sonra həmin faylı geri qaytarın (git checkout).
+flutter_launcher_icons:
+  image_path: assets/icon/app_icon.png
+  ios: true
+  remove_alpha_ios: true
+  android: true
+  # Android 7 və aşağı: sistem küncləri kəsmir, ona görə yuvarlaq variant
+  image_path_android: assets/icon/app_icon_rounded.png
+  # Android 8+ (adaptive) və Android 13+ (mövzu rəngli) ikon
+  adaptive_icon_background: assets/icon/app_icon_background.png
+  adaptive_icon_foreground: assets/icon/app_icon_foreground.png
+  adaptive_icon_monochrome: assets/icon/app_icon_foreground.png
 
 flutter:
   uses-material-design: true
