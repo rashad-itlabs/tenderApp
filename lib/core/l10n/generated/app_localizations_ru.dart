@@ -754,6 +754,188 @@ class AppLocalizationsRu extends AppLocalizations {
   String get contactsTitle => 'Контактные лица';
 
   @override
+  String contactsPeople(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count человека отвечают за закупку',
+      many: '$count человек отвечают за закупку',
+      few: '$count человека отвечают за закупку',
+      one: '$count человек отвечает за закупку',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get contactsHint =>
+      'Имя, должность, телефон и эл. почта открываются одной кнопкой.';
+
+  @override
+  String contactsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Сегодня можно открыть ещё $count организации.',
+      many: 'Сегодня можно открыть ещё $count организаций.',
+      few: 'Сегодня можно открыть ещё $count организации.',
+      one: 'Сегодня можно открыть ещё $count организацию.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get contactsOpenedToday =>
+      'Вы уже открывали их сегодня, повторный просмотр не расходует лимит.';
+
+  @override
+  String get contactsOpen => 'Открыть контакты';
+
+  @override
+  String get contactsView => 'Посмотреть контакты';
+
+  @override
+  String phoneExtension(String number) {
+    return 'доб. $number';
+  }
+
+  @override
+  String get contactsSection => 'Контакты';
+
+  @override
+  String get contactsTabOrganisations => 'Организации';
+
+  @override
+  String get contactsTabPeople => 'Лица';
+
+  @override
+  String get contactsTabBetween => 'Посредники';
+
+  @override
+  String get contactsTabOpened => 'Открытые сегодня';
+
+  @override
+  String get contactsBetween => 'Посредник';
+
+  @override
+  String get contactsBetweenHint =>
+      'Лица, указанные в тендерах трёх и более организаций.';
+
+  @override
+  String get contactsWithOpen => 'Есть открытый тендер';
+
+  @override
+  String get contactsNew => 'Новые за 90 дней';
+
+  @override
+  String get contactsActivity => 'Активность';
+
+  @override
+  String get contactsActiveQuarter => 'Был тендер за 3 месяца';
+
+  @override
+  String get contactsActiveYear => 'Был тендер за 12 месяцев';
+
+  @override
+  String get contactsSortActive => 'Самые активные';
+
+  @override
+  String get contactsSortOpen => 'Больше открытых тендеров';
+
+  @override
+  String get contactsSortRecent => 'Последний тендер';
+
+  @override
+  String peopleCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count лица',
+      many: '$count лиц',
+      few: '$count лица',
+      one: '$count лицо',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contactsBetweenCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count посредника',
+      many: '$count посредников',
+      few: '$count посредника',
+      one: '$count посредник',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contactsOpenedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Сегодня открыто $count',
+      many: 'Сегодня открыто $count',
+      few: 'Сегодня открыто $count',
+      one: 'Сегодня открыт $count',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contactsOpenTenders(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count открытых',
+      many: '$count открытых',
+      few: '$count открытых',
+      one: '$count открытый',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contactsLastTender(String date) {
+    return 'Последний тендер: $date';
+  }
+
+  @override
+  String contactsLastSeen(String date) {
+    return 'последний $date';
+  }
+
+  @override
+  String contactsUsed(String count) {
+    return 'Открыто сегодня: $count';
+  }
+
+  @override
+  String get contactsNoPosition => 'Должность не указана';
+
+  @override
+  String get contactsOpenOne => 'Открыть контакт';
+
+  @override
+  String get contactsOpenedBadge => 'Открыто';
+
+  @override
+  String get contactsOpenedEmpty => 'Сегодня вы ещё не открывали контакты.';
+
+  @override
+  String contactsOrganisations(String names) {
+    return 'Организации: $names';
+  }
+
+  @override
+  String get contactsBuyerProfile => 'Профиль организации';
+
+  @override
+  String get contactsSource =>
+      'Этих лиц организации сами указывают в своих тендерах на etender.gov.az.';
+
+  @override
   String get helpButton => 'Помощь с документами';
 
   @override

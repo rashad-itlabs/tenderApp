@@ -736,6 +736,170 @@ class AppLocalizationsAz extends AppLocalizations {
   String get contactsTitle => 'Əlaqədar şəxslər';
 
   @override
+  String contactsPeople(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nəfər satınalmaya cavabdehdir',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get contactsHint =>
+      'Ad, vəzifə, telefon və e-poçt bir düymə ilə açılır.';
+
+  @override
+  String contactsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Bu gün daha $count təşkilat aça bilərsiniz.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get contactsOpenedToday =>
+      'Bu gün açmısınız, yenidən baxmaq limiti azaltmır.';
+
+  @override
+  String get contactsOpen => 'Əlaqələri aç';
+
+  @override
+  String get contactsView => 'Əlaqələrə bax';
+
+  @override
+  String phoneExtension(String number) {
+    return 'daxili $number';
+  }
+
+  @override
+  String get contactsSection => 'Əlaqələr';
+
+  @override
+  String get contactsTabOrganisations => 'Təşkilatlar';
+
+  @override
+  String get contactsTabPeople => 'Şəxslər';
+
+  @override
+  String get contactsTabBetween => 'Vasitəçilər';
+
+  @override
+  String get contactsTabOpened => 'Bu gün açdıqlarım';
+
+  @override
+  String get contactsBetween => 'Vasitəçi';
+
+  @override
+  String get contactsBetweenHint =>
+      'Üç və daha çox təşkilatın tenderlərində göstərilən şəxslər.';
+
+  @override
+  String get contactsWithOpen => 'Açıq tenderi var';
+
+  @override
+  String get contactsNew => 'Son 90 gündə yeni';
+
+  @override
+  String get contactsActivity => 'Aktivlik';
+
+  @override
+  String get contactsActiveQuarter => 'Son 3 ayda tenderi olub';
+
+  @override
+  String get contactsActiveYear => 'Son 12 ayda tenderi olub';
+
+  @override
+  String get contactsSortActive => 'Ən aktivlər';
+
+  @override
+  String get contactsSortOpen => 'Açıq tenderi çox olan';
+
+  @override
+  String get contactsSortRecent => 'Son tender';
+
+  @override
+  String peopleCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count şəxs',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contactsBetweenCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count vasitəçi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contactsOpenedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count əlaqə bu gün açılıb',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contactsOpenTenders(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count açıq',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contactsLastTender(String date) {
+    return 'Son tender: $date';
+  }
+
+  @override
+  String contactsLastSeen(String date) {
+    return 'sonuncu $date';
+  }
+
+  @override
+  String contactsUsed(String count) {
+    return 'Bu gün açılıb: $count';
+  }
+
+  @override
+  String get contactsNoPosition => 'Vəzifə göstərilməyib';
+
+  @override
+  String get contactsOpenOne => 'Əlaqəni aç';
+
+  @override
+  String get contactsOpenedBadge => 'Açılıb';
+
+  @override
+  String get contactsOpenedEmpty => 'Bu gün hələ heç bir əlaqə açmamısınız.';
+
+  @override
+  String contactsOrganisations(String names) {
+    return 'Təşkilatlar: $names';
+  }
+
+  @override
+  String get contactsBuyerProfile => 'Təşkilatın profilinə bax';
+
+  @override
+  String get contactsSource =>
+      'Şəxsləri təşkilatlar etender.gov.az portalındakı tenderlərində özləri göstərir.';
+
+  @override
   String get helpButton => 'Sənəd hazırlığında kömək';
 
   @override

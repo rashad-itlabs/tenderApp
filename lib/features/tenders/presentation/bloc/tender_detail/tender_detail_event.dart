@@ -32,6 +32,11 @@ final class TenderDetailHelpRequested extends TenderDetailEvent {
   List<Object?> get props => [request];
 }
 
+/// "Əlaqələri aç" düyməsi.
+final class TenderDetailContactsRequested extends TenderDetailEvent {
+  const TenderDetailContactsRequested();
+}
+
 /// Bu tender üzrə xatırlatmaları açıb-bağlayır.
 final class TenderDetailFollowToggled extends TenderDetailEvent {
   const TenderDetailFollowToggled();

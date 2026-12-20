@@ -11,6 +11,19 @@ abstract final class TenderMockData {
 
   static final List<TenderModel> all = _generate();
 
+  /// Hər tenderdə eyni şəxslər; detalda yoxdur, `openContacts` qaytarır.
+  static const contacts = [
+    TenderContact(
+      name: 'Aytən Quliyeva',
+      position: 'Satınalma üzrə mütəxəssis',
+      phone: '+994125550101',
+      phoneLabel: '+994 12 555 01 01',
+      phoneExt: '105',
+      email: 'ayten@example.test',
+    ),
+    TenderContact(name: 'Elçin Məmmədov', position: 'Şöbə müdiri', phoneNote: '555-01-0X'),
+  ];
+
   static TenderModel? byId(String id) {
     for (final t in all) {
       if (t.id == id) return t;
@@ -171,9 +184,7 @@ abstract final class TenderMockData {
             viewFee: 50,
             participationFee: x.budget == null ? null : x.budget! * .01,
             documents: _docs(id, r),
-            contacts: const [
-              TenderContact(name: 'Aytən Quliyeva', position: 'Satınalma üzrə mütəxəssis', phone: '+994125550101'),
-            ],
+            hiddenContacts: HiddenContacts(people: contacts.length, left: 50),
             lots: [TenderLot(name: x.title, quantity: '1', unit: 'dəst')],
             lotCount: 1,
           );

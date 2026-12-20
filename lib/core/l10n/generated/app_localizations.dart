@@ -1420,6 +1420,222 @@ abstract class AppLocalizations {
   /// **'Əlaqədar şəxslər'**
   String get contactsTitle;
 
+  /// No description provided for @contactsPeople.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{{count} nəfər satınalmaya cavabdehdir}}'**
+  String contactsPeople(int count);
+
+  /// No description provided for @contactsHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Ad, vəzifə, telefon və e-poçt bir düymə ilə açılır.'**
+  String get contactsHint;
+
+  /// No description provided for @contactsLeft.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{Bu gün daha {count} təşkilat aça bilərsiniz.}}'**
+  String contactsLeft(int count);
+
+  /// No description provided for @contactsOpenedToday.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu gün açmısınız, yenidən baxmaq limiti azaltmır.'**
+  String get contactsOpenedToday;
+
+  /// No description provided for @contactsOpen.
+  ///
+  /// In az, this message translates to:
+  /// **'Əlaqələri aç'**
+  String get contactsOpen;
+
+  /// No description provided for @contactsView.
+  ///
+  /// In az, this message translates to:
+  /// **'Əlaqələrə bax'**
+  String get contactsView;
+
+  /// No description provided for @phoneExtension.
+  ///
+  /// In az, this message translates to:
+  /// **'daxili {number}'**
+  String phoneExtension(String number);
+
+  /// No description provided for @contactsSection.
+  ///
+  /// In az, this message translates to:
+  /// **'Əlaqələr'**
+  String get contactsSection;
+
+  /// No description provided for @contactsTabOrganisations.
+  ///
+  /// In az, this message translates to:
+  /// **'Təşkilatlar'**
+  String get contactsTabOrganisations;
+
+  /// No description provided for @contactsTabPeople.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəxslər'**
+  String get contactsTabPeople;
+
+  /// No description provided for @contactsTabBetween.
+  ///
+  /// In az, this message translates to:
+  /// **'Vasitəçilər'**
+  String get contactsTabBetween;
+
+  /// No description provided for @contactsTabOpened.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu gün açdıqlarım'**
+  String get contactsTabOpened;
+
+  /// No description provided for @contactsBetween.
+  ///
+  /// In az, this message translates to:
+  /// **'Vasitəçi'**
+  String get contactsBetween;
+
+  /// No description provided for @contactsBetweenHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Üç və daha çox təşkilatın tenderlərində göstərilən şəxslər.'**
+  String get contactsBetweenHint;
+
+  /// No description provided for @contactsWithOpen.
+  ///
+  /// In az, this message translates to:
+  /// **'Açıq tenderi var'**
+  String get contactsWithOpen;
+
+  /// No description provided for @contactsNew.
+  ///
+  /// In az, this message translates to:
+  /// **'Son 90 gündə yeni'**
+  String get contactsNew;
+
+  /// No description provided for @contactsActivity.
+  ///
+  /// In az, this message translates to:
+  /// **'Aktivlik'**
+  String get contactsActivity;
+
+  /// No description provided for @contactsActiveQuarter.
+  ///
+  /// In az, this message translates to:
+  /// **'Son 3 ayda tenderi olub'**
+  String get contactsActiveQuarter;
+
+  /// No description provided for @contactsActiveYear.
+  ///
+  /// In az, this message translates to:
+  /// **'Son 12 ayda tenderi olub'**
+  String get contactsActiveYear;
+
+  /// No description provided for @contactsSortActive.
+  ///
+  /// In az, this message translates to:
+  /// **'Ən aktivlər'**
+  String get contactsSortActive;
+
+  /// No description provided for @contactsSortOpen.
+  ///
+  /// In az, this message translates to:
+  /// **'Açıq tenderi çox olan'**
+  String get contactsSortOpen;
+
+  /// No description provided for @contactsSortRecent.
+  ///
+  /// In az, this message translates to:
+  /// **'Son tender'**
+  String get contactsSortRecent;
+
+  /// No description provided for @peopleCount.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{{count} şəxs}}'**
+  String peopleCount(int count);
+
+  /// No description provided for @contactsBetweenCount.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{{count} vasitəçi}}'**
+  String contactsBetweenCount(int count);
+
+  /// No description provided for @contactsOpenedCount.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{{count} əlaqə bu gün açılıb}}'**
+  String contactsOpenedCount(int count);
+
+  /// No description provided for @contactsOpenTenders.
+  ///
+  /// In az, this message translates to:
+  /// **'{count, plural, other{{count} açıq}}'**
+  String contactsOpenTenders(int count);
+
+  /// No description provided for @contactsLastTender.
+  ///
+  /// In az, this message translates to:
+  /// **'Son tender: {date}'**
+  String contactsLastTender(String date);
+
+  /// No description provided for @contactsLastSeen.
+  ///
+  /// In az, this message translates to:
+  /// **'sonuncu {date}'**
+  String contactsLastSeen(String date);
+
+  /// No description provided for @contactsUsed.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu gün açılıb: {count}'**
+  String contactsUsed(String count);
+
+  /// No description provided for @contactsNoPosition.
+  ///
+  /// In az, this message translates to:
+  /// **'Vəzifə göstərilməyib'**
+  String get contactsNoPosition;
+
+  /// No description provided for @contactsOpenOne.
+  ///
+  /// In az, this message translates to:
+  /// **'Əlaqəni aç'**
+  String get contactsOpenOne;
+
+  /// No description provided for @contactsOpenedBadge.
+  ///
+  /// In az, this message translates to:
+  /// **'Açılıb'**
+  String get contactsOpenedBadge;
+
+  /// No description provided for @contactsOpenedEmpty.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu gün hələ heç bir əlaqə açmamısınız.'**
+  String get contactsOpenedEmpty;
+
+  /// No description provided for @contactsOrganisations.
+  ///
+  /// In az, this message translates to:
+  /// **'Təşkilatlar: {names}'**
+  String contactsOrganisations(String names);
+
+  /// No description provided for @contactsBuyerProfile.
+  ///
+  /// In az, this message translates to:
+  /// **'Təşkilatın profilinə bax'**
+  String get contactsBuyerProfile;
+
+  /// No description provided for @contactsSource.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəxsləri təşkilatlar etender.gov.az portalındakı tenderlərində özləri göstərir.'**
+  String get contactsSource;
+
   /// No description provided for @helpButton.
   ///
   /// In az, this message translates to:

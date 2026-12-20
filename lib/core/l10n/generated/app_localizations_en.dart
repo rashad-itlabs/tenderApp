@@ -744,6 +744,175 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contactsTitle => 'Contacts';
 
   @override
+  String contactsPeople(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people are responsible for the purchase',
+      one: '1 person is responsible for the purchase',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get contactsHint =>
+      'Name, position, phone and email open with one tap.';
+
+  @override
+  String contactsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You can open $count more organisations today.',
+      one: 'You can open 1 more organisation today.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get contactsOpenedToday =>
+      'You opened them today; viewing again does not use your limit.';
+
+  @override
+  String get contactsOpen => 'Show contacts';
+
+  @override
+  String get contactsView => 'View contacts';
+
+  @override
+  String phoneExtension(String number) {
+    return 'ext. $number';
+  }
+
+  @override
+  String get contactsSection => 'Contacts';
+
+  @override
+  String get contactsTabOrganisations => 'Organisations';
+
+  @override
+  String get contactsTabPeople => 'People';
+
+  @override
+  String get contactsTabBetween => 'Intermediaries';
+
+  @override
+  String get contactsTabOpened => 'Opened today';
+
+  @override
+  String get contactsBetween => 'Intermediary';
+
+  @override
+  String get contactsBetweenHint =>
+      'People named in the tenders of three or more organisations.';
+
+  @override
+  String get contactsWithOpen => 'Has an open tender';
+
+  @override
+  String get contactsNew => 'New in the last 90 days';
+
+  @override
+  String get contactsActivity => 'Activity';
+
+  @override
+  String get contactsActiveQuarter => 'Had a tender in the last 3 months';
+
+  @override
+  String get contactsActiveYear => 'Had a tender in the last 12 months';
+
+  @override
+  String get contactsSortActive => 'Most active';
+
+  @override
+  String get contactsSortOpen => 'Most open tenders';
+
+  @override
+  String get contactsSortRecent => 'Latest tender';
+
+  @override
+  String peopleCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people',
+      one: '1 person',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contactsBetweenCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count intermediaries',
+      one: '1 intermediary',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contactsOpenedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count opened today',
+      one: '1 opened today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contactsOpenTenders(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count open',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contactsLastTender(String date) {
+    return 'Latest tender: $date';
+  }
+
+  @override
+  String contactsLastSeen(String date) {
+    return 'latest $date';
+  }
+
+  @override
+  String contactsUsed(String count) {
+    return 'Opened today: $count';
+  }
+
+  @override
+  String get contactsNoPosition => 'Position not given';
+
+  @override
+  String get contactsOpenOne => 'Show contact';
+
+  @override
+  String get contactsOpenedBadge => 'Opened';
+
+  @override
+  String get contactsOpenedEmpty => 'You have not opened any contacts today.';
+
+  @override
+  String contactsOrganisations(String names) {
+    return 'Organisations: $names';
+  }
+
+  @override
+  String get contactsBuyerProfile => 'View the organisation\'s profile';
+
+  @override
+  String get contactsSource =>
+      'The organisations name these people themselves in their tenders on etender.gov.az.';
+
+  @override
   String get helpButton => 'Help with documents';
 
   @override

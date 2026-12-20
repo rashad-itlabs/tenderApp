@@ -29,6 +29,7 @@ import '../bloc/saved/saved_tenders_bloc.dart';
 import '../bloc/tender_detail/tender_detail_bloc.dart';
 import '../tender_labels.dart';
 import '../widgets/category_tag.dart';
+import '../widgets/contacts_cards.dart';
 import '../widgets/countdown_card.dart';
 import '../widgets/help_request_sheet.dart';
 import '../widgets/tender_card.dart';
@@ -129,6 +130,8 @@ class _DetailView extends StatelessWidget {
                       tender: tender!,
                       onOpen: (url) => context.openLink(url),
                       helpSending: state.helpStatus.isSubmitting,
+                      contacts: state.contacts,
+                      contactsOpening: state.contactsStatus.isSubmitting,
                     ),
                 },
               ),
@@ -204,11 +207,21 @@ class _FollowButton extends StatelessWidget {
 }
 
 class _Content extends StatelessWidget {
-  const _Content({required this.tender, required this.onOpen, required this.helpSending});
+  const _Content({
+    required this.tender,
+    required this.onOpen,
+    required this.helpSending,
+    required this.contacts,
+    required this.contactsOpening,
+  });
 
   final Tender tender;
   final ValueChanged<String> onOpen;
   final bool helpSending;
+
+  /// Düymədən sonra gələn cavab.
+  final ContactsAnswer? contacts;
+  final bool contactsOpening;
 
   @override
   Widget build(BuildContext context) {
@@ -324,7 +337,22 @@ class _Content extends StatelessWidget {
         ],
         if (tender.contacts.isNotEmpty) ...[
           SectionHeader(title: l10n.contactsTitle),
-          _ContactsCard(contacts: tender.contacts, onOpen: onOpen),
+          ContactsCard(contacts: tender.contacts, onOpen: onOpen),
+        ],
+        if (tender.hiddenContacts case final hidden?) ...[
+          if (tender.contacts.isEmpty) SectionHeader(title: l10n.contactsTitle) else const SizedBox(height: 12),
+          switch (contacts) {
+            ContactsOpened(:final contacts) => ContactsCard(contacts: contacts, onOpen: onOpen),
+            ContactsRefused(:final refusal) => ContactsRefusalCard(refusal: refusal),
+            null => switch (hidden.refusal) {
+                final refusal? => ContactsRefusalCard(refusal: refusal),
+                null => HiddenContactsCard(
+                    hidden: hidden,
+                    loading: contactsOpening,
+                    onOpen: () => context.read<TenderDetailBloc>().add(const TenderDetailContactsRequested()),
+                  ),
+              },
+          },
         ],
         const SizedBox(height: 20),
         AppButton(
@@ -586,61 +614,6 @@ class _LotsCard extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.all(14),
               child: Text(l10n.moreLots(hidden), style: context.text.bodySmall),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-class _ContactsCard extends StatelessWidget {
-  const _ContactsCard({required this.contacts, required this.onOpen});
-
-  final List<TenderContact> contacts;
-  final ValueChanged<String> onOpen;
-
-  @override
-  Widget build(BuildContext context) {
-    final p = context.palette;
-    return AppCard(
-      padding: EdgeInsets.zero,
-      child: Column(
-        children: [
-          for (final (i, contact) in contacts.indexed) ...[
-            if (i > 0) Divider(color: p.divider, height: 1),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(14, 12, 8, 12),
-              child: Row(
-                children: [
-                  const IconBox(icon: Icons.person_outline_rounded, size: 44, iconSize: 22),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(contact.name, style: context.text.titleSmall),
-                        if ([?contact.position, ?contact.phone, ?contact.email] case final lines when lines.isNotEmpty) ...[
-                          const SizedBox(height: 2),
-                          Text(lines.join('\n'), style: context.text.bodySmall),
-                        ],
-                      ],
-                    ),
-                  ),
-                  if (contact.email case final email?)
-                    IconButton(
-                      icon: Icon(Icons.mail_outline_rounded, color: p.primary),
-                      tooltip: email,
-                      onPressed: () => onOpen('mailto:$email'),
-                    ),
-                  if (contact.phone case final phone?)
-                    IconButton(
-                      icon: Icon(Icons.call_outlined, color: p.primary),
-                      tooltip: phone,
-                      onPressed: () => onOpen('tel:${phone.replaceAll(RegExp(r'[^\d+]'), '')}'),
-                    ),
-                ],
-              ),
             ),
           ],
         ],

@@ -19,6 +19,7 @@ class IntelRepositoryImpl implements IntelRepository {
         await _storage.setBool(StorageKeys.intelAvailable, value: sections.intel);
         await _storage.setBool(StorageKeys.plansAvailable, value: sections.plans);
         await _storage.setBool(StorageKeys.contractsAvailable, value: sections.contracts);
+        await _storage.setBool(StorageKeys.contactsAvailable, value: sections.contacts);
         return sections;
       });
 
@@ -27,11 +28,17 @@ class IntelRepositoryImpl implements IntelRepository {
         intel: _storage.getBool(StorageKeys.intelAvailable) ?? false,
         plans: _storage.getBool(StorageKeys.plansAvailable) ?? false,
         contracts: _storage.getBool(StorageKeys.contractsAvailable) ?? false,
+        contacts: _storage.getBool(StorageKeys.contactsAvailable) ?? false,
       );
 
   @override
   Future<void> forgetSections() async {
-    for (final key in [StorageKeys.intelAvailable, StorageKeys.plansAvailable, StorageKeys.contractsAvailable]) {
+    for (final key in [
+      StorageKeys.intelAvailable,
+      StorageKeys.plansAvailable,
+      StorageKeys.contractsAvailable,
+      StorageKeys.contactsAvailable,
+    ]) {
       await _storage.remove(key);
     }
   }

@@ -4,6 +4,7 @@ import '../../domain/entities/tender.dart';
 import '../../domain/entities/tender_category.dart';
 import '../../domain/entities/tender_stats.dart';
 import 'category_names.dart';
+import 'contacts_json.dart';
 import 'tender_query.dart';
 
 /// API-dən gələn tender. Siyahı, seçilmişlər və detal cavabları fərqli formadadır.
@@ -31,6 +32,7 @@ class TenderModel {
     this.sourceCredit,
     this.documents = const [],
     this.contacts = const [],
+    this.hiddenContacts,
     this.lots = const [],
     this.lotCount = 0,
     this.reminderOn = false,
@@ -88,6 +90,7 @@ class TenderModel {
         ...tender.objects('contact_persons').map(_stateContact),
         ...external.objects('contacts').map(_externalContact),
       ].nonNulls.toList(),
+      hiddenContacts: ContactsJson.hidden(tender.object('contacts')),
       lots: lots,
       lotCount: tender.integer('bom_total_items') ?? lots.length,
       reminderOn: json.object('saved')?.flag('remind') ?? false,
@@ -116,6 +119,7 @@ class TenderModel {
   final String? sourceCredit;
   final List<TenderDocumentModel> documents;
   final List<TenderContact> contacts;
+  final HiddenContacts? hiddenContacts;
   final List<TenderLot> lots;
   final int lotCount;
   final bool reminderOn;
@@ -201,6 +205,7 @@ class TenderModel {
         sourceCredit: sourceCredit,
         documents: documents,
         contacts: contacts,
+        hiddenContacts: hiddenContacts,
         lots: lots,
         lotCount: lotCount,
         reminderOn: reminderOn ?? this.reminderOn,
@@ -229,6 +234,7 @@ class TenderModel {
         sourceCredit: sourceCredit,
         documents: documents.map((d) => d.toEntity()).toList(growable: false),
         contacts: contacts,
+        hiddenContacts: hiddenContacts,
         lots: lots,
         lotCount: lotCount,
         reminderOn: reminderOn,

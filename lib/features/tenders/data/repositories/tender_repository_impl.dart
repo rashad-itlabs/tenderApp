@@ -39,6 +39,9 @@ class TenderRepositoryImpl implements TenderRepository {
   Future<Result<Tender>> getTender(String id) => guard(() async => (await _service.fetchTender(id)).toEntity());
 
   @override
+  Future<Result<ContactsAnswer>> openContacts(String id) => guard(() => _service.openContacts(id));
+
+  @override
   Future<Result<TenderStats>> getStats() => guard(() async => (await _service.fetchStats()).toEntity());
 
   @override

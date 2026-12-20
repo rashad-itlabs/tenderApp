@@ -455,6 +455,7 @@ class _IntelMenu extends StatelessWidget {
             for (final (icon, label, route) in [
               if (sections.plans) (Icons.event_note_outlined, l10n.plansTitle, AppRoutes.plans),
               if (sections.contracts) (Icons.handshake_outlined, l10n.contractsTitle, AppRoutes.contracts),
+              if (sections.contacts) (Icons.contact_phone_outlined, l10n.contactsSection, AppRoutes.contacts),
               if (sections.intel) ...[
                 (Icons.history_rounded, l10n.pastTendersTitle, AppRoutes.pastTenders),
                 (Icons.emoji_events_outlined, l10n.competitorsTitle, AppRoutes.competitors),

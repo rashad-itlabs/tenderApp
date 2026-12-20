@@ -159,7 +159,8 @@ class MockIntelService implements IntelService {
   }
 
   @override
-  Future<MarketSections> fetchSections() async => const MarketSections(intel: true, plans: true, contracts: true);
+  Future<MarketSections> fetchSections() async => 
+      const MarketSections(intel: true, plans: true, contracts: true, contacts: true);
 
   @override
   Future<IntelPage<PastTender>> fetchPastTenders(PastTenderFilter f, int page) async {

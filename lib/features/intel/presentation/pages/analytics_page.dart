@@ -159,7 +159,7 @@ class AnalyticsPage extends StatelessWidget {
       );
 }
 
-/// Keçmiş tenderlər, rəqiblər, sifarişçilər, altında isə planlar və müqavilələr.
+/// Keçmiş tenderlər, rəqiblər, sifarişçilər, altında isə planlar, müqavilələr və əlaqələr.
 class _Shortcuts extends StatelessWidget {
   const _Shortcuts();
 
@@ -176,12 +176,13 @@ class _Shortcuts extends StatelessWidget {
             (Icons.account_balance_outlined, l10n.buyersTitle, AppRoutes.buyers),
           ],
         ),
-        if (sections.plans || sections.contracts) ...[
+        if (sections.plans || sections.contracts || sections.contacts) ...[
           const SizedBox(height: 10),
           _ShortcutRow(
             items: [
               if (sections.plans) (Icons.event_note_outlined, l10n.plansTitle, AppRoutes.plans),
               if (sections.contracts) (Icons.handshake_outlined, l10n.contractsTitle, AppRoutes.contracts),
+              if (sections.contacts) (Icons.contact_phone_outlined, l10n.contactsSection, AppRoutes.contacts),
             ],
           ),
         ],

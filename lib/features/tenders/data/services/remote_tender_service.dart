@@ -5,9 +5,11 @@ import '../../../../core/network/api_client.dart';
 import '../../../../core/utils/json_x.dart';
 import '../../../../core/utils/server_time.dart';
 import '../../domain/entities/help_request.dart';
+import '../../domain/entities/tender_contacts.dart';
 import '../../domain/entities/tender_filter.dart';
 import '../models/tender_model.dart';
 import '../models/tender_query.dart';
+import 'contacts_opener.dart' as opener;
 import 'tender_service.dart';
 
 class RemoteTenderService implements TenderService {
@@ -49,6 +51,9 @@ class RemoteTenderService implements TenderService {
   @override
   Future<TenderModel> fetchTender(String id) async =>
       TenderModel.fromDetailJson(await _api.get('/api/mobile/tenders/$id', timeout: ApiConfig.tenderTimeout));
+
+  @override
+  Future<ContactsAnswer> openContacts(String id) => opener.openContacts(_api, {'tender': int.parse(id)});
 
   @override
   Future<TenderStatsModel> fetchStats() async {

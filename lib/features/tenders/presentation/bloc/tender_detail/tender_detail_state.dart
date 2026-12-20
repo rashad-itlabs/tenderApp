@@ -9,6 +9,8 @@ final class TenderDetailState extends Equatable {
     this.followNotice,
     this.helpStatus = FormStatus.initial,
     this.helpSent,
+    this.contactsStatus = FormStatus.initial,
+    this.contacts,
     this.actionFailure,
   });
 
@@ -25,6 +27,10 @@ final class TenderDetailState extends Equatable {
 
   /// Kömək müraciəti göndərildi.
   final Notice<void>? helpSent;
+  final FormStatus contactsStatus;
+
+  /// Düymədən sonra gələn əlaqələr və ya imtina.
+  final ContactsAnswer? contacts;
   final Notice<Failure>? actionFailure;
 
   TenderDetailState copyWith({
@@ -35,6 +41,8 @@ final class TenderDetailState extends Equatable {
     Notice<bool>? followNotice,
     FormStatus? helpStatus,
     Notice<void>? helpSent,
+    FormStatus? contactsStatus,
+    ContactsAnswer? contacts,
     Notice<Failure>? actionFailure,
   }) {
     return TenderDetailState(
@@ -45,10 +53,23 @@ final class TenderDetailState extends Equatable {
       followNotice: followNotice ?? this.followNotice,
       helpStatus: helpStatus ?? this.helpStatus,
       helpSent: helpSent ?? this.helpSent,
+      contactsStatus: contactsStatus ?? this.contactsStatus,
+      contacts: contacts ?? this.contacts,
       actionFailure: actionFailure ?? this.actionFailure,
     );
   }
 
   @override
-  List<Object?> get props => [status, tender, followed, failure, followNotice, helpStatus, helpSent, actionFailure];
+  List<Object?> get props => [
+        status,
+        tender,
+        followed,
+        failure,
+        followNotice,
+        helpStatus,
+        helpSent,
+        contactsStatus,
+        contacts,
+        actionFailure,
+      ];
 }

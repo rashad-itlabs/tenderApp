@@ -14,6 +14,11 @@ import 'package:tender/core/widgets/floating_nav_bar.dart';
 import 'package:tender/core/widgets/pinned_header_bar.dart';
 import 'package:tender/features/auth/data/models/user_model.dart';
 import 'package:tender/features/auth/presentation/pages/login_page.dart';
+import 'package:tender/features/contacts/data/services/contacts_service.dart';
+import 'package:tender/features/contacts/data/services/mock_contacts_service.dart';
+import 'package:tender/features/contacts/domain/entities/contacts_directory.dart';
+import 'package:tender/features/contacts/presentation/pages/contacts_page.dart';
+import 'package:tender/features/contacts/presentation/widgets/contact_row_card.dart';
 import 'package:tender/features/home/presentation/pages/home_page.dart';
 import 'package:tender/features/intel/data/services/intel_service.dart';
 import 'package:tender/features/intel/data/services/mock_intel_service.dart';
@@ -33,6 +38,9 @@ import 'package:tender/features/market/presentation/widgets/contract_card.dart';
 import 'package:tender/features/market/presentation/widgets/plan_card.dart';
 import 'package:tender/features/notifications/presentation/pages/notifications_page.dart';
 import 'package:tender/features/onboarding/presentation/pages/onboarding_page.dart';
+import 'package:tender/features/subscription/presentation/pages/pricing_page.dart';
+import 'package:tender/features/tenders/data/services/mock/tender_mock_data.dart';
+import 'package:tender/features/tenders/domain/entities/tender_contacts.dart';
 
 /// Yalnız verilmiş bölmələri açıq olan hesab.
 class _SomeSectionsService extends MockIntelService {
@@ -82,6 +90,26 @@ class _FreeMarketService extends MockMarketService {
   }
 }
 
+/// Paketsiz hesab: yalnız ümumi rəqəmlər və paket təklifi.
+class _FreeContactsService extends MockContactsService {
+  @override
+  Future<ContactsPage> fetchContacts(ContactsFilter f, int page) async => ContactsPage(
+        items: const [],
+        total: 36,
+        page: 1,
+        pages: 1,
+        access: const IntelAccess(paid: false, freeDays: 0),
+        view: ContactsView.organisations,
+        facts: MockContactsService.facts,
+        limit: 0,
+        refusal: const ContactsRefusal(
+          message: 'Paketlə bunların hamısını görəcəksiniz',
+          note: 'Gündə 50 təşkilat.',
+          needsPlan: true,
+        ),
+      );
+}
+
 Future<void> _boot(WidgetTester tester, Map<String, Object> prefs, {MarketSections? sections, bool paid = true}) async {
   SharedPreferences.setMockInitialValues(prefs);
   FlutterSecureStorage.setMockInitialValues({if (prefs.containsKey(StorageKeys.user)) TokenStore.key: 'mock-token-1'});
@@ -94,6 +122,8 @@ Future<void> _boot(WidgetTester tester, Map<String, Object> prefs, {MarketSectio
   if (!paid) {
     await sl.unregister<MarketService>();
     sl.registerLazySingleton<MarketService>(_FreeMarketService.new);
+    await sl.unregister<ContactsService>();
+    sl.registerLazySingleton<ContactsService>(_FreeContactsService.new);
   }
   await tester.pumpWidget(const TenderApp());
   // Splash animasiyası + sessiyanın bərpası + ilk məlumatlar.
@@ -182,6 +212,7 @@ void main() {
       ('Bazar analitikası', AnalyticsPage),
       ('Satınalma planları', PlansPage),
       ('Müqavilələr', ContractsPage),
+      ('Əlaqələr', ContactsDirectoryPage),
     ]) {
       GoRouter.of(tester.element(find.byType(Scaffold).last)).go(AppRoutes.profile);
       await settle();
@@ -209,6 +240,7 @@ void main() {
       ('Sifarişçilər', BuyersPage),
       ('Satınalma planları', PlansPage),
       ('Müqavilələr', ContractsPage),
+      ('Əlaqələr', ContactsDirectoryPage),
     ]) {
       await _tap(tester, find.text(label));
       expect(find.byType(page), findsOneWidget, reason: label);
@@ -344,6 +376,78 @@ void main() {
       expect(find.text('Paket seç'), findsOneWidget);
       expect(find.byType(ContractCard, skipOffstage: false), findsWidgets);
     });
+  });
+
+  group('əlaqələr', () {
+    Future<void> open(WidgetTester tester, {bool paid = true}) async {
+      await _boot(
+        tester,
+        {StorageKeys.onboardingDone: true, StorageKeys.user: _user(), StorageKeys.locale: 'az'},
+        paid: paid,
+      );
+      GoRouter.of(tester.element(find.byType(Scaffold).last)).go(AppRoutes.contacts);
+      await _settle(tester);
+      expect(find.byType(ContactsDirectoryPage), findsOneWidget);
+    }
+
+    testWidgets('təşkilat düymə ilə açılır və "Bu gün açdıqlarım"da görünür', (tester) async {
+      await open(tester);
+      expect(find.textContaining('Bu gün açılıb: 0 / 50'), findsOneWidget);
+      await _reveal(tester, find.text('Əlaqələri aç'));
+      // Kartın özünə toxunmaq limiti azaltmır.
+      await _tap(tester, find.textContaining('Son tender:').first);
+      expect(find.byType(BottomSheet), findsNothing);
+
+      await _tap(tester, find.text('Əlaqələri aç').first);
+      final sheet = find.byType(BottomSheet);
+      expect(find.descendant(of: sheet, matching: find.byIcon(Icons.call_outlined)), findsWidgets);
+      expect(find.descendant(of: sheet, matching: find.textContaining('Bu gün açılıb: 1 / 50')), findsOneWidget);
+      Navigator.of(tester.element(sheet)).pop();
+      await _settle(tester);
+      expect(find.text('Əlaqələrə bax'), findsOneWidget);
+
+      await tester.scrollUntilVisible(
+        find.text('Bu gün açdıqlarım'),
+        100,
+        scrollable: find.descendant(of: find.byType(ListView), matching: find.byType(Scrollable)).first,
+      );
+      await _tap(tester, find.text('Bu gün açdıqlarım'));
+      expect(find.byType(ContactRowCard, skipOffstage: false), findsOneWidget);
+      expect(find.byType(TextField), findsNothing);
+    });
+
+    testWidgets('paketsiz hesab: rəqəmlər və paket təklifi, pəncərə açılmır', (tester) async {
+      await open(tester, paid: false);
+      expect(find.textContaining('Paketlə bunların hamısını görəcəksiniz'), findsOneWidget);
+      expect(find.byType(TextField), findsNothing);
+      expect(find.text('Vasitəçilər'), findsNothing);
+      await _reveal(tester, find.text('Əlaqələri aç'));
+      await tester.tap(find.text('Əlaqələri aç').first, warnIfMissed: false);
+      await _settle(tester);
+      expect(find.byType(BottomSheet), findsNothing);
+
+      await tester.drag(find.byType(CustomScrollView).last, const Offset(0, 2000));
+      await _settle(tester);
+      await _tap(tester, find.text('Paket seç'));
+      expect(find.byType(PricingPage), findsOneWidget);
+    });
+  });
+
+  testWidgets('tenderdə əlaqələr yalnız düymə ilə açılır', (tester) async {
+    await _boot(tester, {StorageKeys.onboardingDone: true, StorageKeys.user: _user(), StorageKeys.locale: 'az'});
+    GoRouter.of(tester.element(find.byType(HomePage))).go(AppRoutes.tender(TenderMockData.all.last.id));
+    await _settle(tester);
+    final button = find.text('Əlaqələri aç');
+    for (var i = 0; i < 20 && button.evaluate().isEmpty; i++) {
+      await tester.drag(find.byType(ListView).last, const Offset(0, -200));
+      await tester.pump();
+    }
+    await Scrollable.ensureVisible(tester.element(button), alignment: .5);
+    await tester.pump();
+    expect(find.text('Aytən Quliyeva'), findsNothing);
+    await _tap(tester, button);
+    expect(find.text('Aytən Quliyeva'), findsOneWidget);
+    expect(button, findsNothing);
   });
 
   testWidgets('kabinetdə siyahı sürüşəndə üst zolaq yaranır və sabit qalır', (tester) async {

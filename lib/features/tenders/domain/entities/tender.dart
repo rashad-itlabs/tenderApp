@@ -1,6 +1,9 @@
 import 'package:equatable/equatable.dart';
 
 import 'tender_category.dart';
+import 'tender_contacts.dart';
+
+export 'tender_contacts.dart';
 
 enum ProcurementType {
   open,
@@ -33,18 +36,6 @@ class TenderDocument extends Equatable {
 
   @override
   List<Object?> get props => [name, url, sizeBytes];
-}
-
-class TenderContact extends Equatable {
-  const TenderContact({required this.name, this.position, this.phone, this.email});
-
-  final String name;
-  final String? position;
-  final String? phone;
-  final String? email;
-
-  @override
-  List<Object?> get props => [name, position, phone, email];
 }
 
 /// Satın alınan mal və ya xidmət sətri.
@@ -86,6 +77,7 @@ class Tender extends Equatable {
     this.sourceCredit,
     this.documents = const [],
     this.contacts = const [],
+    this.hiddenContacts,
     this.lots = const [],
     this.lotCount = 0,
     this.reminderOn = false,
@@ -131,7 +123,12 @@ class Tender extends Equatable {
   /// Mətnin müəllifi (lisenziyaya görə mətnin altında göstərilməlidir).
   final String? sourceCredit;
   final List<TenderDocument> documents;
+
+  /// Cavabda açıq gələn şəxslər: özəl elanlarda və admin üçün.
   final List<TenderContact> contacts;
+
+  /// Düymə ilə açılan şəxslər; `null` — tenderdə belə şəxs yoxdur.
+  final HiddenContacts? hiddenContacts;
   final List<TenderLot> lots;
 
   /// Cəmi sətir sayı; [lots] yalnız ilk hissə ola bilər.
@@ -196,6 +193,7 @@ class Tender extends Equatable {
         sourceCredit,
         documents,
         contacts,
+        hiddenContacts,
         lots,
         lotCount,
         reminderOn,

@@ -22,6 +22,14 @@ import '../../features/categories/data/services/mock_category_service.dart';
 import '../../features/categories/data/services/remote_category_service.dart';
 import '../../features/categories/domain/repositories/category_repository.dart';
 import '../../features/categories/presentation/bloc/categories_bloc.dart';
+import '../../features/contacts/data/repositories/contacts_repository_impl.dart';
+import '../../features/contacts/data/services/contacts_service.dart';
+import '../../features/contacts/data/services/mock_contacts_service.dart';
+import '../../features/contacts/data/services/remote_contacts_service.dart';
+import '../../features/contacts/domain/entities/contacts_directory.dart';
+import '../../features/contacts/domain/repositories/contacts_repository.dart';
+import '../../features/contacts/presentation/bloc/contacts_blocs.dart';
+import '../../features/contacts/presentation/bloc/opens/contact_opens_bloc.dart';
 import '../../features/faq/data/repositories/faq_repository_impl.dart';
 import '../../features/faq/data/services/faq_service.dart';
 import '../../features/faq/data/services/local_faq_service.dart';
@@ -121,6 +129,7 @@ Future<void> configureDependencies({bool useMocks = ApiConfig.useMocks}) async {
     ..registerLazySingleton<FaqRepository>(() => FaqRepositoryImpl(sl()))
     ..registerLazySingleton<IntelRepository>(() => IntelRepositoryImpl(sl(), sl()))
     ..registerLazySingleton<MarketRepository>(() => MarketRepositoryImpl(sl()))
+    ..registerLazySingleton<ContactsRepository>(() => ContactsRepositoryImpl(sl()))
 
     // Tətbiq səviyyəli bloc-lar (bütün ekranlar üçün ortaq)
     ..registerLazySingleton<SettingsBloc>(() => SettingsBloc(sl()))
@@ -183,7 +192,13 @@ Future<void> configureDependencies({bool useMocks = ApiConfig.useMocks}) async {
     ..registerFactoryParam<ContractsBloc, ContractFilter, void>(
       (filter, _) => IntelListBloc(sl<MarketRepository>().getContracts, filter, accessChanges: _accessChanges),
     )
-    ..registerFactory<ContractPrefsBloc>(() => ContractPrefsBloc(sl()));
+    ..registerFactory<ContractPrefsBloc>(() => ContractPrefsBloc(sl()))
+
+    // Əlaqələr
+    ..registerFactoryParam<ContactsBloc, ContactsFilter, void>(
+      (filter, _) => IntelListBloc(sl<ContactsRepository>().getContacts, filter, accessChanges: _accessChanges),
+    )
+    ..registerFactory<ContactOpensBloc>(() => ContactOpensBloc(sl()));
 }
 
 /// Paket alınanda bağlı bölmələr yenidən yüklənir.
@@ -200,7 +215,8 @@ void _registerRemoteServices() {
     ..registerLazySingleton<SubscriptionService>(() => RemoteSubscriptionService(sl(), sl()))
     ..registerLazySingleton<ProfileService>(() => RemoteProfileService(sl()))
     ..registerLazySingleton<IntelService>(() => RemoteIntelService(sl(), sl()))
-    ..registerLazySingleton<MarketService>(() => RemoteMarketService(sl()));
+    ..registerLazySingleton<MarketService>(() => RemoteMarketService(sl()))
+    ..registerLazySingleton<ContactsService>(() => RemoteContactsService(sl()));
 }
 
 void _registerMockServices() {
@@ -212,5 +228,6 @@ void _registerMockServices() {
     ..registerLazySingleton<SubscriptionService>(() => MockSubscriptionService(sl()))
     ..registerLazySingleton<ProfileService>(() => const MockProfileService())
     ..registerLazySingleton<IntelService>(MockIntelService.new)
-    ..registerLazySingleton<MarketService>(MockMarketService.new);
+    ..registerLazySingleton<MarketService>(MockMarketService.new)
+    ..registerLazySingleton<ContactsService>(MockContactsService.new);
 }

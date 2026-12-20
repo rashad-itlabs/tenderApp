@@ -5,6 +5,7 @@ import '../../../../core/storage/local_storage.dart';
 import '../../../categories/data/services/mock_category_service.dart';
 import '../../domain/entities/help_request.dart';
 import '../../domain/entities/tender_category.dart';
+import '../../domain/entities/tender_contacts.dart';
 import '../../domain/entities/tender_filter.dart';
 import '../models/tender_model.dart';
 import 'mock/tender_mock_data.dart';
@@ -50,6 +51,12 @@ class MockTenderService implements TenderService {
     final t = TenderMockData.byId(id);
     if (t == null) throw const AppException(FailureCode.notFound);
     return t.copyWith(reminderOn: _savedIds.contains(id) && !_muted.contains(id));
+  }
+
+  @override
+  Future<ContactsAnswer> openContacts(String id) async {
+    await _latency(.5);
+    return const ContactsOpened(TenderMockData.contacts);
   }
 
   @override

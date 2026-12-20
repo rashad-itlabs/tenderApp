@@ -321,6 +321,119 @@
     }
   },
   "contactsTitle": "Əlaqədar şəxslər",
+  "contactsPeople": "{count, plural, other{{count} nəfər satınalmaya cavabdehdir}}",
+  "@contactsPeople": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contactsHint": "Ad, vəzifə, telefon və e-poçt bir düymə ilə açılır.",
+  "contactsLeft": "{count, plural, other{Bu gün daha {count} təşkilat aça bilərsiniz.}}",
+  "@contactsLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contactsOpenedToday": "Bu gün açmısınız, yenidən baxmaq limiti azaltmır.",
+  "contactsOpen": "Əlaqələri aç",
+  "contactsView": "Əlaqələrə bax",
+  "phoneExtension": "daxili {number}",
+  "@phoneExtension": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "contactsSection": "Əlaqələr",
+  "contactsTabOrganisations": "Təşkilatlar",
+  "contactsTabPeople": "Şəxslər",
+  "contactsTabBetween": "Vasitəçilər",
+  "contactsTabOpened": "Bu gün açdıqlarım",
+  "contactsBetween": "Vasitəçi",
+  "contactsBetweenHint": "Üç və daha çox təşkilatın tenderlərində göstərilən şəxslər.",
+  "contactsWithOpen": "Açıq tenderi var",
+  "contactsNew": "Son 90 gündə yeni",
+  "contactsActivity": "Aktivlik",
+  "contactsActiveQuarter": "Son 3 ayda tenderi olub",
+  "contactsActiveYear": "Son 12 ayda tenderi olub",
+  "contactsSortActive": "Ən aktivlər",
+  "contactsSortOpen": "Açıq tenderi çox olan",
+  "contactsSortRecent": "Son tender",
+  "peopleCount": "{count, plural, other{{count} şəxs}}",
+  "@peopleCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contactsBetweenCount": "{count, plural, other{{count} vasitəçi}}",
+  "@contactsBetweenCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contactsOpenedCount": "{count, plural, other{{count} əlaqə bu gün açılıb}}",
+  "@contactsOpenedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contactsOpenTenders": "{count, plural, other{{count} açıq}}",
+  "@contactsOpenTenders": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contactsLastTender": "Son tender: {date}",
+  "@contactsLastTender": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "contactsLastSeen": "sonuncu {date}",
+  "@contactsLastSeen": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "contactsUsed": "Bu gün açılıb: {count}",
+  "@contactsUsed": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "contactsNoPosition": "Vəzifə göstərilməyib",
+  "contactsOpenOne": "Əlaqəni aç",
+  "contactsOpenedBadge": "Açılıb",
+  "contactsOpenedEmpty": "Bu gün hələ heç bir əlaqə açmamısınız.",
+  "contactsOrganisations": "Təşkilatlar: {names}",
+  "@contactsOrganisations": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "contactsBuyerProfile": "Təşkilatın profilinə bax",
+  "contactsSource": "Şəxsləri təşkilatlar etender.gov.az portalındakı tenderlərində özləri göstərir.",
   "helpButton": "Sənəd hazırlığında kömək",
   "helpBody": "Sorğunu göndərin — mütəxəssisimiz sizinlə əlaqə saxlayacaq: {contact}",
   "@helpBody": {

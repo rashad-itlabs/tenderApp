@@ -1,5 +1,6 @@
 import '../../../../core/models/paged_result.dart';
 import '../../domain/entities/help_request.dart';
+import '../../domain/entities/tender_contacts.dart';
 import '../../domain/entities/tender_filter.dart';
 import '../models/tender_model.dart';
 
@@ -17,6 +18,10 @@ abstract interface class TenderService {
 
   /// `GET /api/mobile/tenders/{id}`
   Future<TenderModel> fetchTender(String id);
+
+  /// `POST /api/contacts/open` — tenderin əlaqədar şəxsləri. Server açılan təşkilatı
+  /// günlük limitdən sayır, ona görə yalnız istifadəçi düyməyə basanda çağırılır.
+  Future<ContactsAnswer> openContacts(String id);
 
   /// `GET /api/stats` və aktiv/təcili sayları
   Future<TenderStatsModel> fetchStats();

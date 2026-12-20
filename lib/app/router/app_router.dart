@@ -7,6 +7,7 @@ import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/auth/presentation/pages/register_page.dart';
 import '../../features/auth/presentation/pages/verification_page.dart';
 import '../../features/categories/presentation/pages/categories_page.dart';
+import '../../features/contacts/presentation/pages/contacts_page.dart';
 import '../../features/faq/presentation/pages/faq_page.dart';
 import '../../features/home/presentation/pages/home_page.dart';
 import '../../features/intel/domain/entities/past_tender.dart';
@@ -147,6 +148,7 @@ GoRouter createRouter(AuthBloc authBloc) {
           _ => const ContractsPage(),
         },
       ),
+      GoRoute(path: AppRoutes.contacts, builder: (_, _) => const ContactsDirectoryPage()),
     ],
   );
 }

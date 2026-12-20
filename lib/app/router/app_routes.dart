@@ -35,6 +35,9 @@ abstract final class AppRoutes {
   static const plans = '/purchase-plans';
   static const contracts = '/contracts';
 
+  /// Satınalmaya cavabdeh şəxslər.
+  static const contacts = '/contacts';
+
   static String tender(String id) => '/tender/$id';
 
   static String competitor(String key) => _withKey(competitorProfile, key);

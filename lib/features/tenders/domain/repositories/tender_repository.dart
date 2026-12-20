@@ -15,6 +15,9 @@ abstract interface class TenderRepository {
 
   Future<Result<Tender>> getTender(String id);
 
+  /// Tenderin əlaqədar şəxslərini açır; açılan təşkilat günlük limitdən sayılır.
+  Future<Result<ContactsAnswer>> openContacts(String id);
+
   Future<Result<TenderStats>> getStats();
 
   Future<Result<Set<String>>> getSavedIds();

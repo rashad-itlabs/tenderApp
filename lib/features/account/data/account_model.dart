@@ -46,6 +46,7 @@ class AccountModel {
             intel: features.flag('intel'),
             plans: features.flag('purchase_plans'),
             contracts: features.flag('contracts'),
+            contacts: features.flag('contacts'),
           ),
         null => const MarketSections(),
       },

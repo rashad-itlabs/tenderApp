@@ -15,6 +15,7 @@ abstract final class StorageKeys {
   static const intelAvailable = 'intel.available';
   static const plansAvailable = 'plans.available';
   static const contractsAvailable = 'contracts.available';
+  static const contactsAvailable = 'contacts.available';
 
   // Yalnız nümunə rejimi (USE_MOCKS) və testlər üçün.
   static const mockSubscription = 'mock.subscription';

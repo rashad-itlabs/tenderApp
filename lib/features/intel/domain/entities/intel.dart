@@ -8,7 +8,7 @@ enum IntelPeriod { all, year, quarter }
 
 /// Hesaba açıq olan bazar bölmələri (serverdə `features`).
 class MarketSections extends Equatable {
-  const MarketSections({this.intel = false, this.plans = false, this.contracts = false});
+  const MarketSections({this.intel = false, this.plans = false, this.contracts = false, this.contacts = false});
 
   /// Keçmiş tenderlər, rəqiblər, sifarişçilər, bazar analitikası.
   final bool intel;
@@ -19,10 +19,13 @@ class MarketSections extends Equatable {
   /// Müqavilələr.
   final bool contracts;
 
-  bool get any => intel || plans || contracts;
+  /// Əlaqələr: satınalmaya cavabdeh şəxslər.
+  final bool contacts;
+
+  bool get any => intel || plans || contracts || contacts;
 
   @override
-  List<Object?> get props => [intel, plans, contracts];
+  List<Object?> get props => [intel, plans, contracts, contacts];
 }
 
 /// Hesabın arxivə çıxışı.

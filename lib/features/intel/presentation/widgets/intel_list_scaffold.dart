@@ -18,7 +18,7 @@ import 'intel_parts.dart';
 
 typedef EmptyNote = ({IconData icon, String title, String? hint});
 
-/// Keçmiş tenderlər, rəqiblər, sifarişçilər, planlar və müqavilələrin ortaq quruluşu:
+/// Keçmiş tenderlər, rəqiblər, sifarişçilər, planlar, müqavilələr və əlaqələrin ortaq quruluşu:
 /// başlıqda axtarış, filtr və tablar, altında səhifələnən siyahı.
 class IntelListScaffold<T, F extends IntelFilter<F>> extends StatefulWidget {
   const IntelListScaffold({
@@ -33,7 +33,10 @@ class IntelListScaffold<T, F extends IntelFilter<F>> extends StatefulWidget {
     required this.itemBuilder,
     this.freeNote,
     this.searchable,
+    this.filterable,
     this.empty,
+    this.placeholder,
+    this.wideTabs = false,
   });
 
   final String title;
@@ -59,8 +62,17 @@ class IntelListScaffold<T, F extends IntelFilter<F>> extends StatefulWidget {
   /// `false` — axtarış və filtr gizlədilir: server bu halda onlara baxmır.
   final bool Function(IntelListState<T, F> state)? searchable;
 
+  /// `false` — axtarış qalır, filtr düyməsi gizlədilir.
+  final bool Function(IntelListState<T, F> state)? filterable;
+
   /// Boş siyahının izahı; `null` — adi "heç nə tapılmadı".
   final EmptyNote? Function(IntelListState<T, F> state)? empty;
+
+  /// Boş siyahıda izahın yerinə göstərilən; `null` — izah qalır.
+  final Widget? Function(IntelListState<T, F> state)? placeholder;
+
+  /// Bölmələr ekranın kənarına qədər sürüşür və kənar boşluğunu özləri qoyur.
+  final bool wideTabs;
 
   @override
   State<IntelListScaffold<T, F>> createState() => _IntelListScaffoldState<T, F>();
@@ -126,15 +138,19 @@ class _IntelListScaffoldState<T, F extends IntelFilter<F>> extends State<IntelLi
                               onChanged: (q) => _bloc.add(IntelListQueryChanged<F>(q)),
                             ),
                           ),
-                          const SizedBox(width: 10),
-                          FilterButton(count: widget.activeCount(state.filter), onTap: _openFilter),
+                          if (widget.filterable?.call(state) ?? true) ...[
+                            const SizedBox(width: 10),
+                            FilterButton(count: widget.activeCount(state.filter), onTap: _openFilter),
+                          ],
                         ],
                       ),
                     ),
                     const SizedBox(height: 12),
                   ],
                   if (widget.tabs(state) case final tabs?)
-                    Padding(padding: const EdgeInsets.symmetric(horizontal: AppSpacing.page), child: tabs),
+                    widget.wideTabs
+                        ? tabs
+                        : Padding(padding: const EdgeInsets.symmetric(horizontal: AppSpacing.page), child: tabs),
                 ],
               ),
             ),
@@ -199,7 +215,7 @@ class _IntelListScaffoldState<T, F extends IntelFilter<F>> extends State<IntelLi
       ),
       if (state.items.isEmpty)
         SliverToBoxAdapter(
-          child: EmptyView(
+          child: widget.placeholder?.call(state) ?? EmptyView(
             icon: empty?.icon ?? Icons.search_off_rounded,
             title: empty?.title ?? l10n.intelEmpty,
             subtitle: empty != null
