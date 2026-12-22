@@ -23,6 +23,9 @@ enum FailureCode {
   voenNotFound,
   otpInvalid,
   otpExpired,
+
+  /// Kod çox dəfə səhv yazılıb, artıq keçərli deyil.
+  otpAttempts,
   paymentDeclined,
   unknown,
 }

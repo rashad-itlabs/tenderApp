@@ -349,6 +349,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get otpInvalid => 'Неверный код, проверьте ещё раз';
 
   @override
+  String get otpAttempts =>
+      'Слишком много неверных попыток. Запросите новый код.';
+
+  @override
   String get resend => 'Отправить снова';
 
   @override
@@ -1389,6 +1393,24 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get profileSaved => 'Данные сохранены';
+
+  @override
+  String get phoneCodeTitle => 'Подтвердите номер';
+
+  @override
+  String get phoneCodeSent => 'Отправили 6-значный код в SMS на номер:';
+
+  @override
+  String get codeConfirm => 'Подтвердить';
+
+  @override
+  String get emailCodeTitle => 'Подтвердите почту';
+
+  @override
+  String get emailCodeSent => 'Отправили 6-значный код письмом на адрес:';
+
+  @override
+  String get emailCodeSpam => 'Если письма нет, загляните в «Спам».';
 
   @override
   String get menuLanguage => 'Язык';

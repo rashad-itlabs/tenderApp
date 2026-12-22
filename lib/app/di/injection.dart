@@ -69,8 +69,10 @@ import '../../features/profile/data/repositories/profile_repository_impl.dart';
 import '../../features/profile/data/services/mock_profile_service.dart';
 import '../../features/profile/data/services/profile_service.dart';
 import '../../features/profile/data/services/remote_profile_service.dart';
+import '../../features/profile/domain/entities/contact_code.dart';
 import '../../features/profile/domain/repositories/profile_repository.dart';
 import '../../features/profile/presentation/bloc/edit/profile_edit_bloc.dart';
+import '../../features/profile/presentation/bloc/contact_code/contact_code_bloc.dart';
 import '../../features/profile/presentation/bloc/profile_bloc.dart';
 import '../../features/settings/data/repositories/settings_repository_impl.dart';
 import '../../features/settings/domain/repositories/settings_repository.dart';
@@ -159,6 +161,7 @@ Future<void> configureDependencies({bool useMocks = ApiConfig.useMocks}) async {
     ..registerFactory<PaymentsBloc>(() => PaymentsBloc(sl()))
     ..registerFactory<ProfileBloc>(() => ProfileBloc(sl(), sl(), sl()))
     ..registerFactoryParam<ProfileEditBloc, User, void>((user, _) => ProfileEditBloc(sl(), user))
+    ..registerFactoryParam<ContactCodeBloc, ContactCode, void>((sent, _) => ContactCodeBloc(sl(), sent))
     ..registerFactory<FaqBloc>(() => FaqBloc(sl()))
 
     // Kəşfiyyat
@@ -226,7 +229,7 @@ void _registerMockServices() {
     ..registerLazySingleton<CategoryService>(() => MockCategoryService(sl(), sl()))
     ..registerLazySingleton<NotificationService>(MockNotificationService.new)
     ..registerLazySingleton<SubscriptionService>(() => MockSubscriptionService(sl()))
-    ..registerLazySingleton<ProfileService>(() => const MockProfileService())
+    ..registerLazySingleton<ProfileService>(MockProfileService.new)
     ..registerLazySingleton<IntelService>(MockIntelService.new)
     ..registerLazySingleton<MarketService>(MockMarketService.new)
     ..registerLazySingleton<ContactsService>(MockContactsService.new);

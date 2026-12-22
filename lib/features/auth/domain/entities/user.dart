@@ -25,10 +25,10 @@ class User extends Equatable {
 
   String get initials => Formatters.initials(fullName);
 
-  User copyWith({String? fullName, String? phone, String? companyName}) => User(
+  User copyWith({String? fullName, String? email, String? phone, String? companyName}) => User(
         id: id,
         fullName: fullName ?? this.fullName,
-        email: email,
+        email: email ?? this.email,
         phone: phone ?? this.phone,
         voen: voen,
         companyName: companyName ?? this.companyName,

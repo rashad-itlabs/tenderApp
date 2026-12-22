@@ -351,6 +351,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get otpInvalid => 'Wrong code, please check again';
 
   @override
+  String get otpAttempts => 'Too many wrong attempts. Request a new code.';
+
+  @override
   String get resend => 'Resend';
 
   @override
@@ -1352,6 +1355,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileSaved => 'Your details have been saved';
+
+  @override
+  String get phoneCodeTitle => 'Confirm your number';
+
+  @override
+  String get phoneCodeSent => 'We sent a 6-digit code by SMS to:';
+
+  @override
+  String get codeConfirm => 'Confirm';
+
+  @override
+  String get emailCodeTitle => 'Confirm your e-mail';
+
+  @override
+  String get emailCodeSent => 'We sent a 6-digit code by e-mail to:';
+
+  @override
+  String get emailCodeSpam => 'No letter? Look in the Spam folder.';
 
   @override
   String get menuLanguage => 'Language';

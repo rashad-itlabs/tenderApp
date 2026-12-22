@@ -17,6 +17,7 @@ import '../../../../core/widgets/gradient_header.dart';
 import '../../../auth/domain/entities/user.dart';
 import '../../../auth/presentation/widgets/az_country_code.dart';
 import '../bloc/edit/profile_edit_bloc.dart';
+import '../widgets/contact_code_dialog.dart';
 
 /// Şirkət məlumatları.
 class ProfileEditPage extends StatelessWidget {
@@ -34,6 +35,15 @@ class ProfileEditPage extends StatelessWidget {
             listenWhen: (prev, curr) => curr.failure != null && prev.failure != curr.failure,
             listener: (context, state) =>
                 context.showSnack(state.failure!.value.localize(context.l10n), tone: SnackTone.error),
+          ),
+          BlocListener<ProfileEditBloc, ProfileEditState>(
+            listenWhen: (prev, curr) => curr.codeSent != null && prev.codeSent != curr.codeSent,
+            listener: (context, state) async {
+              final bloc = context.read<ProfileEditBloc>();
+              final sent = state.codeSent!.value;
+              // Pəncərə kodsuz bağlansa, sonrakı heç nə yazılmır: forma olduğu kimi qalır.
+              if (await showContactCodeDialog(context, sent)) bloc.add(ProfileEditCodeConfirmed(sent));
+            },
           ),
           BlocListener<ProfileEditBloc, ProfileEditState>(
             listenWhen: (prev, curr) => prev.status != curr.status && curr.status == FormStatus.success,
@@ -108,10 +118,13 @@ class _ProfileEditView extends StatelessWidget {
                           const SizedBox(height: 16),
                           AppTextField(
                             label: l10n.fieldEmail,
+                            hint: l10n.emailHint,
                             prefixIcon: Icons.mail_outline_rounded,
-                            initialValue: user.email,
-                            readOnly: true,
-                            dashed: true,
+                            keyboardType: TextInputType.emailAddress,
+                            autofillHints: const [AutofillHints.email],
+                            initialValue: state.email,
+                            errorText: error(state.emailError),
+                            onChanged: (v) => bloc.add(ProfileEditEmailChanged(v)),
                           ),
                           if (user.voen.isNotEmpty) ...[
                             const SizedBox(height: 16),

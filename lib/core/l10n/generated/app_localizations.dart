@@ -760,6 +760,12 @@ abstract class AppLocalizations {
   /// **'Kod yanlışdır, yenidən yoxlayın'**
   String get otpInvalid;
 
+  /// No description provided for @otpAttempts.
+  ///
+  /// In az, this message translates to:
+  /// **'Kod çox dəfə səhv yazılıb. Yeni kod göndərin.'**
+  String get otpAttempts;
+
   /// No description provided for @resend.
   ///
   /// In az, this message translates to:
@@ -2355,6 +2361,42 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Məlumatlar yadda saxlanıldı'**
   String get profileSaved;
+
+  /// No description provided for @phoneCodeTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Nömrəni təsdiqləyin'**
+  String get phoneCodeTitle;
+
+  /// No description provided for @phoneCodeSent.
+  ///
+  /// In az, this message translates to:
+  /// **'6 rəqəmli kodu SMS ilə bu nömrəyə göndərdik:'**
+  String get phoneCodeSent;
+
+  /// No description provided for @codeConfirm.
+  ///
+  /// In az, this message translates to:
+  /// **'Təsdiqlə'**
+  String get codeConfirm;
+
+  /// No description provided for @emailCodeTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'E-poçtu təsdiqləyin'**
+  String get emailCodeTitle;
+
+  /// No description provided for @emailCodeSent.
+  ///
+  /// In az, this message translates to:
+  /// **'6 rəqəmli kodu məktubla bu ünvana göndərdik:'**
+  String get emailCodeSent;
+
+  /// No description provided for @emailCodeSpam.
+  ///
+  /// In az, this message translates to:
+  /// **'Məktub görünmürsə, Spam qovluğuna baxın.'**
+  String get emailCodeSpam;
 
   /// No description provided for @menuLanguage.
   ///

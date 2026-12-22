@@ -11,6 +11,8 @@ import 'package:tender/features/subscription/domain/entities/subscription.dart';
 import 'package:tender/features/subscription/domain/entities/subscription_plan.dart';
 import 'package:tender/features/subscription/domain/repositories/subscription_repository.dart';
 import 'package:tender/features/tenders/domain/entities/tender_category.dart';
+import 'package:tender/features/profile/domain/entities/contact_code.dart';
+import 'package:tender/features/profile/domain/repositories/profile_repository.dart';
 
 const testUser = User(
   id: 'u1',
@@ -150,4 +152,49 @@ class FakeSubscriptionRepository implements SubscriptionRepository {
   @override
   Future<Result<PaymentStatus>> checkOrder(String orderId) async =>
       orderChecks[checks++ < orderChecks.length ? checks - 1 : orderChecks.length - 1];
+}
+
+class FakeProfileRepository implements ProfileRepository {
+  Result<void> updateResult = const Ok(null);
+  final codeResults = <ContactChannel, Result<ContactCode>>{
+    ContactChannel.phone: const Ok(ContactCode(
+      channel: ContactChannel.phone,
+      to: '+994 (55) 111-22-33',
+      validFor: Duration(minutes: 5),
+      resendAfter: Duration(minutes: 1),
+    )),
+    ContactChannel.email: const Ok(ContactCode(
+      channel: ContactChannel.email,
+      to: 'yeni@sirket.az',
+      validFor: Duration(minutes: 15),
+      resendAfter: Duration(minutes: 1),
+    )),
+  };
+  Result<void> confirmResult = const Ok(null);
+
+  /// Kod istənilən nömrə və ünvanlar, yazılan kodlar və yadda saxlanılan adlar.
+  final asked = <(ContactChannel, String)>[];
+  final codes = <(ContactChannel, String)>[];
+  final saved = <String>[];
+
+  @override
+  Future<Result<void>> update({required String fullName, required String companyName}) async {
+    saved.add(fullName);
+    return updateResult;
+  }
+
+  @override
+  Future<Result<ContactCode>> requestCode(ContactChannel channel, String to) async {
+    asked.add((channel, to));
+    return codeResults[channel]!;
+  }
+
+  @override
+  Future<Result<void>> confirmCode(ContactChannel channel, String code) async {
+    codes.add((channel, code));
+    return confirmResult;
+  }
+
+  @override
+  Future<Result<void>> sendTestEmail() async => const Ok(null);
 }

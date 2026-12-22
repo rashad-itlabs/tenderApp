@@ -13,7 +13,9 @@ import 'package:tender/core/storage/local_storage.dart';
 import 'package:tender/core/widgets/floating_nav_bar.dart';
 import 'package:tender/core/widgets/pinned_header_bar.dart';
 import 'package:tender/features/auth/data/models/user_model.dart';
+import 'package:tender/features/auth/domain/repositories/auth_repository.dart';
 import 'package:tender/features/auth/presentation/pages/login_page.dart';
+import 'package:tender/features/auth/presentation/widgets/otp_input.dart';
 import 'package:tender/features/contacts/data/services/contacts_service.dart';
 import 'package:tender/features/contacts/data/services/mock_contacts_service.dart';
 import 'package:tender/features/contacts/domain/entities/contacts_directory.dart';
@@ -38,6 +40,7 @@ import 'package:tender/features/market/presentation/widgets/contract_card.dart';
 import 'package:tender/features/market/presentation/widgets/plan_card.dart';
 import 'package:tender/features/notifications/presentation/pages/notifications_page.dart';
 import 'package:tender/features/onboarding/presentation/pages/onboarding_page.dart';
+import 'package:tender/features/profile/presentation/pages/profile_edit_page.dart';
 import 'package:tender/features/subscription/presentation/pages/pricing_page.dart';
 import 'package:tender/features/tenders/data/services/mock/tender_mock_data.dart';
 import 'package:tender/features/tenders/domain/entities/tender_contacts.dart';
@@ -510,5 +513,137 @@ void main() {
     await settle();
     expect(find.byType(CompetitorPage), findsOneWidget);
     expect(find.text('İzlə'), findsNothing);
+  });
+
+  group('profildə telefon nömrəsi', () {
+    final dialog = find.byType(OtpInput);
+
+    Future<void> open(WidgetTester tester, String phone) async {
+      await _boot(tester, {StorageKeys.onboardingDone: true, StorageKeys.locale: 'az', StorageKeys.user: _user()});
+      GoRouter.of(tester.element(find.byType(HomePage))).push(AppRoutes.profileEdit, extra: sl<AuthRepository>().currentUser);
+      await _settle(tester);
+      await tester.enterText(find.widgetWithText(TextField, '(50) 123-45-67'), phone);
+      await _tap(tester, find.text('Yadda saxla'));
+    }
+
+    testWidgets('yeni nömrə yalnız düzgün koddan sonra dəyişir', (tester) async {
+      await open(tester, '551112233');
+      expect(dialog, findsOneWidget);
+      expect(sl<AuthRepository>().currentUser?.phone, '+994501234567');
+
+      await tester.enterText(find.descendant(of: dialog, matching: find.byType(TextField)), '000000');
+      await _settle(tester);
+      expect(find.text('Kod yanlışdır, yenidən yoxlayın'), findsOneWidget);
+      final field = tester.widget<TextField>(find.descendant(of: dialog, matching: find.byType(TextField)));
+      expect((field.controller?.text, field.focusNode?.hasFocus), ('', true));
+      expect(sl<AuthRepository>().currentUser?.phone, '+994501234567');
+
+      await tester.enterText(find.descendant(of: dialog, matching: find.byType(TextField)), '123456');
+      await _settle(tester);
+      expect(dialog, findsNothing);
+      expect(sl<AuthRepository>().currentUser?.phone, '+994551112233');
+      expect(find.text('Məlumatlar yadda saxlanıldı'), findsOneWidget);
+      await _settle(tester);
+      expect(find.byType(ProfileEditPage), findsNothing);
+      expect(tester.takeException(), isNull);
+      await tester.pump(const Duration(seconds: 5));
+    });
+
+    testWidgets('pəncərə ləğv ediləndə nömrə köhnə qalır, forma açıqdır', (tester) async {
+      await open(tester, '551112233');
+      await _tap(tester, find.text('Ləğv et'));
+      expect(dialog, findsNothing);
+      expect(find.byType(ProfileEditPage), findsOneWidget);
+      expect(sl<AuthRepository>().currentUser?.phone, '+994501234567');
+    });
+
+    testWidgets('nömrə dəyişməyibsə, pəncərə açılmır', (tester) async {
+      await open(tester, '(50) 123-45-67');
+      expect(dialog, findsNothing);
+      await _settle(tester);
+      expect(find.byType(ProfileEditPage), findsNothing);
+      await tester.pump(const Duration(seconds: 5));
+    });
+  });
+
+  group('profildə e-poçt', () {
+    final dialog = find.byType(OtpInput);
+    // Ünvan sahənin həm mətnində, həm nümunəsindədir (eli@sirket.az).
+    final email = find.widgetWithText(TextField, 'eli@sirket.az').first;
+
+    Future<void> open(WidgetTester tester) async {
+      await _boot(tester, {StorageKeys.onboardingDone: true, StorageKeys.locale: 'az', StorageKeys.user: _user()});
+      GoRouter.of(tester.element(find.byType(HomePage))).push(AppRoutes.profileEdit, extra: sl<AuthRepository>().currentUser);
+      await _settle(tester);
+    }
+
+    Future<void> type(WidgetTester tester, Finder finder, String text) async {
+      await tester.ensureVisible(finder);
+      await tester.enterText(finder, text);
+      await _settle(tester);
+    }
+
+    testWidgets('yeni ünvan yalnız məktubdakı düzgün koddan sonra dəyişir', (tester) async {
+      await open(tester);
+      await type(tester, email, ' Yeni@Sirket.az ');
+      await _tap(tester, find.text('Yadda saxla'));
+      expect(dialog, findsOneWidget);
+      expect(find.text('E-poçtu təsdiqləyin'), findsOneWidget);
+      expect(find.text('yeni@sirket.az'), findsOneWidget);
+      expect(find.text('Məktub görünmürsə, Spam qovluğuna baxın.'), findsOneWidget);
+      expect(sl<AuthRepository>().currentUser?.email, 'eli@sirket.az');
+
+      await tester.enterText(find.descendant(of: dialog, matching: find.byType(TextField)), '000000');
+      await _settle(tester);
+      expect(find.text('Kod yanlışdır, yenidən yoxlayın'), findsOneWidget);
+      expect(sl<AuthRepository>().currentUser?.email, 'eli@sirket.az');
+
+      await tester.enterText(find.descendant(of: dialog, matching: find.byType(TextField)), '123456');
+      await _settle(tester);
+      expect(dialog, findsNothing);
+      expect(sl<AuthRepository>().currentUser?.email, 'yeni@sirket.az');
+      expect(find.text('Məlumatlar yadda saxlanıldı'), findsOneWidget);
+      await _settle(tester);
+      expect(find.byType(ProfileEditPage), findsNothing);
+      expect(tester.takeException(), isNull);
+      await tester.pump(const Duration(seconds: 5));
+    });
+
+    testWidgets('yarımçıq ünvan: sahənin altında səbəb, məktub getmir', (tester) async {
+      await open(tester);
+      await type(tester, email, 'yeni@');
+      await _tap(tester, find.text('Yadda saxla'));
+      expect(dialog, findsNothing);
+      expect(find.text('Düzgün e-poçt ünvanı daxil edin'), findsOneWidget);
+      expect(find.byType(ProfileEditPage), findsOneWidget);
+    });
+
+    testWidgets('nömrə də, ünvan da dəyişibsə, pəncərələr növbə ilə açılır', (tester) async {
+      await open(tester);
+      await type(tester, find.widgetWithText(TextField, '(50) 123-45-67').first, '551112233');
+      await type(tester, email, 'yeni@sirket.az');
+      await _tap(tester, find.text('Yadda saxla'));
+      expect(find.text('Nömrəni təsdiqləyin'), findsOneWidget);
+      await tester.enterText(find.descendant(of: dialog, matching: find.byType(TextField)), '123456');
+      await _settle(tester);
+      expect(find.text('E-poçtu təsdiqləyin'), findsOneWidget);
+      expect(sl<AuthRepository>().currentUser?.phone, '+994551112233');
+
+      // Ünvanın pəncərəsi bağlansa, nömrə artıq dəyişib, ünvan isə köhnə qalır.
+      await _tap(tester, find.text('Ləğv et'));
+      expect(dialog, findsNothing);
+      expect(find.byType(ProfileEditPage), findsOneWidget);
+      expect(sl<AuthRepository>().currentUser?.email, 'eli@sirket.az');
+
+      // Təkrar yadda saxlama yalnız ünvana məktub göndərir.
+      await _tap(tester, find.text('Yadda saxla'));
+      expect(find.text('E-poçtu təsdiqləyin'), findsOneWidget);
+      await tester.enterText(find.descendant(of: dialog, matching: find.byType(TextField)), '123456');
+      await _settle(tester);
+      expect(sl<AuthRepository>().currentUser?.email, 'yeni@sirket.az');
+      await _settle(tester);
+      expect(find.byType(ProfileEditPage), findsNothing);
+      await tester.pump(const Duration(seconds: 5));
+    });
   });
 }

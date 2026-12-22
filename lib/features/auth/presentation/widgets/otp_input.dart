@@ -11,6 +11,7 @@ class OtpInput extends StatefulWidget {
     required this.value,
     required this.onChanged,
     this.enabled = true,
+    this.autofocus = false,
     this.hasError = false,
   });
 
@@ -18,6 +19,7 @@ class OtpInput extends StatefulWidget {
   final String value;
   final ValueChanged<String> onChanged;
   final bool enabled;
+  final bool autofocus;
   final bool hasError;
 
   @override
@@ -81,6 +83,7 @@ class _OtpInputState extends State<OtpInput> {
                 controller: _controller,
                 focusNode: _focus,
                 enabled: widget.enabled,
+                autofocus: widget.autofocus,
                 keyboardType: TextInputType.number,
                 autofillHints: const [AutofillHints.oneTimeCode],
                 maxLength: widget.length,

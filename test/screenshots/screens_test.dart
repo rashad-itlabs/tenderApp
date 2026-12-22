@@ -21,11 +21,14 @@ import 'package:tender/core/network/token_store.dart';
 import 'package:tender/core/storage/local_storage.dart';
 import 'package:tender/features/auth/data/models/user_model.dart';
 import 'package:tender/features/auth/domain/entities/user.dart';
+import 'package:tender/features/auth/presentation/widgets/otp_input.dart';
 import 'package:tender/features/market/domain/entities/contract.dart';
 import 'package:tender/features/market/presentation/bloc/market_blocs.dart';
 import 'package:tender/features/market/presentation/widgets/contract_card.dart';
 import 'package:tender/features/market/presentation/widgets/plan_card.dart';
 import 'package:tender/features/market/presentation/widgets/purchase_history_sheet.dart';
+import 'package:tender/features/profile/domain/entities/contact_code.dart';
+import 'package:tender/features/profile/presentation/widgets/contact_code_dialog.dart';
 import 'package:tender/features/subscription/domain/entities/subscription_plan.dart';
 import 'package:tender/features/subscription/presentation/payment_args.dart';
 import 'package:tender/features/tenders/data/services/mock/tender_mock_data.dart';
@@ -255,6 +258,59 @@ void main() {
         StorageKeys.user: _user(),
       });
       await s.market();
+      await s.finish();
+    });
+  }
+
+  for (final (folder, theme, locale) in [('light', 'light', 'az'), ('dark', 'dark', 'az'), ('ru', 'light', 'ru')]) {
+    testWidgets('$folder: yeni nömrənin kodu', skip: skip, (tester) async {
+      final s = _Shooter(tester, folder);
+      await s.boot({
+        StorageKeys.themeMode: theme,
+        StorageKeys.locale: locale,
+        StorageKeys.onboardingDone: true,
+        StorageKeys.user: _user(),
+      });
+      const code = ContactCode(
+        channel: ContactChannel.phone,
+        to: '+994 (55) 123-45-67',
+        validFor: Duration(minutes: 5),
+        resendAfter: Duration(minutes: 1),
+      );
+      showContactCodeDialog(tester.element(find.byType(Scaffold).last), code);
+      await s.wait(const Duration(seconds: 1));
+      final input = find.descendant(of: find.byType(OtpInput), matching: find.byType(EditableText));
+      await tester.enterText(input, '482');
+      await s.wait(const Duration(seconds: 1));
+      await s.shot('28-nomre-kodu');
+      await tester.enterText(input, '000000');
+      await s.wait(const Duration(seconds: 1));
+      await s.shot('29-nomre-kodu-yanlis');
+      await s.finish();
+    });
+  }
+
+  for (final (folder, theme, locale) in [('light', 'light', 'az'), ('dark', 'dark', 'az'), ('ru', 'light', 'ru')]) {
+    testWidgets('$folder: yeni e-poçtun kodu', skip: skip, (tester) async {
+      final s = _Shooter(tester, folder);
+      await s.boot({
+        StorageKeys.themeMode: theme,
+        StorageKeys.locale: locale,
+        StorageKeys.onboardingDone: true,
+        StorageKeys.user: _user(),
+      });
+      const code = ContactCode(
+        channel: ContactChannel.email,
+        to: 'yeni.unvan@sirket.az',
+        validFor: Duration(minutes: 15),
+        resendAfter: Duration(minutes: 1),
+      );
+      showContactCodeDialog(tester.element(find.byType(Scaffold).last), code);
+      await s.wait(const Duration(seconds: 1));
+      final input = find.descendant(of: find.byType(OtpInput), matching: find.byType(EditableText));
+      await tester.enterText(input, '482');
+      await s.wait(const Duration(seconds: 1));
+      await s.shot('30-epoct-kodu');
       await s.finish();
     });
   }

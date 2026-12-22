@@ -349,6 +349,9 @@ class AppLocalizationsAz extends AppLocalizations {
   String get otpInvalid => 'Kod yanlışdır, yenidən yoxlayın';
 
   @override
+  String get otpAttempts => 'Kod çox dəfə səhv yazılıb. Yeni kod göndərin.';
+
+  @override
   String get resend => 'Yenidən göndər';
 
   @override
@@ -1342,6 +1345,24 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get profileSaved => 'Məlumatlar yadda saxlanıldı';
+
+  @override
+  String get phoneCodeTitle => 'Nömrəni təsdiqləyin';
+
+  @override
+  String get phoneCodeSent => '6 rəqəmli kodu SMS ilə bu nömrəyə göndərdik:';
+
+  @override
+  String get codeConfirm => 'Təsdiqlə';
+
+  @override
+  String get emailCodeTitle => 'E-poçtu təsdiqləyin';
+
+  @override
+  String get emailCodeSent => '6 rəqəmli kodu məktubla bu ünvana göndərdik:';
+
+  @override
+  String get emailCodeSpam => 'Məktub görünmürsə, Spam qovluğuna baxın.';
 
   @override
   String get menuLanguage => 'Dil';

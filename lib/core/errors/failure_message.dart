@@ -8,6 +8,7 @@ extension FailureMessageX on Failure {
         FailureCode.voenNotFound => l10n.errVoenNotFound,
         FailureCode.otpInvalid => l10n.otpInvalid,
         FailureCode.otpExpired => l10n.otpExpired,
+        FailureCode.otpAttempts => l10n.otpAttempts,
         FailureCode.paymentDeclined => l10n.errPaymentDeclined,
         FailureCode.subscriptionRequired => l10n.errSubscriptionRequired,
         FailureCode.unauthorized => l10n.errSessionExpired,

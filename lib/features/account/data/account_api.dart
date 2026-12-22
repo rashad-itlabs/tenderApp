@@ -1,4 +1,6 @@
+import '../../../core/errors/failure.dart';
 import '../../../core/network/api_client.dart';
+import '../../../core/utils/json_x.dart';
 import '../../tenders/data/models/category_names.dart';
 import '../../tenders/domain/entities/tender_category.dart';
 import 'account_model.dart';
@@ -16,20 +18,29 @@ class AccountApi {
   Future<AccountModel> _load() async => AccountModel.fromJson(await _api.get('/api/mobile/account'));
 
   /// `POST /api/user/profile` bütün sahələri birdən yazır: verilməyənlər serverdəki
-  /// cari dəyəri ilə göndərilir ki, silinməsin.
+  /// cari dəyəri ilə göndərilir ki, silinməsin. Nömrə və e-poçt yalnız kodla dəyişir:
+  /// server burada başqa nömrəni rədd edir (409), e-poçtu isə qəbul etmir.
   Future<void> updateProfile({
     String? fullName,
     String? companyName,
-    String? phone,
     Iterable<CategoryCode>? categories,
   }) async {
     final current = await _load();
     await _api.post('/api/user/profile', body: {
       'full_name': fullName ?? current.user.fullName,
       'company_name': companyName ?? current.user.companyName,
-      'phone': phone ?? current.user.phone,
+      'phone': current.user.phone,
       'categories': CategoryNames.join(categories ?? current.watched),
     });
+  }
+
+  /// `POST /api/user/phone/code`, `POST /api/user/email/code`. [kind]: `phone` və ya `email`.
+  Future<Json> requestCode(String kind, String to) => _api.post('/api/user/$kind/code', body: {kind: to});
+
+  /// `POST /api/user/phone`, `POST /api/user/email`. Nəticə — hesabın yeni nömrəsi və ya ünvanı.
+  Future<String> confirmCode(String kind, String code) async {
+    final json = await _api.post('/api/user/$kind', body: {'code': code});
+    return json.text(kind) ?? (throw const AppException(FailureCode.server));
   }
 
   /// `POST /api/user/test-email`
