@@ -1,4 +1,4 @@
-package az.tender.tender;
+package app.tender.az;
 
 import io.flutter.embedding.android.FlutterActivity;
 
