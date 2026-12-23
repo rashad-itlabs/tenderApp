@@ -12,13 +12,17 @@ import '../models/user_model.dart';
 import '../services/auth_service.dart';
 
 class AuthRepositoryImpl implements AuthRepository {
-  AuthRepositoryImpl(this._service, this._storage, this._tokens) {
+  AuthRepositoryImpl(this._service, this._storage, this._tokens, {Future<void> Function()? beforeLogout})
+      : _beforeLogout = beforeLogout {
     _tokens.expired.listen((_) => _closeSession());
   }
 
   final AuthService _service;
   final LocalStorage _storage;
   final TokenStore _tokens;
+
+  /// Çıxışdan əvvəl, sessiya hələ açıq ikən (push-ların qeydiyyatının silinməsi).
+  final Future<void> Function()? _beforeLogout;
   final _controller = StreamController<User?>.broadcast();
 
   User? _user;
@@ -157,6 +161,11 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   Future<Result<void>> logout() => guard(() async {
+        try {
+          await _beforeLogout?.call();
+        } on Object {
+          // Çıxışı dayandırmır.
+        }
         try {
           await _service.logout();
         } on AppException {

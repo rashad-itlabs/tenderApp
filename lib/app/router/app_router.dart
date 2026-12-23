@@ -22,6 +22,7 @@ import '../../features/market/domain/entities/purchase_plan.dart';
 import '../../features/market/presentation/pages/contracts_page.dart';
 import '../../features/market/presentation/pages/plans_page.dart';
 import '../../features/notifications/presentation/pages/notifications_page.dart';
+import '../../features/notifications/presentation/pages/push_settings_page.dart';
 import '../../features/onboarding/presentation/pages/onboarding_page.dart';
 import '../../features/profile/presentation/pages/profile_edit_page.dart';
 import '../../features/profile/presentation/pages/profile_page.dart';
@@ -117,6 +118,7 @@ GoRouter createRouter(AuthBloc authBloc) {
         builder: (_, state) => ProfileEditPage(user: state.extra! as User),
       ),
       GoRoute(path: AppRoutes.faq, builder: (_, _) => const FaqPage()),
+      GoRoute(path: AppRoutes.pushSettings, builder: (_, _) => const PushSettingsPage()),
       GoRoute(
         path: AppRoutes.pastTenders,
         builder: (_, state) => switch (state.extra) {

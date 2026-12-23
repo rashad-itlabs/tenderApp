@@ -5,10 +5,16 @@ import '../../../tenders/domain/entities/tender_category.dart';
 enum NotificationType {
   newTender,
   deadlineSoon,
+
+  /// Saxlanılan tenderin son tarixi dəyişib və ya tender yenidən elan olunub.
+  deadlineChanged,
   subscription,
+
+  /// Paketin bitməsinə 3 gün və ya 1 gün qalıb.
+  planEnding,
   profile;
 
-  bool get isTenderRelated => this == newTender || this == deadlineSoon;
+  bool get isTenderRelated => this == newTender || this == deadlineSoon || this == deadlineChanged;
 }
 
 enum NotificationChannel { email, whatsapp }
@@ -28,6 +34,8 @@ class AppNotification extends Equatable {
     this.count,
     this.planName,
     this.date,
+    this.title,
+    this.body,
   });
 
   final String id;
@@ -49,6 +57,10 @@ class AppNotification extends Equatable {
   /// deadlineSoon: son tarix; subscription: paketin bitdiyi gün.
   final DateTime? date;
 
+  /// Serverin bildirişi: mətnləri hazırdır (müştərinin dilində), UI onları olduğu kimi göstərir.
+  final String? title;
+  final String? body;
+
   AppNotification copyWith({bool? isRead}) => AppNotification(
         id: id,
         type: type,
@@ -62,9 +74,11 @@ class AppNotification extends Equatable {
         count: count,
         planName: planName,
         date: date,
+        title: title,
+        body: body,
       );
 
   @override
   List<Object?> get props =>
-      [id, type, createdAt, isRead, channels, tenderId, tenderTitle, category, organization, count, planName, date];
+      [id, type, createdAt, isRead, channels, tenderId, tenderTitle, category, organization, count, planName, date, title, body];
 }

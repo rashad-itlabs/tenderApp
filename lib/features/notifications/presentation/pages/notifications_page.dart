@@ -33,15 +33,18 @@ class NotificationsPage extends StatelessWidget {
   void _open(BuildContext context, AppNotification n) {
     context.read<NotificationsBloc>().add(NotificationOpened(n.id));
     switch (n.type) {
-      case NotificationType.newTender when n.tenderId != null:
+      case NotificationType.newTender || NotificationType.deadlineSoon || NotificationType.deadlineChanged
+          when n.tenderId != null:
         context.push(AppRoutes.tender(n.tenderId!));
       case NotificationType.deadlineSoon:
         context.go(AppRoutes.saved);
       case NotificationType.subscription:
         context.go(AppRoutes.profile);
+      case NotificationType.planEnding:
+        context.push(AppRoutes.pricing);
       case NotificationType.profile:
         context.push(AppRoutes.categories);
-      case NotificationType.newTender:
+      case NotificationType.newTender || NotificationType.deadlineChanged:
         break;
     }
   }
@@ -63,6 +66,12 @@ class NotificationsPage extends StatelessWidget {
                       title: l10n.notificationsTitle,
                       showBack: !isTab,
                       actions: [
+                        IconButton(
+                          tooltip: l10n.pushSettingsTitle,
+                          onPressed: () => context.push(AppRoutes.pushSettings),
+                          color: AppPalette.onHeader,
+                          icon: const Icon(Icons.tune_rounded, size: 22),
+                        ),
                         TextButton.icon(
                           onPressed: state.unreadCount == 0 ? null : () => bloc.add(const NotificationsAllRead()),
                           style: TextButton.styleFrom(

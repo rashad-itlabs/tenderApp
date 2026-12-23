@@ -56,12 +56,17 @@ import '../../features/market/domain/repositories/market_repository.dart';
 import '../../features/market/presentation/bloc/contract_prefs/contract_prefs_bloc.dart';
 import '../../features/market/presentation/bloc/market_blocs.dart';
 import '../../features/market/presentation/bloc/plan_follows/plan_follows_bloc.dart';
+import '../../features/notifications/data/push/push_messaging.dart';
+import '../../features/notifications/data/push/push_service.dart';
+import '../../features/notifications/data/push_api.dart';
 import '../../features/notifications/data/repositories/notification_repository_impl.dart';
+import '../../features/notifications/data/services/app_notification_service.dart';
 import '../../features/notifications/data/services/feed_notification_service.dart';
 import '../../features/notifications/data/services/mock_notification_service.dart';
 import '../../features/notifications/data/services/notification_service.dart';
 import '../../features/notifications/domain/repositories/notification_repository.dart';
 import '../../features/notifications/presentation/bloc/notifications_bloc.dart';
+import '../../features/notifications/presentation/bloc/push_kinds/push_kinds_bloc.dart';
 import '../../features/onboarding/data/repositories/onboarding_repository_impl.dart';
 import '../../features/onboarding/domain/repositories/onboarding_repository.dart';
 import '../../features/onboarding/presentation/bloc/onboarding_bloc.dart';
@@ -122,7 +127,10 @@ Future<void> configureDependencies({bool useMocks = ApiConfig.useMocks}) async {
     // Repositories
     ..registerLazySingleton<SettingsRepository>(() => SettingsRepositoryImpl(sl()))
     ..registerLazySingleton<OnboardingRepository>(() => OnboardingRepositoryImpl(sl()))
-    ..registerLazySingleton<AuthRepository>(() => AuthRepositoryImpl(sl(), sl(), sl()))
+    // Çıxışdan əvvəl, sessiya hələ açıq ikən: bu telefon daha push almasın.
+    ..registerLazySingleton<AuthRepository>(
+      () => AuthRepositoryImpl(sl(), sl(), sl(), beforeLogout: () => sl<PushService>().stop()),
+    )
     ..registerLazySingleton<TenderRepository>(() => TenderRepositoryImpl(sl()))
     ..registerLazySingleton<CategoryRepository>(() => CategoryRepositoryImpl(sl()))
     ..registerLazySingleton<NotificationRepository>(() => NotificationRepositoryImpl(sl()))
@@ -163,6 +171,7 @@ Future<void> configureDependencies({bool useMocks = ApiConfig.useMocks}) async {
     ..registerFactoryParam<ProfileEditBloc, User, void>((user, _) => ProfileEditBloc(sl(), user))
     ..registerFactoryParam<ContactCodeBloc, ContactCode, void>((sent, _) => ContactCodeBloc(sl(), sent))
     ..registerFactory<FaqBloc>(() => FaqBloc(sl()))
+    ..registerFactory<PushKindsBloc>(() => PushKindsBloc(sl()))
 
     // Kəşfiyyat
     ..registerFactoryParam<PastTendersBloc, PastTenderFilter, void>(
@@ -214,7 +223,11 @@ void _registerRemoteServices() {
     ..registerLazySingleton<AuthService>(() => RemoteAuthService(sl()))
     ..registerLazySingleton<TenderService>(() => RemoteTenderService(sl()))
     ..registerLazySingleton<CategoryService>(() => RemoteCategoryService(sl()))
-    ..registerLazySingleton<NotificationService>(() => FeedNotificationService(sl(), sl(), sl()))
+    ..registerLazySingleton<PushApi>(() => PushApi(sl()))
+    ..registerLazySingleton<PushService>(() => FirebasePushService(FirebasePushMessaging(), sl()))
+    ..registerLazySingleton<NotificationService>(
+      () => AppNotificationService(sl(), FeedNotificationService(sl(), sl(), sl())),
+    )
     ..registerLazySingleton<SubscriptionService>(() => RemoteSubscriptionService(sl(), sl()))
     ..registerLazySingleton<ProfileService>(() => RemoteProfileService(sl()))
     ..registerLazySingleton<IntelService>(() => RemoteIntelService(sl(), sl()))
@@ -227,6 +240,7 @@ void _registerMockServices() {
     ..registerLazySingleton<AuthService>(() => MockAuthService(sl()))
     ..registerLazySingleton<TenderService>(() => MockTenderService(sl()))
     ..registerLazySingleton<CategoryService>(() => MockCategoryService(sl(), sl()))
+    ..registerLazySingleton<PushService>(() => const NoPushService())
     ..registerLazySingleton<NotificationService>(MockNotificationService.new)
     ..registerLazySingleton<SubscriptionService>(() => MockSubscriptionService(sl()))
     ..registerLazySingleton<ProfileService>(MockProfileService.new)

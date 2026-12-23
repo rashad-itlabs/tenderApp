@@ -114,6 +114,19 @@ void main() {
     expect(repo.currentUser, isNull);
   });
 
+  test('çıxışda push-ların qeydiyyatı sessiya hələ açıq ikən silinir; xətası çıxışı dayandırmır', () async {
+    await boot();
+    final seen = <String?>[];
+    repo = AuthRepositoryImpl(service, storage, tokens, beforeLogout: () async {
+      seen.add(await tokens.read());
+      throw StateError('şəbəkə');
+    });
+    await repo.login(email: 'aysel@example.test', password: 'secret12', remember: true);
+    expect((await repo.logout()).isOk, isTrue);
+    expect(seen, ['server-token']);
+    expect(repo.currentUser, isNull);
+  });
+
   test('təsdiqsiz hesab: bilet qaytarılır, təsdiqdən sonra giriş təkrarlanır', () async {
     await boot();
     service.loginError = const AppException(FailureCode.verificationRequired, null, {

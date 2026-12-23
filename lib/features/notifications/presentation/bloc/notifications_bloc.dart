@@ -19,6 +19,7 @@ class NotificationsBloc extends Bloc<NotificationsEvent, NotificationsState> {
     on<NotificationsStarted>(_onLoad, transformer: restartable());
     on<NotificationsTabChanged>((e, emit) => emit(state.copyWith(tab: e.tab)));
     on<NotificationOpened>(_onOpened);
+    on<NotificationPushOpened>(_onPushOpened, transformer: sequential());
     on<NotificationsAllRead>(_onAllRead, transformer: droppable());
     on<NotificationsCleared>((e, emit) => emit(const NotificationsState()));
     _accessChanges = accessChanges?.listen((_) => add(const NotificationsStarted()));
@@ -44,6 +45,11 @@ class NotificationsBloc extends Bloc<NotificationsEvent, NotificationsState> {
     if (item == null || item.isRead) return;
     emit(state.copyWith(items: [for (final n in state.items) n.id == event.id ? n.copyWith(isRead: true) : n]));
     await _repository.markRead(event.id);
+  }
+
+  Future<void> _onPushOpened(NotificationPushOpened event, Emitter<NotificationsState> emit) async {
+    if (event.id case final id?) await _repository.markRead(id);
+    add(const NotificationsStarted());
   }
 
   Future<void> _onAllRead(NotificationsAllRead event, Emitter<NotificationsState> emit) async {

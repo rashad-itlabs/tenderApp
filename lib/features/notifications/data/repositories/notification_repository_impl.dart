@@ -1,5 +1,6 @@
 import '../../../../core/result/result.dart';
 import '../../domain/entities/app_notification.dart';
+import '../../domain/entities/push_kind.dart';
 import '../../domain/repositories/notification_repository.dart';
 import '../services/notification_service.dart';
 
@@ -20,4 +21,10 @@ class NotificationRepositoryImpl implements NotificationRepository {
 
   @override
   Future<Result<void>> markAllRead() => guard(_service.markAllRead);
+
+  @override
+  Future<Result<List<PushKind>>> getKinds() => guard(_service.fetchKinds);
+
+  @override
+  Future<Result<List<PushKind>>> setKind(String kind, {required bool on}) => guard(() => _service.setKind(kind, on: on));
 }

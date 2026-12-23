@@ -399,6 +399,11 @@ class _Menu extends StatelessWidget {
         onTap: user == null ? null : () => _showChannels(context, user),
       ),
       _MenuItem(
+        icon: Icons.phone_iphone_rounded,
+        label: l10n.pushSettingsTitle,
+        onTap: () => context.push(AppRoutes.pushSettings),
+      ),
+      _MenuItem(
         icon: Icons.receipt_long_outlined,
         label: l10n.menuPayments,
         onTap: () => context.push(AppRoutes.payments),

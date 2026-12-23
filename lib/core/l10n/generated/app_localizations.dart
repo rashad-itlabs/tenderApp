@@ -1768,6 +1768,18 @@ abstract class AppLocalizations {
   /// **'PROFİL'**
   String get kickerProfile;
 
+  /// No description provided for @kickerChanged.
+  ///
+  /// In az, this message translates to:
+  /// **'TARİX DƏYİŞİB'**
+  String get kickerChanged;
+
+  /// No description provided for @kickerPlanEnding.
+  ///
+  /// In az, this message translates to:
+  /// **'PAKET BİTİR'**
+  String get kickerPlanEnding;
+
   /// No description provided for @notifUrgentTitle.
   ///
   /// In az, this message translates to:
@@ -2319,6 +2331,36 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Bildiriş kanalları'**
   String get menuChannels;
+
+  /// No description provided for @pushSettingsTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Push bildirişləri'**
+  String get pushSettingsTitle;
+
+  /// No description provided for @pushSettingsHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Telefona hansı bildirişlərin gəlməsini seçin. Push-lar 09:00–21:00 arası gəlir: gecə yazılanlar səhər 09:00-da gəlir. Bağlanan növ bildirişlər siyahısında da görünmür.'**
+  String get pushSettingsHint;
+
+  /// No description provided for @pushSettingsUnavailable.
+  ///
+  /// In az, this message translates to:
+  /// **'Push bildirişləri tezliklə açılacaq.'**
+  String get pushSettingsUnavailable;
+
+  /// No description provided for @pushPermissionHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Push-lar gəlmirsə, telefonun ayarlarında Tender.az üçün bildirişlərə icazə verin.'**
+  String get pushPermissionHint;
+
+  /// No description provided for @pushView.
+  ///
+  /// In az, this message translates to:
+  /// **'Bax'**
+  String get pushView;
 
   /// No description provided for @testEmailButton.
   ///

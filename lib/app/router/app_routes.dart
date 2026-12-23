@@ -24,6 +24,9 @@ abstract final class AppRoutes {
   static const profileEdit = '/profile-edit';
   static const faq = '/faq';
 
+  /// Push bildirişlərinin növləri: hansının telefona gəlməsi.
+  static const pushSettings = '/push-settings';
+
   // Kəşfiyyat.
   static const pastTenders = '/intel/past-tenders';
   static const competitors = '/intel/competitors';

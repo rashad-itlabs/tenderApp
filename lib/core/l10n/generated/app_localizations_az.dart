@@ -968,6 +968,12 @@ class AppLocalizationsAz extends AppLocalizations {
   String get kickerProfile => 'PROFİL';
 
   @override
+  String get kickerChanged => 'TARİX DƏYİŞİB';
+
+  @override
+  String get kickerPlanEnding => 'PAKET BİTİR';
+
+  @override
   String notifUrgentTitle(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1324,6 +1330,23 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get menuChannels => 'Bildiriş kanalları';
+
+  @override
+  String get pushSettingsTitle => 'Push bildirişləri';
+
+  @override
+  String get pushSettingsHint =>
+      'Telefona hansı bildirişlərin gəlməsini seçin. Push-lar 09:00–21:00 arası gəlir: gecə yazılanlar səhər 09:00-da gəlir. Bağlanan növ bildirişlər siyahısında da görünmür.';
+
+  @override
+  String get pushSettingsUnavailable => 'Push bildirişləri tezliklə açılacaq.';
+
+  @override
+  String get pushPermissionHint =>
+      'Push-lar gəlmirsə, telefonun ayarlarında Tender.az üçün bildirişlərə icazə verin.';
+
+  @override
+  String get pushView => 'Bax';
 
   @override
   String get testEmailButton => 'Yoxlama məktubu göndər';

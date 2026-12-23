@@ -1,6 +1,7 @@
 import '../../../../core/constants/app_constants.dart';
 import '../../../tenders/data/services/mock/tender_mock_data.dart';
 import '../../domain/entities/app_notification.dart';
+import '../../domain/entities/push_kind.dart';
 import '../models/notification_model.dart';
 import 'notification_service.dart';
 
@@ -8,6 +9,13 @@ class MockNotificationService implements NotificationService {
   MockNotificationService();
 
   late final List<NotificationModel> _items = _seed();
+
+  var _kinds = const [
+    PushKind(kind: 'tender', title: 'Yeni uyğun tenderlər', on: true),
+    PushKind(kind: 'deadline', title: 'Saxlanılan tenderlərin son tarixi', on: true),
+    PushKind(kind: 'change', title: 'Son tarixin dəyişməsi', on: true),
+    PushKind(kind: 'plan_end', title: 'Paketin bitməsi', on: true),
+  ];
 
   static List<NotificationModel> _seed() {
     final now = DateTime.now();
@@ -88,5 +96,17 @@ class MockNotificationService implements NotificationService {
     for (var i = 0; i < _items.length; i++) {
       _items[i] = _items[i].copyWith(isRead: true);
     }
+  }
+
+  @override
+  Future<List<PushKind>> fetchKinds() async {
+    await Future<void>.delayed(AppConstants.mockLatency * .4);
+    return _kinds;
+  }
+
+  @override
+  Future<List<PushKind>> setKind(String kind, {required bool on}) async {
+    await Future<void>.delayed(AppConstants.mockLatency * .2);
+    return _kinds = [for (final k in _kinds) k.kind == kind ? k.copyWith(on: on) : k];
   }
 }

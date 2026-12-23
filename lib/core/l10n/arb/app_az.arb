@@ -463,6 +463,8 @@
   "kickerUrgent": "TƏCİLİ",
   "kickerSubscription": "ABUNƏLİK",
   "kickerProfile": "PROFİL",
+  "kickerChanged": "TARİX DƏYİŞİB",
+  "kickerPlanEnding": "PAKET BİTİR",
   "notifUrgentTitle": "{count, plural, other{{count} izlədiyiniz tenderin müddəti sabah bitir}}",
   "@notifUrgentTitle": {
     "placeholders": {
@@ -667,6 +669,11 @@
   "statCategories": "Kateqoriya",
   "menuCategories": "İzlənən kateqoriyalar",
   "menuChannels": "Bildiriş kanalları",
+  "pushSettingsTitle": "Push bildirişləri",
+  "pushSettingsHint": "Telefona hansı bildirişlərin gəlməsini seçin. Push-lar 09:00–21:00 arası gəlir: gecə yazılanlar səhər 09:00-da gəlir. Bağlanan növ bildirişlər siyahısında da görünmür.",
+  "pushSettingsUnavailable": "Push bildirişləri tezliklə açılacaq.",
+  "pushPermissionHint": "Push-lar gəlmirsə, telefonun ayarlarında Tender.az üçün bildirişlərə icazə verin.",
+  "pushView": "Bax",
   "testEmailButton": "Yoxlama məktubu göndər",
   "testEmailSent": "Yoxlama məktubu göndərildi",
   "menuPayments": "Ödəniş tarixçəsi",

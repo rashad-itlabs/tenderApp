@@ -15,6 +15,8 @@ class NotificationModel {
     this.count,
     this.planName,
     this.date,
+    this.title,
+    this.body,
   });
 
   final String id;
@@ -29,6 +31,8 @@ class NotificationModel {
   final int? count;
   final String? planName;
   final DateTime? date;
+  final String? title;
+  final String? body;
 
   NotificationModel copyWith({bool? isRead}) => NotificationModel(
         id: id,
@@ -43,6 +47,8 @@ class NotificationModel {
         count: count,
         planName: planName,
         date: date,
+        title: title,
+        body: body,
       );
 
   AppNotification toEntity() => AppNotification(
@@ -58,5 +64,7 @@ class NotificationModel {
         count: count,
         planName: planName,
         date: date,
+        title: title,
+        body: body,
       );
 }

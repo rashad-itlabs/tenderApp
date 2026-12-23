@@ -24,7 +24,9 @@ class NotificationTile extends StatelessWidget {
     final (icon, tone, kicker) = switch (n.type) {
       NotificationType.newTender => (Icons.description_rounded, IconTone.primary, l10n.kickerNewTender),
       NotificationType.deadlineSoon => (Icons.priority_high_rounded, IconTone.warning, l10n.kickerUrgent),
+      NotificationType.deadlineChanged => (Icons.event_repeat_rounded, IconTone.warning, l10n.kickerChanged),
       NotificationType.subscription => (Icons.workspace_premium_rounded, IconTone.success, l10n.kickerSubscription),
+      NotificationType.planEnding => (Icons.hourglass_bottom_rounded, IconTone.warning, l10n.kickerPlanEnding),
       NotificationType.profile => (Icons.verified_user_rounded, IconTone.primary, l10n.kickerProfile),
     };
     final kickerColor = switch (tone) {
@@ -99,21 +101,26 @@ class NotificationTile extends StatelessWidget {
 
   String _title(AppLocalizations l10n) {
     final n = notification;
+    // Serverin bildirişi öz mətni ilə gəlir.
+    if (n.title case final title?) return title;
     return switch (n.type) {
       NotificationType.newTender => n.tenderTitle ?? '',
       NotificationType.deadlineSoon => l10n.notifUrgentTitle(n.count ?? 1),
       NotificationType.subscription => l10n.notifSubscriptionTitle(PlanCode.fromKey(n.planName ?? '').fullName(l10n)),
       NotificationType.profile => l10n.notifProfileTitle,
+      NotificationType.deadlineChanged || NotificationType.planEnding => '',
     };
   }
 
   String? _subtitle(AppLocalizations l10n) {
     final n = notification;
+    if (n.title != null) return n.body;
     return switch (n.type) {
       NotificationType.newTender => [n.category?.label(l10n), n.organization].whereType<String>().join(' · '),
       NotificationType.deadlineSoon => n.date == null ? null : l10n.deadlineAt(Formatters.dateTime(n.date!)),
       NotificationType.subscription => n.date == null ? null : l10n.planEndsOn(Formatters.date(n.date!)),
       NotificationType.profile => l10n.notifProfileBody,
+      NotificationType.deadlineChanged || NotificationType.planEnding => null,
     };
   }
 

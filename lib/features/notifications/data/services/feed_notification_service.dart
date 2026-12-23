@@ -5,12 +5,13 @@ import '../../../account/data/account_model.dart';
 import '../../../tenders/data/models/tender_model.dart';
 import '../../../tenders/data/services/tender_service.dart';
 import '../../domain/entities/app_notification.dart';
+import '../../domain/entities/push_kind.dart';
 import '../models/notification_model.dart';
 import 'notification_service.dart';
 
-/// Serverdə bildiriş siyahısı yoxdur: lent kabinetin real məlumatından qurulur
-/// (uyğun yeni tenderlər, müddəti sabah bitən seçilmişlər, paket, hesabın təsdiqi).
-/// Oxunmuş bildirişlər bu cihazda saxlanılır.
+/// Lent kabinetin real məlumatından qurulur (uyğun yeni tenderlər, müddəti sabah
+/// bitən seçilmişlər, paket, hesabın təsdiqi). Serverin siyahısı açıqdırsa, onunla
+/// birləşir (`AppNotificationService`). Oxunmuş bildirişlər bu cihazda saxlanılır.
 class FeedNotificationService implements NotificationService {
   FeedNotificationService(this._tenders, this._account, this._storage);
 
@@ -132,4 +133,11 @@ class FeedNotificationService implements NotificationService {
     _items = [for (final n in _items) n.copyWith(isRead: true)];
     return _saveRead();
   }
+
+  /// Push növləri yalnız serverdədir.
+  @override
+  Future<List<PushKind>> fetchKinds() => throw const AppException(FailureCode.notFound);
+
+  @override
+  Future<List<PushKind>> setKind(String kind, {required bool on}) => throw const AppException(FailureCode.notFound);
 }

@@ -981,6 +981,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kickerProfile => 'PROFILE';
 
   @override
+  String get kickerChanged => 'DATE CHANGED';
+
+  @override
+  String get kickerPlanEnding => 'PLAN ENDING';
+
+  @override
   String notifUrgentTitle(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1333,6 +1339,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get menuChannels => 'Alert channels';
+
+  @override
+  String get pushSettingsTitle => 'Push notifications';
+
+  @override
+  String get pushSettingsHint =>
+      'Choose which notifications reach your phone. Pushes arrive between 09:00 and 21:00: those written at night arrive at 09:00. A kind you switch off is not shown in the notifications list either.';
+
+  @override
+  String get pushSettingsUnavailable => 'Push notifications are coming soon.';
+
+  @override
+  String get pushPermissionHint =>
+      'If pushes do not arrive, allow notifications for Tender.az in your phone\'s settings.';
+
+  @override
+  String get pushView => 'View';
 
   @override
   String get testEmailButton => 'Send a test e-mail';

@@ -1005,6 +1005,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get kickerProfile => 'ПРОФИЛЬ';
 
   @override
+  String get kickerChanged => 'СРОК ИЗМЕНЁН';
+
+  @override
+  String get kickerPlanEnding => 'ПАКЕТ ЗАКАНЧИВАЕТСЯ';
+
+  @override
   String notifUrgentTitle(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1372,6 +1378,23 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get menuChannels => 'Каналы уведомлений';
+
+  @override
+  String get pushSettingsTitle => 'Push-уведомления';
+
+  @override
+  String get pushSettingsHint =>
+      'Выберите, какие уведомления приходят на телефон. Push приходят с 09:00 до 21:00: записанные ночью придут в 09:00. Отключённый вид не показывается и в списке уведомлений.';
+
+  @override
+  String get pushSettingsUnavailable => 'Push-уведомления скоро появятся.';
+
+  @override
+  String get pushPermissionHint =>
+      'Если push не приходят, разрешите уведомления для Tender.az в настройках телефона.';
+
+  @override
+  String get pushView => 'Открыть';
 
   @override
   String get testEmailButton => 'Отправить проверочное письмо';

@@ -33,6 +33,17 @@ final class NotificationOpened extends NotificationsEvent {
   List<Object?> get props => [id];
 }
 
+/// Push-a toxunuldu: onun bildirişi siyahıda hələ olmaya bilər. [id] `null`-dursa
+/// (bir neçəsi birlikdə), yalnız siyahı yenilənir.
+final class NotificationPushOpened extends NotificationsEvent {
+  const NotificationPushOpened(this.id);
+
+  final String? id;
+
+  @override
+  List<Object?> get props => [id];
+}
+
 final class NotificationsAllRead extends NotificationsEvent {
   const NotificationsAllRead();
 }
