@@ -47,13 +47,16 @@ void main() {
     await b.close();
   });
 
-  test('ödənilmiş paket cari sayılır, bir pillə yuxarısı təklif olunur', () async {
+  test('ödənilmiş paket cari sayılır və seçilir: onu uzatmaq olar', () async {
     subscriptions.current = running(PlanCode.pro);
     final b = build();
     final state = await loaded(b);
     expect(state.isCurrent(PlanCode.pro), isTrue);
-    expect(state.selected, PlanCode.enterprise);
+    expect(state.selected, PlanCode.pro);
     expect(state.isTrial, isFalse);
+    // Başqa dövr cari deyil: illik Pro adi qaydada alınır.
+    b.add(const PricingPeriodChanged(BillingPeriod.yearly));
+    expect((await b.stream.first).isCurrent(PlanCode.pro), isFalse);
     await b.close();
   });
 

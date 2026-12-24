@@ -1120,6 +1120,9 @@ class AppLocalizationsAz extends AppLocalizations {
   String get currentPlanBadge => 'Cari paket';
 
   @override
+  String get renewPlan => 'Paketimi uzadım';
+
+  @override
   String get paymentTitle => 'Ödəniş';
 
   @override

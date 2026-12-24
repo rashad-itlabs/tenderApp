@@ -136,7 +136,10 @@ class _Expanded extends StatelessWidget {
                           plan.code.fullName(l10n),
                           style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.white),
                         ),
-                        if (plan.isAdvised && !card.isCurrent) StatusBadge(label: l10n.planAdvice, tone: BadgeTone.glass),
+                        if (card.isCurrent)
+                          StatusBadge(label: l10n.currentPlanBadge, tone: BadgeTone.glass)
+                        else if (plan.isAdvised)
+                          StatusBadge(label: l10n.planAdvice, tone: BadgeTone.glass),
                       ],
                     ),
                     Text(
@@ -222,10 +225,11 @@ class _Expanded extends StatelessWidget {
               ),
             ),
           const SizedBox(height: 16),
+          // Öz paketini də uzatmaq olar: qalan günlər itmir, yeni bitmə tarixi ödəniş addımında görünür.
           AppButton(
-            label: card.isCurrent ? l10n.currentPlanBadge : (yearly ? l10n.subscribeYearly : l10n.subscribeMonthly),
+            label: card.isCurrent ? l10n.renewPlan : (yearly ? l10n.subscribeYearly : l10n.subscribeMonthly),
             variant: AppButtonVariant.white,
-            onPressed: card.isCurrent ? null : card.onSubscribe,
+            onPressed: card.onSubscribe,
           ),
         ],
       ),

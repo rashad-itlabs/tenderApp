@@ -1130,6 +1130,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get currentPlanBadge => 'Your plan';
 
   @override
+  String get renewPlan => 'Renew my plan';
+
+  @override
   String get paymentTitle => 'Payment';
 
   @override

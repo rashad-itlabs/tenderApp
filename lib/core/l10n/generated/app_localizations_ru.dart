@@ -1155,6 +1155,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get currentPlanBadge => 'Ваш пакет';
 
   @override
+  String get renewPlan => 'Продлить мой пакет';
+
+  @override
   String get paymentTitle => 'Оплата';
 
   @override

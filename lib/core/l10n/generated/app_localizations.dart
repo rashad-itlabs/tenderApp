@@ -1978,6 +1978,12 @@ abstract class AppLocalizations {
   /// **'Cari paket'**
   String get currentPlanBadge;
 
+  /// No description provided for @renewPlan.
+  ///
+  /// In az, this message translates to:
+  /// **'Paketimi uzadım'**
+  String get renewPlan;
+
   /// No description provided for @paymentTitle.
   ///
   /// In az, this message translates to:

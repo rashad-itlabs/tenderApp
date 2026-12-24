@@ -58,12 +58,10 @@ class PricingBloc extends Bloc<PricingEvent, PricingState> {
   static PlanCode _pro(List<SubscriptionPlan> plans) =>
       plans.isEmpty || plans.any((p) => p.code == PlanCode.pro) ? PlanCode.pro : plans.first.code;
 
-  /// Cari paketdən bir pillə yuxarını təklif edir; pulsuz günlərdə Pro-nu.
+  /// Ödənilmiş paket seçilir: onu uzatmaq olar. Pulsuz günlərdə və paketsiz Pro seçilir.
   static PlanCode? _suggest(List<SubscriptionPlan> plans, Subscription? current) {
     if (current == null || current.isTrial) return null;
-    final index = plans.indexWhere((p) => p.code == current.plan.code);
-    if (index < 0) return null;
-    return plans[(index + 1).clamp(0, plans.length - 1)].code;
+    return plans.any((p) => p.code == current.plan.code) ? current.plan.code : null;
   }
 
   @override

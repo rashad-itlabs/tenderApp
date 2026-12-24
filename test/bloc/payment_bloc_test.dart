@@ -75,6 +75,20 @@ void main() {
     await b.close();
   });
 
+  test('öz paketini uzadanda bitmə tarixi days_kept_paid-dən (same): qalan günlər itmir', () async {
+    final end = DateTime(2027, 2, 20, 14);
+    subscriptions
+      ..current = FakeSubscriptionRepository.proSubscription()
+      ..terms = Ok(PlanTerms(paid: {
+        PlanCode.pro: {BillingPeriod.monthly: KeptDays(how: KeptHow.same, end: end)},
+      }));
+    final b = build()..add(const PaymentStarted());
+    final state = await b.stream.firstWhere((s) => s.status == LoadStatus.success);
+    expect(state.kept?.how, KeptHow.same);
+    expect(state.endsAt(DateTime(2026, 12, 24)), end);
+    await b.close();
+  });
+
   test('şərtlər oxunmasa da ödəniş addımı açılır', () async {
     subscriptions.terms = const Err(Failure(FailureCode.network));
     final b = build()..add(const PaymentStarted());
