@@ -24,22 +24,30 @@ class ApiClient {
 
   final Dio _dio;
 
-  Future<Json> get(String path, {Map<String, String>? query, Duration? timeout}) =>
-      _send('GET', path, query: query, timeout: timeout);
+  Future<Json> get(String path, {Map<String, String>? query, Duration? timeout, Map<String, String>? headers}) =>
+      _send('GET', path, query: query, timeout: timeout, headers: headers);
 
-  Future<Json> post(String path, {Json? body}) => _send('POST', path, body: body ?? const {});
+  Future<Json> post(String path, {Json? body, Map<String, String>? headers}) =>
+      _send('POST', path, body: body ?? const {}, headers: headers);
 
   Future<Json> patch(String path, {required Json body}) => _send('PATCH', path, body: body);
 
   Future<Json> delete(String path, {Map<String, String>? query}) => _send('DELETE', path, query: query);
 
-  Future<Json> _send(String method, String path, {Map<String, String>? query, Json? body, Duration? timeout}) async {
+  Future<Json> _send(
+    String method,
+    String path, {
+    Map<String, String>? query,
+    Json? body,
+    Duration? timeout,
+    Map<String, String>? headers,
+  }) async {
     try {
       final response = await _dio.request<Object?>(
         path,
         data: body,
         queryParameters: query,
-        options: Options(method: method, receiveTimeout: timeout, connectTimeout: timeout),
+        options: Options(method: method, receiveTimeout: timeout, connectTimeout: timeout, headers: headers),
       );
       final data = response.data;
       if (data is Json) return data;

@@ -89,6 +89,7 @@ class RegistrationTicketModel {
     this.emailVerified = false,
     this.otpSeconds = 0,
     this.resendSeconds = 0,
+    this.verifyTicket,
   });
 
   factory RegistrationTicketModel.fromRegister(Json json, {required String email, required String phone}) =>
@@ -98,6 +99,7 @@ class RegistrationTicketModel {
         // SMS göndərilməyibsə, kodu dərhal yenidən istəmək olar.
         otpSeconds: json['sms_sent'] == false ? 0 : json.integer('otp_ttl_seconds') ?? 0,
         resendSeconds: json['sms_sent'] == false ? 0 : json.integer('resend_cooldown_seconds') ?? 0,
+        verifyTicket: json.text('verify_ticket'),
       );
 
   factory RegistrationTicketModel.fromLogin(Json json, {required String email}) => RegistrationTicketModel(
@@ -107,6 +109,7 @@ class RegistrationTicketModel {
         emailVerified: json.flag('email_verified'),
         otpSeconds: json.integer('otp_expires_in_seconds') ?? 0,
         resendSeconds: json.integer('resend_wait_seconds') ?? 0,
+        verifyTicket: json.text('verify_ticket'),
       );
 
   final String email;
@@ -115,6 +118,10 @@ class RegistrationTicketModel {
   final bool emailVerified;
   final int otpSeconds;
   final int resendSeconds;
+
+  /// `verify_ticket`: təsdiq sorğularının `X-Verify-Ticket` başlığı.
+  /// Yalnız yaddaşda saxlanır, ekrana çıxmır.
+  final String? verifyTicket;
 
   RegistrationTicket toEntity() => RegistrationTicket(
         email: email,

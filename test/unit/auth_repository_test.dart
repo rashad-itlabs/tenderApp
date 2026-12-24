@@ -43,6 +43,35 @@ class _StubAuthService extends MockAuthService {
 
   @override
   Future<void> logout() async => throw const AppException(FailureCode.network);
+
+  /// Təsdiq sorğularının apardığı bilet: `sorğu/bilet`.
+  final tickets = <String>[];
+
+  @override
+  Future<RegistrationTicketModel> register({
+    required String fullName,
+    required String companyName,
+    required String voen,
+    required String email,
+    required String phone,
+    required String password,
+  }) async =>
+      RegistrationTicketModel(email: email, maskedPhone: '+994 (50) ***-**-67', verifyTicket: 'bilet-1');
+
+  @override
+  Future<void> verifySms(String email, String code, {String? ticket}) async => tickets.add('sms/$ticket');
+
+  @override
+  Future<void> resendSms(String email, {String? ticket}) async => tickets.add('kod/$ticket');
+
+  @override
+  Future<void> resendEmail(String email, {String? ticket}) async => tickets.add('məktub/$ticket');
+
+  @override
+  Future<bool> emailVerified(String email, {String? ticket}) async {
+    tickets.add('status/$ticket');
+    return false;
+  }
 }
 
 void main() {
@@ -142,5 +171,62 @@ void main() {
     expect((await repo.completeRegistration('aysel@example.test')).valueOrNull, isA<LoggedIn>());
     // Şifrə istifadə olunandan sonra yaddaşdan silinir.
     expect((await repo.completeRegistration('aysel@example.test')).valueOrNull, isNull);
+  });
+
+  group('Təsdiq bileti (X-Verify-Ticket)', () {
+    const params = RegisterParams(
+      fullName: 'Aysel Quliyeva',
+      voen: '1402715001',
+      companyName: 'Test MMC',
+      email: 'aysel@example.test',
+      phone: '+994501234567',
+      password: 'secret12',
+    );
+
+    Future<void> verifyAll() async {
+      await repo.resendSms('aysel@example.test');
+      await repo.verifySms('aysel@example.test', '123456');
+      await repo.resendEmail('aysel@example.test');
+      await repo.checkEmailVerified('aysel@example.test');
+    }
+
+    test('qeydiyyatın bileti hər təsdiq sorğusuna verilir', () async {
+      await boot();
+      await repo.register(params);
+      await verifyAll();
+      expect(service.tickets, ['kod/bilet-1', 'sms/bilet-1', 'məktub/bilet-1', 'status/bilet-1']);
+    });
+
+    test('ən yeni bilet: təsdiqsiz girişin bileti', () async {
+      await boot();
+      await repo.register(params);
+      service.loginError = const AppException(FailureCode.verificationRequired, null, {
+        'email': 'aysel@example.test',
+        'verify_ticket': 'bilet-2',
+      });
+      await repo.login(email: 'aysel@example.test', password: 'secret12', remember: true);
+      await verifyAll();
+      expect(service.tickets, ['kod/bilet-2', 'sms/bilet-2', 'məktub/bilet-2', 'status/bilet-2']);
+    });
+
+    test('bileti olmayan 403 əvvəlki bileti silmir', () async {
+      await boot();
+      await repo.register(params);
+      service.loginError = const AppException(FailureCode.verificationRequired, null, {'email': 'aysel@example.test'});
+      await repo.login(email: 'aysel@example.test', password: 'secret12', remember: true);
+      await repo.resendSms('aysel@example.test');
+      expect(service.tickets, ['kod/bilet-1']);
+    });
+
+    test('giriş və çıxışdan sonra bilet qalmır', () async {
+      await boot();
+      await repo.register(params);
+      expect((await repo.completeRegistration('aysel@example.test')).valueOrNull, isA<LoggedIn>());
+      await repo.resendSms('aysel@example.test');
+      await repo.register(params);
+      await repo.logout();
+      await repo.resendEmail('aysel@example.test');
+      expect(service.tickets, ['kod/null', 'məktub/null']);
+    });
   });
 }

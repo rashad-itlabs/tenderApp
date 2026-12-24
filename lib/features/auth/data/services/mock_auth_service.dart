@@ -135,7 +135,7 @@ class MockAuthService implements AuthService {
   }
 
   @override
-  Future<void> verifySms(String email, String code) async {
+  Future<void> verifySms(String email, String code, {String? ticket}) async {
     await _latency();
     final account = _account(email);
     if (code == '000000') throw const AppException(FailureCode.otpInvalid);
@@ -143,19 +143,19 @@ class MockAuthService implements AuthService {
   }
 
   @override
-  Future<void> resendSms(String email) async {
+  Future<void> resendSms(String email, {String? ticket}) async {
     await _latency(.6);
     _account(email);
   }
 
   @override
-  Future<void> resendEmail(String email) async {
+  Future<void> resendEmail(String email, {String? ticket}) async {
     await _latency(.6);
     _account(email);
   }
 
   @override
-  Future<bool> emailVerified(String email) async {
+  Future<bool> emailVerified(String email, {String? ticket}) async {
     await _latency(.8);
     final account = _account(email)..emailChecks += 1;
     // İstifadəçi linkə keçibmiş kimi: ikinci yoxlamada təsdiqlənir.

@@ -10,6 +10,11 @@ class RemoteAuthService implements AuthService {
 
   final ApiClient _api;
 
+  static const ticketHeader = 'X-Verify-Ticket';
+
+  static Map<String, String>? _ticket(String? ticket) =>
+      ticket == null || ticket.isEmpty ? null : {ticketHeader: ticket};
+
   @override
   Future<AuthResponseModel> login({required String email, required String password}) async {
     try {
@@ -62,18 +67,23 @@ class RemoteAuthService implements AuthService {
   }
 
   @override
-  Future<void> verifySms(String email, String code) =>
-      _api.post('/api/auth/verify-sms-otp', body: {'email': email, 'otp_code': code});
+  Future<void> verifySms(String email, String code, {String? ticket}) => _api.post(
+        '/api/auth/verify-sms-otp',
+        body: {'email': email, 'otp_code': code},
+        headers: _ticket(ticket),
+      );
 
   @override
-  Future<void> resendSms(String email) => _api.post('/api/auth/send-sms-otp', body: {'email': email});
+  Future<void> resendSms(String email, {String? ticket}) =>
+      _api.post('/api/auth/send-sms-otp', body: {'email': email}, headers: _ticket(ticket));
 
   @override
-  Future<void> resendEmail(String email) => _api.post('/api/auth/resend-verification', body: {'email': email});
+  Future<void> resendEmail(String email, {String? ticket}) =>
+      _api.post('/api/auth/resend-verification', body: {'email': email}, headers: _ticket(ticket));
 
   @override
-  Future<bool> emailVerified(String email) async {
-    final json = await _api.get('/api/auth/verification-status', query: {'email': email});
+  Future<bool> emailVerified(String email, {String? ticket}) async {
+    final json = await _api.get('/api/auth/verification-status', query: {'email': email}, headers: _ticket(ticket));
     return json.flag('email_verified');
   }
 
