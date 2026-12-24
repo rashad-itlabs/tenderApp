@@ -7,7 +7,6 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/di/injection.dart';
 import '../../../../app/router/app_routes.dart';
 import '../../../../core/bloc/status.dart';
-import '../../../../core/errors/failure_message.dart';
 import '../../../../core/extensions/context_x.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimens.dart';
@@ -114,8 +113,8 @@ class _HomeView extends StatelessWidget {
                   if (state.status == LoadStatus.failure && !state.hasData)
                     SliverFillRemaining(
                       hasScrollBody: false,
-                      child: ErrorView(
-                        message: state.failure!.localize(l10n),
+                      child: LoadErrorView(
+                        failure: state.failure!,
                         onRetry: () => context.read<HomeBloc>().add(const HomeStarted()),
                       ),
                     )
@@ -161,8 +160,8 @@ class _HomeView extends StatelessWidget {
     if (state.tendersLocked) return const [LockedView()];
     if (state.tenders.isEmpty && state.status == LoadStatus.failure) {
       return [
-        ErrorView(
-          message: state.failure!.localize(context.l10n),
+        LoadErrorView(
+          failure: state.failure!,
           onRetry: () => context.read<HomeBloc>().add(const HomeStarted()),
         ),
       ];

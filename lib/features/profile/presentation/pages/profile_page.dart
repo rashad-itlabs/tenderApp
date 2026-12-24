@@ -36,6 +36,7 @@ import '../../../subscription/domain/entities/plan_terms.dart';
 import '../../../subscription/domain/entities/subscription.dart';
 import '../../../subscription/domain/entities/subscription_plan.dart';
 import '../../../subscription/presentation/plan_labels.dart';
+import '../../../subscription/presentation/widgets/locked_view.dart';
 import '../../../tenders/presentation/bloc/saved/saved_tenders_bloc.dart';
 import '../bloc/profile_bloc.dart';
 
@@ -97,7 +98,7 @@ class _ProfileView extends StatelessWidget {
                         if (state.status.isLoading)
                           const _PackageSkeleton()
                         else if (state.status == LoadStatus.failure)
-                          ErrorView(message: state.failure!.localize(l10n), onRetry: () => _refresh(context))
+                          LoadErrorView(failure: state.failure!, onRetry: () => _refresh(context))
                         else
                           _PackageCard(subscription: state.subscription, terms: state.terms),
                         const SizedBox(height: 14),

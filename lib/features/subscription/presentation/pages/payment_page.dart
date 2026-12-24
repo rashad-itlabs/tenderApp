@@ -24,6 +24,7 @@ import '../../domain/entities/plan_terms.dart';
 import '../bloc/payment/payment_bloc.dart';
 import '../payment_args.dart';
 import '../plan_labels.dart';
+import '../widgets/locked_view.dart';
 import '../widgets/note_box.dart';
 
 class PaymentPage extends StatelessWidget {
@@ -99,8 +100,8 @@ class _PaymentView extends StatelessWidget {
               Expanded(
                 child: switch (state.status) {
                   LoadStatus.initial || LoadStatus.loading => const LoadingView(),
-                  LoadStatus.failure => ErrorView(
-                      message: state.failure!.localize(l10n),
+                  LoadStatus.failure => LoadErrorView(
+                      failure: state.failure!,
                       onRetry: () => bloc.add(const PaymentStarted()),
                     ),
                   LoadStatus.success => ListView(

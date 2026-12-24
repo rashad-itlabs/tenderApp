@@ -107,6 +107,9 @@ import '../../features/tenders/presentation/bloc/tender_list/tender_list_bloc.da
 /// Service locator.
 final sl = GetIt.instance;
 
+/// Tətbiqin hadisələri; asılılıqlar qeydə alınmayıbsa (vidcet testləri), `null`.
+AppEvents? get appEvents => sl.isRegistered<AppEvents>() ? sl<AppEvents>() : null;
+
 /// Asılılıqların qeydiyyatı.
 ///
 /// Servislər tender.az API-si ilə işləyir (`Remote…Service`, Dio). [useMocks] `true`

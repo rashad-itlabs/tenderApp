@@ -121,7 +121,7 @@ class _DetailView extends StatelessWidget {
                 child: switch (state.status) {
                   LoadStatus.initial || LoadStatus.loading => const LoadingView(),
                   LoadStatus.failure => state.failure!.code == FailureCode.notFound
-                      ? ErrorView(message: l10n.tenderNotFound)
+                      ? LoadErrorView(failure: state.failure!, message: l10n.tenderNotFound)
                       : FailureView(
                           failure: state.failure!,
                           onRetry: () => context.read<TenderDetailBloc>().add(const TenderDetailStarted()),

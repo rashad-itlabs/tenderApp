@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/di/injection.dart';
 import '../../../../app/router/app_routes.dart';
 import '../../../../core/bloc/status.dart';
-import '../../../../core/errors/failure_message.dart';
 import '../../../../core/extensions/context_x.dart';
 import '../../../../core/theme/app_dimens.dart';
 import '../../../../core/theme/app_palette.dart';
@@ -18,6 +17,7 @@ import '../../../auth/presentation/widgets/auth_header.dart';
 import '../../domain/entities/subscription_plan.dart';
 import '../bloc/pricing/pricing_bloc.dart';
 import '../payment_args.dart';
+import '../widgets/locked_view.dart';
 import '../widgets/note_box.dart';
 import '../widgets/plan_card.dart';
 
@@ -61,8 +61,8 @@ class _PricingView extends StatelessWidget {
                 final bloc = context.read<PricingBloc>();
                 return switch (state.status) {
                   LoadStatus.initial || LoadStatus.loading => const LoadingView(),
-                  LoadStatus.failure => ErrorView(
-                      message: state.failure!.localize(l10n),
+                  LoadStatus.failure => LoadErrorView(
+                      failure: state.failure!,
                       onRetry: () => bloc.add(const PricingStarted()),
                     ),
                   // Komanda üzvünün paketi rəhbərindir: paketlər göstərilmir.

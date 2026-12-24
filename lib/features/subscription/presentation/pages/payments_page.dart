@@ -5,7 +5,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../app/di/injection.dart';
 import '../../../../core/bloc/status.dart';
-import '../../../../core/errors/failure_message.dart';
 import '../../../../core/extensions/context_x.dart';
 import '../../../../core/theme/app_dimens.dart';
 import '../../../../core/utils/formatters.dart';
@@ -17,6 +16,7 @@ import '../../../../core/widgets/status_badge.dart';
 import '../../domain/entities/payment.dart';
 import '../bloc/payments/payments_bloc.dart';
 import '../plan_labels.dart';
+import '../widgets/locked_view.dart';
 
 /// Ödəniş tarixçəsi.
 class PaymentsPage extends StatelessWidget {
@@ -73,8 +73,8 @@ class _PaymentsView extends StatelessWidget {
                           ),
                         )
                       else if (state.status == LoadStatus.failure)
-                        ErrorView(
-                          message: state.failure!.localize(l10n),
+                        LoadErrorView(
+                          failure: state.failure!,
                           onRetry: () => context.read<PaymentsBloc>().add(const PaymentsStarted()),
                         )
                       else

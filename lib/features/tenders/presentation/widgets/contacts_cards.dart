@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../app/di/injection.dart';
 import '../../../../app/router/app_routes.dart';
+import '../../../../core/analytics/app_events.dart';
+import '../../../../core/analytics/on_shown.dart';
 import '../../../../core/extensions/context_x.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_card.dart';
@@ -123,19 +126,23 @@ class ContactsRefusalCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return _AskCard(
-      icon: Icons.lock_outline_rounded,
-      title: refusal.message,
-      body: refusal.note,
-      flat: flat,
-      action: refusal.needsPlan
-          ? AppButton(
-              label: context.l10n.choosePlan,
-              size: AppButtonSize.medium,
-              trailing: Icons.arrow_forward_rounded,
-              onPressed: onChoosePlan ?? () => context.push(AppRoutes.pricing),
-            )
-          : null,
+    return OnShown(
+      // Paket lazımdırsa, "paketinizdə yoxdur"; qalan hallarda günün həddi.
+      onShown: () => appEvents?.stop(refusal.needsPlan ? StopWhat.contacts : StopWhat.limit),
+      child: _AskCard(
+        icon: Icons.lock_outline_rounded,
+        title: refusal.message,
+        body: refusal.note,
+        flat: flat,
+        action: refusal.needsPlan
+            ? AppButton(
+                label: context.l10n.choosePlan,
+                size: AppButtonSize.medium,
+                trailing: Icons.arrow_forward_rounded,
+                onPressed: onChoosePlan ?? () => context.push(AppRoutes.pricing),
+              )
+            : null,
+      ),
     );
   }
 }

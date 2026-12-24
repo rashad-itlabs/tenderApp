@@ -16,6 +16,7 @@ import '../../../../core/widgets/misc.dart';
 import '../../../../core/widgets/section_header.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../../subscription/presentation/plan_labels.dart';
+import '../../../subscription/presentation/widgets/locked_view.dart';
 import '../../../tenders/presentation/tender_labels.dart';
 import '../bloc/categories_bloc.dart';
 
@@ -73,8 +74,8 @@ class _CategoriesView extends StatelessWidget {
               Expanded(
                 child: switch (state.status) {
                   LoadStatus.initial || LoadStatus.loading => const LoadingView(),
-                  LoadStatus.failure => ErrorView(
-                      message: state.failure!.localize(l10n),
+                  LoadStatus.failure => LoadErrorView(
+                      failure: state.failure!,
                       onRetry: () => bloc.add(const CategoriesStarted()),
                     ),
                   LoadStatus.success => ListView(
