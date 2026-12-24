@@ -151,7 +151,10 @@ class _DetailView extends StatelessWidget {
                         child: AppButton(
                           label: tender.isPrivate ? l10n.openSource : l10n.openOnPortal,
                           trailing: Icons.open_in_new_rounded,
-                          onPressed: () => context.openLink(_link(tender)),
+                          onPressed: () {
+                            if (tender.sourceUrl case final url?) appEvents?.portalClick(url);
+                            context.openLink(_link(tender));
+                          },
                         ),
                       ),
                     ],

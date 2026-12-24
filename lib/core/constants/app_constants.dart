@@ -1,9 +1,6 @@
 abstract final class AppConstants {
   static const supportEmail = 'info@tender.az';
 
-  /// `pubspec.yaml`-dakı `version`-un adı (`+` işarəsinə qədər); test ikisinin eyni olmasını yoxlayır.
-  static const appVersion = '1.0.0';
-
   /// Nümunə rejimində (USE_MOCKS) servislərin süni gecikməsi.
   static const mockLatency = Duration(milliseconds: 650);
 

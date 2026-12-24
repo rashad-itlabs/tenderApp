@@ -16,14 +16,25 @@ import 'package:tender/features/tenders/presentation/widgets/contacts_cards.dart
 
 class _Api implements AppEventsApi {
   final bodies = <Json>[];
+  final steps = <String>[];
+  final clicks = <Json>[];
 
   List<Json> get events => [for (final b in bodies) ...(b['events'] as List).cast<Json>()];
 
   @override
-  Future<bool> enabled() async => true;
+  Future<bool?> enabled() async => true;
 
   @override
-  Future<void> send(Json body) async => bodies.add(body);
+  Future<bool> send(Json body) async {
+    bodies.add(body);
+    return true;
+  }
+
+  @override
+  Future<void> registerStep(String step) async => steps.add(step);
+
+  @override
+  Future<void> clientEvent(Json body) async => clicks.add(body);
 }
 
 void main() {
@@ -34,7 +45,7 @@ void main() {
     await sl.reset();
     SharedPreferences.setMockInitialValues({StorageKeys.appOpened: true});
     api = _Api();
-    events = AppEvents(api, LocalStorage(await SharedPreferences.getInstance()), os: 'android');
+    events = AppEvents(api, LocalStorage(await SharedPreferences.getInstance()), os: 'android', version: () async => '1.0.2');
     sl.registerSingleton<AppEvents>(events);
   });
 

@@ -3,8 +3,9 @@ import 'package:go_router/go_router.dart';
 import '../../core/analytics/app_events.dart';
 import 'app_routes.dart';
 
-/// Marşrutun şablonu → tətbiqin hadisələrindəki ekran. Burada olmayan marşrut (splash)
-/// hadisə yazmır; yeni ekran bura da əlavə olunur (test bunu yoxlayır).
+/// Marşrutun şablonu → tətbiqin hadisələrindəki ekran. Burada olmayan marşrut (splash və
+/// hesabın silinməsi, `/account/…`) hadisə yazmır; yeni ekran bura da əlavə olunur (test bunu
+/// yoxlayır).
 const routeScreens = <String, AppScreen>{
   AppRoutes.onboarding: AppScreen.onboarding,
   AppRoutes.login: AppScreen.login,

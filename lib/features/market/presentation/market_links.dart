@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../app/di/injection.dart';
 import '../../../app/router/app_routes.dart';
 import '../../../core/extensions/link_x.dart';
 import '../domain/entities/contract.dart';
@@ -10,7 +11,10 @@ extension MarketLinks on BuildContext {
   /// Tender bizdə varsa, tətbiqdə, yoxdursa, etender.gov.az-da açılır.
   VoidCallback? tenderLink({String? id, String? externalUrl}) => switch ((id, externalUrl)) {
         (final id?, _) => () => push(AppRoutes.tender(id)),
-        (_, final url?) => () => openLink(url),
+        (_, final url?) => () {
+            appEvents?.portalClick(url);
+            openLink(url);
+          },
         _ => null,
       };
 

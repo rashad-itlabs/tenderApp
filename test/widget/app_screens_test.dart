@@ -12,7 +12,7 @@ import 'package:tender/features/auth/presentation/bloc/auth/auth_bloc.dart';
 import '../helpers/fakes.dart';
 
 void main() {
-  test('tətbiqin hər marşrutunun hadisələrdə ekranı var (splash-dan başqa)', () {
+  test('tətbiqin hər marşrutunun hadisələrdə ekranı var (splash və hesabın silinməsindən başqa)', () {
     final router = createRouter(AuthBloc(FakeAuthRepository()));
     final paths = <String>[];
     void collect(List<RouteBase> routes) {
@@ -23,7 +23,8 @@ void main() {
     }
 
     collect(router.configuration.routes);
-    final missing = paths.where((p) => p != '/' && p != AppRoutes.splash && !routeScreens.containsKey(p)).toList();
+    bool silent(String p) => p == '/' || p == AppRoutes.splash || p.startsWith('/account/');
+    final missing = paths.where((p) => !silent(p) && !routeScreens.containsKey(p)).toList();
     expect(missing, isEmpty);
     expect(routeScreens.keys.where((p) => !paths.contains(p)), isEmpty, reason: 'köhnə marşrut qalıb');
     router.dispose();

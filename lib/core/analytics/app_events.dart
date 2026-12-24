@@ -1,10 +1,9 @@
 import 'dart:async';
-import 'dart:math';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-import '../constants/app_constants.dart';
 import '../errors/failure.dart';
 import '../network/api_client.dart';
 import '../storage/local_storage.dart';
@@ -36,7 +35,6 @@ enum AppScreen {
   profile,
   profileEdit('profile_edit'),
   faq,
-  deleteAccount('delete_account'),
   // Girişdən əvvəl.
   onboarding,
   login,
@@ -53,12 +51,29 @@ enum AppScreen {
 /// Nə göstərildi: "paketinizdə yoxdur" və ya günün həddi.
 enum StopWhat { contacts, section, price, limit }
 
+/// Qeydiyyatın addımları: forma ekrandadır; e-poçt və telefon yazılıb; VÖEN tapılıb; hesab
+/// yaranıb; SMS kodu düzdür.
+enum RegisterStep { open, contacts, voen, account, sms }
+
+/// Tətbiqin versiyası `pubspec.yaml`-dakı kimi (`1.0.2+15`): fayl tətbiqə aktiv kimi yığılır.
+Future<String?> pubspecVersion([AssetBundle? bundle]) async {
+  final text = await (bundle ?? rootBundle).loadString('pubspec.yaml', cache: false);
+  return RegExp(r'^version:\s*(\S+)', multiLine: true).firstMatch(text)?.group(1);
+}
+
 /// `GET /api/mobile/meta` → `events` və `POST /api/mobile/events`.
 abstract interface class AppEventsApi {
-  /// Server hadisələri yazırmı (`app_events` açarı).
-  Future<bool> enabled();
+  /// Server hadisələri yazırmı (`app_events` açarı). `null`: cavab gəlmədi (əlaqə yoxdur).
+  Future<bool?> enabled();
 
-  Future<void> send(Json body);
+  /// `true`: server cavab verdi (həmişə 204, xətada da); `false`: cavab gəlmədi.
+  Future<bool> send(Json body);
+
+  /// `POST /api/register-step`, `form: "app"`.
+  Future<void> registerStep(String step);
+
+  /// `POST /api/client-event`.
+  Future<void> clientEvent(Json body);
 }
 
 class RemoteAppEventsApi implements AppEventsApi {
@@ -67,10 +82,30 @@ class RemoteAppEventsApi implements AppEventsApi {
   final ApiClient _api;
 
   @override
-  Future<bool> enabled() async => (await _api.get('/api/mobile/meta'))['events'] == true;
+  Future<bool?> enabled() async {
+    try {
+      return (await _api.get('/api/mobile/meta'))['events'] == true;
+    } on AppException catch (e) {
+      return e.code == FailureCode.network ? null : false;
+    }
+  }
 
   @override
-  Future<void> send(Json body) => _api.post('/api/mobile/events', body: body);
+  Future<bool> send(Json body) async {
+    try {
+      await _api.post('/api/mobile/events', body: body);
+    } on AppException catch (e) {
+      // Boş 204 də bura düşür (JSON deyil): server cavab verib.
+      return e.code != FailureCode.network;
+    }
+    return true;
+  }
+
+  @override
+  Future<void> registerStep(String step) => _api.post('/api/register-step', body: {'form': 'app', 'step': step});
+
+  @override
+  Future<void> clientEvent(Json body) => _api.post('/api/client-event', body: body);
 }
 
 /// Nümunə rejimi və testlər: heç nə göndərilmir.
@@ -78,10 +113,16 @@ class SilentAppEventsApi implements AppEventsApi {
   const SilentAppEventsApi();
 
   @override
-  Future<bool> enabled() async => false;
+  Future<bool?> enabled() async => false;
 
   @override
-  Future<void> send(Json body) async {}
+  Future<bool> send(Json body) async => true;
+
+  @override
+  Future<void> registerStep(String step) async {}
+
+  @override
+  Future<void> clientEvent(Json body) async {}
 }
 
 class _Event {
@@ -93,22 +134,35 @@ class _Event {
   /// Tətbiqin öz saatı ilə: telefonun saatına baxılmır.
   final Duration at;
 
-  /// Göndəriləndə: yalnız onda yaddaşda qeyd olunur ki, bu artıq deyilib.
+  /// Server cavab verəndə: yalnız onda yaddaşda qeyd olunur ki, bu artıq deyilib.
   final VoidCallback? sent;
 }
 
 /// Tətbiqdəki hərəkətlər (usage events): açılış, ekranlar, bildirişlər, "paketinizdə yoxdur",
 /// yüklənmə xətası.
 ///
-/// Server `GET /api/mobile/meta`-da `"events": true` verməyincə heç nə göndərilmir. Hadisələr
-/// yaddaşda toplanır, 10 saniyədən bir və tətbiq arxa plana keçəndə gedir; diskə yazılmır.
-/// Cavab gözlənilmir, xəta heç kimə göstərilmir və heç nə təkrar göndərilmir.
+/// Server `GET /api/mobile/meta`-da `"events": true` verməyincə bunlar nə toplanır, nə
+/// göndərilir. Hadisələr yaddaşda toplanır, 10 saniyədən bir və tətbiq arxa plana keçəndə gedir;
+/// diskə yazılmır. Server cavab veribsə (həmişə 204), göndərilmiş sayılır və təkrar getmir.
+/// Cavab gəlməyibsə (əlaqə yoxdur), son 30 hadisə yaddaşda qalır və əlaqə qayıdanda gedir;
+/// `ago` hadisənin anından sayılır, bir saatdan köhnəsi atılır.
+///
+/// Qeydiyyatın addımları ([registerStep]) və elanın orijinalına keçid ([portalClick]) saytın
+/// ünvanlarına dərhal gedir, `meta`-dan asılı deyil. Xəta heç kimə göstərilmir.
 class AppEvents with WidgetsBindingObserver {
-  AppEvents(this._api, this._storage, {String? os, this.every = const Duration(seconds: 10), Duration Function()? clock})
-      : os = os ?? (defaultTargetPlatform == TargetPlatform.iOS ? 'ios' : 'android'),
-        _now = clock ?? _monotonic();
+  AppEvents(
+    this._api,
+    this._storage, {
+    String? os,
+    this.every = const Duration(seconds: 10),
+    Duration Function()? clock,
+    Future<String?> Function()? version,
+  })  : os = os ?? (defaultTargetPlatform == TargetPlatform.iOS ? 'ios' : 'android'),
+        _now = clock ?? _monotonic(),
+        _readVersion = version ?? pubspecVersion;
 
-  static const maxBatch = 30;
+  /// Bir sorğuda ən çox bu qədər; cavab gəlməyəndə də yaddaşda bu qədər, sonuncular qalır.
+  static const maxQueue = 30;
 
   /// Server `ago`-nu 0–3600 saniyə qəbul edir; daha köhnə hadisə göndərilmir.
   static const maxAge = Duration(hours: 1);
@@ -119,16 +173,24 @@ class AppEvents with WidgetsBindingObserver {
   /// Açılışdan bu qədər sonra bildirişə toxunuşdursa, tətbiqi bildiriş açıb.
   static const openedByPush = Duration(seconds: 15);
 
-  /// Açar bilinənə qədər yaddaşda qalan hadisələrin həddi.
-  static const maxQueue = 200;
-
   static const pushKinds = {'tender', 'deadline', 'change', 'plan_end'};
+
+  /// Elanın orijinalını açan ekranlar: `portal_click`-in yeri ekranın adıdır.
+  static const portalScreens = {
+    AppScreen.tender,
+    AppScreen.pastTenders,
+    AppScreen.competitor,
+    AppScreen.buyer,
+    AppScreen.plans,
+    AppScreen.contracts,
+  };
 
   final AppEventsApi _api;
   final LocalStorage _storage;
   final String os;
   final Duration every;
   final Duration Function() _now;
+  final Future<String?> Function() _readVersion;
 
   static Duration Function() _monotonic() {
     final watch = Stopwatch()..start();
@@ -139,8 +201,16 @@ class AppEvents with WidgetsBindingObserver {
   Timer? _timer;
   bool _started = false;
 
-  /// `null`: server hələ cavab verməyib.
-  bool? _on;
+  /// Serverin cavabı: `null` — hələ yoxdur (soruşulur və ya əlaqə yoxdur).
+  bool? _switch;
+  bool _asking = false;
+
+  /// Hadisədəki versiya; oxunmadısa, heç nə göndərilmir.
+  String? _version;
+  bool _versionRead = false;
+
+  /// Göndərilən sorğunun cavabı gözlənilir.
+  bool _sending = false;
 
   Duration? _away;
   AppScreen? _screen;
@@ -148,14 +218,26 @@ class AppEvents with WidgetsBindingObserver {
   /// Növbəyə düşmüş, hələ göndərilməmiş icazə cavabı.
   String? _asked;
 
+  /// Bu açılışda deyilmiş qeydiyyat addımları.
+  final _steps = <RegisterStep>{};
+
   /// Göstərilən son ekran.
   AppScreen? get screenShown => _screen;
+
+  /// `false`: nə toplanır, nə göndərilir; `null`: hələ bilinmir, hadisələr gözləyir.
+  bool? get _on {
+    if (_switch == false || (_versionRead && _version == null)) return false;
+    return _switch == true && _versionRead ? true : null;
+  }
 
   /// Soyuq açılış: `app_open`, sonra tətbiqin arxa plana keçib-qayıtması izlənir.
   void start() {
     if (_started) return;
     _started = true;
     WidgetsBinding.instance.addObserver(this);
+    if (!_versionRead) {
+      _readVersion().then(_versionKnown, onError: (Object _) => _versionKnown(null)).ignore();
+    }
     _opened();
   }
 
@@ -167,8 +249,15 @@ class AppEvents with WidgetsBindingObserver {
     _queue.clear();
   }
 
+  void _versionKnown(String? version) {
+    _version = version;
+    _versionRead = true;
+    _changed();
+  }
+
   void _opened() {
-    _readSwitch();
+    _switch = null;
+    _ask();
     final first = _storage.getBool(StorageKeys.appOpened) != true;
     _add(
       'app_open',
@@ -177,20 +266,27 @@ class AppEvents with WidgetsBindingObserver {
     );
   }
 
-  void _readSwitch() {
-    _on = null;
-    _api.enabled().then((on) => _switched(on: on), onError: (Object _) => _switched(on: false)).ignore();
+  /// `meta`-nı soruşur; cavab gəlmədisə, növbəti göndərişdə yenə.
+  void _ask() {
+    if (_asking) return;
+    _asking = true;
+    _api.enabled().then(_answered, onError: (Object _) => _answered(false)).ignore();
   }
 
-  void _switched({required bool on}) {
-    _on = on;
-    if (on) {
-      _arm();
-    } else {
+  void _answered(bool? on) {
+    _asking = false;
+    if (on != null) _switch = on;
+    _changed();
+  }
+
+  void _changed() {
+    if (_on == false) {
       _timer?.cancel();
       _timer = null;
       _queue.clear();
       _asked = null;
+    } else {
+      _arm();
     }
   }
 
@@ -228,42 +324,85 @@ class AppEvents with WidgetsBindingObserver {
     _add('app_error', {'screen': screen.key, 'code': code});
   }
 
+  /// Qeydiyyatın addımı: hər addım bir dəfə. Sessiya lazım deyil.
+  void registerStep(RegisterStep step) {
+    if (_steps.add(step)) _api.registerStep(step.name).ignore();
+  }
+
+  /// Müştəri elanın orijinalını açır (`portal_click`). Yer göstərilən ekrandır; başqa ekranda
+  /// yazılmır.
+  void portalClick(String url) {
+    final screen = _screen;
+    final uri = Uri.tryParse(url);
+    if (screen == null || !portalScreens.contains(screen) || uri == null || !uri.hasScheme) return;
+    final etender = uri.host == 'etender.gov.az' || uri.host.endsWith('.etender.gov.az');
+    _api.clientEvent({
+      'event': 'portal_click',
+      'place': screen.key,
+      'source': etender ? 'etender' : 'external',
+    }).ignore();
+  }
+
   void _add(String name, Map<String, Object> values, {VoidCallback? sent}) {
-    if (_on == false || _queue.length >= maxQueue) return;
+    if (_on == false) return;
     _queue.add(_Event(name, values, _now(), sent: sent));
+    _trim();
     _arm();
   }
 
+  /// Köhnələr atılır: yaddaşda son [maxQueue] hadisə qalır.
+  void _trim() {
+    if (_queue.length > maxQueue) _queue.removeRange(0, _queue.length - maxQueue);
+  }
+
   void _arm() {
-    if (_timer != null || _queue.isEmpty || _on == false) return;
+    if (_timer != null || _queue.isEmpty || _on == false || !_started) return;
     _timer = Timer(every, () {
       _timer = null;
       flush();
     });
   }
 
-  /// Növbədəkiləri göndərir, bir sorğuda 30-dan çox deyil. Server hələ cavab verməyibsə, gözləyir.
+  /// Növbədəkiləri bir sorğuda göndərir. Server hələ cavab verməyibsə və ya əvvəlki sorğunun
+  /// cavabı gözlənilirsə, sonraya qalır.
   void flush() {
-    if (_on == null) {
+    if (_on == false || _queue.isEmpty) return;
+    if (_on == null || _sending) {
+      if (_switch == null) _ask();
       _arm();
       return;
     }
-    if (_on == false || _queue.isEmpty) return;
     final now = _now();
-    final events = <Json>[];
-    for (final e in _queue) {
-      final ago = now - e.at;
-      if (ago > maxAge) continue;
-      events.add({'event': e.name, ...e.values, 'ago': ago.inSeconds});
-      e.sent?.call();
-    }
+    _queue.removeWhere((e) => now - e.at > maxAge);
+    if (_queue.isEmpty) return;
+    final batch = List.of(_queue);
     _queue.clear();
     _timer?.cancel();
     _timer = null;
-    for (var i = 0; i < events.length; i += maxBatch) {
-      final batch = events.sublist(i, min(i + maxBatch, events.length));
-      _api.send({'os': os, 'v': AppConstants.appVersion, 'events': batch}).ignore();
+    _sending = true;
+    final body = {
+      'os': os,
+      'v': _version,
+      'events': [for (final e in batch) {'event': e.name, ...e.values, 'ago': (now - e.at).inSeconds}],
+    };
+    _api
+        .send(body)
+        .then((answered) => _sent(batch, answered: answered), onError: (Object _) => _sent(batch, answered: true))
+        .ignore();
+  }
+
+  void _sent(List<_Event> batch, {required bool answered}) {
+    _sending = false;
+    if (answered) {
+      for (final e in batch) {
+        e.sent?.call();
+      }
+    } else if (_on != false) {
+      // Əlaqə yoxdur: hadisələr yaddaşa qayıdır, yeniləri onlardan sonra.
+      _queue.insertAll(0, batch);
+      _trim();
     }
+    _arm();
   }
 
   @override
@@ -275,7 +414,12 @@ class AppEvents with WidgetsBindingObserver {
       case AppLifecycleState.resumed:
         final away = _away;
         _away = null;
-        if (away != null && _now() - away >= awayLimit) _opened();
+        if (away != null && _now() - away >= awayLimit) {
+          _opened();
+        } else {
+          // Əlaqə bu arada qayıda bilərdi.
+          flush();
+        }
       case AppLifecycleState.inactive || AppLifecycleState.detached:
         break;
     }

@@ -58,6 +58,10 @@ flutter:
   uses-material-design: true
   generate: true
 
+  # Versiya tətbiqin hadisələrinə buradan gedir (lib/core/analytics/app_events.dart).
+  assets:
+    - pubspec.yaml
+
   fonts:
     - family: PlusJakartaSans
       fonts:
