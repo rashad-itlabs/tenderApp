@@ -411,6 +411,21 @@ void main() {
     expect(api.events, hasLength(3));
   });
 
+  test('tətbiq bağlanmağa başlayanda (inactive) qalanlar gedir; bu, arxa plan sayılmır', () async {
+    final events = await started();
+    events
+      ..stop(StopWhat.section)
+      ..didChangeAppLifecycleState(AppLifecycleState.inactive);
+    await _idle();
+    expect([for (final e in api.events) e['event']], ['app_open', 'app_stop']);
+
+    // Yuxarıdan açılan panel, icazə pəncərəsi: 30 dəqiqə qalsa da, yeni açılış deyil.
+    now = const Duration(minutes: 45);
+    events.didChangeAppLifecycleState(AppLifecycleState.resumed);
+    await flush(events);
+    expect(api.events, hasLength(2));
+  });
+
   test('telefon gecə yatıb: Stopwatch 2 dəqiqə, saat 9 saat; qayıdanda yenidən açılış', () async {
     final events = await started();
     events.didChangeAppLifecycleState(AppLifecycleState.paused);

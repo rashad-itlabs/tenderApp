@@ -471,7 +471,10 @@ class AppEvents with WidgetsBindingObserver {
           // Əlaqə bu arada qayıda bilərdi.
           flush();
         }
-      case AppLifecycleState.inactive || AppLifecycleState.detached:
+      case AppLifecycleState.inactive:
+        // Bağlanan tətbiq əvvəlcə bura düşür, arxa plan və son isə bir-birinin ardınca gələ bilər.
+        flush();
+      case AppLifecycleState.detached:
         break;
     }
   }
