@@ -1236,7 +1236,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get upgradePlan => 'Change plan';
+  String get upgradePlan => 'Renew or change plan';
 
   @override
   String get statNotifications => 'Alerts';

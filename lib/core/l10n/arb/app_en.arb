@@ -344,7 +344,7 @@
   "packageActive": "Active",
   "planEndsShort": "until {date}",
   "daysUsed": "{count, plural, =1{1 day used} other{{count} days used}}",
-  "upgradePlan": "Change plan",
+  "upgradePlan": "Renew or change plan",
   "statNotifications": "Alerts",
   "statSaved": "Saved",
   "statCategories": "Categories",

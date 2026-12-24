@@ -1263,7 +1263,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get upgradePlan => 'Сменить пакет';
+  String get upgradePlan => 'Продлить или сменить';
 
   @override
   String get statNotifications => 'Уведомл.';

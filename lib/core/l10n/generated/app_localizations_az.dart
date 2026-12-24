@@ -1225,7 +1225,7 @@ class AppLocalizationsAz extends AppLocalizations {
   }
 
   @override
-  String get upgradePlan => 'Paketi dəyiş';
+  String get upgradePlan => 'Paketi uzat və ya dəyiş';
 
   @override
   String get statNotifications => 'Bildiriş';

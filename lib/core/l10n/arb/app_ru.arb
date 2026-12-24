@@ -344,7 +344,7 @@
   "packageActive": "Активен",
   "planEndsShort": "до {date}",
   "daysUsed": "{count, plural, one{Использован {count} день} few{Использовано {count} дня} many{Использовано {count} дней} other{Использовано {count} дня}}",
-  "upgradePlan": "Сменить пакет",
+  "upgradePlan": "Продлить или сменить",
   "statNotifications": "Уведомл.",
   "statSaved": "Избранное",
   "statCategories": "Категории",

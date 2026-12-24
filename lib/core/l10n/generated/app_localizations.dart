@@ -2167,7 +2167,7 @@ abstract class AppLocalizations {
   /// No description provided for @upgradePlan.
   ///
   /// In az, this message translates to:
-  /// **'Paketi dəyiş'**
+  /// **'Paketi uzat və ya dəyiş'**
   String get upgradePlan;
 
   /// No description provided for @statNotifications.
