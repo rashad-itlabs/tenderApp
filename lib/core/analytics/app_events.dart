@@ -36,6 +36,7 @@ enum AppScreen {
   profileEdit('profile_edit'),
   faq,
   // Girişdən əvvəl.
+  language,
   onboarding,
   login,
   register,

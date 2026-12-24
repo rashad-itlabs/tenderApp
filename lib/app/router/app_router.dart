@@ -23,6 +23,7 @@ import '../../features/market/presentation/pages/contracts_page.dart';
 import '../../features/market/presentation/pages/plans_page.dart';
 import '../../features/notifications/presentation/pages/notifications_page.dart';
 import '../../features/notifications/presentation/pages/push_settings_page.dart';
+import '../../features/onboarding/presentation/pages/language_page.dart';
 import '../../features/onboarding/presentation/pages/onboarding_page.dart';
 import '../../features/profile/presentation/pages/profile_edit_page.dart';
 import '../../features/profile/presentation/pages/profile_page.dart';
@@ -59,7 +60,10 @@ GoRouter createRouter(AuthBloc authBloc) {
       final authenticated = status == AuthStatus.authenticated;
       if (!authenticated && !AppRoutes.public.contains(location)) return AppRoutes.login;
       if (authenticated &&
-          (location == AppRoutes.login || location == AppRoutes.register || location == AppRoutes.onboarding)) {
+          (location == AppRoutes.login ||
+              location == AppRoutes.register ||
+              location == AppRoutes.language ||
+              location == AppRoutes.onboarding)) {
         return AppRoutes.home;
       }
       return null;
@@ -67,6 +71,7 @@ GoRouter createRouter(AuthBloc authBloc) {
     routes: [
       GoRoute(path: '/', redirect: (_, _) => AppRoutes.home),
       GoRoute(path: AppRoutes.splash, builder: (_, _) => const SplashPage()),
+      GoRoute(path: AppRoutes.language, builder: (_, _) => const LanguagePage()),
       GoRoute(path: AppRoutes.onboarding, builder: (_, _) => const OnboardingPage()),
       GoRoute(path: AppRoutes.login, builder: (_, _) => const LoginPage()),
       GoRoute(path: AppRoutes.register, builder: (_, _) => const RegisterPage()),

@@ -1,6 +1,6 @@
 part of 'splash_bloc.dart';
 
-enum SplashDestination { onboarding, login, home }
+enum SplashDestination { language, onboarding, login, home }
 
 final class SplashState extends Equatable {
   const SplashState({this.destination});

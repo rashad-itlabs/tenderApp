@@ -154,7 +154,7 @@ Future<void> configureDependencies({bool useMocks = ApiConfig.useMocks}) async {
     ..registerLazySingleton<IntelAvailabilityBloc>(() => IntelAvailabilityBloc(sl(), accessChanges: _accessChanges))
 
     // Ekran bloc-ları (hər açılışda yenisi)
-    ..registerFactory<SplashBloc>(() => SplashBloc(sl(), sl()))
+    ..registerFactory<SplashBloc>(() => SplashBloc(sl(), sl(), sl()))
     ..registerFactory<OnboardingBloc>(() => OnboardingBloc(sl()))
     ..registerFactory<LoginBloc>(() => LoginBloc(sl()))
     ..registerFactory<RegisterBloc>(() => RegisterBloc(sl()))
