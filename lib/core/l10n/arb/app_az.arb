@@ -1245,5 +1245,54 @@
         "type": "int"
       }
     }
-  }
+  },
+  "trialTitle": "Pulsuz günlər",
+  "trialUntil": "Korporativ açıqdır · {date} tarixinədək",
+  "@trialUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "trialButton": "Paketimi seçim",
+  "trialKept": "İndi ödəsəniz, pulsuz günləriniz itmir: qalan günlər paketə əlavə olunur.",
+  "trialLimits": "Pulsuz günlərdə «Əlaqələr» və fayl yükləmək bağlıdır. Əlaqələr hər paketdə, fayllar Pro və Korporativ paketlərində açılır.",
+  "daysKept": "Qalan günləriniz itmir: paket {date} tarixinə qədər açıq olacaq.",
+  "@daysKept": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "daysKeptMoney": "{from} paketindən {left} gün qalıb, bu, {plan} paketində {days} gündür. Paket {date} tarixinə qədər açıq olacaq.",
+  "@daysKeptMoney": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "left": {
+        "type": "int"
+      },
+      "plan": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "payUntil": "Paket {date} tarixinə qədər açıq olacaq.",
+  "@payUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "teamPlan": "Paketi komandanın rəhbəri idarə edir."
 }

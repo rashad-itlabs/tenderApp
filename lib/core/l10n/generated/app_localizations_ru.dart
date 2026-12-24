@@ -2353,4 +2353,47 @@ class AppLocalizationsRu extends AppLocalizations {
   String rhythmMonths(int count) {
     return 'примерно раз в $count мес.';
   }
+
+  @override
+  String get trialTitle => 'Бесплатные дни';
+
+  @override
+  String trialUntil(String date) {
+    return 'Открыт Korporativ · до $date';
+  }
+
+  @override
+  String get trialButton => 'Выбрать мой пакет';
+
+  @override
+  String get trialKept =>
+      'Если оплатить сейчас, бесплатные дни не пропадут: оставшиеся прибавятся к пакету.';
+
+  @override
+  String get trialLimits =>
+      'В бесплатные дни закрыты «Контакты» и скачивание файлов. Контакты откроются с любым пакетом, файлы с Pro и Korporativ.';
+
+  @override
+  String daysKept(String date) {
+    return 'Оставшиеся дни не пропадут: пакет будет открыт до $date.';
+  }
+
+  @override
+  String daysKeptMoney(
+    String from,
+    int left,
+    String plan,
+    int days,
+    String date,
+  ) {
+    return 'От пакета $from осталось дней: $left, в $plan это дней: $days. Пакет будет открыт до $date.';
+  }
+
+  @override
+  String payUntil(String date) {
+    return 'Пакет будет открыт до $date.';
+  }
+
+  @override
+  String get teamPlan => 'Пакетом управляет руководитель команды.';
 }

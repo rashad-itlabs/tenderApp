@@ -9,6 +9,7 @@ import '../../../../app/router/app_routes.dart';
 import '../../../../core/bloc/status.dart';
 import '../../../../core/errors/failure_message.dart';
 import '../../../../core/extensions/context_x.dart';
+import '../../../../core/l10n/generated/app_localizations.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimens.dart';
 import '../../../../core/theme/app_palette.dart';
@@ -31,7 +32,9 @@ import '../../../notifications/presentation/bloc/notifications_bloc.dart';
 import '../../../settings/domain/repositories/settings_repository.dart';
 import '../../../settings/presentation/bloc/settings_bloc.dart';
 import '../../../settings/presentation/widgets/settings_sheets.dart';
+import '../../../subscription/domain/entities/plan_terms.dart';
 import '../../../subscription/domain/entities/subscription.dart';
+import '../../../subscription/domain/entities/subscription_plan.dart';
 import '../../../subscription/presentation/plan_labels.dart';
 import '../../../tenders/presentation/bloc/saved/saved_tenders_bloc.dart';
 import '../bloc/profile_bloc.dart';
@@ -96,7 +99,7 @@ class _ProfileView extends StatelessWidget {
                         else if (state.status == LoadStatus.failure)
                           ErrorView(message: state.failure!.localize(l10n), onRetry: () => _refresh(context))
                         else
-                          _PackageCard(subscription: state.subscription),
+                          _PackageCard(subscription: state.subscription, terms: state.terms),
                         const SizedBox(height: 14),
                         Row(
                           children: [
@@ -211,14 +214,33 @@ const _packageGradient = LinearGradient(
 );
 
 class _PackageCard extends StatelessWidget {
-  const _PackageCard({required this.subscription});
+  const _PackageCard({required this.subscription, this.terms = const PlanTerms()});
 
   final Subscription? subscription;
+  final PlanTerms terms;
+
+  String _title(AppLocalizations l10n) {
+    final sub = subscription;
+    if (terms.teamMember) return (sub?.plan.code ?? PlanCode.enterprise).fullName(l10n);
+    if (sub == null) return l10n.noSubscription;
+    return sub.isTrial ? l10n.trialTitle : sub.plan.code.fullName(l10n);
+  }
+
+  String _line(AppLocalizations l10n) {
+    final sub = subscription;
+    if (terms.teamMember) return l10n.teamPlan;
+    if (sub == null) return l10n.noSubscriptionHint;
+    final until = Formatters.date(sub.expiresAt);
+    // Pulsuz günlərdə qiymət yazılmır: müştəri hələ heç nə ödəmir.
+    if (sub.isTrial) return l10n.trialUntil(until);
+    return '${Formatters.amount(sub.plan.price(sub.period))} ₼ ${sub.period.per(l10n)} · ${l10n.planEndsShort(until)}';
+  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final sub = subscription;
+    final sub = terms.teamMember ? null : subscription;
+    final trial = sub?.isTrial ?? false;
     final now = DateTime.now();
     return Container(
       padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
@@ -245,14 +267,12 @@ class _PackageCard extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           Text(
-            sub == null ? l10n.noSubscription : sub.plan.code.fullName(l10n),
+            _title(l10n),
             style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800, color: AppColors.white, letterSpacing: -.5),
           ),
           const SizedBox(height: 4),
           Text(
-            sub == null
-                ? l10n.noSubscriptionHint
-                : '${Formatters.amount(sub.plan.price(sub.period))} ₼ ${sub.period.per(l10n)} · ${l10n.planEndsShort(Formatters.date(sub.expiresAt))}',
+            _line(l10n),
             style: const TextStyle(fontSize: 14, color: AppPalette.onHeaderMuted),
           ),
           if (sub != null) ...[
@@ -266,13 +286,20 @@ class _PackageCard extends StatelessWidget {
               ],
             ),
           ],
-          const SizedBox(height: 16),
-          AppButton(
-            label: sub == null ? l10n.choosePlan : l10n.upgradePlan,
-            variant: AppButtonVariant.white,
-            trailing: Icons.north_east_rounded,
-            onPressed: () => context.push(AppRoutes.pricing),
-          ),
+          // Komanda üzvü paket almır: server bunu rədd edir.
+          if (!terms.teamMember) ...[
+            const SizedBox(height: 16),
+            AppButton(
+              label: trial ? l10n.trialButton : (sub == null ? l10n.choosePlan : l10n.upgradePlan),
+              variant: AppButtonVariant.white,
+              trailing: Icons.north_east_rounded,
+              onPressed: () => context.push(AppRoutes.pricing),
+            ),
+          ],
+          if (trial && terms.free.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            Text(l10n.trialKept, style: const TextStyle(fontSize: 12.5, color: AppPalette.onHeaderMuted)),
+          ],
         ],
       ),
     );

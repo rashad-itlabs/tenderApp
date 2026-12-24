@@ -3819,6 +3819,66 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'təxminən {count} aydan bir'**
   String rhythmMonths(int count);
+
+  /// No description provided for @trialTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Pulsuz günlər'**
+  String get trialTitle;
+
+  /// No description provided for @trialUntil.
+  ///
+  /// In az, this message translates to:
+  /// **'Korporativ açıqdır · {date} tarixinədək'**
+  String trialUntil(String date);
+
+  /// No description provided for @trialButton.
+  ///
+  /// In az, this message translates to:
+  /// **'Paketimi seçim'**
+  String get trialButton;
+
+  /// No description provided for @trialKept.
+  ///
+  /// In az, this message translates to:
+  /// **'İndi ödəsəniz, pulsuz günləriniz itmir: qalan günlər paketə əlavə olunur.'**
+  String get trialKept;
+
+  /// No description provided for @trialLimits.
+  ///
+  /// In az, this message translates to:
+  /// **'Pulsuz günlərdə «Əlaqələr» və fayl yükləmək bağlıdır. Əlaqələr hər paketdə, fayllar Pro və Korporativ paketlərində açılır.'**
+  String get trialLimits;
+
+  /// No description provided for @daysKept.
+  ///
+  /// In az, this message translates to:
+  /// **'Qalan günləriniz itmir: paket {date} tarixinə qədər açıq olacaq.'**
+  String daysKept(String date);
+
+  /// No description provided for @daysKeptMoney.
+  ///
+  /// In az, this message translates to:
+  /// **'{from} paketindən {left} gün qalıb, bu, {plan} paketində {days} gündür. Paket {date} tarixinə qədər açıq olacaq.'**
+  String daysKeptMoney(
+    String from,
+    int left,
+    String plan,
+    int days,
+    String date,
+  );
+
+  /// No description provided for @payUntil.
+  ///
+  /// In az, this message translates to:
+  /// **'Paket {date} tarixinə qədər açıq olacaq.'**
+  String payUntil(String date);
+
+  /// No description provided for @teamPlan.
+  ///
+  /// In az, this message translates to:
+  /// **'Paketi komandanın rəhbəri idarə edir.'**
+  String get teamPlan;
 }
 
 class _AppLocalizationsDelegate

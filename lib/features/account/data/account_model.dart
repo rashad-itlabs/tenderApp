@@ -4,6 +4,7 @@ import '../../auth/data/models/user_model.dart';
 import '../../intel/domain/entities/intel.dart';
 import '../../subscription/data/models/payment_models.dart';
 import '../../subscription/data/models/subscription_models.dart';
+import '../../subscription/domain/entities/plan_terms.dart';
 import '../../tenders/data/models/category_names.dart';
 import '../../tenders/domain/entities/tender_category.dart';
 
@@ -19,6 +20,7 @@ class AccountModel {
     this.approvedAt,
     this.subscription,
     this.categoryLimit,
+    this.terms = const PlanTerms(),
   });
 
   factory AccountModel.fromJson(Json json) {
@@ -36,6 +38,7 @@ class AccountModel {
       },
       watched: (json['categories'] as List<dynamic>? ?? const []).map(CategoryNames.tryParse).nonNulls.toSet(),
       categoryLimit: plan.integer('max_categories'),
+      terms: PlanTermsModel.fromAccount(json),
       categoryCounts: {
         for (final code in CategoryCode.values) code: counts.integer(code.apiName) ?? 0,
       },
@@ -72,4 +75,7 @@ class AccountModel {
 
   /// Bu hesab üçün açıq olan bazar bölmələri.
   final MarketSections sections;
+
+  /// Komanda üzvüdürmü və indi ödənilən paket nə vaxt bitəcək.
+  final PlanTerms terms;
 }

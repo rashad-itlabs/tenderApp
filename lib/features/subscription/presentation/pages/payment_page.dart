@@ -20,9 +20,11 @@ import '../../../../core/widgets/state_views.dart';
 import '../../../auth/presentation/widgets/auth_header.dart';
 import '../../../tenders/presentation/tender_labels.dart';
 import '../../domain/entities/payment.dart';
+import '../../domain/entities/plan_terms.dart';
 import '../bloc/payment/payment_bloc.dart';
 import '../payment_args.dart';
 import '../plan_labels.dart';
+import '../widgets/note_box.dart';
 
 class PaymentPage extends StatelessWidget {
   const PaymentPage({super.key, required this.args});
@@ -106,6 +108,8 @@ class _PaymentView extends StatelessWidget {
                       padding: const EdgeInsets.fromLTRB(AppSpacing.page, 20, AppSpacing.page, 150),
                       children: [
                         _Summary(state: state),
+                        const SizedBox(height: 12),
+                        _EndNote(state: state),
                         SectionHeader(title: l10n.paymentMethod),
                         for (final method in PaymentMethod.values)
                           Padding(
@@ -168,7 +172,7 @@ class _Summary extends StatelessWidget {
     final l10n = context.l10n;
     final plan = state.plan!;
     final from = DateTime.now();
-    final to = from.add(state.period.length).subtract(const Duration(days: 1));
+    final to = state.endsAt(from);
     final categories = state.watched.isEmpty ? '—' : state.watched.map((c) => c.shortLabel(l10n)).join(', ');
 
     Widget row(String label, String value, {bool link = false}) => Padding(
@@ -225,6 +229,35 @@ class _Summary extends StatelessWidget {
         ],
       ),
     );
+  }
+}
+
+/// Paket nə vaxta qədər açıq olacaq; qalan günlər itmirsə, yaşıl.
+class _EndNote extends StatelessWidget {
+  const _EndNote({required this.state});
+
+  final PaymentState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final kept = state.kept;
+    if (kept == null) {
+      return NoteBox(text: l10n.payUntil(Formatters.date(state.endsAt(DateTime.now()))), icon: Icons.event_rounded);
+    }
+    // Saytdakı kimi: tarix və saat (Bakı vaxtı ilə).
+    final date = '${Formatters.date(kept.end)} ${Formatters.time(kept.end)}';
+    final text = switch (kept) {
+      KeptDays(how: KeptHow.money, from: final from?) => l10n.daysKeptMoney(
+          PlanCodeUi(from).name(l10n),
+          kept.left,
+          PlanCodeUi(state.planCode).name(l10n),
+          kept.days,
+          date,
+        ),
+      _ => l10n.daysKept(date),
+    };
+    return NoteBox(text: text, icon: Icons.event_available_rounded, positive: true);
   }
 }
 

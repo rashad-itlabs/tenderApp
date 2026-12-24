@@ -2263,4 +2263,47 @@ class AppLocalizationsAz extends AppLocalizations {
   String rhythmMonths(int count) {
     return 'təxminən $count aydan bir';
   }
+
+  @override
+  String get trialTitle => 'Pulsuz günlər';
+
+  @override
+  String trialUntil(String date) {
+    return 'Korporativ açıqdır · $date tarixinədək';
+  }
+
+  @override
+  String get trialButton => 'Paketimi seçim';
+
+  @override
+  String get trialKept =>
+      'İndi ödəsəniz, pulsuz günləriniz itmir: qalan günlər paketə əlavə olunur.';
+
+  @override
+  String get trialLimits =>
+      'Pulsuz günlərdə «Əlaqələr» və fayl yükləmək bağlıdır. Əlaqələr hər paketdə, fayllar Pro və Korporativ paketlərində açılır.';
+
+  @override
+  String daysKept(String date) {
+    return 'Qalan günləriniz itmir: paket $date tarixinə qədər açıq olacaq.';
+  }
+
+  @override
+  String daysKeptMoney(
+    String from,
+    int left,
+    String plan,
+    int days,
+    String date,
+  ) {
+    return '$from paketindən $left gün qalıb, bu, $plan paketində $days gündür. Paket $date tarixinə qədər açıq olacaq.';
+  }
+
+  @override
+  String payUntil(String date) {
+    return 'Paket $date tarixinə qədər açıq olacaq.';
+  }
+
+  @override
+  String get teamPlan => 'Paketi komandanın rəhbəri idarə edir.';
 }

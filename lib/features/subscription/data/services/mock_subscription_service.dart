@@ -5,6 +5,8 @@ import '../../../../core/constants/app_constants.dart';
 import '../../../../core/storage/local_storage.dart';
 import '../../../../core/utils/json_x.dart';
 import '../../domain/entities/payment.dart';
+import '../../domain/entities/plan_terms.dart';
+import '../../domain/entities/price_seen.dart';
 import '../../domain/entities/subscription_plan.dart';
 import '../models/payment_models.dart';
 import '../models/subscription_models.dart';
@@ -60,6 +62,8 @@ class MockSubscriptionService implements SubscriptionService {
         period: BillingPeriod.fromKey(json['period'] as String),
         startedAt: DateTime.parse(json['started_at'] as String),
         expiresAt: DateTime.parse(json['expires_at'] as String),
+        // Mock: `"trial": true` — yeni hesabın pulsuz günləri.
+        trial: json['trial'] == true,
       );
     }
     if (_storage.getBool(StorageKeys.mockSeeded) ?? false) return null;
@@ -130,4 +134,18 @@ class MockSubscriptionService implements SubscriptionService {
       fields: const {},
     );
   }
+
+  /// Pulsuz günlərdə ödənilən paket onların sonundan başlayır (serverdəki kimi).
+  @override
+  Future<PlanTerms> fetchTerms() async {
+    final current = await fetchCurrent();
+    if (current == null || !current.trial) return const PlanTerms();
+    return PlanTerms(free: {
+      for (final period in BillingPeriod.values)
+        period: KeptDays(how: KeptHow.free, end: current.expiresAt.add(period.length)),
+    });
+  }
+
+  @override
+  Future<void> sendPricingEvent(PriceSeen event) async {}
 }

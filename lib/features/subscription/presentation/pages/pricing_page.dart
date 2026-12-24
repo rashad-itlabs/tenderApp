@@ -17,6 +17,7 @@ import '../../../auth/presentation/widgets/auth_header.dart';
 import '../../domain/entities/subscription_plan.dart';
 import '../bloc/pricing/pricing_bloc.dart';
 import '../payment_args.dart';
+import '../widgets/note_box.dart';
 import '../widgets/plan_card.dart';
 
 class PricingPage extends StatelessWidget {
@@ -63,6 +64,11 @@ class _PricingView extends StatelessWidget {
                       message: state.failure!.localize(l10n),
                       onRetry: () => bloc.add(const PricingStarted()),
                     ),
+                  // Komanda üzvünün paketi rəhbərindir: paketlər göstərilmir.
+                  LoadStatus.success when state.terms.teamMember => EmptyView(
+                      icon: Icons.groups_rounded,
+                      title: l10n.teamPlan,
+                    ),
                   LoadStatus.success => ListView(
                       padding: const EdgeInsets.fromLTRB(AppSpacing.page, 20, AppSpacing.page, 40),
                       children: [
@@ -82,6 +88,10 @@ class _PricingView extends StatelessWidget {
                         ),
                         const SizedBox(height: 12),
                         Text(l10n.pricingHeadline, textAlign: TextAlign.center, style: context.text.headlineSmall),
+                        if (state.trialKept) ...[
+                          const SizedBox(height: 14),
+                          NoteBox(text: l10n.trialKept, icon: Icons.event_available_rounded, positive: true),
+                        ],
                         const SizedBox(height: 16),
                         SegmentedTabs(
                           selectedIndex: state.period.index,
@@ -110,6 +120,7 @@ class _PricingView extends StatelessWidget {
                               ),
                             ),
                           ),
+                        if (state.isTrial) NoteBox(text: l10n.trialLimits),
                       ],
                     ),
                 };

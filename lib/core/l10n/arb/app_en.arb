@@ -619,5 +619,14 @@
   "rhythmOften": "several times a year",
   "rhythmYearly": "every year",
   "rhythmTwoYears": "about every 2 years",
-  "rhythmMonths": "about every {count} months"
+  "rhythmMonths": "about every {count} months",
+  "trialTitle": "Free days",
+  "trialUntil": "Korporativ is open · until {date}",
+  "trialButton": "Choose my plan",
+  "trialKept": "Pay now and your free days are not lost: the days left are added to the plan.",
+  "trialLimits": "Contacts and file downloads are closed in the free days. Contacts open with any plan, files with Pro and Korporativ.",
+  "daysKept": "Your days left are not lost: the plan will be open until {date}.",
+  "daysKeptMoney": "Days left of {from}: {left}, in {plan} that is {days}. The plan will be open until {date}.",
+  "payUntil": "The plan will be open until {date}.",
+  "teamPlan": "Your team leader manages the plan."
 }

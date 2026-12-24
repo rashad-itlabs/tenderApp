@@ -4,6 +4,7 @@ final class ProfileState extends Equatable {
   const ProfileState({
     this.status = LoadStatus.initial,
     this.subscription,
+    this.terms = const PlanTerms(),
     this.watchedCount = 0,
     this.categoryLimit,
     this.failure,
@@ -13,6 +14,9 @@ final class ProfileState extends Equatable {
 
   final LoadStatus status;
   final Subscription? subscription;
+
+  /// Komanda üzvüdürmü və pulsuz günlər paketə əlavə olunurmu.
+  final PlanTerms terms;
   final int watchedCount;
   final Failure? failure;
 
@@ -32,6 +36,7 @@ final class ProfileState extends Equatable {
       ProfileState(
         status: status ?? this.status,
         subscription: subscription,
+        terms: terms,
         watchedCount: watchedCount,
         categoryLimit: categoryLimit,
         failure: failure ?? this.failure,
@@ -41,5 +46,5 @@ final class ProfileState extends Equatable {
 
   @override
   List<Object?> get props =>
-      [status, subscription, watchedCount, categoryLimit, failure, testEmailStatus, testEmail];
+      [status, subscription, terms, watchedCount, categoryLimit, failure, testEmailStatus, testEmail];
 }

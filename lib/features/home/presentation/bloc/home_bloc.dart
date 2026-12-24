@@ -7,6 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/bloc/status.dart';
 import '../../../../core/errors/failure.dart';
 import '../../../categories/domain/repositories/category_repository.dart';
+import '../../../subscription/domain/entities/plan_terms.dart';
 import '../../../subscription/domain/entities/subscription.dart';
 import '../../../subscription/domain/repositories/subscription_repository.dart';
 import '../../../tenders/domain/entities/tender.dart';
@@ -42,12 +43,13 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   Future<void> _load(Emitter<HomeState> emit, {required bool silent}) async {
     if (!silent || state.status != LoadStatus.success) emit(state.copyWith(status: LoadStatus.loading));
 
-    final (stats, subscription, categories, watched, tenders) = await (
+    final (stats, subscription, categories, watched, tenders, terms) = await (
       _tenders.getStats(),
       _subscriptions.getCurrent(),
       _categories.getCategories(),
       _categories.getWatched(),
       _tenders.getRecommended(limit: recommendedCount),
+      _subscriptions.getTerms(),
     ).wait;
 
     final failure = stats.failureOrNull ?? categories.failureOrNull ?? watched.failureOrNull;
@@ -65,6 +67,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       status: tenders.isOk || locked ? LoadStatus.success : LoadStatus.failure,
       stats: stats.valueOrNull,
       subscription: subscription.valueOrNull,
+      terms: terms.valueOrNull ?? const PlanTerms(),
       watched: categories.valueOrNull!.where((c) => watchedCodes.contains(c.code)).toList(),
       tenders: tenders.valueOrNull ?? const [],
       tendersLocked: locked,

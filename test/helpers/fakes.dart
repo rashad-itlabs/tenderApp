@@ -7,6 +7,8 @@ import 'package:tender/features/auth/domain/repositories/auth_repository.dart';
 import 'package:tender/features/categories/domain/entities/watched_categories.dart';
 import 'package:tender/features/categories/domain/repositories/category_repository.dart';
 import 'package:tender/features/subscription/domain/entities/payment.dart';
+import 'package:tender/features/subscription/domain/entities/plan_terms.dart';
+import 'package:tender/features/subscription/domain/entities/price_seen.dart';
 import 'package:tender/features/subscription/domain/entities/subscription.dart';
 import 'package:tender/features/subscription/domain/entities/subscription_plan.dart';
 import 'package:tender/features/subscription/domain/repositories/subscription_repository.dart';
@@ -129,8 +131,23 @@ class FakeSubscriptionRepository implements SubscriptionRepository {
   @override
   Stream<void> get changes => const Stream.empty();
 
+  /// Paket ekranının testləri üçün üç paket.
+  static const all = [
+    SubscriptionPlan(code: PlanCode.starter, monthlyPrice: 99, yearlyPrice: 999, yearlyListPrice: 1188, features: [], categoryLimit: 1),
+    pro,
+    SubscriptionPlan(code: PlanCode.enterprise, monthlyPrice: 299, yearlyPrice: 2999, yearlyListPrice: 3588, features: []),
+  ];
+
+  List<SubscriptionPlan> plans = const [pro];
+
+  /// Verilibsə, paketlərin cavabı bu tamamlanana qədər gəlmir.
+  Completer<void>? plansGate;
+
   @override
-  Future<Result<List<SubscriptionPlan>>> getPlans() async => const Ok([pro]);
+  Future<Result<List<SubscriptionPlan>>> getPlans() async {
+    await plansGate?.future;
+    return Ok(plans);
+  }
 
   @override
   Future<Result<Subscription?>> getCurrent() async => Ok(current);
@@ -152,6 +169,17 @@ class FakeSubscriptionRepository implements SubscriptionRepository {
   @override
   Future<Result<PaymentStatus>> checkOrder(String orderId) async =>
       orderChecks[checks++ < orderChecks.length ? checks - 1 : orderChecks.length - 1];
+
+  Result<PlanTerms> terms = const Ok(PlanTerms());
+
+  /// Serverə gedən `pricing-event`-lər.
+  final seen = <PriceSeen>[];
+
+  @override
+  Future<Result<PlanTerms>> getTerms() async => terms;
+
+  @override
+  void track(PriceSeen event) => seen.add(event);
 }
 
 class FakeProfileRepository implements ProfileRepository {

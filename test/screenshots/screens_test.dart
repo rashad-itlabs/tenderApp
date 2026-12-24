@@ -315,6 +315,40 @@ void main() {
     });
   }
 
+  for (final (folder, theme, locale) in [('light', 'light', 'az'), ('dark', 'dark', 'az'), ('ru', 'light', 'ru')]) {
+    testWidgets('$folder: pulsuz günlər', skip: skip, (tester) async {
+      final s = _Shooter(tester, folder);
+      final now = DateTime.now();
+      await s.boot({
+        StorageKeys.themeMode: theme,
+        StorageKeys.locale: locale,
+        StorageKeys.onboardingDone: true,
+        StorageKeys.user: _user(),
+        StorageKeys.mockSeeded: true,
+        StorageKeys.mockSubscription: jsonEncode({
+          'plan': 'enterprise',
+          'period': 'monthly',
+          'started_at': now.subtract(const Duration(days: 2)).toIso8601String(),
+          'expires_at': now.add(const Duration(days: 5)).toIso8601String(),
+          'trial': true,
+        }),
+      });
+      await s.shot('32-pulsuz-ana-sehife');
+      await s.go(AppRoutes.profile);
+      await s.shot('33-pulsuz-kabinet');
+      tester.view.physicalSize = const Size(1170, 4200);
+      await s.go(AppRoutes.pricing);
+      await s.shot('34-pulsuz-paketler');
+      tester.view.physicalSize = const Size(1170, 2532);
+      await s.go(
+        AppRoutes.payment,
+        extra: const PaymentArgs(plan: PlanCode.pro, period: BillingPeriod.monthly),
+      );
+      await s.shot('35-pulsuz-odenis');
+      await s.finish();
+    });
+  }
+
   testWidgets('ru: əsas ekranlar', skip: skip, (tester) async {
     final s = _Shooter(tester, 'ru');
     await s.boot({

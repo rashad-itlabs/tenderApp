@@ -2287,4 +2287,47 @@ class AppLocalizationsEn extends AppLocalizations {
   String rhythmMonths(int count) {
     return 'about every $count months';
   }
+
+  @override
+  String get trialTitle => 'Free days';
+
+  @override
+  String trialUntil(String date) {
+    return 'Korporativ is open · until $date';
+  }
+
+  @override
+  String get trialButton => 'Choose my plan';
+
+  @override
+  String get trialKept =>
+      'Pay now and your free days are not lost: the days left are added to the plan.';
+
+  @override
+  String get trialLimits =>
+      'Contacts and file downloads are closed in the free days. Contacts open with any plan, files with Pro and Korporativ.';
+
+  @override
+  String daysKept(String date) {
+    return 'Your days left are not lost: the plan will be open until $date.';
+  }
+
+  @override
+  String daysKeptMoney(
+    String from,
+    int left,
+    String plan,
+    int days,
+    String date,
+  ) {
+    return 'Days left of $from: $left, in $plan that is $days. The plan will be open until $date.';
+  }
+
+  @override
+  String payUntil(String date) {
+    return 'The plan will be open until $date.';
+  }
+
+  @override
+  String get teamPlan => 'Your team leader manages the plan.';
 }

@@ -1,5 +1,6 @@
 import '../../../../core/utils/json_x.dart';
 import '../../../../core/utils/server_time.dart';
+import '../../domain/entities/plan_terms.dart';
 import '../../domain/entities/subscription.dart';
 import '../../domain/entities/subscription_plan.dart';
 
@@ -85,6 +86,7 @@ class SubscriptionModel {
     required this.period,
     required this.startedAt,
     required this.expiresAt,
+    this.trial = false,
   });
 
   /// Aktiv abunəlik. Paketin kodu və dövrü cavabın `plan` hissəsindədir.
@@ -99,6 +101,8 @@ class SubscriptionModel {
       period: period,
       startedAt: ServerTime.baku(json['start_date']) ?? expiresAt.subtract(period.length),
       expiresAt: expiresAt,
+      // Pulsuz günləri paketin adından yox, bu sahədən tanıyırıq: adın mətni dəyişə bilər.
+      trial: json.flag('trial'),
     );
   }
 
@@ -106,11 +110,57 @@ class SubscriptionModel {
   final BillingPeriod period;
   final DateTime startedAt;
   final DateTime expiresAt;
+  final bool trial;
 
   Subscription toEntity() => Subscription(
         plan: plan.toEntity(),
         period: period,
         startedAt: startedAt,
         expiresAt: expiresAt,
+        isTrial: trial,
       );
+}
+
+/// `GET /api/mobile/account`: `team_member`, `days_kept`, `days_kept_paid`.
+abstract final class PlanTermsModel {
+  static PlanTerms fromAccount(Json json) {
+    final free = json.object('days_kept') ?? const {};
+    final paid = json.object('days_kept_paid') ?? const {};
+    return PlanTerms(
+      teamMember: json.flag('team_member'),
+      free: {
+        for (final period in BillingPeriod.values)
+          if (_end(free[period.name]) case final end?) period: KeptDays(how: KeptHow.free, end: end),
+      },
+      paid: {
+        for (final code in PlanCode.values)
+          if (paid.object(code.name) case final byPeriod?)
+            code: {
+              for (final period in BillingPeriod.values)
+                if (byPeriod.object(period.name) case final kept?) period: ?_paid(kept),
+            },
+      },
+    );
+  }
+
+  static KeptDays? _paid(Json json) {
+    final end = _end(json['end']);
+    if (end == null) return null;
+    final money = json.text('how') == 'money';
+    final from = json.text('from');
+    return KeptDays(
+      how: money ? KeptHow.money : KeptHow.same,
+      end: end,
+      from: from == null ? null : PlanCode.fromKey(from),
+      left: json.integer('left') ?? 0,
+      days: json.integer('days') ?? 0,
+    );
+  }
+
+  /// "26.01.2027 14:00" (Bakı vaxtı).
+  static DateTime? _end(Object? raw) {
+    final match = RegExp(r'^(\d{2})\.(\d{2})\.(\d{4})(?: (\d{2}):(\d{2}))?').firstMatch(raw?.toString().trim() ?? '');
+    if (match == null) return null;
+    return ServerTime.baku('${match[3]}-${match[2]}-${match[1]} ${match[4] ?? '00'}:${match[5] ?? '00'}');
+  }
 }
