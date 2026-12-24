@@ -22,13 +22,16 @@ abstract interface class PushService {
 }
 
 class FirebasePushService implements PushService {
-  FirebasePushService(this._messaging, this._api);
+  FirebasePushService(this._messaging, this._api, {this.onPermission});
 
   /// Çıxışı ləngitməsin.
   static const _removeTimeout = Duration(seconds: 5);
 
   final PushMessaging _messaging;
   final PushApi _api;
+
+  /// Bildirişlərə icazənin cavabı (tətbiqin hadisələri üçün).
+  final void Function(bool granted)? onPermission;
   final _taps = StreamController<PushMessage>.broadcast();
   final _arrivals = StreamController<PushMessage>.broadcast();
   final _subscriptions = <StreamSubscription<Object?>>[];
@@ -57,7 +60,9 @@ class FirebasePushService implements PushService {
       _launchRead = true;
       if (await _messaging.initial() case final launch?) _taps.add(launch);
     }
-    if (!await _messaging.requestPermission()) return;
+    final granted = await _messaging.requestPermission();
+    onPermission?.call(granted);
+    if (!granted) return;
     if (await _messaging.token() case final token?) await _register(token);
   }
 

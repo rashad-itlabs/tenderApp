@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../core/analytics/app_events.dart';
 import '../core/extensions/context_x.dart';
 import '../core/l10n/generated/app_localizations.dart';
 import '../core/theme/app_theme.dart';
@@ -20,6 +21,7 @@ import '../features/tenders/presentation/bloc/saved/saved_tenders_bloc.dart';
 import 'di/injection.dart';
 import 'router/app_router.dart';
 import 'router/app_routes.dart';
+import 'router/app_screens.dart';
 
 class TenderApp extends StatefulWidget {
   const TenderApp({super.key});
@@ -33,6 +35,7 @@ class _TenderAppState extends State<TenderApp> {
   late final GoRouter _router = createRouter(_auth);
   final _messenger = GlobalKey<ScaffoldMessengerState>();
   final _push = sl<PushService>();
+  final _events = sl<AppEvents>();
   late final List<StreamSubscription<PushMessage>> _pushes;
 
   /// Toxunulan push: splash bitəndən sonra açılır.
@@ -41,8 +44,11 @@ class _TenderAppState extends State<TenderApp> {
   @override
   void initState() {
     super.initState();
-    _pushes = [_push.taps.listen(_onTap), _push.arrivals.listen(_onArrival)];
-    _router.routerDelegate.addListener(_openTap);
+    _pushes = [_push.taps.listen(_onPushTap), _push.arrivals.listen(_onArrival)];
+    _router.routerDelegate
+      ..addListener(_openTap)
+      ..addListener(_onRoute);
+    _events.start();
   }
 
   @override
@@ -50,9 +56,21 @@ class _TenderAppState extends State<TenderApp> {
     for (final s in _pushes) {
       unawaited(s.cancel());
     }
-    _router.routerDelegate.removeListener(_openTap);
+    _router.routerDelegate
+      ..removeListener(_openTap)
+      ..removeListener(_onRoute);
     _router.dispose();
+    _events.dispose();
     super.dispose();
+  }
+
+  /// Ekranlar bir yerdə sayılır: `go`, `push`, geri və alt menyunun bölmələri arasında keçid.
+  void _onRoute() => _events.screen(screenOf(_router));
+
+  /// Sistemin bildirişinə toxunuş; tətbiqin içindəki qısa xəbər bura daxil deyil.
+  void _onPushTap(PushMessage message) {
+    _events.pushOpened(message.data['kind']);
+    _onTap(message);
   }
 
   void _onTap(PushMessage message) {

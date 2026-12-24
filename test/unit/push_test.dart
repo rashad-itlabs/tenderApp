@@ -238,6 +238,13 @@ void main() {
       expect(server.requests, isEmpty);
     });
 
+    test('icazənin cavabı tətbiqin hadisələrinə verilir', () async {
+      final answers = <bool>[];
+      messaging.allowed = false;
+      await FirebasePushService(messaging, api, onPermission: answers.add).start();
+      expect(answers, [false]);
+    });
+
     test('server push-ları açmayıbsa (404), səssizcə keçir', () async {
       server.answers['/api/mobile/devices'] = _off;
       await push.start();

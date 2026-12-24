@@ -15,7 +15,7 @@ abstract final class ApiError {
 
   static AppException fromResponse(int status, Object? data) {
     // HTML cavab (Cloudflare, nginx) API-nin öz cavabı deyil.
-    if (data is! Json) return AppException(status == 401 ? FailureCode.unauthorized : FailureCode.server);
+    if (data is! Json) return AppException(status == 401 ? FailureCode.unauthorized : FailureCode.server, null, null, status);
 
     final raw = data['message'] ?? data['detail'];
     final message = raw is String && raw.trim().isNotEmpty ? raw.trim() : null;
@@ -31,6 +31,6 @@ abstract final class ApiError {
       >= 400 && < 500 => FailureCode.rejected,
       _ => FailureCode.server,
     };
-    return AppException(code, message, data);
+    return AppException(code, message, data, status);
   }
 }

@@ -1,6 +1,7 @@
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../core/analytics/app_events.dart';
 import '../../core/config/api_config.dart';
 import '../../core/network/api_client.dart';
 import '../../core/network/token_store.dart';
@@ -224,7 +225,14 @@ void _registerRemoteServices() {
     ..registerLazySingleton<TenderService>(() => RemoteTenderService(sl()))
     ..registerLazySingleton<CategoryService>(() => RemoteCategoryService(sl()))
     ..registerLazySingleton<PushApi>(() => PushApi(sl()))
-    ..registerLazySingleton<PushService>(() => FirebasePushService(FirebasePushMessaging(), sl()))
+    ..registerLazySingleton<PushService>(
+      () => FirebasePushService(
+        FirebasePushMessaging(),
+        sl(),
+        onPermission: (granted) => sl<AppEvents>().pushAnswer(granted: granted),
+      ),
+    )
+    ..registerLazySingleton<AppEvents>(() => AppEvents(RemoteAppEventsApi(sl()), sl()))
     ..registerLazySingleton<NotificationService>(
       () => AppNotificationService(sl(), FeedNotificationService(sl(), sl(), sl())),
     )
@@ -241,6 +249,7 @@ void _registerMockServices() {
     ..registerLazySingleton<TenderService>(() => MockTenderService(sl()))
     ..registerLazySingleton<CategoryService>(() => MockCategoryService(sl(), sl()))
     ..registerLazySingleton<PushService>(() => const NoPushService())
+    ..registerLazySingleton<AppEvents>(() => AppEvents(const SilentAppEventsApi(), sl()))
     ..registerLazySingleton<NotificationService>(MockNotificationService.new)
     ..registerLazySingleton<SubscriptionService>(() => MockSubscriptionService(sl()))
     ..registerLazySingleton<ProfileService>(MockProfileService.new)
