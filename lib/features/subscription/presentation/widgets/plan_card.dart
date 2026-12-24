@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/extensions/context_x.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_dimens.dart';
 import '../../../../core/theme/app_palette.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/app_button.dart';
@@ -12,7 +11,7 @@ import '../../../../core/widgets/status_badge.dart';
 import '../../domain/entities/subscription_plan.dart';
 import '../plan_labels.dart';
 
-/// Tarif kartı: seçiləndə qradiyent fonda açılır, xüsusiyyətlər və düymə görünür.
+/// Paket kartı: seçiləndə qradiyent fonda açılır, xüsusiyyətlər və düymə görünür.
 class PlanCard extends StatelessWidget {
   const PlanCard({
     super.key,
@@ -70,25 +69,11 @@ class _Collapsed extends StatelessWidget {
                   children: [
                     Text(plan.code.fullName(l10n), style: context.text.titleMedium),
                     if (card.isCurrent) StatusBadge(label: l10n.currentPlanBadge, tone: BadgeTone.primary),
-                    if (plan.isPopular && !card.isCurrent) StatusBadge(label: l10n.mostPopular, tone: BadgeTone.warning),
+                    if (plan.isAdvised && !card.isCurrent) StatusBadge(label: l10n.planAdvice, tone: BadgeTone.neutral),
                   ],
                 ),
                 const SizedBox(height: 3),
-                Row(
-                  children: [
-                    if (plan.hasWhatsapp) ...[
-                      Icon(Icons.chat_rounded, size: 15, color: p.success),
-                      const SizedBox(width: 4),
-                    ],
-                    Expanded(
-                      child: Text(
-                        plan.hasWhatsapp ? plan.channelLabel(l10n) : plan.code.description(l10n),
-                        style: context.text.bodySmall,
-                        maxLines: 2,
-                      ),
-                    ),
-                  ],
-                ),
+                Text(plan.code.description(l10n), style: context.text.bodySmall, maxLines: 2),
               ],
             ),
           ),
@@ -120,7 +105,7 @@ class _Expanded extends StatelessWidget {
     final plan = card.plan;
     final yearly = card.period == BillingPeriod.yearly;
 
-    final body = Container(
+    return Container(
       padding: const EdgeInsets.fromLTRB(20, 22, 20, 20),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
@@ -142,9 +127,17 @@ class _Expanded extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      plan.code.fullName(l10n),
-                      style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.white),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 4,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Text(
+                          plan.code.fullName(l10n),
+                          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.white),
+                        ),
+                        if (plan.isAdvised && !card.isCurrent) StatusBadge(label: l10n.planAdvice, tone: BadgeTone.glass),
+                      ],
                     ),
                     Text(
                       plan.code.description(l10n),
@@ -183,11 +176,17 @@ class _Expanded extends StatelessWidget {
                     decorationColor: AppPalette.onHeaderFaint,
                   ),
                 ),
-                Text(
-                  l10n.yearlyMonthlyEquivalent(Formatters.amount(plan.yearlyMonthlyEquivalent.round())),
-                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.emerald300),
-                ),
+                if (plan.yearlySaving > 0)
+                  Text(
+                    l10n.yearlySaving(Formatters.amount(plan.yearlySaving.round())),
+                    style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.emerald300),
+                  ),
               ],
+            ),
+            const SizedBox(height: 2),
+            Text(
+              l10n.yearlyMonthlyEquivalent(Formatters.amount(plan.yearlyMonthlyEquivalent.round())),
+              style: const TextStyle(fontSize: 13, color: AppPalette.onHeaderMuted),
             ),
           ],
           const SizedBox(height: 14),
@@ -197,7 +196,12 @@ class _Expanded extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Icon(Icons.check_rounded, size: 20, color: AppColors.white),
+                  // Paketdə olmayan imkan: boz, işarəsiz.
+                  Icon(
+                    f.included ? Icons.check_rounded : Icons.remove_rounded,
+                    size: 20,
+                    color: f.included ? AppColors.white : AppPalette.onHeaderFaint,
+                  ),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(
@@ -206,7 +210,11 @@ class _Expanded extends StatelessWidget {
                         fontSize: 14.5,
                         height: 1.35,
                         fontWeight: f.highlighted ? FontWeight.w800 : FontWeight.w500,
-                        color: f.highlighted ? AppColors.white : AppPalette.onHeaderMuted,
+                        color: !f.included
+                            ? AppPalette.onHeaderFaint
+                            : f.highlighted
+                                ? AppColors.white
+                                : AppPalette.onHeaderMuted,
                       ),
                     ),
                   ),
@@ -218,33 +226,6 @@ class _Expanded extends StatelessWidget {
             label: card.isCurrent ? l10n.currentPlanBadge : (yearly ? l10n.subscribeYearly : l10n.subscribeMonthly),
             variant: AppButtonVariant.white,
             onPressed: card.isCurrent ? null : card.onSubscribe,
-          ),
-        ],
-      ),
-    );
-
-    if (!plan.isPopular) return body;
-    return Padding(
-      padding: const EdgeInsets.only(top: 14),
-      child: Stack(
-        clipBehavior: Clip.none,
-        alignment: Alignment.topCenter,
-        children: [
-          body,
-          Positioned(
-            top: -14,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-              decoration: BoxDecoration(
-                gradient: context.palette.accentGradient,
-                borderRadius: AppRadius.pillAll,
-                boxShadow: [BoxShadow(color: AppColors.amber500.withValues(alpha: .4), blurRadius: 12, offset: const Offset(0, 4))],
-              ),
-              child: Text(
-                l10n.mostPopular,
-                style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800, letterSpacing: .8, color: AppColors.navy),
-              ),
-            ),
           ),
         ],
       ),

@@ -89,7 +89,7 @@ class _PaymentView extends StatelessWidget {
                 RegistrationStepsHeader(
                   title: l10n.paymentTitle,
                   step: 2,
-                  labels: [l10n.stepInfo, l10n.stepVerify, l10n.stepPayment],
+                  labels: [l10n.stepInfo, l10n.stepVerify, l10n.stepReview],
                 )
               else
                 GradientHeader(
@@ -105,7 +105,8 @@ class _PaymentView extends StatelessWidget {
                     ),
                   LoadStatus.success => ListView(
                       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-                      padding: const EdgeInsets.fromLTRB(AppSpacing.page, 20, AppSpacing.page, 150),
+                      // Alt zolaqda düymə və iki qeyd var: son sətirlər onun altında qalmasın.
+                      padding: const EdgeInsets.fromLTRB(AppSpacing.page, 20, AppSpacing.page, 190),
                       children: [
                         _Summary(state: state),
                         const SizedBox(height: 12),
@@ -151,6 +152,14 @@ class _PaymentView extends StatelessWidget {
                           onPressed: () => bloc.add(const PaymentSubmitted()),
                         ),
                       const SizedBox(height: 8),
+                      if (!state.needsCategories) ...[
+                        Text(
+                          l10n.payOnce,
+                          textAlign: TextAlign.center,
+                          style: context.text.bodySmall?.copyWith(fontWeight: FontWeight.w600),
+                        ),
+                        const SizedBox(height: 2),
+                      ],
                       Text(state.needsCategories ? l10n.noCategoriesYet : l10n.secure3d, textAlign: TextAlign.center, style: context.text.bodySmall),
                     ],
                   ),
@@ -225,7 +234,7 @@ class _Summary extends StatelessWidget {
             onTap: () => context.push(AppRoutes.categories),
             child: row(l10n.summaryCategories, categories, link: true),
           ),
-          row(l10n.summaryChannel, plan.channelLabel(l10n)),
+          row(l10n.summaryChannel, l10n.channelEmailOnly),
         ],
       ),
     );

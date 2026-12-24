@@ -379,7 +379,7 @@ class _Menu extends StatelessWidget {
               Text(l10n.menuChannels, style: sheetContext.text.headlineSmall),
               const SizedBox(height: 8),
               Text(
-                state.subscription?.plan.channelLabel(l10n) ?? l10n.noSubscriptionHint,
+                state.subscription == null ? l10n.noSubscriptionHint : l10n.channelInfo,
                 style: sheetContext.text.bodyMedium,
               ),
               const SizedBox(height: 14),
@@ -410,7 +410,6 @@ class _Menu extends StatelessWidget {
     final settings = context.watch<SettingsBloc>().state;
     final languageCode = Localizations.localeOf(context).languageCode;
     final limit = state.categoryLimit;
-    final sub = state.subscription;
 
     final items = [
       _MenuItem(
@@ -422,7 +421,7 @@ class _Menu extends StatelessWidget {
       _MenuItem(
         icon: Icons.notifications_active_outlined,
         label: l10n.menuChannels,
-        value: sub == null ? l10n.channelEmailOnly : sub.plan.channelLabel(l10n),
+        value: l10n.channelEmailOnly,
         onTap: user == null ? null : () => _showChannels(context, user),
       ),
       _MenuItem(

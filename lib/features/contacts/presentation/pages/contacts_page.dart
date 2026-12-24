@@ -11,6 +11,7 @@ import '../../../../core/widgets/app_chip.dart';
 import '../../../categories/domain/repositories/category_repository.dart';
 import '../../../intel/presentation/widgets/intel_list_scaffold.dart';
 import '../../../intel/presentation/widgets/intel_parts.dart';
+import '../../../subscription/domain/repositories/subscription_repository.dart';
 import '../../domain/entities/contacts_directory.dart';
 import '../bloc/contacts_blocs.dart';
 import '../bloc/opens/contact_opens_bloc.dart';
@@ -53,14 +54,23 @@ class _ContactsViewState extends State<_ContactsView> {
   /// Profildə kateqoriya seçilib: siyahının öz cavabında bu yoxdur.
   bool _hasMine = false;
 
+  /// Pulsuz günlər: paket açıqdır, "Əlaqələr" isə bağlı. "Paket lazımdır" yazılmır.
+  bool _trial = false;
+
   @override
   void initState() {
     super.initState();
     _checkMine();
+    _checkTrial();
   }
 
   Future<void> _checkMine() async {
     if (await sl<CategoryRepository>().getWatched() case Ok(:final value)) _hasMine = value.codes.isNotEmpty;
+  }
+
+  Future<void> _checkTrial() async {
+    final current = await sl<SubscriptionRepository>().getCurrent();
+    if (current case Ok(value: final sub?) when sub.isTrial && mounted) setState(() => _trial = true);
   }
 
   static EmptyNote? _empty(AppLocalizations l10n, ContactsState state) {
@@ -84,7 +94,8 @@ class _ContactsViewState extends State<_ContactsView> {
         resetFilter: (f) => ContactsFilter(view: f.view),
         freeNote: (page) {
           final refusal = (page as ContactsPage).refusal;
-          return refusal == null ? l10n.lockedBody : ['${refusal.message}.', ?refusal.note].join(' ');
+          if (refusal != null) return ['${refusal.message}.', ?refusal.note].join(' ');
+          return _trial ? l10n.lockedTrialBody : l10n.lockedBody;
         },
         searchable: (state) => !state.unpaid && state.filter.view != ContactsView.opened,
         filterable: (state) => state.filter.view != ContactsView.between,

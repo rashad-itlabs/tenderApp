@@ -24,7 +24,7 @@ class MockAuthService implements AuthService {
 
   static const _demoUser = UserModel(
     id: '1001',
-    fullName: 'Rashad Aliyev',
+    fullName: 'Əli Məmmədov',
     email: 'eli@sirket.az',
     phone: '+994501234567',
     voen: '1402715001',

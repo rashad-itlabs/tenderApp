@@ -12,10 +12,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get appName => 'Tender.az';
 
   @override
-  String get appTagline => 'УМНЫЙ МОНИТОРИНГ ТЕНДЕРОВ';
+  String get appTagline => 'ТЕНДЕРЫ, ЦЕНЫ, ПЛАНЫ';
 
   @override
-  String get liveIntegration => 'Интеграция с etender.gov.az 24/7';
+  String get liveIntegration => 'Государственные и частные тендеры';
 
   @override
   String get commonRetry => 'Повторить';
@@ -30,8 +30,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get errSessionExpired => 'Сессия истекла. Войдите снова.';
 
   @override
-  String get errSubscriptionRequired =>
-      'Для этого раздела нужен активный тариф.';
+  String get errSubscriptionRequired => 'Этот раздел открывается с пакетом.';
 
   @override
   String get commonSave => 'Сохранить';
@@ -88,46 +87,46 @@ class AppLocalizationsRu extends AppLocalizations {
   String get navProfile => 'Кабинет';
 
   @override
-  String get onbEyebrow1 => 'Интеграция с etender.gov.az 24/7';
+  String get onbEyebrow1 => 'Для компаний и предпринимателей';
 
   @override
-  String get onbTitle1 => 'Будьте Первыми';
+  String get onbTitle1 => 'Начните с тендера,';
 
   @override
-  String get onbHighlight1 => 'в Госзакупках';
+  String get onbHighlight1 => 'который вам по силам';
 
   @override
   String get onbBody1 =>
-      'Получайте уведомления по Email и WhatsApp сразу после публикации подходящих тендеров.';
+      'Тендеры вашей сферы, кто и за сколько выиграл похожее, и планы закупок.';
 
   @override
-  String get onbEyebrow2 => 'Фильтр категорий';
+  String get onbEyebrow2 => 'Ваша сфера';
 
   @override
-  String get onbTitle2 => 'Следите Только за';
+  String get onbTitle2 => 'Выберите сферу:';
 
   @override
-  String get onbHighlight2 => 'Нужными Тендерами';
+  String get onbHighlight2 => 'тендеры придут на почту';
 
   @override
   String get onbBody2 =>
-      'Выберите категории вашей деятельности — остальное система отследит сама.';
+      'Открыты все 10 сфер. Новые тендеры выбранных приходят ещё и на почту.';
 
   @override
-  String get onbEyebrow3 => 'Мгновенные уведомления';
+  String get onbEyebrow3 => 'Сроки';
 
   @override
-  String get onbTitle3 => 'Не Пропускайте';
+  String get onbTitle3 => 'Не пропускайте';
 
   @override
-  String get onbHighlight3 => 'Сроки Подачи';
+  String get onbHighlight3 => 'срок подачи';
 
   @override
   String get onbBody3 =>
-      'Срочные тендеры, ссылки на официальные документы и обратный отсчёт — в одном приложении.';
+      'Сохраните тендер: когда срок будет близко, напишем вам на почту.';
 
   @override
-  String get onbStart => 'Начать';
+  String get onbStart => '7 дней бесплатно';
 
   @override
   String get onbHaveAccount => 'Есть аккаунт ·';
@@ -136,37 +135,22 @@ class AppLocalizationsRu extends AppLocalizations {
   String get onbLogin => 'Войти';
 
   @override
-  String get statActiveTenders => 'Активных тендеров';
+  String get artLiveTenders => 'Новые тендеры';
 
   @override
-  String get statAlertSpeedValue => '< 15 мин';
+  String get artNotifTitle => 'Письмо от Tender.az';
 
   @override
-  String get statAlertSpeed => 'Скорость оповещения';
+  String get artNotifMeta => 'Почта • пример';
 
   @override
-  String get statOfficialData => 'Официальные данные';
-
-  @override
-  String get artLiveTenders => 'Тендеры онлайн';
-
-  @override
-  String get artNotifTitle => 'Уведомление Tender.az';
-
-  @override
-  String get artNotifMeta => 'Email • Сейчас';
-
-  @override
-  String get artNewTender => 'НОВЫЙ ТЕНДЕР!';
-
-  @override
-  String get artOfficialPortal => 'Официальный госпортал';
+  String get artNewTender => 'НОВЫЙ ТЕНДЕР';
 
   @override
   String get artSampleTender => 'Капитальный ремонт в г. Сумгайыт';
 
   @override
-  String get artSampleOrg => 'Заказчик: Исполнительная власть';
+  String get artSampleOrg => 'Заказчик: власти города';
 
   @override
   String get artUrgent => 'Осталось 2 дня';
@@ -178,10 +162,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get authTabRegister => 'Регистрация';
 
   @override
-  String get loginTitle => 'Вход в Аккаунт';
+  String get loginTitle => 'Вход в аккаунт';
 
   @override
-  String get loginSubtitle => 'Войдите в кабинет мониторинга госзакупок';
+  String get loginSubtitle => 'Тендеры, цены и планы ждут в кабинете';
 
   @override
   String get fieldEmail => 'Email';
@@ -217,7 +201,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get noAccount => 'Нет аккаунта?';
 
   @override
-  String get registerLink => 'Зарегистрироваться';
+  String get registerLink => '7 дней бесплатно';
 
   @override
   String get secureNote => 'Ваши данные защищены SSL-шифрованием';
@@ -232,13 +216,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get errPasswordShort => 'Пароль должен содержать минимум 8 символов';
 
   @override
-  String get errVoenInvalid => 'ИНН (VÖEN) должен содержать 10 цифр';
+  String get errVoenInvalid => 'VÖEN должен содержать 10 цифр';
 
   @override
-  String get errVoenNotChecked => 'Сначала проверьте ИНН';
+  String get errVoenNotChecked => 'Сначала проверьте VÖEN';
 
   @override
-  String get errVoenNotFound => 'Компания с таким ИНН не найдена';
+  String get errVoenNotFound => 'Компания с таким VÖEN не найдена';
 
   @override
   String get errPhoneInvalid => 'Введите корректный номер телефона';
@@ -253,19 +237,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get stepInfo => 'Данные';
 
   @override
-  String get stepVerify => 'Проверка';
-
-  @override
-  String get stepPayment => 'Оплата';
+  String get stepVerify => 'Коды';
 
   @override
   String get fieldFullName => 'Имя и фамилия';
 
   @override
-  String get fullNameHint => 'Рашад Алиев';
+  String get fullNameHint => 'Əli Məmmədov';
 
   @override
-  String get fieldVoen => 'ИНН (VÖEN, 10 цифр)';
+  String get fieldVoen => 'VÖEN (10 цифр)';
 
   @override
   String get voenHint => '1402715001';
@@ -277,17 +258,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get fieldCompany => 'Компания / Организация';
 
   @override
-  String get fieldCompanyHint => '(автоматически по ИНН)';
+  String get fieldCompanyHint => '(автоматически по VÖEN)';
 
   @override
-  String get companyPlaceholder =>
-      'Заполнится автоматически после проверки ИНН';
+  String get companyPlaceholder => 'Заполнится после проверки VÖEN';
 
   @override
   String get autoBadge => 'Авто';
 
   @override
-  String get fieldPhone => 'Мобильный номер (SMS OTP)';
+  String get fieldPhone => 'Мобильный номер (для SMS)';
 
   @override
   String get phoneHint => '(50) 123-45-67';
@@ -302,11 +282,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get pwStrong => 'Надёжный пароль';
 
   @override
-  String get registerNoteTitle => 'Официальный ИНН и 2-этапная проверка';
+  String get registerNoteTitle => 'Зачем нужен VÖEN';
 
   @override
   String get registerNoteBody =>
-      'ИНН проверяется по налоговой базе в реальном времени, затем подтверждение по SMS и email.';
+      'Чтобы проверить ваш профиль. Название компании найдём сами. На этом шаге платить не нужно.';
 
   @override
   String get registerButton => 'Зарегистрироваться';
@@ -323,7 +303,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get smsCardTitle => 'Мобильный номер (SMS OTP)';
+  String get smsCardTitle => 'Мобильный номер';
 
   @override
   String get emailCardTitle => 'Email';
@@ -367,7 +347,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get resendEmail => 'Отправить снова';
 
   @override
-  String get checkStatus => 'Проверить статус';
+  String get checkStatus => 'Проверить';
 
   @override
   String get codeSent => 'Новый код отправлен';
@@ -380,23 +360,23 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get verifyInfo =>
-      'После обоих подтверждений профиль проверяют наши сотрудники (обычно в течение 1 рабочего часа).';
+      'Затем мы проверим профиль, обычно в течение суток. После проверки 7 дней бесплатно.';
 
   @override
   String get verifyContinue => 'Продолжить';
 
   @override
-  String get approvalPendingTitle => 'Профиль на проверке';
+  String get approvalPendingTitle => 'Проверяем ваш профиль';
 
   @override
   String get approvalPendingBody =>
-      'E-mail и телефон подтверждены. Вы сможете войти, как только мы проверим профиль, — результат сообщим по e-mail.';
+      'Почта и номер подтверждены. Ответ придёт на почту и по SMS, обычно в течение суток. После проверки у вас будет 7 бесплатных дней.';
 
   @override
   String get welcomeBack => 'С возвращением,';
 
   @override
-  String get searchHint => 'Название, заказчик, ИНН или №...';
+  String get searchHint => 'Название, заказчик, VÖEN или №...';
 
   @override
   String get statActive => 'Активных';
@@ -409,7 +389,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String planPackage(String plan) {
-    return 'Тариф $plan';
+    return 'Пакет $plan';
   }
 
   @override
@@ -429,23 +409,23 @@ class AppLocalizationsRu extends AppLocalizations {
   String get myCategories => 'Мои категории';
 
   @override
-  String get recommendedTenders => 'Подходящие Вам Тендеры';
+  String get recommendedTenders => 'Подходящие вам тендеры';
 
   @override
-  String get noSubscription => 'Нет активного тарифа';
+  String get noSubscription => 'Пакет не выбран';
 
   @override
-  String get noSubscriptionHint => 'Выберите тариф, чтобы получать уведомления';
+  String get noSubscriptionHint => 'Тендеры и цены откроются с пакетом';
 
   @override
-  String get choosePlan => 'Выбрать тариф';
+  String get choosePlan => 'Выбрать пакет';
 
   @override
-  String get lockedTitle => 'Нужен активный тариф';
+  String get lockedTitle => 'Раздел открывается с пакетом';
 
   @override
   String get lockedBody =>
-      'Список и детали тендеров доступны с активным тарифом.';
+      'Открыто в каждом пакете: тендеры, цены победителей, планы закупок.';
 
   @override
   String get noCategoriesYet => 'Вы ещё не выбрали категории';
@@ -454,7 +434,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get addCategories => 'Добавить категории';
 
   @override
-  String get estimatedBudget => 'Ожидаемый бюджет';
+  String get estimatedBudget => 'Ожидаемая цена';
 
   @override
   String get deadline => 'Срок подачи';
@@ -482,11 +462,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get tomorrow => 'Завтра';
 
   @override
-  String get liveTenders => 'Тендеры Онлайн';
+  String get liveTenders => 'Открытые тендеры';
 
   @override
   String syncedAgo(int minutes) {
-    return 'Синхронизация с etender.gov.az · $minutes мин назад';
+    return 'etender.gov.az проверен · $minutes мин назад';
   }
 
   @override
@@ -521,7 +501,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get quickLast7 => 'За 7 дней';
 
   @override
-  String get quickWithBudget => 'С бюджетом';
+  String get quickWithBudget => 'С ценой';
 
   @override
   String get sortTitle => 'Сортировка';
@@ -533,10 +513,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get sortEndingSoon => 'Скоро завершатся';
 
   @override
-  String get sortBudgetDesc => 'Бюджет (по убыванию)';
+  String get sortBudgetDesc => 'Цена (по убыванию)';
 
   @override
-  String get sortBudgetAsc => 'Бюджет (по возрастанию)';
+  String get sortBudgetAsc => 'Цена (по возрастанию)';
 
   @override
   String get sortOldest => 'Сначала старые';
@@ -589,7 +569,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get statusExpiredFilter => 'Завершённые';
 
   @override
-  String get filterBudget => 'Ожидаемый бюджет';
+  String get filterBudget => 'Ожидаемая цена';
 
   @override
   String get filterType => 'Тип закупки';
@@ -746,10 +726,10 @@ class AppLocalizationsRu extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Ещё $count лота на официальном портале',
-      many: 'Ещё $count лотов на официальном портале',
-      few: 'Ещё $count лота на официальном портале',
-      one: 'Ещё $count лот на официальном портале',
+      other: 'Ещё $count лота на портале',
+      many: 'Ещё $count лотов на портале',
+      few: 'Ещё $count лота на портале',
+      one: 'Ещё $count лот на портале',
     );
     return '$_temp0';
   }
@@ -944,7 +924,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String helpBody(String contact) {
-    return 'Отправьте запрос — наш специалист свяжется с вами: $contact';
+    return 'Напишите, что нужно, ответим сюда: $contact';
   }
 
   @override
@@ -999,7 +979,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get kickerUrgent => 'СРОЧНО';
 
   @override
-  String get kickerSubscription => 'ПОДПИСКА';
+  String get kickerSubscription => 'ПАКЕТ';
 
   @override
   String get kickerProfile => 'ПРОФИЛЬ';
@@ -1025,7 +1005,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String notifSubscriptionTitle(String plan) {
-    return 'Тариф $plan активирован';
+    return 'Пакет $plan открыт';
   }
 
   @override
@@ -1034,10 +1014,10 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get notifProfileTitle => 'Ваш профиль одобрен нашими сотрудниками';
+  String get notifProfileTitle => 'Профиль одобрен';
 
   @override
-  String get notifProfileBody => 'Теперь вы можете выбрать категории';
+  String get notifProfileBody => 'Выберите сферу для писем о тендерах';
 
   @override
   String deadlineAt(String date) {
@@ -1046,9 +1026,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get channelEmail => 'Email';
-
-  @override
-  String get channelWhatsapp => 'WhatsApp';
 
   @override
   String minutesAgo(int count) {
@@ -1065,7 +1042,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get emptyNotificationsHint =>
-      'Новые тендеры появятся здесь сразу после публикации';
+      'Новые тендеры появятся здесь после публикации';
 
   @override
   String get savedTitle => 'Избранное';
@@ -1078,30 +1055,29 @@ class AppLocalizationsRu extends AppLocalizations {
       'Нажмите на значок закладки в карточке тендера, чтобы сохранить его';
 
   @override
-  String get watchedCategories => 'Отслеживаемые Категории';
+  String get watchedCategories => 'Отслеживаемые категории';
 
   @override
   String planCategoryLimit(int limit) {
     String _temp0 = intl.Intl.pluralLogic(
       limit,
       locale: localeName,
-      other: 'Можно выбрать до $limit категорий',
-      many: 'Можно выбрать до $limit категорий',
-      few: 'Можно выбрать до $limit категорий',
-      one: 'Можно выбрать $limit категорию',
+      other: 'Для писем можно выбрать до $limit сфер',
+      many: 'Для писем можно выбрать до $limit сфер',
+      few: 'Для писем можно выбрать до $limit сфер',
+      one: 'Для писем можно выбрать $limit сферу',
     );
     return '$_temp0';
   }
 
   @override
-  String get unlimitedCategoriesHint =>
-      'Можно выбрать неограниченное число категорий';
+  String get unlimitedCategoriesHint => 'Для писем можно выбрать все сферы';
 
   @override
   String get categoriesTitle => 'Категории';
 
   @override
-  String get unlimitedChoice => 'Без лимита →';
+  String get unlimitedChoice => 'Все сферы →';
 
   @override
   String saveCategories(int count) {
@@ -1118,19 +1094,19 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get categoryLimitReached =>
-      'Лимит вашего тарифа исчерпан. Для неограниченного выбора перейдите на тариф Корпоративный.';
+      'Сферы для писем в вашем пакете заняты. В Pro их 3, в Korporativ все.';
 
   @override
   String get categoriesSaved => 'Категории сохранены';
 
   @override
-  String get pricingTitle => 'Тарифы';
+  String get pricingTitle => 'Пакеты';
 
   @override
-  String get pricingEyebrow => 'Прозрачные цены';
+  String get pricingEyebrow => 'Без автопродления';
 
   @override
-  String get pricingHeadline => 'Месячные и Годовые Тарифы';
+  String get pricingHeadline => 'Подавайте предложение, зная цены';
 
   @override
   String get billingMonthly => 'Помесячно';
@@ -1139,28 +1115,24 @@ class AppLocalizationsRu extends AppLocalizations {
   String get billingYearly => 'За год';
 
   @override
-  String get discountBadge => 'Скидка';
+  String get planStarter => 'Starter';
 
   @override
-  String get mostPopular => 'САМЫЙ ПОПУЛЯРНЫЙ';
+  String get planPro => 'Pro';
 
   @override
-  String get planStarter => 'Стартовый';
+  String get planEnterprise => 'Korporativ';
 
   @override
-  String get planPro => 'Профессиональный';
+  String get planStarterDesc => 'Для фирмы, которая готовится к первой победе';
 
   @override
-  String get planEnterprise => 'Корпоративный';
+  String get planProDesc =>
+      'Для компании, которая подаёт предложения каждый месяц';
 
   @override
-  String get planStarterDesc => 'ИП и небольшие компании';
-
-  @override
-  String get planProDesc => 'Средний бизнес и активные участники тендеров';
-
-  @override
-  String get planEnterpriseDesc => 'Крупные компании и тендерные отделы';
+  String get planEnterpriseDesc =>
+      'Для компании, которая работает во многих сферах';
 
   @override
   String get perMonth => '/ мес';
@@ -1170,85 +1142,17 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String yearlyMonthlyEquivalent(String price) {
-    return 'При оплате за год — $price ₼ в месяц';
+    return 'При оплате за год $price ₼ в месяц';
   }
 
   @override
-  String featEmailAddresses(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count адреса для email-уведомлений',
-      many: '$count адресов для email-уведомлений',
-      few: '$count адреса для email-уведомлений',
-      one: '$count адрес для email-уведомлений',
-    );
-    return '$_temp0';
-  }
+  String get subscribeMonthly => 'Выбрать на 1 месяц';
 
   @override
-  String featTeamEmails(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count email-адреса для вашей команды',
-      many: '$count email-адресов для вашей команды',
-      few: '$count email-адреса для вашей команды',
-      one: '$count email-адрес для вашей команды',
-    );
-    return '$_temp0';
-  }
+  String get subscribeYearly => 'Выбрать на 1 год';
 
   @override
-  String get featDailyCheck => 'Ежедневный непрерывный мониторинг';
-
-  @override
-  String featFastCheck(int minutes) {
-    return 'Быстрая проверка каждые $minutes минут';
-  }
-
-  @override
-  String get featUnlimitedEmails => 'Безлимитные email-уведомления';
-
-  @override
-  String featCategories(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Выбор $count категорий',
-      many: 'Выбор $count категорий',
-      few: 'Выбор $count категорий',
-      one: 'Выбор $count категории',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get featUnlimitedCategories => 'Безлимитный выбор категорий';
-
-  @override
-  String get featDirectLinks => 'Прямые ссылки на тендеры';
-
-  @override
-  String get featExport => 'Экспорт в Excel / CSV';
-
-  @override
-  String get featArchive => 'Архив тендеров (3000+ конкурсов)';
-
-  @override
-  String get featWhatsapp => 'Мгновенные уведомления WhatsApp + Email';
-
-  @override
-  String get featManager => 'Персональный менеджер и поддержка 24/7';
-
-  @override
-  String get subscribeMonthly => 'Подписаться на 1 месяц';
-
-  @override
-  String get subscribeYearly => 'Подписаться на 1 год';
-
-  @override
-  String get currentPlanBadge => 'Текущий тариф';
+  String get currentPlanBadge => 'Ваш пакет';
 
   @override
   String get paymentTitle => 'Оплата';
@@ -1260,19 +1164,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get periodYearly => 'За год';
 
   @override
-  String get summaryCategories => 'Категории';
+  String get summaryCategories => 'Сферы для писем';
 
   @override
-  String get summaryChannel => 'Канал уведомлений';
+  String get summaryChannel => 'Новые тендеры';
 
   @override
-  String get channelEmailUnlimited => 'Email · безлимит';
-
-  @override
-  String get channelEmailWhatsapp => 'Email + WhatsApp';
-
-  @override
-  String get channelEmailOnly => 'Email';
+  String get channelEmailOnly => 'На почту';
 
   @override
   String get paymentMethod => 'Способ оплаты';
@@ -1297,7 +1195,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get paymentPending =>
-      'Платёж ещё не подтверждён. Тариф включится сразу после подтверждения.';
+      'Платёж ещё не подтверждён. После подтверждения пакет откроется.';
 
   @override
   String get paymentStatusCompleted => 'Оплачено';
@@ -1309,7 +1207,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get paymentStatusFailed => 'Не прошёл';
 
   @override
-  String get priceRow => 'Стоимость тарифа';
+  String get priceRow => 'Цена пакета';
 
   @override
   String get vatRow => 'НДС';
@@ -1329,16 +1227,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get secure3d => 'Платёж защищён банком по технологии 3D Secure';
 
   @override
-  String get paymentSuccess => 'Оплата прошла успешно. Ваш тариф активен!';
+  String get paymentSuccess => 'Оплата прошла, пакет открыт.';
 
   @override
   String get errPaymentDeclined => 'Банк отклонил платёж';
 
   @override
-  String get profileTitle => 'Личный Кабинет';
+  String get profileTitle => 'Личный кабинет';
 
   @override
-  String get currentPackage => 'ТЕКУЩИЙ ТАРИФ';
+  String get currentPackage => 'ВАШ ПАКЕТ';
 
   @override
   String get packageActive => 'Активен';
@@ -1362,7 +1260,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get upgradePlan => 'Повысить тариф';
+  String get upgradePlan => 'Сменить пакет';
 
   @override
   String get statNotifications => 'Уведомл.';
@@ -1409,7 +1307,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get paymentsEmpty => 'Платежей пока нет';
 
   @override
-  String get paymentsEmptyHint => 'Платежи появятся здесь после покупки тарифа';
+  String get paymentsEmptyHint => 'Платежи появятся здесь после покупки пакета';
 
   @override
   String get menuCompany => 'Данные компании';
@@ -1455,7 +1353,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String voenLabel(String voen) {
-    return 'ИНН $voen';
+    return 'VÖEN $voen';
   }
 
   @override
@@ -1474,13 +1372,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get themeDark => 'Тёмная';
 
   @override
-  String get faqTitle => 'Вопросы и Ответы';
+  String get faqTitle => 'Вопросы и ответы';
 
   @override
   String get faqSearchHint => 'Найдите свой вопрос...';
 
   @override
-  String get faqHeadline => 'Часто Задаваемые Вопросы';
+  String get faqHeadline => 'Частые вопросы';
 
   @override
   String get faqTopicNotifications => 'Уведомления';
@@ -1498,13 +1396,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get faqHelpTitle => 'Не нашли ответ?';
 
   @override
-  String get faqHelpBody => 'Наша команда отвечает в течение 15 минут';
+  String get faqHelpBody => 'Напишите на info@tender.az, ответ придёт на почту';
 
   @override
-  String get faqWhatsapp => 'WhatsApp';
-
-  @override
-  String get faqEmail => 'Написать';
+  String get faqEmail => 'Написать письмо';
 
   @override
   String get faqEmpty => 'Ничего не найдено';
@@ -1526,7 +1421,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get intelTitle => 'Разведка рынка';
+  String get intelTitle => 'Аналитика';
 
   @override
   String get pastTendersTitle => 'Прошедшие тендеры';
@@ -1542,7 +1437,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String intelFreeNote(int days) {
-    return 'В бесплатном аккаунте видны результаты за последние $days дней. Вся история и отслеживание компаний — в платных тарифах.';
+    return 'Без пакета видны результаты за последние $days дней. Вся история и отслеживание компаний есть в каждом пакете.';
   }
 
   @override
@@ -1561,7 +1456,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get intelNoResultsFree =>
-      'Более ранние результаты доступны в платных тарифах.';
+      'Более ранние результаты откроются с пакетом.';
 
   @override
   String get periodAll => 'Весь период';
@@ -1754,7 +1649,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get kpiWinnersTotal => 'Сумма победителей';
+  String get kpiWinnersTotal => 'Сумма цен победителей';
 
   @override
   String get kpiWinnersAverage => 'Средняя цена победителя';
@@ -1933,10 +1828,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get openTendersLocked =>
-      'Список открытых тендеров доступен в платных тарифах.';
+      'Список открытых тендеров откроется с пакетом.';
 
   @override
-  String get sectionFields => 'По отраслям';
+  String get sectionFields => 'По сферам';
 
   @override
   String get sectionWinnerPrices => 'Диапазоны цен победителей';
@@ -1965,7 +1860,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get sectionTopWinners => 'Компании с наибольшими победами';
 
   @override
-  String get allCategories => 'Все отрасли';
+  String get allCategories => 'Все сферы';
 
   @override
   String get showAll => 'Все';
@@ -2066,7 +1961,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get plansFreeNote =>
-      'В бесплатном аккаунте видны только первые закупки. Все планы, поиск и отслеживание доступны в платных тарифах.';
+      'Без пакета видны только первые закупки. Все планы, поиск и отслеживание есть в каждом пакете.';
 
   @override
   String get plansFollowedEmpty => 'Вы пока ничего не отслеживаете';
@@ -2179,8 +2074,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Ни такой же, ни похожей закупки у этого заказчика не нашлось.';
 
   @override
-  String get historyLocked =>
-      'Кто победил и по какой цене, видно в платных тарифах.';
+  String get historyLocked => 'Кто и за сколько выиграл, откроется с пакетом.';
 
   @override
   String historyAllTenders(int count) {
@@ -2201,12 +2095,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String contractsFreeNote(int days) {
-    return 'В бесплатном аккаунте видны договоры за последние $days дней. Все договоры доступны в платных тарифах.';
+    return 'Без пакета видны договоры за последние $days дней. Все договоры есть в каждом пакете.';
   }
 
   @override
   String get contractsEndingFreeNote =>
-      'В бесплатном аккаунте видны только первые договоры. Весь список, поиск и фильтры доступны в платных тарифах.';
+      'Без пакета видны только первые договоры. Весь список, поиск и фильтры есть в каждом пакете.';
 
   @override
   String get contractsTotal => 'Количество договоров';
@@ -2396,4 +2290,103 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get teamPlan => 'Пакетом управляет руководитель команды.';
+
+  @override
+  String get statFreeValue => '7 дней';
+
+  @override
+  String get statFree => 'Бесплатно';
+
+  @override
+  String get statCardValue => '0 ₼';
+
+  @override
+  String get statCard => 'Карта не нужна';
+
+  @override
+  String get statFieldsValue => '10 сфер';
+
+  @override
+  String get statFields => 'Все открыты';
+
+  @override
+  String get artPrices => 'Цены победителей';
+
+  @override
+  String get registerFree => '7 дней бесплатно, карта не нужна';
+
+  @override
+  String get stepReview => 'Проверка';
+
+  @override
+  String get pricingNote =>
+      'Самое важное открыто в каждом пакете. Выбирайте по числу сфер в письмах и по файлам.';
+
+  @override
+  String get planEvery => 'Есть в каждом пакете';
+
+  @override
+  String get planEveryBody =>
+      'Тендеры всех сфер, цены победителей, планы закупок, договоры, заказчики и конкуренты, контакты.';
+
+  @override
+  String get planAdvice => 'Советуем';
+
+  @override
+  String featLetters(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Письма о новых тендерах: $count сферы',
+      many: 'Письма о новых тендерах: $count сфер',
+      few: 'Письма о новых тендерах: $count сферы',
+      one: 'Письма о новых тендерах: $count сфера',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String featLettersAll(int count) {
+    return 'Письма о новых тендерах: все $count сфер';
+  }
+
+  @override
+  String get featAllFields => 'В приложении тендеры всех сфер';
+
+  @override
+  String get featFiles =>
+      'На сайте файлы для Excel: открытые тендеры, аналитика, прошлые тендеры с ценами победителей';
+
+  @override
+  String get featFilesFromPro => 'Скачивание файлов начинается с Pro';
+
+  @override
+  String featTeam(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Общая доска до $count человек, считая руководителя',
+      many: 'Общая доска до $count человек, считая руководителя',
+      few: 'Общая доска до $count человек, считая руководителя',
+      one: 'Общая доска до $count человека, считая руководителя',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String yearlySaving(String amount) {
+    return 'Экономия $amount ₼';
+  }
+
+  @override
+  String get channelInfo =>
+      'Новые тендеры выбранных сфер приходят на почту, обычно в 11:00 и 14:00.';
+
+  @override
+  String get payOnce =>
+      'Пакет сам не продлевается, с карты повторно не списывают.';
+
+  @override
+  String get lockedTrialBody =>
+      'В бесплатные дни закрыто, открыто в каждом пакете.';
 }

@@ -60,7 +60,7 @@ Future<void> _loadFonts() async {
 String _user() => jsonEncode(
       const UserModel(
         id: '1001',
-        fullName: 'Rashad Aliyev',
+        fullName: 'Əli Məmmədov',
         email: 'eli@sirket.az',
         phone: '+994501234567',
         voen: '1402715001',
@@ -167,10 +167,10 @@ void main() {
 
   final skip = !autoUpdateGoldenFiles;
 
-  for (final theme in ['light', 'dark']) {
-    testWidgets('$theme: giriş axını', skip: skip, (tester) async {
-      final s = _Shooter(tester, theme);
-      await s.boot({StorageKeys.themeMode: theme, StorageKeys.locale: 'az'}, settle: const Duration(milliseconds: 900));
+  for (final (folder, theme, locale) in [('light', 'light', 'az'), ('dark', 'dark', 'az'), ('ru', 'light', 'ru')]) {
+    testWidgets('$folder: giriş axını', skip: skip, (tester) async {
+      final s = _Shooter(tester, folder);
+      await s.boot({StorageKeys.themeMode: theme, StorageKeys.locale: locale}, settle: const Duration(milliseconds: 900));
       await s.shot('01-splash');
       await s.wait(const Duration(seconds: 4));
       await s.shot('02-onboarding');
@@ -190,7 +190,9 @@ void main() {
       await s.shot('05-tesdiq');
       await s.finish();
     });
+  }
 
+  for (final theme in ['light', 'dark']) {
     testWidgets('$theme: tətbiq', skip: skip, (tester) async {
       final s = _Shooter(tester, theme);
       await s.boot({
@@ -235,7 +237,7 @@ void main() {
         AppRoutes.profileEdit,
         extra: const User(
           id: '1001',
-          fullName: 'Rashad Aliyev',
+          fullName: 'Əli Məmmədov',
           email: 'eli@sirket.az',
           phone: '+994501234567',
           voen: '1402715001',
@@ -362,8 +364,15 @@ void main() {
     await s.shot('07-canli-tenderler');
     await s.go(AppRoutes.pricing);
     await s.shot('12-tarifler');
+    await s.go(
+      AppRoutes.payment,
+      extra: const PaymentArgs(plan: PlanCode.pro, period: BillingPeriod.monthly),
+    );
+    await s.shot('13-odenis');
     await s.go(AppRoutes.profile);
     await s.shot('14-sexsi-kabinet');
+    await s.go(AppRoutes.faq);
+    await s.shot('15-sual-cavab');
     await s.intel();
     await s.go(AppRoutes.login);
     await s.finish();

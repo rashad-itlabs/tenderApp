@@ -20,14 +20,14 @@ class MockNotificationService implements NotificationService {
   static List<NotificationModel> _seed() {
     final now = DateTime.now();
     final recent = TenderMockData.all.reversed.take(6).toList();
-    NotificationModel tender(int i, Duration ago, {bool read = false, bool whatsapp = false}) {
+    NotificationModel tender(int i, Duration ago, {bool read = false}) {
       final t = recent[i % recent.length];
       return NotificationModel(
         id: 'n_t$i',
         type: NotificationType.newTender,
         createdAt: now.subtract(ago),
         isRead: read,
-        channels: {NotificationChannel.email, if (whatsapp) NotificationChannel.whatsapp},
+        channels: const {NotificationChannel.email},
         tenderId: t.id,
         tenderTitle: t.title,
         category: t.category,
@@ -37,7 +37,7 @@ class MockNotificationService implements NotificationService {
 
     final yesterday = DateTime(now.year, now.month, now.day).subtract(const Duration(hours: 7, minutes: 20));
     return [
-      tender(0, const Duration(minutes: 5), whatsapp: true),
+      tender(0, const Duration(minutes: 5)),
       tender(1, const Duration(minutes: 32)),
       NotificationModel(
         id: 'n_u1',

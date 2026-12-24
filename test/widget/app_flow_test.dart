@@ -135,7 +135,7 @@ Future<void> _boot(WidgetTester tester, Map<String, Object> prefs, {MarketSectio
   }
 }
 
-String _user({String fullName = 'Rashad Aliyev'}) => jsonEncode(
+String _user({String fullName = 'Vəli Həsənov'}) => jsonEncode(
       UserModel(
         id: '1001',
         fullName: fullName,
@@ -187,17 +187,17 @@ void main() {
   testWidgets('saxlanmış sessiya ilə birbaşa ana səhifə açılır', (tester) async {
     await _boot(tester, {StorageKeys.onboardingDone: true, StorageKeys.user: _user()});
     expect(find.byType(HomePage), findsOneWidget);
-    expect(find.text('Rashad Aliyev'), findsOneWidget);
+    expect(find.text('Əli Məmmədov'), findsOneWidget);
   });
 
   testWidgets('köhnə sessiyadakı ad "serverdən" yenilənir', (tester) async {
     await _boot(tester, {
       StorageKeys.onboardingDone: true,
-      StorageKeys.user: _user(fullName: 'Əli Məmmədov'),
+      StorageKeys.user: _user(fullName: 'Vəli Həsənov'),
     });
     expect(find.byType(HomePage), findsOneWidget);
-    expect(find.text('Rashad Aliyev'), findsOneWidget);
-    expect(find.text('Əli Məmmədov'), findsNothing);
+    expect(find.text('Əli Məmmədov'), findsOneWidget);
+    expect(find.text('Vəli Həsənov'), findsNothing);
   });
 
   testWidgets('kabinetdən "Kəşfiyyat" bölmələri açılır', (tester) async {

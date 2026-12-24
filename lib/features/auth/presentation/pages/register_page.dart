@@ -14,6 +14,7 @@ import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_text_field.dart';
 import '../../../../core/widgets/bottom_action_bar.dart';
 import '../../../../core/widgets/status_badge.dart';
+import '../../../subscription/presentation/widgets/note_box.dart';
 import '../bloc/register/register_bloc.dart';
 import '../widgets/auth_header.dart';
 import '../widgets/az_country_code.dart';
@@ -62,7 +63,7 @@ class _RegisterView extends StatelessWidget {
               RegistrationStepsHeader(
                 title: l10n.registerTitle,
                 step: 0,
-                labels: [l10n.stepInfo, l10n.stepVerify, l10n.stepPayment],
+                labels: [l10n.stepInfo, l10n.stepVerify, l10n.stepReview],
               ),
               Expanded(
                 child: AutofillGroup(
@@ -70,6 +71,8 @@ class _RegisterView extends StatelessWidget {
                     keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
                     padding: const EdgeInsets.fromLTRB(AppSpacing.page, 20, AppSpacing.page, 120),
                     children: [
+                      NoteBox(text: l10n.registerFree, icon: Icons.card_giftcard_rounded, positive: true),
+                      const SizedBox(height: 16),
                       AppTextField(
                         label: '${l10n.fieldFullName} *',
                         hint: l10n.fullNameHint,

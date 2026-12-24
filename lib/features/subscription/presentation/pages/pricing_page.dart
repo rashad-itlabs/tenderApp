@@ -9,10 +9,11 @@ import '../../../../core/errors/failure_message.dart';
 import '../../../../core/extensions/context_x.dart';
 import '../../../../core/theme/app_dimens.dart';
 import '../../../../core/theme/app_palette.dart';
+import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/gradient_header.dart';
+import '../../../../core/widgets/misc.dart';
 import '../../../../core/widgets/segmented_tabs.dart';
 import '../../../../core/widgets/state_views.dart';
-import '../../../../core/widgets/status_badge.dart';
 import '../../../auth/presentation/widgets/auth_header.dart';
 import '../../domain/entities/subscription_plan.dart';
 import '../bloc/pricing/pricing_bloc.dart';
@@ -88,6 +89,12 @@ class _PricingView extends StatelessWidget {
                         ),
                         const SizedBox(height: 12),
                         Text(l10n.pricingHeadline, textAlign: TextAlign.center, style: context.text.headlineSmall),
+                        const SizedBox(height: 8),
+                        Text(
+                          l10n.pricingNote,
+                          textAlign: TextAlign.center,
+                          style: context.text.bodyMedium?.copyWith(color: p.textSecondary, height: 1.45),
+                        ),
                         if (state.trialKept) ...[
                           const SizedBox(height: 14),
                           NoteBox(text: l10n.trialKept, icon: Icons.event_available_rounded, positive: true),
@@ -98,10 +105,7 @@ class _PricingView extends StatelessWidget {
                           onChanged: (i) => bloc.add(PricingPeriodChanged(BillingPeriod.values[i])),
                           items: [
                             SegmentItem(l10n.billingMonthly),
-                            SegmentItem(
-                              l10n.billingYearly,
-                              trailing: StatusBadge(label: l10n.discountBadge),
-                            ),
+                            SegmentItem(l10n.billingYearly),
                           ],
                         ),
                         const SizedBox(height: 18),
@@ -120,7 +124,11 @@ class _PricingView extends StatelessWidget {
                               ),
                             ),
                           ),
-                        if (state.isTrial) NoteBox(text: l10n.trialLimits),
+                        const _InEveryPlan(),
+                        if (state.isTrial) ...[
+                          const SizedBox(height: 14),
+                          NoteBox(text: l10n.trialLimits),
+                        ],
                       ],
                     ),
                 };
@@ -144,12 +152,41 @@ class _RegistrationHeader extends StatelessWidget {
     return RegistrationStepsHeader(
       title: l10n.pricingTitle,
       step: 2,
-      labels: [l10n.stepInfo, l10n.stepVerify, l10n.stepPayment],
+      labels: [l10n.stepInfo, l10n.stepVerify, l10n.stepReview],
       onBack: onSkip,
       action: TextButton(
         onPressed: onSkip,
         style: TextButton.styleFrom(foregroundColor: AppPalette.onHeader),
         child: Text(l10n.commonSkip),
+      ),
+    );
+  }
+}
+
+/// Hər üç paketdə olanlar: kartlarda təkrarlanmır.
+class _InEveryPlan extends StatelessWidget {
+  const _InEveryPlan();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return AppCard(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const IconBox(icon: Icons.done_all_rounded, tone: IconTone.success, size: 36, iconSize: 19),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l10n.planEvery, style: context.text.titleSmall),
+                const SizedBox(height: 4),
+                Text(l10n.planEveryBody, style: context.text.bodySmall?.copyWith(height: 1.45)),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

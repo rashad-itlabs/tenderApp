@@ -39,7 +39,6 @@ class MockSubscriptionService implements SubscriptionService {
       monthlyPrice: 299,
       yearlyPrice: 2999,
       yearlyListPrice: 3588,
-      whatsapp: true,
     ),
   ];
 

@@ -149,7 +149,6 @@ class _ChannelPill extends StatelessWidget {
     final l10n = context.l10n;
     final (icon, label) = switch (channel) {
       NotificationChannel.email => (Icons.mail_rounded, l10n.channelEmail),
-      NotificationChannel.whatsapp => (Icons.chat_rounded, l10n.channelWhatsapp),
     };
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
