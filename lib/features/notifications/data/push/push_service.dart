@@ -13,6 +13,9 @@ abstract interface class PushService {
   /// Tətbiq açıq ikən gələn push.
   Stream<PushMessage> get arrivals;
 
+  /// Bağlı tətbiqi açan push; başqa açılışda `null`. Girişdən əvvəl də bilinir.
+  Future<PushMessage?> get launch;
+
   /// İcazəni soruşur, tokeni serverdə qeyd edir, push-ları dinləyir.
   Future<void> start();
 
@@ -47,6 +50,9 @@ class FirebasePushService implements PushService {
   Stream<PushMessage> get arrivals => _arrivals.stream;
 
   @override
+  late final Future<PushMessage?> launch = _messaging.initial();
+
+  @override
   Future<void> start() async {
     if (_started) return;
     _started = true;
@@ -58,7 +64,7 @@ class FirebasePushService implements PushService {
     // Bağlı tətbiqi açan push yalnız bir dəfə: yenidən girişdə təkrarlanmasın.
     if (!_launchRead) {
       _launchRead = true;
-      if (await _messaging.initial() case final launch?) _taps.add(launch);
+      if (await launch case final message?) _taps.add(message);
     }
     final granted = await _messaging.requestPermission();
     onPermission?.call(granted);
@@ -104,6 +110,9 @@ class NoPushService implements PushService {
 
   @override
   Stream<PushMessage> get arrivals => const Stream.empty();
+
+  @override
+  Future<PushMessage?> get launch async => null;
 
   @override
   Future<void> start() async {}

@@ -63,6 +63,9 @@ class _Server implements AppEventsApi {
 
 /// Telefonun push sistemi: icazə verilmir, toxunuşlar testdən gəlir.
 class _Messaging implements PushMessaging {
+  _Messaging(this._launch);
+
+  final PushMessage? _launch;
   final taps = StreamController<PushMessage>.broadcast();
 
   @override
@@ -84,7 +87,7 @@ class _Messaging implements PushMessaging {
   Stream<PushMessage> get opened => taps.stream;
 
   @override
-  Future<PushMessage?> initial() async => null;
+  Future<PushMessage?> initial() async => _launch;
 }
 
 /// İnternet söndürülə bilən tenderlər.
@@ -140,6 +143,7 @@ Future<({_Messaging messaging, _Tenders tenders, Future<List<String>> Function()
   WidgetTester tester,
   _Server server, {
   required bool signedIn,
+  PushMessage? launch,
 }) async {
   SharedPreferences.setMockInitialValues({
     StorageKeys.onboardingDone: true,
@@ -149,7 +153,7 @@ Future<({_Messaging messaging, _Tenders tenders, Future<List<String>> Function()
   FlutterSecureStorage.setMockInitialValues({if (signedIn) TokenStore.key: 'mock-token-1'});
   await sl.reset();
   await configureDependencies(useMocks: true);
-  final messaging = _Messaging();
+  final messaging = _Messaging(launch);
   final tenders = _Tenders(sl());
   await sl.unregister<TenderService>();
   sl.registerLazySingleton<TenderService>(() => tenders);
@@ -255,6 +259,20 @@ void main() {
     // Heç bir hadisə iki dəfə gəlməyib.
     await tester.pump(const Duration(seconds: 30));
     expect(await delivered(), isEmpty);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('bağlı tətbiqi bildiriş açıb: açılış bildirişdəndir, bir dəfə', (tester) async {
+    final (messaging: _, tenders: _, :delivered) = await _boot(
+      tester,
+      server,
+      signedIn: true,
+      launch: const PushMessage(data: {'kind': 'deadline', 'tender_id': '900000101'}),
+    );
+    final events = await delivered();
+    expect(events.first, 'app_open:push');
+    expect(events, containsAll(['app_push_open:deadline', 'app_screen:tender']));
+    expect(events.where((e) => e.startsWith('app_open')), hasLength(1));
     expect(tester.takeException(), isNull);
   });
 

@@ -69,6 +69,7 @@ class _Messaging implements PushMessaging {
   bool allowed = true;
   String? currentToken = 'fcm-token-1';
   PushMessage? launch;
+  var launchReads = 0;
   final refresh = StreamController<String>.broadcast();
   final incoming = StreamController<PushMessage>.broadcast();
   final taps = StreamController<PushMessage>.broadcast();
@@ -92,7 +93,10 @@ class _Messaging implements PushMessaging {
   Stream<PushMessage> get opened => taps.stream;
 
   @override
-  Future<PushMessage?> initial() async => launch;
+  Future<PushMessage?> initial() async {
+    launchReads++;
+    return launch;
+  }
 }
 
 Future<void> _settle() => Future<void>.delayed(const Duration(milliseconds: 5));
@@ -261,6 +265,11 @@ void main() {
       push.taps.listen(taps.add);
       push.arrivals.listen(arrivals.add);
 
+      // Girişdən əvvəl bilinir, amma ekranı yalnız girişdən sonra açır.
+      expect(await push.launch, launch);
+      await _settle();
+      expect(taps, isEmpty);
+
       await push.start();
       messaging.taps.add(later);
       messaging.incoming.add(arrived);
@@ -269,6 +278,7 @@ void main() {
       await push.start();
       await _settle();
       expect(taps, [launch, later]);
+      expect(messaging.launchReads, 1);
       expect(arrivals, [arrived]);
     });
   });

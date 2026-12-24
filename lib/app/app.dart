@@ -48,7 +48,7 @@ class _TenderAppState extends State<TenderApp> {
     _router.routerDelegate
       ..addListener(_openTap)
       ..addListener(_onRoute);
-    _events.start();
+    _events.start(byPush: _push.launch.then((message) => message != null));
   }
 
   @override

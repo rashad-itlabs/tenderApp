@@ -113,8 +113,8 @@ void main() {
     return events;
   }
 
-  Future<AppEvents> started({String? version = _version}) async {
-    final events = build(version: version)..start();
+  Future<AppEvents> started({String? version = _version, Future<bool>? byPush}) async {
+    final events = build(version: version)..start(byPush: byPush);
     await _idle();
     return events;
   }
@@ -133,6 +133,35 @@ void main() {
     api.bodies.clear();
     await flush(await started());
     expect(api.events.single, {'event': 'app_open', 'from': 'icon', 'ago': 0});
+  });
+
+  test('açılış meta-nın cavabı ilə, ilk ekran görünən kimi gedir; sonrakı ekran növbəsini gözləyir', () async {
+    final events = await started();
+    expect([for (final e in api.events) e['event']], ['app_open']);
+    events.screen(AppScreen.login);
+    await _idle();
+    expect(api.events.last, {'event': 'app_screen', 'screen': 'login', 'ago': 0});
+    events.screen(AppScreen.register);
+    await _idle();
+    expect(api.bodies, hasLength(2));
+    await flush(events);
+    expect(api.events.last['screen'], 'register');
+    expect(api.bodies, hasLength(3));
+  });
+
+  test('meta gec cavab verir: tətbiq arxa planda olsa da, cavab gələn kimi hamısı bir sorğuda gedir', () async {
+    final answer = Completer<bool?>();
+    final slow = _SlowApi(answer.future);
+    final events = build(using: slow)..start();
+    events
+      ..screen(AppScreen.login)
+      ..didChangeAppLifecycleState(AppLifecycleState.paused);
+    await _idle();
+    expect(slow.bodies, isEmpty);
+    answer.complete(true);
+    await _idle();
+    expect(slow.bodies, hasLength(1));
+    expect([for (final e in slow.events) e['event']], ['app_open', 'app_screen']);
   });
 
   test('server "events": false verəndə heç nə toplanmır və göndərilmir, ilk açılış da sonraya qalır', () async {
@@ -157,9 +186,9 @@ void main() {
     expect(api.bodies, isEmpty);
 
     api.online = true;
-    await flush(events); // meta yenə soruşulur
-    await flush(events);
+    await flush(events); // meta yenə soruşulur, cavabı ilə hadisələr gedir
     expect([for (final e in api.events) e['event']], ['app_open', 'app_screen']);
+    expect(api.bodies, hasLength(1));
   });
 
   test('server cavab verənə qədər hadisələr yaddaşda gözləyir', () async {
@@ -171,7 +200,6 @@ void main() {
     expect(slow.bodies, isEmpty);
     answer.complete(true);
     await _idle();
-    await flush(events);
     expect([for (final e in slow.events) e['event']], ['app_open', 'app_screen']);
   });
 
@@ -198,8 +226,36 @@ void main() {
     expect([for (final e in api.events.skip(1)) e['screen']], ['past_tenders', 'profile_edit']);
   });
 
-  test('açılışdan dərhal sonra bildirişə toxunuş: açılış bildirişdəndir; tanınmayan növ yazılmır', () async {
+  test('bağlı tətbiqi bildiriş açıb: bu bilinənə qədər açılış getmir', () async {
+    final launch = Completer<bool>();
+    final events = await started(byPush: launch.future);
+    events.screen(AppScreen.home);
+    await flush(events);
+    expect(api.bodies, isEmpty);
+    launch.complete(true);
+    await _idle();
+    expect(api.events, [
+      {'event': 'app_open', 'from': 'push', 'first': 1, 'ago': 0},
+      {'event': 'app_screen', 'screen': 'home', 'ago': 0},
+    ]);
+
+    // Girişdən sonra həmin bildirişin ekranı açılır: açılış ikinci dəfə yazılmır.
+    events.pushOpened('tender');
+    await flush(events);
+    expect(api.events.last, {'event': 'app_push_open', 'kind': 'tender', 'ago': 0});
+    expect(api.events, hasLength(3));
+  });
+
+  test('bağlı tətbiqi bildiriş açmayıb və ya bu oxunmadı: açılış nişandandır', () async {
+    await started(byPush: Future.value(false));
+    await started(byPush: Future.error('xəta'));
+    expect([for (final e in api.events) e['from']], ['icon', 'icon']);
+  });
+
+  test('meta-nın cavabından əvvəl bildirişə toxunuş: açılış bildirişdəndir; tanınmayan növ yazılmır', () async {
+    api.online = false;
     final events = await started();
+    api.online = true;
     now = const Duration(seconds: 3);
     events
       ..pushOpened('deadline')
@@ -212,9 +268,11 @@ void main() {
   });
 
   test('açılışdan çox sonra toxunuş açılışı dəyişmir', () async {
+    api.online = false;
     final events = await started();
     now = const Duration(seconds: 40);
     events.pushOpened('tender');
+    api.online = true;
     await flush(events);
     expect(api.events.first['from'], 'icon');
     expect(api.events.first['ago'], 40);
@@ -256,8 +314,8 @@ void main() {
   });
 
   test('əlaqə yoxdursa, hadisələr qalır və əlaqə qayıdanda bir dəfə gedir; ago hadisənin anındandır', () async {
-    final events = await started();
     api.online = false;
+    final events = await started();
     now = const Duration(seconds: 5);
     events
       ..screen(AppScreen.tenders)
@@ -285,8 +343,8 @@ void main() {
   });
 
   test('əlaqə yoxdursa, yaddaşda son 30 hadisə qalır; bir sorğuda 30-dan çox getmir', () async {
-    final events = await started();
     api.online = false;
+    final events = await started();
     for (var i = 0; i < 40; i++) {
       now = Duration(seconds: i + 1);
       events.screen(i.isEven ? AppScreen.tenders : AppScreen.tender);
@@ -301,8 +359,8 @@ void main() {
   });
 
   test('bir saatdan köhnə hadisə göndərilmir', () async {
-    final events = await started();
     api.online = false;
+    final events = await started();
     await flush(events);
     now = const Duration(minutes: 61);
     api.online = true;
@@ -318,35 +376,39 @@ void main() {
     final held = _HeldApi(answer.future);
     final events = build(using: held)..start();
     await _idle();
-    await flush(events);
     events.screen(AppScreen.home);
     await flush(events);
     expect(held.bodies, hasLength(1));
 
+    // Cavab gəldi: gözləyənlər 10 saniyəni gözləmədən, bir dəfə gedir.
     answer.complete(true);
     await _idle();
+    expect(held.bodies, hasLength(2));
     await flush(events);
     expect(held.bodies, hasLength(2));
   });
 
   test('arxa plana keçəndə göndərilir; 30 dəqiqədən sonra qayıdanda yenidən açılış', () async {
     final events = await started();
+    events.stop(StopWhat.section);
+    await _idle();
+    expect(api.events, hasLength(1));
     events.didChangeAppLifecycleState(AppLifecycleState.paused);
     await _idle();
-    expect(api.events.single['event'], 'app_open');
+    expect([for (final e in api.events) e['event']], ['app_open', 'app_stop']);
 
     now = const Duration(minutes: 10);
     events
       ..didChangeAppLifecycleState(AppLifecycleState.resumed)
       ..didChangeAppLifecycleState(AppLifecycleState.paused);
     await _idle();
-    expect(api.events, hasLength(1));
+    expect(api.events, hasLength(2));
 
     now = const Duration(minutes: 45);
     events.didChangeAppLifecycleState(AppLifecycleState.resumed);
     await _idle();
-    await flush(events);
     expect(api.events.last, {'event': 'app_open', 'from': 'icon', 'ago': 0});
+    expect(api.events, hasLength(3));
   });
 
   test('telefon gecə yatıb: Stopwatch 2 dəqiqə, saat 9 saat; qayıdanda yenidən açılış', () async {
@@ -362,8 +424,8 @@ void main() {
   });
 
   test('əlaqəni gecə gözləyən hadisə göndərilmir', () async {
-    final events = await started();
     api.online = false;
+    final events = await started();
     events.screen(AppScreen.tender);
     await flush(events);
     now = const Duration(minutes: 2);
@@ -377,7 +439,9 @@ void main() {
   });
 
   test('telefonun saatı geri çəkilibsə, Stopwatch sayılır', () async {
+    api.online = false;
     final events = await started();
+    api.online = true;
     now = const Duration(seconds: 40);
     slept = const Duration(hours: -3);
     await flush(events);
@@ -385,9 +449,14 @@ void main() {
   });
 
   test('hadisələr özü də gedir: hər [every]-dən bir', () async {
-    build(every: const Duration(milliseconds: 20)).start();
-    await Future<void>.delayed(const Duration(milliseconds: 80));
+    final events = build(every: const Duration(milliseconds: 20))..start();
+    await _idle();
+    events.stop(StopWhat.section);
+    await _idle();
     expect(api.events.single['event'], 'app_open');
+    await Future<void>.delayed(const Duration(milliseconds: 80));
+    expect([for (final e in api.events) e['event']], ['app_open', 'app_stop']);
+    expect(api.bodies, hasLength(2));
   });
 
   test('qeydiyyatın addımları: hər biri bir dəfə, hadisələr bağlı olanda da', () async {

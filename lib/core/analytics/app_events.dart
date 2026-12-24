@@ -144,7 +144,8 @@ class _Event {
 /// yüklənmə xətası.
 ///
 /// Server `GET /api/mobile/meta`-da `"events": true` verməyincə bunlar nə toplanır, nə
-/// göndərilir. Hadisələr yaddaşda toplanır, 10 saniyədən bir və tətbiq arxa plana keçəndə gedir;
+/// göndərilir. Açılış `meta`-nın cavabı ilə, ilk ekran görünən kimi gedir: tətbiq bir neçə saniyəyə
+/// bağlana bilər. Qalanları yaddaşda toplanır, 10 saniyədən bir və tətbiq arxa plana keçəndə gedir;
 /// diskə yazılmır. Server cavab veribsə (həmişə 204), göndərilmiş sayılır və təkrar getmir.
 /// Cavab gəlməyibsə (əlaqə yoxdur), son 30 hadisə yaddaşda qalır və əlaqə qayıdanda gedir;
 /// `ago` hadisənin anından sayılır, telefonun yatdığı vaxt da; bir saatdan köhnəsi atılır.
@@ -176,6 +177,9 @@ class AppEvents with WidgetsBindingObserver {
 
   /// Açılışdan bu qədər sonra bildirişə toxunuşdursa, tətbiqi bildiriş açıb.
   static const openedByPush = Duration(seconds: 15);
+
+  /// Bildirişin açıb-açmadığı bu müddətə bilinmirsə, açılış nişandan sayılır.
+  static const launchWait = Duration(seconds: 3);
 
   static const pushKinds = {'tender', 'deadline', 'change', 'plan_end'};
 
@@ -224,8 +228,14 @@ class AppEvents with WidgetsBindingObserver {
   String? _version;
   bool _versionRead = false;
 
+  /// Tətbiqi bildirişin açıb-açmadığı bilinir.
+  bool _launchRead = false;
+
   /// Göndərilən sorğunun cavabı gözlənilir.
   bool _sending = false;
+
+  /// Cavab gözlənilərkən yenə göndəriş istənilib: qalanlar cavabdan sonra gedir.
+  bool _again = false;
 
   _Moment? _away;
   AppScreen? _screen;
@@ -242,16 +252,25 @@ class AppEvents with WidgetsBindingObserver {
   /// `false`: nə toplanır, nə göndərilir; `null`: hələ bilinmir, hadisələr gözləyir.
   bool? get _on {
     if (_switch == false || (_versionRead && _version == null)) return false;
-    return _switch == true && _versionRead ? true : null;
+    return _switch == true && _versionRead && _launchRead ? true : null;
   }
 
-  /// Soyuq açılış: `app_open`, sonra tətbiqin arxa plana keçib-qayıtması izlənir.
-  void start() {
+  /// Soyuq açılış: `app_open`, sonra tətbiqin arxa plana keçib-qayıtması izlənir. [byPush]:
+  /// bağlı tətbiqi bildiriş açıb. Bu bilinməmiş heç nə göndərilmir.
+  void start({Future<bool>? byPush}) {
     if (_started) return;
     _started = true;
     WidgetsBinding.instance.addObserver(this);
     if (!_versionRead) {
       _readVersion().then(_versionKnown, onError: (Object _) => _versionKnown(null)).ignore();
+    }
+    if (byPush == null) {
+      _launchRead = true;
+    } else if (!_launchRead) {
+      byPush
+          .timeout(launchWait, onTimeout: () => false)
+          .then(_launchKnown, onError: (Object _) => _launchKnown(false))
+          .ignore();
     }
     _opened();
   }
@@ -267,6 +286,12 @@ class AppEvents with WidgetsBindingObserver {
   void _versionKnown(String? version) {
     _version = version;
     _versionRead = true;
+    _changed();
+  }
+
+  void _launchKnown(bool byPush) {
+    _launchRead = true;
+    if (byPush) _fromPush();
     _changed();
   }
 
@@ -300,6 +325,8 @@ class AppEvents with WidgetsBindingObserver {
       _timer = null;
       _queue.clear();
       _asked = null;
+    } else if (_on == true) {
+      flush();
     } else {
       _arm();
     }
@@ -308,15 +335,21 @@ class AppEvents with WidgetsBindingObserver {
   /// Ekran göstərildi. Eyni ekran ardıcıl ikinci dəfə yazılmır.
   void screen(AppScreen? screen) {
     if (screen == null || screen == _screen) return;
+    final first = _screen == null;
     _screen = screen;
     _add('app_screen', {'screen': screen.key});
+    if (first && _on == true) flush();
   }
 
   /// Bildirişə toxunub. Tətbiqi elə bu toxunuş açıbsa, açılış bildirişdən sayılır.
   void pushOpened(String? kind) {
+    _fromPush();
+    if (pushKinds.contains(kind)) _add('app_push_open', {'kind': kind!});
+  }
+
+  void _fromPush() {
     final open = _queue.lastWhereOrNull((e) => e.name == 'app_open');
     if (open != null && _since(open.at) <= openedByPush) open.values['from'] = 'push';
-    if (pushKinds.contains(kind)) _add('app_push_open', {'kind': kind!});
   }
 
   /// Bildirişlərə icazə. Yalnız cavab dəyişəndə yazılır: ilk dəfə və ya parametrlərdə dəyişiləndə.
@@ -378,11 +411,12 @@ class AppEvents with WidgetsBindingObserver {
   }
 
   /// Növbədəkiləri bir sorğuda göndərir. Server hələ cavab verməyibsə və ya əvvəlki sorğunun
-  /// cavabı gözlənilirsə, sonraya qalır.
+  /// cavabı gözlənilirsə, cavab gələn kimi gedir.
   void flush() {
     if (_on == false || _queue.isEmpty) return;
     if (_on == null || _sending) {
       if (_switch == null) _ask();
+      _again = _sending;
       _arm();
       return;
     }
@@ -407,10 +441,13 @@ class AppEvents with WidgetsBindingObserver {
 
   void _sent(List<_Event> batch, {required bool answered}) {
     _sending = false;
+    final again = _again;
+    _again = false;
     if (answered) {
       for (final e in batch) {
         e.sent?.call();
       }
+      if (again) flush();
     } else if (_on != false) {
       // Əlaqə yoxdur: hadisələr yaddaşa qayıdır, yeniləri onlardan sonra.
       _queue.insertAll(0, batch);
