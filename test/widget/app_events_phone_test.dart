@@ -171,6 +171,7 @@ Future<({_Messaging messaging, _Tenders tenders, Future<List<String>> Function()
       sl(),
       os: 'android',
       clock: () => tester.binding.clock.now().difference(start),
+      wall: () => tester.binding.clock.now(),
       version: () async => '1.0.2+15',
     ),
   );

@@ -79,6 +79,9 @@ void main() {
   late LocalStorage storage;
   late _Api api;
   var now = Duration.zero;
+
+  /// Telefon yatıb: Stopwatch dayanıb, telefonun saatı getdikcə.
+  var slept = Duration.zero;
   final made = <AppEvents>[];
 
   setUp(() async {
@@ -86,6 +89,7 @@ void main() {
     storage = LocalStorage(await SharedPreferences.getInstance());
     api = _Api();
     now = Duration.zero;
+    slept = Duration.zero;
   });
 
   tearDown(() {
@@ -96,7 +100,15 @@ void main() {
   });
 
   AppEvents build({Duration every = const Duration(hours: 1), AppEventsApi? using, String? version = _version}) {
-    final events = AppEvents(using ?? api, storage, os: 'android', every: every, clock: () => now, version: () async => version);
+    final events = AppEvents(
+      using ?? api,
+      storage,
+      os: 'android',
+      every: every,
+      clock: () => now,
+      wall: () => DateTime(2026, 12, 24, 20).add(now + slept),
+      version: () async => version,
+    );
     made.add(events);
     return events;
   }
@@ -335,6 +347,41 @@ void main() {
     await _idle();
     await flush(events);
     expect(api.events.last, {'event': 'app_open', 'from': 'icon', 'ago': 0});
+  });
+
+  test('telefon gecə yatıb: Stopwatch 2 dəqiqə, saat 9 saat; qayıdanda yenidən açılış', () async {
+    final events = await started();
+    events.didChangeAppLifecycleState(AppLifecycleState.paused);
+    await _idle();
+    now = const Duration(minutes: 2);
+    slept = const Duration(hours: 9) - now;
+    events.didChangeAppLifecycleState(AppLifecycleState.resumed);
+    await _idle();
+    await flush(events);
+    expect([for (final e in api.events) e['event']], ['app_open', 'app_open']);
+  });
+
+  test('əlaqəni gecə gözləyən hadisə göndərilmir', () async {
+    final events = await started();
+    api.online = false;
+    events.screen(AppScreen.tender);
+    await flush(events);
+    now = const Duration(minutes: 2);
+    slept = const Duration(hours: 9) - now;
+    api.online = true;
+    events.screen(AppScreen.home);
+    await flush(events);
+    expect(api.events, [
+      {'event': 'app_screen', 'screen': 'home', 'ago': 0},
+    ]);
+  });
+
+  test('telefonun saatı geri çəkilibsə, Stopwatch sayılır', () async {
+    final events = await started();
+    now = const Duration(seconds: 40);
+    slept = const Duration(hours: -3);
+    await flush(events);
+    expect(api.events.single['ago'], 40);
   });
 
   test('hadisələr özü də gedir: hər [every]-dən bir', () async {

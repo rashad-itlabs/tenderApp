@@ -125,14 +125,16 @@ class SilentAppEventsApi implements AppEventsApi {
   Future<void> clientEvent(Json body) async {}
 }
 
+/// An iki saatla: tətbiqin saatı (Stopwatch) telefon yatanda dayanır, telefonun saatı
+/// dayanmır, amma dəyişdirilə bilər. Serverə yalnız fərq (`ago`) gedir.
+typedef _Moment = ({Duration watch, DateTime wall});
+
 class _Event {
   _Event(this.name, this.values, this.at, {this.sent});
 
   final String name;
   final Map<String, Object> values;
-
-  /// Tətbiqin öz saatı ilə: telefonun saatına baxılmır.
-  final Duration at;
+  final _Moment at;
 
   /// Server cavab verəndə: yalnız onda yaddaşda qeyd olunur ki, bu artıq deyilib.
   final VoidCallback? sent;
@@ -145,7 +147,7 @@ class _Event {
 /// göndərilir. Hadisələr yaddaşda toplanır, 10 saniyədən bir və tətbiq arxa plana keçəndə gedir;
 /// diskə yazılmır. Server cavab veribsə (həmişə 204), göndərilmiş sayılır və təkrar getmir.
 /// Cavab gəlməyibsə (əlaqə yoxdur), son 30 hadisə yaddaşda qalır və əlaqə qayıdanda gedir;
-/// `ago` hadisənin anından sayılır, bir saatdan köhnəsi atılır.
+/// `ago` hadisənin anından sayılır, telefonun yatdığı vaxt da; bir saatdan köhnəsi atılır.
 ///
 /// Qeydiyyatın addımları ([registerStep]) və elanın orijinalına keçid ([portalClick]) saytın
 /// ünvanlarına dərhal gedir, `meta`-dan asılı deyil. Xəta heç kimə göstərilmir.
@@ -156,9 +158,11 @@ class AppEvents with WidgetsBindingObserver {
     String? os,
     this.every = const Duration(seconds: 10),
     Duration Function()? clock,
+    DateTime Function()? wall,
     Future<String?> Function()? version,
   })  : os = os ?? (defaultTargetPlatform == TargetPlatform.iOS ? 'ios' : 'android'),
         _now = clock ?? _monotonic(),
+        _wall = wall ?? DateTime.now,
         _readVersion = version ?? pubspecVersion;
 
   /// Bir sorğuda ən çox bu qədər; cavab gəlməyəndə də yaddaşda bu qədər, sonuncular qalır.
@@ -190,11 +194,22 @@ class AppEvents with WidgetsBindingObserver {
   final String os;
   final Duration every;
   final Duration Function() _now;
+  final DateTime Function() _wall;
   final Future<String?> Function() _readVersion;
 
   static Duration Function() _monotonic() {
     final watch = Stopwatch()..start();
     return () => watch.elapsed;
+  }
+
+  _Moment _moment() => (watch: _now(), wall: _wall());
+
+  /// O andan bəri: iki saatın böyük fərqi. Telefonun saatı geri çəkilibsə, onun fərqi sayılmır;
+  /// irəli çəkilibsə, əlavə açılış və ya atılan hadisə ola bilər.
+  Duration _since(_Moment at) {
+    final watch = _now() - at.watch;
+    final wall = _wall().difference(at.wall);
+    return wall > watch ? wall : watch;
   }
 
   final _queue = <_Event>[];
@@ -212,7 +227,7 @@ class AppEvents with WidgetsBindingObserver {
   /// Göndərilən sorğunun cavabı gözlənilir.
   bool _sending = false;
 
-  Duration? _away;
+  _Moment? _away;
   AppScreen? _screen;
 
   /// Növbəyə düşmüş, hələ göndərilməmiş icazə cavabı.
@@ -299,9 +314,8 @@ class AppEvents with WidgetsBindingObserver {
 
   /// Bildirişə toxunub. Tətbiqi elə bu toxunuş açıbsa, açılış bildirişdən sayılır.
   void pushOpened(String? kind) {
-    final now = _now();
     final open = _queue.lastWhereOrNull((e) => e.name == 'app_open');
-    if (open != null && now - open.at <= openedByPush) open.values['from'] = 'push';
+    if (open != null && _since(open.at) <= openedByPush) open.values['from'] = 'push';
     if (pushKinds.contains(kind)) _add('app_push_open', {'kind': kind!});
   }
 
@@ -345,7 +359,7 @@ class AppEvents with WidgetsBindingObserver {
 
   void _add(String name, Map<String, Object> values, {VoidCallback? sent}) {
     if (_on == false) return;
-    _queue.add(_Event(name, values, _now(), sent: sent));
+    _queue.add(_Event(name, values, _moment(), sent: sent));
     _trim();
     _arm();
   }
@@ -372,8 +386,8 @@ class AppEvents with WidgetsBindingObserver {
       _arm();
       return;
     }
-    final now = _now();
-    _queue.removeWhere((e) => now - e.at > maxAge);
+    final ages = {for (final e in _queue) e: _since(e.at)};
+    _queue.removeWhere((e) => ages[e]! > maxAge);
     if (_queue.isEmpty) return;
     final batch = List.of(_queue);
     _queue.clear();
@@ -383,7 +397,7 @@ class AppEvents with WidgetsBindingObserver {
     final body = {
       'os': os,
       'v': _version,
-      'events': [for (final e in batch) {'event': e.name, ...e.values, 'ago': (now - e.at).inSeconds}],
+      'events': [for (final e in batch) {'event': e.name, ...e.values, 'ago': ages[e]!.inSeconds}],
     };
     _api
         .send(body)
@@ -409,12 +423,12 @@ class AppEvents with WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState state) {
     switch (state) {
       case AppLifecycleState.hidden || AppLifecycleState.paused:
-        _away ??= _now();
+        _away ??= _moment();
         flush();
       case AppLifecycleState.resumed:
         final away = _away;
         _away = null;
-        if (away != null && _now() - away >= awayLimit) {
+        if (away != null && _since(away) >= awayLimit) {
           _opened();
         } else {
           // Əlaqə bu arada qayıda bilərdi.
