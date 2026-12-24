@@ -52,17 +52,21 @@ class UserModel {
       );
 }
 
-/// `POST /api/auth/mobile/login` cavabı.
+/// `POST /api/auth/mobile/login` və `POST /api/auth/mobile/restore` cavabı.
 class AuthResponseModel {
-  const AuthResponseModel({required this.token, required this.user});
+  const AuthResponseModel({required this.token, required this.user, this.message});
 
   factory AuthResponseModel.fromJson(Json json) => AuthResponseModel(
         token: json['token'] as String,
         user: UserModel.fromJson(json['user'] as Json),
+        message: json.text('message'),
       );
 
   final String token;
   final UserModel user;
+
+  /// Serverin istifadəçi üçün mətni.
+  final String? message;
 }
 
 class CompanyInfoModel {

@@ -19,15 +19,22 @@ import 'package:tender/app/di/injection.dart';
 import 'package:tender/app/router/app_routes.dart';
 import 'package:tender/core/network/token_store.dart';
 import 'package:tender/core/storage/local_storage.dart';
+import 'package:tender/core/widgets/action_scroll_view.dart';
 import 'package:tender/features/auth/data/models/user_model.dart';
 import 'package:tender/features/auth/domain/entities/user.dart';
+import 'package:tender/features/auth/presentation/bloc/auth/auth_bloc.dart';
+import 'package:tender/features/auth/presentation/pages/account_closed_page.dart';
 import 'package:tender/features/auth/presentation/widgets/otp_input.dart';
 import 'package:tender/features/market/domain/entities/contract.dart';
 import 'package:tender/features/market/presentation/bloc/market_blocs.dart';
 import 'package:tender/features/market/presentation/widgets/contract_card.dart';
 import 'package:tender/features/market/presentation/widgets/plan_card.dart';
 import 'package:tender/features/market/presentation/widgets/purchase_history_sheet.dart';
+import 'package:tender/features/profile/data/services/mock_profile_service.dart';
+import 'package:tender/features/profile/data/services/profile_service.dart';
+import 'package:tender/features/profile/domain/entities/account_deletion.dart';
 import 'package:tender/features/profile/domain/entities/contact_code.dart';
+import 'package:tender/features/profile/presentation/bloc/deletion/account_deletion_bloc.dart';
 import 'package:tender/features/profile/presentation/widgets/contact_code_dialog.dart';
 import 'package:tender/features/subscription/domain/entities/subscription_plan.dart';
 import 'package:tender/features/subscription/presentation/payment_args.dart';
@@ -69,13 +76,112 @@ String _user() => jsonEncode(
       ).toJson(),
     );
 
+/// Hesabın silinməsi: serverin mətnləri tətbiqin dilində.
+class _DeletionTexts extends MockProfileService {
+  _DeletionTexts(String locale) : ru = locale == 'ru';
+
+  final bool ru;
+  late AccountDeletion info = plan;
+
+  String get _note => ru
+      ? 'Аккаунт закрывается сразу. Данные стираются через 30 дней. '
+          'За это время можно войти с паролем и нажать «Вернуть».'
+      : 'Hesab dərhal bağlanır. Məlumatlar 30 gündən sonra silinir. '
+          'Bu müddətdə şifrə ilə daxil olub «Bərpa et» basa bilərsiniz.';
+
+  List<String> get _erase => ru
+      ? const [
+          'Профиль: имя, компания, e-mail, телефон, VÖEN',
+          'Сохранённые тендеры и поиски',
+          'Правила уведомлений и заметки',
+        ]
+      : const [
+          'Profil: ad, şirkət, e-poçt, telefon, VÖEN',
+          'Saxlanmış tenderlər və axtarışlar',
+          'Bildiriş qaydaları və qeydlər',
+        ];
+
+  String get _payments => ru
+      ? 'Платежи и пакеты: без вашего имени, только под номером аккаунта (для бухгалтерии)'
+      : 'Ödənişlər və paketlər: adınız olmadan, yalnız hesab nömrəsi ilə (mühasibat üçün)';
+
+  AccountDeletion get plan => AccountDeletion(
+        erase: _erase,
+        keep: [_payments],
+        planNote: ru
+            ? 'Пакет Pro действует до 14.01.2027. Деньги за оставшиеся дни сами не возвращаются.'
+            : 'Pro paketiniz 14.01.2027-dək aktivdir. Qalan günlərin pulu avtomatik qaytarılmır.',
+        note: _note,
+      );
+
+  AccountDeletion get member => AccountDeletion(
+        erase: _erase,
+        keep: [_payments, ru ? 'Доска команды: она принадлежит руководителю' : 'Komandanın lövhəsi: rəhbərindir'],
+        teamNote: ru
+            ? 'Вы выйдете из команды «Nümunə». Ваши задачи останутся в команде, руководитель передаст их другому. '
+                'Комментарии останутся с подписью «Удалённый пользователь».'
+            : 'Siz «Nümunə» komandasından çıxacaqsınız. Tapşırıqlarınız komandada qalır, rəhbər onları başqasına '
+                'verəcək. Şərhləriniz «Silinmiş istifadəçi» adı ilə qalacaq.',
+        note: _note,
+      );
+
+  AccountDeletion get leader => AccountDeletion(
+        refusal: DeletionRefusal.team,
+        title: ru ? 'Аккаунт пока нельзя удалить' : 'Hesabı hələ silmək olmaz',
+        message: ru
+            ? 'Сначала уберите участников из команды или напишите нам.'
+            : 'Əvvəlcə üzvləri komandadan çıxarın və ya bizə yazın.',
+        teamNote: ru
+            ? 'Вы руководитель команды «Nümunə». В команде 3 активных участника: они работают по вашему пакету. '
+                'Если удалить аккаунт, они потеряют доску.'
+            : 'Siz «Nümunə» komandasının rəhbərisiniz. Komandada 3 aktiv üzv var: onlar sizin paketinizlə işləyir. '
+                'Hesab silinsə, lövhəni itirərlər.',
+      );
+
+  PendingDeletion get pending => ru
+      ? const PendingDeletion(
+          title: 'Аккаунт ждёт удаления',
+          message: 'Аккаунт ждёт удаления: осталось 27 дней, удаление 20.01.2027. Если нажать «Вернуть», всё '
+              'останется на месте: пакет, категории, сохранённые тендеры, доска.',
+        )
+      : const PendingDeletion(
+          title: 'Hesabınız silinməyə gözləyir',
+          message: 'Hesabınız silinməyə gözləyir: 27 gün qalıb, silinəcək: 20.01.2027. «Bərpa et» bassanız, hər şey '
+              'yerində qalır: paket, kateqoriyalar, saxlanmış tenderlər, lövhə.',
+        );
+
+  @override
+  Future<AccountDeletion> fetchDeletion() async => info;
+
+  @override
+  Future<DeletionAnswer> deleteAccount(String password) async {
+    if (password == 'wrong') return PasswordRefused(ru ? 'Неверный пароль.' : 'Şifrə yanlışdır.');
+    return AccountDeleted(
+      ru
+          ? const AccountClosed(
+              message: 'Аккаунт закрыт. Выполнен выход на всех устройствах. Письма, SMS и уведомления больше не придут.',
+              note: 'Ваши данные будут стёрты 20.01.2027. Если до этого передумаете, войдите с паролем.',
+            )
+          : const AccountClosed(
+              message: 'Hesabınız bağlandı. Bütün cihazlardan çıxış edildi. Məktub, SMS və bildiriş artıq getməyəcək.',
+              note: 'Məlumatlarınız 20.01.2027 tarixində silinəcək. O vaxta qədər fikrinizi dəyişsəniz, şifrə ilə '
+                  'daxil olun.',
+            ),
+    );
+  }
+}
+
 class _Shooter {
   _Shooter(this.tester, this.folder);
 
   final WidgetTester tester;
   final String folder;
 
-  Future<void> boot(Map<String, Object> prefs, {Duration settle = const Duration(seconds: 6)}) async {
+  Future<void> boot(
+    Map<String, Object> prefs, {
+    Duration settle = const Duration(seconds: 6),
+    ProfileService? profile,
+  }) async {
     final view = tester.view
       ..physicalSize = const Size(1170, 2532)
       ..devicePixelRatio = 3
@@ -89,6 +195,10 @@ class _Shooter {
     FlutterSecureStorage.setMockInitialValues({if (prefs.containsKey(StorageKeys.user)) TokenStore.key: 'mock-token-1'});
     await sl.reset();
     await configureDependencies(useMocks: true);
+    if (profile != null) {
+      await sl.unregister<ProfileService>();
+      sl.registerLazySingleton<ProfileService>(() => profile);
+    }
     await tester.pumpWidget(const TenderApp());
     await wait(settle);
   }
@@ -347,6 +457,56 @@ void main() {
         extra: const PaymentArgs(plan: PlanCode.pro, period: BillingPeriod.monthly),
       );
       await s.shot('35-pulsuz-odenis');
+      await s.finish();
+    });
+  }
+
+  for (final (folder, theme, locale) in [('light', 'light', 'az'), ('dark', 'dark', 'az'), ('ru', 'light', 'ru')]) {
+    testWidgets('$folder: hesabın silinməsi', skip: skip, (tester) async {
+      final s = _Shooter(tester, folder);
+      final texts = _DeletionTexts(locale);
+      await s.boot({
+        StorageKeys.themeMode: theme,
+        StorageKeys.locale: locale,
+        StorageKeys.onboardingDone: true,
+        StorageKeys.user: _user(),
+      }, profile: texts);
+
+      Future<void> open(AccountDeletion info) async {
+        texts.info = info;
+        await s.go(AppRoutes.profile);
+        await s.go(AppRoutes.deleteAccount);
+      }
+
+      await s.go(AppRoutes.profile);
+      await tester.drag(find.byType(Scrollable).last, const Offset(0, -3000));
+      await s.wait(const Duration(seconds: 2));
+      await s.shot('36-kabinet-hesabi-sil');
+      await open(texts.plan);
+      await s.shot('37-hesabi-sil');
+      await open(texts.member);
+      await s.shot('38-hesabi-sil-komanda-uzvu');
+      await open(texts.leader);
+      await s.shot('39-hesabi-sil-komanda-rehberi');
+
+      await open(texts.plan);
+      final bloc = tester.element(find.byType(ActionScrollView)).read<AccountDeletionBloc>()
+        ..add(const AccountDeletionContinued());
+      await s.wait(const Duration(seconds: 1));
+      await s.shot('40-hesabi-sil-sifre');
+      await tester.enterText(find.byType(TextField), 'wrong');
+      bloc.add(const AccountDeletionSubmitted());
+      await s.wait(const Duration(seconds: 1));
+      await s.shot('41-hesabi-sil-sifre-yanlis');
+      await tester.enterText(find.byType(TextField), 'secret12');
+      bloc.add(const AccountDeletionSubmitted());
+      await s.wait(const Duration(seconds: 2));
+      await s.shot('42-hesab-baglandi');
+
+      tester.element(find.byType(AccountClosedPage)).read<AuthBloc>().add(const AuthClosedSeen());
+      await s.wait(const Duration(seconds: 2));
+      await s.go(AppRoutes.restoreAccount, extra: texts.pending);
+      await s.shot('43-hesabi-berpa-et');
       await s.finish();
     });
   }

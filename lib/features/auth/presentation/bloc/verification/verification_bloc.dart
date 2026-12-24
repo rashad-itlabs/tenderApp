@@ -146,7 +146,8 @@ class VerificationBloc extends Bloc<VerificationEvent, VerificationState> {
               smsVerified: ticket.smsVerified,
               emailVerified: ticket.emailVerified,
             ));
-          case null:
+          // Silinmiş hesab bərpa ekranını girişdə görür.
+          case PendingDeletion() || null:
             emit(state.copyWith(
               busy: VerificationBusy.none,
               completion: Notice(VerificationCompletion.loginRequired),

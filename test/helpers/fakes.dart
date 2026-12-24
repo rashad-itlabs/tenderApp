@@ -13,6 +13,7 @@ import 'package:tender/features/subscription/domain/entities/subscription.dart';
 import 'package:tender/features/subscription/domain/entities/subscription_plan.dart';
 import 'package:tender/features/subscription/domain/repositories/subscription_repository.dart';
 import 'package:tender/features/tenders/domain/entities/tender_category.dart';
+import 'package:tender/features/profile/domain/entities/account_deletion.dart';
 import 'package:tender/features/profile/domain/entities/contact_code.dart';
 import 'package:tender/features/profile/domain/repositories/profile_repository.dart';
 
@@ -77,6 +78,18 @@ class FakeAuthRepository implements AuthRepository {
 
   @override
   Future<Result<void>> logout() async => const Ok(null);
+
+  Result<String?> restoreResult = const Ok('Hesabınız bərpa olundu.');
+  int forgotten = 0;
+
+  @override
+  Future<Result<String?>> restoreAccount() async => restoreResult;
+
+  @override
+  Future<void> forgetAccount() async {
+    forgotten++;
+    _users.add(currentUser = null);
+  }
 }
 
 class FakeCategoryRepository implements CategoryRepository {
@@ -225,4 +238,23 @@ class FakeProfileRepository implements ProfileRepository {
 
   @override
   Future<Result<void>> sendTestEmail() async => const Ok(null);
+
+  /// Birinci ekranın ardıcıl cavabları; sonuncusu təkrarlanır.
+  List<Result<AccountDeletion>> deletions = [const Ok(AccountDeletion(erase: ['Profil'], keep: ['Ödənişlər']))];
+  Result<DeletionAnswer> deleteResult = const Ok(PasswordRefused('Şifrə yanlışdır.'));
+  final passwords = <String>[];
+  int deletionLoads = 0;
+
+  @override
+  Future<Result<bool>> canDeleteAccount() async => const Ok(true);
+
+  @override
+  Future<Result<AccountDeletion>> getDeletion() async =>
+      deletions[deletionLoads++ < deletions.length ? deletionLoads - 1 : deletions.length - 1];
+
+  @override
+  Future<Result<DeletionAnswer>> deleteAccount(String password) async {
+    passwords.add(password);
+    return deleteResult;
+  }
 }

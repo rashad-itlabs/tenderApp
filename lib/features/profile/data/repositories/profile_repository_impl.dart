@@ -1,6 +1,7 @@
 import '../../../../core/result/result.dart';
 import '../../../auth/domain/entities/user.dart';
 import '../../../auth/domain/repositories/auth_repository.dart';
+import '../../domain/entities/account_deletion.dart';
 import '../../domain/entities/contact_code.dart';
 import '../../domain/repositories/profile_repository.dart';
 import '../services/profile_service.dart';
@@ -31,6 +32,15 @@ class ProfileRepositoryImpl implements ProfileRepository {
 
   @override
   Future<Result<void>> sendTestEmail() => guard(_service.sendTestEmail);
+
+  @override
+  Future<Result<bool>> canDeleteAccount() => guard(_service.canDeleteAccount);
+
+  @override
+  Future<Result<AccountDeletion>> getDeletion() => guard(_service.fetchDeletion);
+
+  @override
+  Future<Result<DeletionAnswer>> deleteAccount(String password) => guard(() => _service.deleteAccount(password));
 
   /// Ad, şirkət, nömrə və e-poçt bütün ekranlarda sessiyadan oxunur.
   Future<void> _updateUser(User Function(User user) change) async {

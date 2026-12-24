@@ -131,3 +131,29 @@ final class NeedsVerification extends LoginOutcome {
 final class AwaitingApproval extends LoginOutcome {
   const AwaitingApproval();
 }
+
+/// Hesab silinib: 30 gün ərzində bərpa etmək olar. Mətnlər serverindir.
+final class PendingDeletion extends LoginOutcome {
+  const PendingDeletion({required this.title, required this.message});
+
+  final String title;
+
+  /// Neçə gün qaldığı, silinəcəyi gün və bərpadan sonra nəyin yerində qalacağı.
+  final String message;
+
+  @override
+  List<Object?> get props => [title, message];
+}
+
+/// Hesab indicə silindi: "Hesabınız bağlandı" ekranının mətnləri (serverin cavabından).
+class AccountClosed extends Equatable {
+  const AccountClosed({required this.message, required this.note});
+
+  final String message;
+
+  /// Məlumatların silinəcəyi gün və o vaxta qədər necə qayıtmaq.
+  final String note;
+
+  @override
+  List<Object?> get props => [message, note];
+}

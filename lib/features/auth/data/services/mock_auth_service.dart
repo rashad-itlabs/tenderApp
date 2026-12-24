@@ -10,7 +10,8 @@ import 'auth_service.dart';
 
 /// Mock qaydaları (test üçün):
 /// * Giriş: istənilən düzgün e-poçt və şifrə. `wrong@tender.az` — səhv məlumat,
-///   `pending@tender.az` — əməkdaş təsdiqi gözlənilir.
+///   `pending@tender.az` — əməkdaş təsdiqi gözlənilir, `deleted@tender.az` — hesab silinib,
+///   30 gün ərzində bərpa etmək olar.
 /// * VÖEN `0000000000` — tapılmır; qalanları uğurlu.
 /// * Qeydiyyat: `taken@tender.az` — artıq mövcuddur.
 /// * SMS kodu: `000000` — yanlış; istənilən digər 6 rəqəm qəbul olunur.
@@ -71,8 +72,20 @@ class MockAuthService implements AuthService {
         throw const AppException(FailureCode.invalidCredentials);
       case 'pending@tender.az':
         throw const AppException(FailureCode.pendingApproval);
+      case 'deleted@tender.az':
+        throw const AppException(FailureCode.pendingDeletion, null, {
+          'title': 'Hesabınız silinməyə gözləyir',
+          'message': 'Hesabınız silinməyə gözləyir: 23 gün qalıb. «Bərpa et» bassanız, hər şey yerində qalır.',
+          'restore_ticket': 'mock-ticket',
+        });
     }
     return AuthResponseModel(token: _newToken, user: _demoWith(email: email));
+  }
+
+  @override
+  Future<AuthResponseModel> restoreAccount(String ticket) async {
+    await _latency();
+    return AuthResponseModel(token: _newToken, user: _demoUser, message: 'Hesabınız bərpa olundu.');
   }
 
   @override

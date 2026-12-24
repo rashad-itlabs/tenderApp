@@ -21,6 +21,7 @@ class AccountModel {
     this.subscription,
     this.categoryLimit,
     this.terms = const PlanTerms(),
+    this.canDelete = false,
   });
 
   factory AccountModel.fromJson(Json json) {
@@ -53,6 +54,7 @@ class AccountModel {
           ),
         null => const MarketSections(),
       },
+      canDelete: json.object('features')?.flag('account_delete') ?? false,
     );
   }
 
@@ -78,4 +80,7 @@ class AccountModel {
 
   /// Komanda üzvüdürmü və indi ödənilən paket nə vaxt bitəcək.
   final PlanTerms terms;
+
+  /// Hesabı tətbiqdən silmək olar (`features.account_delete`).
+  final bool canDelete;
 }

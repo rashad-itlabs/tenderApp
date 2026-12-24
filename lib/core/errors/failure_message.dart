@@ -14,7 +14,11 @@ extension FailureMessageX on Failure {
         FailureCode.unauthorized => l10n.errSessionExpired,
         FailureCode.pendingApproval => l10n.approvalPendingBody,
         // Səbəbi yalnız server bilir, onun mətni göstərilir.
-        FailureCode.rejected || FailureCode.rateLimited || FailureCode.server => message ?? l10n.commonError,
+        FailureCode.rejected ||
+        FailureCode.rateLimited ||
+        FailureCode.server ||
+        FailureCode.pendingDeletion =>
+          message ?? l10n.commonError,
         FailureCode.verificationRequired || FailureCode.notFound || FailureCode.unknown => l10n.commonError,
       };
 }

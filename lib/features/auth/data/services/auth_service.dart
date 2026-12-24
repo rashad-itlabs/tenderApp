@@ -35,6 +35,9 @@ abstract interface class AuthService {
   /// `GET /api/auth/verification-status?email=...`
   Future<bool> emailVerified(String email, {String? ticket});
 
+  /// `POST /api/auth/mobile/restore`: silinmiş hesabı girişin 403 cavabındakı biletlə yenidən açır.
+  Future<AuthResponseModel> restoreAccount(String ticket);
+
   /// `POST /api/auth/logout`
   Future<void> logout();
 }

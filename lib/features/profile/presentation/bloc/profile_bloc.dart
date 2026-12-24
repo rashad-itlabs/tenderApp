@@ -35,8 +35,12 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
 
   Future<void> _onLoad(ProfileStarted event, Emitter<ProfileState> emit) async {
     if (state.status != LoadStatus.success) emit(state.copyWith(status: LoadStatus.loading));
-    final (subscription, watched, terms) =
-        await (_subscriptions.getCurrent(), _categories.getWatched(), _subscriptions.getTerms()).wait;
+    final (subscription, watched, terms, canDelete) = await (
+      _subscriptions.getCurrent(),
+      _categories.getWatched(),
+      _subscriptions.getTerms(),
+      _profile.canDeleteAccount(),
+    ).wait;
     final failure = subscription.failureOrNull ?? watched.failureOrNull;
     if (failure != null) {
       emit(state.copyWith(status: LoadStatus.failure, failure: failure));
@@ -49,6 +53,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
       terms: terms.valueOrNull ?? const PlanTerms(),
       watchedCount: watched.valueOrNull!.codes.length,
       categoryLimit: watched.valueOrNull!.limit,
+      canDelete: canDelete.valueOrNull ?? false,
     ));
     event.completer?.complete();
   }

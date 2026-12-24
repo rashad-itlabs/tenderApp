@@ -166,6 +166,12 @@ abstract class AppLocalizations {
   /// **'Aydındır'**
   String get commonOk;
 
+  /// No description provided for @commonClose.
+  ///
+  /// In az, this message translates to:
+  /// **'Bağla'**
+  String get commonClose;
+
   /// No description provided for @commonClear.
   ///
   /// In az, this message translates to:
@@ -2343,6 +2349,72 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Çıxış et'**
   String get logoutConfirm;
+
+  /// No description provided for @deleteAccount.
+  ///
+  /// In az, this message translates to:
+  /// **'Hesabı sil'**
+  String get deleteAccount;
+
+  /// No description provided for @deleteAccountTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Hesabı silmək istəyirsiniz?'**
+  String get deleteAccountTitle;
+
+  /// No description provided for @deleteAccountErased.
+  ///
+  /// In az, this message translates to:
+  /// **'Silinəcək'**
+  String get deleteAccountErased;
+
+  /// No description provided for @deleteAccountKept.
+  ///
+  /// In az, this message translates to:
+  /// **'Qalacaq'**
+  String get deleteAccountKept;
+
+  /// No description provided for @deletePasswordTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Şifrənizi yazın'**
+  String get deletePasswordTitle;
+
+  /// No description provided for @deletePasswordHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Hesabı silmək üçün şifrənizi təsdiqləyin.'**
+  String get deletePasswordHint;
+
+  /// No description provided for @deletePasswordTries.
+  ///
+  /// In az, this message translates to:
+  /// **'15 dəqiqədə 5 cəhd.'**
+  String get deletePasswordTries;
+
+  /// No description provided for @accountClosedTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Hesabınız bağlandı'**
+  String get accountClosedTitle;
+
+  /// No description provided for @accountRestore.
+  ///
+  /// In az, this message translates to:
+  /// **'Bərpa et'**
+  String get accountRestore;
+
+  /// No description provided for @goToTeam.
+  ///
+  /// In az, this message translates to:
+  /// **'Komandaya keç'**
+  String get goToTeam;
+
+  /// No description provided for @writeToUs.
+  ///
+  /// In az, this message translates to:
+  /// **'Bizə yaz'**
+  String get writeToUs;
 
   /// No description provided for @voenLabel.
   ///

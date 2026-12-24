@@ -3,8 +3,10 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/auth/domain/entities/user.dart';
 import '../../features/auth/presentation/bloc/auth/auth_bloc.dart';
+import '../../features/auth/presentation/pages/account_closed_page.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/auth/presentation/pages/register_page.dart';
+import '../../features/auth/presentation/pages/restore_account_page.dart';
 import '../../features/auth/presentation/pages/verification_page.dart';
 import '../../features/categories/presentation/pages/categories_page.dart';
 import '../../features/contacts/presentation/pages/contacts_page.dart';
@@ -24,6 +26,7 @@ import '../../features/market/presentation/pages/plans_page.dart';
 import '../../features/notifications/presentation/pages/notifications_page.dart';
 import '../../features/notifications/presentation/pages/push_settings_page.dart';
 import '../../features/onboarding/presentation/pages/onboarding_page.dart';
+import '../../features/profile/presentation/pages/delete_account_page.dart';
 import '../../features/profile/presentation/pages/profile_edit_page.dart';
 import '../../features/profile/presentation/pages/profile_page.dart';
 import '../../features/splash/presentation/pages/splash_page.dart';
@@ -56,6 +59,9 @@ GoRouter createRouter(AuthBloc authBloc) {
       if (status == AuthStatus.unknown) return location == AppRoutes.splash ? null : AppRoutes.splash;
       if (location == AppRoutes.splash) return null;
 
+      // Hesab indicə silinib: giriş ekranı yalnız "Hesabınız bağlandı" oxunandan sonra açılır.
+      if (status == AuthStatus.closed) return location == AppRoutes.accountClosed ? null : AppRoutes.accountClosed;
+
       final authenticated = status == AuthStatus.authenticated;
       if (!authenticated && !AppRoutes.public.contains(location)) return AppRoutes.login;
       if (authenticated &&
@@ -75,6 +81,12 @@ GoRouter createRouter(AuthBloc authBloc) {
         redirect: (_, state) => state.extra is RegistrationTicket ? null : AppRoutes.register,
         builder: (_, state) => VerificationPage(ticket: state.extra! as RegistrationTicket),
       ),
+      GoRoute(
+        path: AppRoutes.restoreAccount,
+        redirect: (_, state) => state.extra is PendingDeletion ? null : AppRoutes.login,
+        builder: (_, state) => RestoreAccountPage(pending: state.extra! as PendingDeletion),
+      ),
+      GoRoute(path: AppRoutes.accountClosed, builder: (_, _) => const AccountClosedPage()),
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => MainShell(shell: shell),
         // Sırası `ShellTab` ilə eynidir.
@@ -117,6 +129,7 @@ GoRouter createRouter(AuthBloc authBloc) {
         redirect: (_, state) => state.extra is User ? null : AppRoutes.profile,
         builder: (_, state) => ProfileEditPage(user: state.extra! as User),
       ),
+      GoRoute(path: AppRoutes.deleteAccount, builder: (_, _) => const DeleteAccountPage()),
       GoRoute(path: AppRoutes.faq, builder: (_, _) => const FaqPage()),
       GoRoute(path: AppRoutes.pushSettings, builder: (_, _) => const PushSettingsPage()),
       GoRoute(

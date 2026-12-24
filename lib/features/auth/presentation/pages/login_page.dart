@@ -41,6 +41,7 @@ class LoginPage extends StatelessWidget {
               LoggedIn() => null,
               NeedsVerification(:final ticket) => context.push(AppRoutes.verification, extra: ticket),
               AwaitingApproval() => showApprovalPendingDialog(context),
+              final PendingDeletion pending => context.push(AppRoutes.restoreAccount, extra: pending),
             },
           ),
         ],

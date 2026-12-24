@@ -43,6 +43,9 @@ class AppLocalizationsAz extends AppLocalizations {
   String get commonOk => 'Aydındır';
 
   @override
+  String get commonClose => 'Bağla';
+
+  @override
   String get commonClear => 'Təmizlə';
 
   @override
@@ -1315,6 +1318,39 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get logoutConfirm => 'Çıxış et';
+
+  @override
+  String get deleteAccount => 'Hesabı sil';
+
+  @override
+  String get deleteAccountTitle => 'Hesabı silmək istəyirsiniz?';
+
+  @override
+  String get deleteAccountErased => 'Silinəcək';
+
+  @override
+  String get deleteAccountKept => 'Qalacaq';
+
+  @override
+  String get deletePasswordTitle => 'Şifrənizi yazın';
+
+  @override
+  String get deletePasswordHint => 'Hesabı silmək üçün şifrənizi təsdiqləyin.';
+
+  @override
+  String get deletePasswordTries => '15 dəqiqədə 5 cəhd.';
+
+  @override
+  String get accountClosedTitle => 'Hesabınız bağlandı';
+
+  @override
+  String get accountRestore => 'Bərpa et';
+
+  @override
+  String get goToTeam => 'Komandaya keç';
+
+  @override
+  String get writeToUs => 'Bizə yaz';
 
   @override
   String voenLabel(String voen) {
