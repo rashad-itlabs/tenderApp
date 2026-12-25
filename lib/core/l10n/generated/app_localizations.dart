@@ -1981,7 +1981,7 @@ abstract class AppLocalizations {
   /// No description provided for @renewPlan.
   ///
   /// In az, this message translates to:
-  /// **'Paketimi uzadım'**
+  /// **'Paketinizi uzadın'**
   String get renewPlan;
 
   /// No description provided for @paymentTitle.
@@ -3697,7 +3697,7 @@ abstract class AppLocalizations {
   /// No description provided for @trialButton.
   ///
   /// In az, this message translates to:
-  /// **'Paketimi seçim'**
+  /// **'Paketinizi seçin'**
   String get trialButton;
 
   /// No description provided for @trialKept.

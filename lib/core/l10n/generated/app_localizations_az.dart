@@ -1120,7 +1120,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get currentPlanBadge => 'Cari paket';
 
   @override
-  String get renewPlan => 'Paketimi uzadım';
+  String get renewPlan => 'Paketinizi uzadın';
 
   @override
   String get paymentTitle => 'Ödəniş';
@@ -2179,7 +2179,7 @@ class AppLocalizationsAz extends AppLocalizations {
   }
 
   @override
-  String get trialButton => 'Paketimi seçim';
+  String get trialButton => 'Paketinizi seçin';
 
   @override
   String get trialKept =>

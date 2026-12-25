@@ -52,7 +52,7 @@ void main() {
   PlanCard card(WidgetTester tester, PlanCode code) =>
       tester.widget<PlanCard>(find.byWidgetPredicate((w) => w is PlanCard && w.plan.code == code));
 
-  testWidgets('ödənilmiş Pro: Pro seçilib, "Paketimi uzadım" eyni paket və dövrlə ödənişə aparır', (tester) async {
+  testWidgets('ödənilmiş Pro: Pro seçilib, "Paketinizi uzadın" eyni paket və dövrlə ödənişə aparır', (tester) async {
     subscriptions.current = FakeSubscriptionRepository.proSubscription();
     await pump(tester);
 
@@ -60,7 +60,7 @@ void main() {
     expect(card(tester, PlanCode.pro).isCurrent, isTrue);
     expect(find.text('Cari paket'), findsOneWidget);
 
-    final renew = find.text('Paketimi uzadım');
+    final renew = find.text('Paketinizi uzadın');
     await tester.ensureVisible(renew);
     await tester.pumpAndSettle();
     await tester.tap(renew);
@@ -75,7 +75,7 @@ void main() {
 
     await tester.tap(find.text('İllik Ödəniş'));
     await tester.pumpAndSettle();
-    expect(find.text('Paketimi uzadım'), findsNothing);
+    expect(find.text('Paketinizi uzadın'), findsNothing);
     expect(find.text('Cari paket'), findsNothing);
 
     final buy = find.text('1 illik paketi seç');
@@ -99,6 +99,6 @@ void main() {
 
     expect(card(tester, PlanCode.pro).selected, isTrue);
     expect(card(tester, PlanCode.pro).isCurrent, isFalse);
-    expect(find.text('Paketimi uzadım'), findsNothing);
+    expect(find.text('Paketinizi uzadın'), findsNothing);
   });
 }

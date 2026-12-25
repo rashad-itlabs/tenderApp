@@ -561,7 +561,7 @@
   "subscribeMonthly": "1 aylıq paketi seç",
   "subscribeYearly": "1 illik paketi seç",
   "currentPlanBadge": "Cari paket",
-  "renewPlan": "Paketimi uzadım",
+  "renewPlan": "Paketinizi uzadın",
   "paymentTitle": "Ödəniş",
   "periodMonthly": "Aylıq",
   "periodYearly": "İllik",
@@ -1204,7 +1204,7 @@
       }
     }
   },
-  "trialButton": "Paketimi seçim",
+  "trialButton": "Paketinizi seçin",
   "trialKept": "İndi ödəsəniz, pulsuz günləriniz itmir: qalan günlər paketə əlavə olunur.",
   "trialLimits": "Pulsuz günlərdə «Əlaqələr» və fayl yükləmək bağlıdır. Əlaqələr hər paketdə, fayllar Pro və Korporativ paketlərində açılır.",
   "daysKept": "Qalan günləriniz itmir: paket {date} tarixinə qədər açıq olacaq.",
