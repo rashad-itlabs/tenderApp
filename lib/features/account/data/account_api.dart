@@ -1,5 +1,6 @@
 import '../../../core/errors/failure.dart';
 import '../../../core/network/api_client.dart';
+import '../../../core/network/server_language.dart';
 import '../../../core/utils/json_x.dart';
 import '../../tenders/data/models/category_names.dart';
 import '../../tenders/domain/entities/tender_category.dart';
@@ -8,9 +9,10 @@ import 'account_model.dart';
 /// Kabinet API-si. Paket, kateqoriya, ödəniş və bildiriş servisləri eyni cavabdan
 /// istifadə edir, ona görə eyni vaxtda gedən sorğular birləşdirilir.
 class AccountApi {
-  AccountApi(this._api);
+  AccountApi(this._api, [this._language]);
 
   final ApiClient _api;
+  final ServerLanguage? _language;
   Future<AccountModel>? _inFlight;
 
   Future<AccountModel> fetch() => _inFlight ??= _load().whenComplete(() => _inFlight = null);
@@ -42,6 +44,13 @@ class AccountApi {
     final json = await _api.post('/api/user/$kind', body: {'code': code});
     return json.text(kind) ?? (throw const AppException(FailureCode.server));
   }
+
+  /// `GET /api/account/delete`: silməkdən əvvəl göstərilən siyahılar və ya niyə silmək olmaz.
+  Future<Json> fetchDeletion() => _api.get('/api/account/delete', query: _language?.query);
+
+  /// `POST /api/account/delete`: hesabı bağlayır, bütün cihazlarda sessiyalar bitir.
+  Future<Json> deleteAccount(String password) =>
+      _api.post('/api/account/delete', query: _language?.query, body: {'password': password});
 
   /// `POST /api/user/test-email`
   Future<void> sendTestEmail() => _api.post('/api/user/test-email');

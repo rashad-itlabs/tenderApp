@@ -31,4 +31,11 @@ abstract interface class AuthRepository {
   Future<void> updateUser(User user);
 
   Future<Result<void>> logout();
+
+  /// Silinmiş hesabı bərpa edir ([PendingDeletion]-dan sonra) və sessiyanı açır.
+  /// Nəticə: serverin istifadəçi üçün mətni.
+  Future<Result<String?>> restoreAccount();
+
+  /// Hesab silindikdən sonra: server sessiyaları özü bağlayıb, ona heç nə göndərilmir.
+  Future<void> forgetAccount();
 }

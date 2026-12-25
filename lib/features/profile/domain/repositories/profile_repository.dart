@@ -1,4 +1,5 @@
 import '../../../../core/result/result.dart';
+import '../entities/account_deletion.dart';
 import '../entities/contact_code.dart';
 
 abstract interface class ProfileRepository {
@@ -13,4 +14,13 @@ abstract interface class ProfileRepository {
 
   /// Bildiriş kanalını yoxlamaq üçün istifadəçinin öz ünvanına məktub.
   Future<Result<void>> sendTestEmail();
+
+  /// Bu hesabı tətbiqdən silmək olarmı (kabinetdə "Hesabı sil" bəndi).
+  Future<Result<bool>> canDeleteAccount();
+
+  /// Nə silinəcək, nə qalacaq və ya niyə silmək olmaz.
+  Future<Result<AccountDeletion>> getDeletion();
+
+  /// Hesabı bağlayır. Sessiyanı bu telefonda `AuthRepository.forgetAccount` silir.
+  Future<Result<DeletionAnswer>> deleteAccount(String password);
 }

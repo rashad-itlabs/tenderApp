@@ -1,8 +1,11 @@
+import 'dart:ui';
+
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/config/api_config.dart';
 import '../../core/network/api_client.dart';
+import '../../core/network/server_language.dart';
 import '../../core/network/token_store.dart';
 import '../../core/storage/local_storage.dart';
 import '../../features/account/data/account_api.dart';
@@ -15,6 +18,7 @@ import '../../features/auth/domain/repositories/auth_repository.dart';
 import '../../features/auth/presentation/bloc/auth/auth_bloc.dart';
 import '../../features/auth/presentation/bloc/login/login_bloc.dart';
 import '../../features/auth/presentation/bloc/register/register_bloc.dart';
+import '../../features/auth/presentation/bloc/restore/restore_bloc.dart';
 import '../../features/auth/presentation/bloc/verification/verification_bloc.dart';
 import '../../features/categories/data/repositories/category_repository_impl.dart';
 import '../../features/categories/data/services/category_service.dart';
@@ -78,6 +82,7 @@ import '../../features/profile/domain/entities/contact_code.dart';
 import '../../features/profile/domain/repositories/profile_repository.dart';
 import '../../features/profile/presentation/bloc/edit/profile_edit_bloc.dart';
 import '../../features/profile/presentation/bloc/contact_code/contact_code_bloc.dart';
+import '../../features/profile/presentation/bloc/deletion/account_deletion_bloc.dart';
 import '../../features/profile/presentation/bloc/profile_bloc.dart';
 import '../../features/settings/data/repositories/settings_repository_impl.dart';
 import '../../features/settings/domain/repositories/settings_repository.dart';
@@ -154,6 +159,7 @@ Future<void> configureDependencies({bool useMocks = ApiConfig.useMocks}) async {
     ..registerFactory<OnboardingBloc>(() => OnboardingBloc(sl()))
     ..registerFactory<LoginBloc>(() => LoginBloc(sl()))
     ..registerFactory<RegisterBloc>(() => RegisterBloc(sl()))
+    ..registerFactory<RestoreBloc>(() => RestoreBloc(sl()))
     ..registerFactoryParam<VerificationBloc, RegistrationTicket, void>(
       (ticket, _) => VerificationBloc(sl(), ticket),
     )
@@ -170,6 +176,7 @@ Future<void> configureDependencies({bool useMocks = ApiConfig.useMocks}) async {
     ..registerFactory<ProfileBloc>(() => ProfileBloc(sl(), sl(), sl()))
     ..registerFactoryParam<ProfileEditBloc, User, void>((user, _) => ProfileEditBloc(sl(), user))
     ..registerFactoryParam<ContactCodeBloc, ContactCode, void>((sent, _) => ContactCodeBloc(sl(), sent))
+    ..registerFactory<AccountDeletionBloc>(() => AccountDeletionBloc(sl()))
     ..registerFactory<FaqBloc>(() => FaqBloc(sl()))
     ..registerFactory<PushKindsBloc>(() => PushKindsBloc(sl()))
 
@@ -216,11 +223,17 @@ Future<void> configureDependencies({bool useMocks = ApiConfig.useMocks}) async {
 /// Paket alınanda bağlı bölmələr yenidən yüklənir.
 Stream<void> get _accessChanges => sl<SubscriptionRepository>().changes;
 
+/// Tətbiqin indiki dili: ayarlarda seçilən, seçilməyibsə — telefonun dili.
+String _languageCode() =>
+    sl<SettingsRepository>().languageCode ??
+    SupportedLanguages.resolve([for (final locale in PlatformDispatcher.instance.locales) locale.languageCode]);
+
 void _registerRemoteServices() {
   sl
     ..registerLazySingleton<ApiClient>(() => ApiClient.create(sl()))
-    ..registerLazySingleton<AccountApi>(() => AccountApi(sl()))
-    ..registerLazySingleton<AuthService>(() => RemoteAuthService(sl()))
+    ..registerLazySingleton<ServerLanguage>(() => const ServerLanguage(_languageCode))
+    ..registerLazySingleton<AccountApi>(() => AccountApi(sl(), sl()))
+    ..registerLazySingleton<AuthService>(() => RemoteAuthService(sl(), sl()))
     ..registerLazySingleton<TenderService>(() => RemoteTenderService(sl()))
     ..registerLazySingleton<CategoryService>(() => RemoteCategoryService(sl()))
     ..registerLazySingleton<PushApi>(() => PushApi(sl()))

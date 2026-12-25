@@ -35,6 +35,10 @@ class AuthRepositoryImpl implements AuthRepository {
   /// yaddaşdadır. Tətbiq yenidən açılıbsa, giriş yenisini gətirir.
   String? _verifyTicket;
 
+  /// Silinmiş hesabın bərpa bileti (düzgün şifrə ilə girişin cavabından): bir dəfə işləyir,
+  /// 15 dəqiqə keçərlidir. Yalnız yaddaşdadır, ekrana çıxmır.
+  ({String ticket, bool remember})? _restoreTicket;
+
   void _keepTicket(RegistrationTicketModel model) {
     if (model.verifyTicket case final ticket?) _verifyTicket = ticket;
   }
@@ -49,6 +53,7 @@ class AuthRepositoryImpl implements AuthRepository {
     _persist = persist;
     _pending = null;
     _verifyTicket = null;
+    _restoreTicket = null;
     if (persist) {
       await _storage.setString(StorageKeys.user, jsonEncode(user.toJson()));
     } else {
@@ -62,6 +67,7 @@ class AuthRepositoryImpl implements AuthRepository {
     _user = null;
     _pending = null;
     _verifyTicket = null;
+    _restoreTicket = null;
     _controller.add(null);
     await _storage.remove(StorageKeys.user);
     await _tokens.clear();
@@ -114,6 +120,11 @@ class AuthRepositoryImpl implements AuthRepository {
         case FailureCode.pendingApproval:
           _pending = null;
           return const AwaitingApproval();
+        case FailureCode.pendingDeletion:
+          _pending = null;
+          final data = e.data ?? const {};
+          _restoreTicket = (ticket: data.text('restore_ticket') ?? '', remember: remember);
+          return PendingDeletion(title: data.text('title') ?? '', message: data.text('message') ?? '');
         default:
           rethrow;
       }
@@ -189,4 +200,22 @@ class AuthRepositoryImpl implements AuthRepository {
           await _closeSession();
         }
       });
+
+  @override
+  Future<Result<String?>> restoreAccount() => guard(() async {
+        final restore = _restoreTicket;
+        if (restore == null) throw const AppException(FailureCode.rejected);
+        final response = await _service.restoreAccount(restore.ticket);
+        await _tokens.save(response.token, persist: restore.remember);
+        await _openSession(response.user, persist: restore.remember);
+        return response.message;
+      });
+
+  /// Token artıq keçərsizdir: çıxış sorğusu və push-ların qeydiyyatının silinməsi göndərilmir.
+  @override
+  Future<void> forgetAccount() async {
+    final id = _user?.id;
+    await _closeSession();
+    if (id != null) await _storage.remove('${StorageKeys.readNotifications}$id');
+  }
 }

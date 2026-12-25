@@ -6,6 +6,9 @@ abstract final class SupportedLanguages {
 
   /// Hər dil öz adı ilə göstərilir.
   static const nativeNames = {'az': 'Azərbaycan', 'ru': 'Русский', 'en': 'English'};
+
+  /// Telefonun dillərindən dəstəklənən birincisi, yoxdursa — Azərbaycan dili.
+  static String resolve(Iterable<String> preferred) => preferred.firstWhere(codes.contains, orElse: () => fallback);
 }
 
 abstract interface class SettingsRepository {

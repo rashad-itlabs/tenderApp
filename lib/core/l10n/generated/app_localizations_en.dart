@@ -44,6 +44,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonOk => 'Got it';
 
   @override
+  String get commonClose => 'Close';
+
+  @override
   String get commonClear => 'Clear';
 
   @override
@@ -1327,6 +1330,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get logoutConfirm => 'Log out';
+
+  @override
+  String get deleteAccount => 'Delete account';
+
+  @override
+  String get deleteAccountTitle => 'Delete your account?';
+
+  @override
+  String get deleteAccountErased => 'Will be deleted';
+
+  @override
+  String get deleteAccountKept => 'Will stay';
+
+  @override
+  String get deletePasswordTitle => 'Enter your password';
+
+  @override
+  String get deletePasswordHint =>
+      'Confirm your password to delete the account.';
+
+  @override
+  String get deletePasswordTries => '5 tries in 15 minutes.';
+
+  @override
+  String get accountClosedTitle => 'Your account is closed';
+
+  @override
+  String get accountRestore => 'Restore';
+
+  @override
+  String get goToTeam => 'Go to the team';
+
+  @override
+  String get writeToUs => 'Write to us';
 
   @override
   String voenLabel(String voen) {

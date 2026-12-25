@@ -35,14 +35,29 @@ class _StubAuthService extends MockAuthService {
     return const AuthResponseModel(token: 'server-token', user: _profile);
   }
 
+  AppException? restoreError;
+  final restores = <String>[];
+
+  @override
+  Future<AuthResponseModel> restoreAccount(String ticket) async {
+    restores.add(ticket);
+    if (restoreError case final error?) throw error;
+    return const AuthResponseModel(token: 'restored-token', user: _profile, message: 'Hesabınız bərpa olundu.');
+  }
+
   @override
   Future<UserModel> me() async {
     if (meError case final error?) throw error;
     return _profile;
   }
 
+  int logouts = 0;
+
   @override
-  Future<void> logout() async => throw const AppException(FailureCode.network);
+  Future<void> logout() async {
+    logouts++;
+    throw const AppException(FailureCode.network);
+  }
 
   /// Təsdiq sorğularının apardığı bilet: `sorğu/bilet`.
   final tickets = <String>[];
@@ -171,6 +186,81 @@ void main() {
     expect((await repo.completeRegistration('aysel@example.test')).valueOrNull, isA<LoggedIn>());
     // Şifrə istifadə olunandan sonra yaddaşdan silinir.
     expect((await repo.completeRegistration('aysel@example.test')).valueOrNull, isNull);
+  });
+
+  group('Hesabın silinməsi', () {
+    const pending = AppException(FailureCode.pendingDeletion, 'Mətn', {
+      'title': 'Hesabınız silinməyə gözləyir',
+      'message': 'Mətn',
+      'restore_ticket': 'bilet-7',
+    });
+
+    Future<LoginOutcome?> signIn({bool remember = true}) async =>
+        (await repo.login(email: 'aysel@example.test', password: 'secret12', remember: remember)).valueOrNull;
+
+    test('telefonda hesabdan heç nə qalmır, serverə heç nə göndərilmir', () async {
+      await boot();
+      var unregistered = 0;
+      repo = AuthRepositoryImpl(service, storage, tokens, beforeLogout: () async => unregistered++);
+      await signIn();
+      await storage.setStringList('${StorageKeys.readNotifications}7', ['a']);
+      await storage.setString(StorageKeys.locale, 'ru');
+      final signedOut = expectLater(repo.userChanges, emits(null));
+      await repo.forgetAccount();
+      await signedOut;
+      expect((repo.currentUser, await TokenStore().read(), storage.getString(StorageKeys.user)), (null, null, null));
+      expect(storage.getStringList('${StorageKeys.readNotifications}7'), isNull);
+      // Telefonun öz ayarları hesabla bağlı deyil.
+      expect(storage.getString(StorageKeys.locale), 'ru');
+      expect((service.logouts, unregistered), (0, 0));
+    });
+
+    test('silinmiş hesaba giriş: serverin mətnləri, bilet diskə yazılmır', () async {
+      await boot();
+      service.loginError = pending;
+      expect(await signIn(), const PendingDeletion(title: 'Hesabınız silinməyə gözləyir', message: 'Mətn'));
+      expect((repo.currentUser, await tokens.read()), (null, null));
+      final prefs = await SharedPreferences.getInstance();
+      expect([for (final key in prefs.getKeys()) '${prefs.get(key)}'].join(), isNot(contains('bilet-7')));
+    });
+
+    test('bərpa sessiyanı girişdəki kimi açır', () async {
+      await boot();
+      service.loginError = pending;
+      await signIn();
+      expect((await repo.restoreAccount()).valueOrNull, 'Hesabınız bərpa olundu.');
+      expect((service.restores.single, repo.currentUser), ('bilet-7', _profile.toEntity()));
+      expect(await TokenStore().read(), 'restored-token');
+      expect(storage.getString(StorageKeys.user), isNotNull);
+    });
+
+    test('"yadda saxla" seçilməyibsə, bərpadan sonra da diskdə heç nə qalmır', () async {
+      await boot();
+      service.loginError = pending;
+      await signIn(remember: false);
+      await repo.restoreAccount();
+      expect((await tokens.read(), await TokenStore().read()), ('restored-token', null));
+      expect(storage.getString(StorageKeys.user), isNull);
+    });
+
+    test('bilet bir dəfə işləyir', () async {
+      await boot();
+      service.loginError = pending;
+      await signIn();
+      await repo.restoreAccount();
+      expect((await repo.restoreAccount()).failureOrNull?.code, FailureCode.rejected);
+      expect(service.restores, hasLength(1));
+    });
+
+    test('bilet köhnəlibsə, sessiya açılmır', () async {
+      await boot();
+      service
+        ..loginError = pending
+        ..restoreError = const AppException(FailureCode.rejected, 'Yenidən daxil olun.');
+      await signIn();
+      expect((await repo.restoreAccount()).failureOrNull, const Failure(FailureCode.rejected, 'Yenidən daxil olun.'));
+      expect(repo.currentUser, isNull);
+    });
   });
 
   group('Təsdiq bileti (X-Verify-Ticket)', () {

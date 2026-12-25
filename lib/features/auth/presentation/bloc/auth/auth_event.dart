@@ -20,3 +20,18 @@ final class _AuthUserChanged extends AuthEvent {
 final class AuthLogoutRequested extends AuthEvent {
   const AuthLogoutRequested();
 }
+
+/// Server hesabı bağladı: bu telefonda sessiya və profil silinir.
+final class AuthAccountDeleted extends AuthEvent {
+  const AuthAccountDeleted(this.closed);
+
+  final AccountClosed closed;
+
+  @override
+  List<Object?> get props => [closed];
+}
+
+/// "Hesabınız bağlandı" ekranı bağlandı: giriş ekranı açılır.
+final class AuthClosedSeen extends AuthEvent {
+  const AuthClosedSeen();
+}

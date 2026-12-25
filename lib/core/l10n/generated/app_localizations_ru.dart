@@ -42,6 +42,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get commonOk => 'Понятно';
 
   @override
+  String get commonClose => 'Закрыть';
+
+  @override
   String get commonClear => 'Очистить';
 
   @override
@@ -1353,6 +1356,39 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get logoutConfirm => 'Выйти';
+
+  @override
+  String get deleteAccount => 'Удалить аккаунт';
+
+  @override
+  String get deleteAccountTitle => 'Удалить аккаунт?';
+
+  @override
+  String get deleteAccountErased => 'Удалится';
+
+  @override
+  String get deleteAccountKept => 'Останется';
+
+  @override
+  String get deletePasswordTitle => 'Введите пароль';
+
+  @override
+  String get deletePasswordHint => 'Чтобы удалить аккаунт, подтвердите пароль.';
+
+  @override
+  String get deletePasswordTries => '5 попыток за 15 минут.';
+
+  @override
+  String get accountClosedTitle => 'Аккаунт закрыт';
+
+  @override
+  String get accountRestore => 'Вернуть';
+
+  @override
+  String get goToTeam => 'Перейти к команде';
+
+  @override
+  String get writeToUs => 'Написать нам';
 
   @override
   String voenLabel(String voen) {

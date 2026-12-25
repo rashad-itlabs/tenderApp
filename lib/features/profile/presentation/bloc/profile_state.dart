@@ -7,6 +7,7 @@ final class ProfileState extends Equatable {
     this.terms = const PlanTerms(),
     this.watchedCount = 0,
     this.categoryLimit,
+    this.canDelete = false,
     this.failure,
     this.testEmailStatus = FormStatus.initial,
     this.testEmail,
@@ -22,6 +23,9 @@ final class ProfileState extends Equatable {
 
   /// `null` — limitsiz.
   final int? categoryLimit;
+
+  /// Menyuda "Hesabı sil" var.
+  final bool canDelete;
   final FormStatus testEmailStatus;
 
   /// Yoxlama məktubunun nəticəsi: `null` — göndərildi.
@@ -39,6 +43,7 @@ final class ProfileState extends Equatable {
         terms: terms,
         watchedCount: watchedCount,
         categoryLimit: categoryLimit,
+        canDelete: canDelete,
         failure: failure ?? this.failure,
         testEmailStatus: testEmailStatus ?? this.testEmailStatus,
         testEmail: testEmail ?? this.testEmail,
@@ -46,5 +51,5 @@ final class ProfileState extends Equatable {
 
   @override
   List<Object?> get props =>
-      [status, subscription, terms, watchedCount, categoryLimit, failure, testEmailStatus, testEmail];
+      [status, subscription, terms, watchedCount, categoryLimit, canDelete, failure, testEmailStatus, testEmail];
 }

@@ -1,14 +1,16 @@
 import '../../../../core/config/api_config.dart';
 import '../../../../core/errors/failure.dart';
 import '../../../../core/network/api_client.dart';
+import '../../../../core/network/server_language.dart';
 import '../../../../core/utils/json_x.dart';
 import '../models/user_model.dart';
 import 'auth_service.dart';
 
 class RemoteAuthService implements AuthService {
-  const RemoteAuthService(this._api);
+  const RemoteAuthService(this._api, [this._language]);
 
   final ApiClient _api;
+  final ServerLanguage? _language;
 
   static const ticketHeader = 'X-Verify-Ticket';
 
@@ -18,7 +20,11 @@ class RemoteAuthService implements AuthService {
   @override
   Future<AuthResponseModel> login({required String email, required String password}) async {
     try {
-      final json = await _api.post('/api/auth/mobile/login', body: {'email': email, 'password': password});
+      final json = await _api.post(
+        '/api/auth/mobile/login',
+        query: _language?.query,
+        body: {'email': email, 'password': password},
+      );
       return AuthResponseModel.fromJson(json);
     } on AppException catch (e) {
       // Girişdə 401 sessiyanın bitməsi yox, yanlış e-poçt və ya şifrədir.
@@ -86,6 +92,11 @@ class RemoteAuthService implements AuthService {
     final json = await _api.get('/api/auth/verification-status', query: {'email': email}, headers: _ticket(ticket));
     return json.flag('email_verified');
   }
+
+  @override
+  Future<AuthResponseModel> restoreAccount(String ticket) async => AuthResponseModel.fromJson(
+        await _api.post('/api/auth/mobile/restore', query: _language?.query, body: {'restore_ticket': ticket}),
+      );
 
   @override
   Future<void> logout() => _api.post('/api/auth/logout');

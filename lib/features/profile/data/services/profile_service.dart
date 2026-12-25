@@ -1,3 +1,4 @@
+import '../../domain/entities/account_deletion.dart';
 import '../../domain/entities/contact_code.dart';
 
 abstract interface class ProfileService {
@@ -12,4 +13,13 @@ abstract interface class ProfileService {
 
   /// `POST /api/user/test-email`
   Future<void> sendTestEmail();
+
+  /// `GET /api/mobile/account`, `features.account_delete`
+  Future<bool> canDeleteAccount();
+
+  /// `GET /api/account/delete`
+  Future<AccountDeletion> fetchDeletion();
+
+  /// `POST /api/account/delete`
+  Future<DeletionAnswer> deleteAccount(String password);
 }

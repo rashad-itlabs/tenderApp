@@ -21,6 +21,7 @@ abstract final class ApiError {
     final message = raw is String && raw.trim().isNotEmpty ? raw.trim() : null;
     final code = switch (status) {
       401 => FailureCode.unauthorized,
+      403 when data['pending_deletion'] == true => FailureCode.pendingDeletion,
       403 when data['requires_verification'] == true => FailureCode.verificationRequired,
       403 when data['is_approved'] == false => FailureCode.pendingApproval,
       // Komanda üzvü paket almır: serverin mətni göstərilir.

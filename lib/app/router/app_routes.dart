@@ -5,6 +5,12 @@ abstract final class AppRoutes {
   static const register = '/register';
   static const verification = '/verification';
 
+  /// Silinmiş hesaba giriş: "Bərpa et".
+  static const restoreAccount = '/account/restore';
+
+  /// Hesab indicə silindi. Yalnız router açır ([AuthStatus.closed]).
+  static const accountClosed = '/account/closed';
+
   // Alt menyunun bölmələri: üçüncü yerdə analitika, o bağlıdırsa, bildirişlər durur.
   static const home = '/home';
   static const tenders = '/tenders';
@@ -22,6 +28,7 @@ abstract final class AppRoutes {
   static const checkout = '/checkout';
   static const payments = '/payments';
   static const profileEdit = '/profile-edit';
+  static const deleteAccount = '/account/delete';
   static const faq = '/faq';
 
   /// Push bildirişlərinin növləri: hansının telefona gəlməsi.
@@ -53,5 +60,5 @@ abstract final class AppRoutes {
   static const pricingFromRegistration = '$pricing?flow=register';
 
   /// Sessiya olmadan açıla bilən ekranlar.
-  static const public = {splash, onboarding, login, register, verification};
+  static const public = {splash, onboarding, login, register, verification, restoreAccount};
 }

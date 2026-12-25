@@ -14,6 +14,8 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   AuthBloc(this._repository) : super(const AuthState.unknown()) {
     on<_AuthUserChanged>(_onUserChanged);
     on<AuthLogoutRequested>(_onLogoutRequested);
+    on<AuthAccountDeleted>(_onAccountDeleted);
+    on<AuthClosedSeen>((_, emit) => emit(const AuthState.unauthenticated()));
     _subscription = _repository.userChanges.listen((user) => add(_AuthUserChanged(user)));
   }
 
@@ -22,6 +24,8 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
   void _onUserChanged(_AuthUserChanged event, Emitter<AuthState> emit) {
     final user = event.user;
+    // Sessiyanın bağlanması "Hesabınız bağlandı" ekranını əvəz etmir.
+    if (user == null && state.status == AuthStatus.closed) return;
     emit(user == null ? const AuthState.unauthenticated() : AuthState.authenticated(user));
   }
 
@@ -29,6 +33,11 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     final result = await _repository.logout();
     // Server xətası olsa belə lokal sessiyanı bağlayırıq.
     if (!result.isOk) emit(const AuthState.unauthenticated());
+  }
+
+  Future<void> _onAccountDeleted(AuthAccountDeleted event, Emitter<AuthState> emit) async {
+    emit(AuthState.closed(event.closed));
+    await _repository.forgetAccount();
   }
 
   @override

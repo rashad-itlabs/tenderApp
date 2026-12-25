@@ -139,10 +139,6 @@ class _TenderAppState extends State<TenderApp> {
   }
 
   /// Sistem dili dəstəklənmirsə — Azərbaycan dili.
-  static Locale _resolveLocale(List<Locale>? preferred, Iterable<Locale> supported) {
-    for (final locale in preferred ?? const <Locale>[]) {
-      if (SupportedLanguages.codes.contains(locale.languageCode)) return Locale(locale.languageCode);
-    }
-    return const Locale(SupportedLanguages.fallback);
-  }
+  static Locale _resolveLocale(List<Locale>? preferred, Iterable<Locale> supported) =>
+      Locale(SupportedLanguages.resolve([for (final locale in preferred ?? const <Locale>[]) locale.languageCode]));
 }

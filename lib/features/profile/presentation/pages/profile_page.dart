@@ -113,6 +113,19 @@ class _ProfileView extends StatelessWidget {
                         const SizedBox(height: 14),
                         if (sections.any) ...[_IntelMenu(sections: sections), const SizedBox(height: 14)],
                         _Menu(state: state),
+                        if (state.canDelete) ...[
+                          const SizedBox(height: 14),
+                          _MenuCard(
+                            items: [
+                              _MenuItem(
+                                icon: Icons.delete_outline_rounded,
+                                label: l10n.deleteAccount,
+                                danger: true,
+                                onTap: () => context.push(AppRoutes.deleteAccount),
+                              ),
+                            ],
+                          ),
+                        ],
                       ],
                     ),
                   ),

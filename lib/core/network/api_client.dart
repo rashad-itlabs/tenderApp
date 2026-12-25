@@ -27,8 +27,8 @@ class ApiClient {
   Future<Json> get(String path, {Map<String, String>? query, Duration? timeout, Map<String, String>? headers}) =>
       _send('GET', path, query: query, timeout: timeout, headers: headers);
 
-  Future<Json> post(String path, {Json? body, Map<String, String>? headers}) =>
-      _send('POST', path, body: body ?? const {}, headers: headers);
+  Future<Json> post(String path, {Json? body, Map<String, String>? query, Map<String, String>? headers}) =>
+      _send('POST', path, query: query, body: body ?? const {}, headers: headers);
 
   Future<Json> patch(String path, {required Json body}) => _send('PATCH', path, body: body);
 

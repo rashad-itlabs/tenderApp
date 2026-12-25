@@ -14,6 +14,9 @@ enum FailureCode {
   /// Təsdiqlər bitib, hesab əməkdaş yoxlamasını gözləyir.
   pendingApproval,
 
+  /// Müştəri hesabı silib, 30 gün ərzində bərpa edə bilər ([AppException.data] — bilet və mətn).
+  pendingDeletion,
+
   /// Məlumat aktiv paket tələb edir.
   subscriptionRequired,
 
