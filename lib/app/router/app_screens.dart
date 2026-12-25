@@ -7,6 +7,7 @@ import 'app_routes.dart';
 /// hesabın silinməsi, `/account/…`) hadisə yazmır; yeni ekran bura da əlavə olunur (test bunu
 /// yoxlayır).
 const routeScreens = <String, AppScreen>{
+  AppRoutes.language: AppScreen.language,
   AppRoutes.onboarding: AppScreen.onboarding,
   AppRoutes.login: AppScreen.login,
   AppRoutes.register: AppScreen.register,

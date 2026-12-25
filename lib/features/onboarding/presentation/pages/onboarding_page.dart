@@ -58,6 +58,8 @@ class _OnboardingViewState extends State<_OnboardingView> {
     final l10n = context.l10n;
     final p = context.palette;
     final bloc = context.read<OnboardingBloc>();
+    // Dil seçimindən gəlib: ora qayıtmaq olar.
+    final canPop = context.canPop();
 
     final slides = [
       _Slide(eyebrow: l10n.onbEyebrow1, title: l10n.onbTitle1, highlight: l10n.onbHighlight1, body: l10n.onbBody1, art: const LiveTendersArt(), showStats: true),
@@ -73,9 +75,17 @@ class _OnboardingViewState extends State<_OnboardingView> {
             builder: (context, state) => Column(
               children: [
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(AppSpacing.page, 8, 8, 4),
+                  padding: EdgeInsets.fromLTRB(canPop ? 8 : AppSpacing.page, 8, 8, 4),
                   child: Row(
                     children: [
+                      if (canPop) ...[
+                        IconButton(
+                          onPressed: () => context.pop(),
+                          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+                          icon: const Icon(Icons.arrow_back_rounded),
+                        ),
+                        const SizedBox(width: 4),
+                      ],
                       _Dots(count: OnboardingState.pageCount, index: state.page),
                       const Spacer(),
                       TextButton(

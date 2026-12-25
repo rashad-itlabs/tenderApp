@@ -1,5 +1,6 @@
 abstract final class AppRoutes {
   static const splash = '/splash';
+  static const language = '/language';
   static const onboarding = '/onboarding';
   static const login = '/login';
   static const register = '/register';
@@ -60,5 +61,5 @@ abstract final class AppRoutes {
   static const pricingFromRegistration = '$pricing?flow=register';
 
   /// Sessiya olmadan açıla bilən ekranlar.
-  static const public = {splash, onboarding, login, register, verification, restoreAccount};
+  static const public = {splash, language, onboarding, login, register, verification, restoreAccount};
 }

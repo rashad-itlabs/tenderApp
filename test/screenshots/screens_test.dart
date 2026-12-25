@@ -303,6 +303,15 @@ void main() {
   }
 
   for (final theme in ['light', 'dark']) {
+    testWidgets('$theme: dil seçimi', skip: skip, (tester) async {
+      final s = _Shooter(tester, theme);
+      await s.boot({StorageKeys.themeMode: theme});
+      await s.shot('44-dil-secimi');
+      await s.finish();
+    });
+  }
+
+  for (final theme in ['light', 'dark']) {
     testWidgets('$theme: tətbiq', skip: skip, (tester) async {
       final s = _Shooter(tester, theme);
       await s.boot({

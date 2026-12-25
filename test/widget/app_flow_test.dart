@@ -174,13 +174,13 @@ Future<void> _reveal(WidgetTester tester, Finder finder) async {
 }
 
 void main() {
-  testWidgets('ilk açılışda onboarding göstərilir', (tester) async {
-    await _boot(tester, {});
+  testWidgets('dil seçilibsə, ilk açılışda onboarding göstərilir', (tester) async {
+    await _boot(tester, {StorageKeys.locale: 'az'});
     expect(find.byType(OnboardingPage), findsOneWidget);
   });
 
   testWidgets('onboarding keçilibsə, giriş ekranı açılır', (tester) async {
-    await _boot(tester, {StorageKeys.onboardingDone: true});
+    await _boot(tester, {StorageKeys.locale: 'az', StorageKeys.onboardingDone: true});
     expect(find.byType(LoginPage), findsOneWidget);
   });
 

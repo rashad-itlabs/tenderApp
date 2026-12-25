@@ -24,6 +24,7 @@ class SplashPage extends StatelessWidget {
       child: BlocListener<SplashBloc, SplashState>(
         listenWhen: (prev, curr) => curr.destination != null && prev.destination != curr.destination,
         listener: (context, state) => context.go(switch (state.destination!) {
+          SplashDestination.language => AppRoutes.language,
           SplashDestination.onboarding => AppRoutes.onboarding,
           SplashDestination.login => AppRoutes.login,
           SplashDestination.home => AppRoutes.home,
