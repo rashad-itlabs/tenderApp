@@ -12,10 +12,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appName => 'Tender.az';
 
   @override
-  String get appTagline => 'SMART TENDER MONITORING';
+  String get appTagline => 'TENDERS, PRICES, PLANS';
 
   @override
-  String get liveIntegration => '24/7 live integration with etender.gov.az';
+  String get liveIntegration => 'Public and private tenders';
 
   @override
   String get commonRetry => 'Try again';
@@ -32,7 +32,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your session has expired. Please log in again.';
 
   @override
-  String get errSubscriptionRequired => 'This section requires an active plan.';
+  String get errSubscriptionRequired => 'This section opens with a plan.';
 
   @override
   String get commonSave => 'Save';
@@ -89,46 +89,46 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navProfile => 'Account';
 
   @override
-  String get onbEyebrow1 => '24/7 integration with etender.gov.az';
+  String get onbEyebrow1 => 'For companies and sole traders';
 
   @override
-  String get onbTitle1 => 'Be the First to Win';
+  String get onbTitle1 => 'Your first win starts with';
 
   @override
-  String get onbHighlight1 => 'Public Procurement Deals';
+  String get onbHighlight1 => 'a tender you can handle';
 
   @override
   String get onbBody1 =>
-      'Get instant Email and WhatsApp alerts the moment matching tenders are published.';
+      'Tenders in your field, who won similar ones at what price, and procurement plans.';
 
   @override
-  String get onbEyebrow2 => 'Category filter';
+  String get onbEyebrow2 => 'Your field';
 
   @override
-  String get onbTitle2 => 'Track Only the Tenders';
+  String get onbTitle2 => 'Pick your field,';
 
   @override
-  String get onbHighlight2 => 'That Matter to You';
+  String get onbHighlight2 => 'get tenders by e-mail';
 
   @override
   String get onbBody2 =>
-      'Pick the categories that fit your business — the system watches the rest.';
+      'All 10 fields are open. New tenders in yours also come by e-mail.';
 
   @override
-  String get onbEyebrow3 => 'Instant alerts';
+  String get onbEyebrow3 => 'Deadlines';
 
   @override
-  String get onbTitle3 => 'Never Miss a';
+  String get onbTitle3 => 'Don’t miss';
 
   @override
-  String get onbHighlight3 => 'Submission Deadline';
+  String get onbHighlight3 => 'the deadline';
 
   @override
   String get onbBody3 =>
-      'Urgent tenders, official document links and countdowns — all in one app.';
+      'Save a tender: we will e-mail you when its deadline is near.';
 
   @override
-  String get onbStart => 'Get started';
+  String get onbStart => 'Try 7 days free';
 
   @override
   String get onbHaveAccount => 'I have an account ·';
@@ -137,37 +137,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onbLogin => 'Log in';
 
   @override
-  String get statActiveTenders => 'Active tenders';
+  String get artLiveTenders => 'New tenders';
 
   @override
-  String get statAlertSpeedValue => '< 15 min';
+  String get artNotifTitle => 'E-mail from Tender.az';
 
   @override
-  String get statAlertSpeed => 'Alert speed';
+  String get artNotifMeta => 'E-mail • example';
 
   @override
-  String get statOfficialData => 'Official data';
-
-  @override
-  String get artLiveTenders => 'Live Tenders';
-
-  @override
-  String get artNotifTitle => 'Tender.az Alert';
-
-  @override
-  String get artNotifMeta => 'Email • Now';
-
-  @override
-  String get artNewTender => 'NEW TENDER!';
-
-  @override
-  String get artOfficialPortal => 'Official State Portal';
+  String get artNewTender => 'NEW TENDER';
 
   @override
   String get artSampleTender => 'Capital repair works in Sumgayit';
 
   @override
-  String get artSampleOrg => 'Entity: Executive Authority';
+  String get artSampleOrg => 'Buyer: Executive Authority';
 
   @override
   String get artUrgent => '2 days left';
@@ -179,11 +164,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authTabRegister => 'Sign up';
 
   @override
-  String get loginTitle => 'Log In to Your Account';
+  String get loginTitle => 'Log in to your account';
 
   @override
-  String get loginSubtitle =>
-      'Access your public procurement monitoring dashboard';
+  String get loginSubtitle => 'Your tenders, prices and plans are inside';
 
   @override
   String get fieldEmail => 'Email address';
@@ -219,7 +203,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noAccount => 'Don\'t have an account?';
 
   @override
-  String get registerLink => 'Sign up';
+  String get registerLink => 'Try 7 days free';
 
   @override
   String get secureNote => 'Your data is protected with SSL encryption';
@@ -255,16 +239,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stepInfo => 'Details';
 
   @override
-  String get stepVerify => 'Verify';
-
-  @override
-  String get stepPayment => 'Payment';
+  String get stepVerify => 'Codes';
 
   @override
   String get fieldFullName => 'Full name';
 
   @override
-  String get fullNameHint => 'Rashad Aliyev';
+  String get fullNameHint => 'Əli Məmmədov';
 
   @override
   String get fieldVoen => 'Tax ID (VÖEN, 10 digits)';
@@ -282,14 +263,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fieldCompanyHint => '(auto from Tax ID)';
 
   @override
-  String get companyPlaceholder =>
-      'Filled in automatically after the Tax ID check';
+  String get companyPlaceholder => 'Filled in after the Tax ID check';
 
   @override
   String get autoBadge => 'Auto';
 
   @override
-  String get fieldPhone => 'Mobile number (SMS OTP)';
+  String get fieldPhone => 'Mobile number (SMS code)';
 
   @override
   String get phoneHint => '(50) 123-45-67';
@@ -304,11 +284,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pwStrong => 'Strong password';
 
   @override
-  String get registerNoteTitle => 'Official Tax ID and 2-step verification';
+  String get registerNoteTitle => 'Why we ask for the Tax ID';
 
   @override
   String get registerNoteBody =>
-      'Your Tax ID is checked against the tax database in real time, followed by SMS and email confirmation.';
+      'To check your profile. We find the company name ourselves. Nothing to pay at this step.';
 
   @override
   String get registerButton => 'Sign Up';
@@ -325,7 +305,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get smsCardTitle => 'Mobile number (SMS OTP)';
+  String get smsCardTitle => 'Mobile number';
 
   @override
   String get emailCardTitle => 'Email address';
@@ -381,23 +361,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get verifyInfo =>
-      'Once both steps are done, our team reviews your profile (usually within 1 business hour).';
+      'Then we check your profile, usually within a day. After that you have 7 free days.';
 
   @override
   String get verifyContinue => 'Continue';
 
   @override
-  String get approvalPendingTitle => 'Your profile is under review';
+  String get approvalPendingTitle => 'We are checking your profile';
 
   @override
   String get approvalPendingBody =>
-      'Your e-mail and phone are confirmed. You can log in once our team has reviewed your profile — we will e-mail you the result.';
+      'Your e-mail and number are confirmed. The answer comes by e-mail and SMS, usually within a day. After that you have 7 free days.';
 
   @override
   String get welcomeBack => 'Welcome back,';
 
   @override
-  String get searchHint => 'Tender title, entity, Tax ID or No...';
+  String get searchHint => 'Tender title, buyer, Tax ID or No...';
 
   @override
   String get statActive => 'Active';
@@ -428,23 +408,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get myCategories => 'My categories';
 
   @override
-  String get recommendedTenders => 'Latest Tenders for You';
+  String get recommendedTenders => 'Latest tenders for you';
 
   @override
-  String get noSubscription => 'No active plan';
+  String get noSubscription => 'No plan yet';
 
   @override
-  String get noSubscriptionHint => 'Choose a plan to start receiving alerts';
+  String get noSubscriptionHint => 'Tenders and prices open with a plan';
 
   @override
   String get choosePlan => 'Choose plan';
 
   @override
-  String get lockedTitle => 'An active plan is required';
+  String get lockedTitle => 'This section opens with a plan';
 
   @override
   String get lockedBody =>
-      'Tender lists and details are available with an active plan.';
+      'Open in every plan: tenders, winning prices, procurement plans.';
 
   @override
   String get noCategoriesYet => 'You haven\'t selected any categories yet';
@@ -453,7 +433,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addCategories => 'Add categories';
 
   @override
-  String get estimatedBudget => 'Estimated budget';
+  String get estimatedBudget => 'Estimated price';
 
   @override
   String get deadline => 'Deadline';
@@ -479,11 +459,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tomorrow => 'Tomorrow';
 
   @override
-  String get liveTenders => 'Live Tenders';
+  String get liveTenders => 'Open tenders';
 
   @override
   String syncedAgo(int minutes) {
-    return 'Synced with etender.gov.az · $minutes min ago';
+    return 'etender.gov.az checked · $minutes min ago';
   }
 
   @override
@@ -516,7 +496,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quickLast7 => 'Last 7 days';
 
   @override
-  String get quickWithBudget => 'With budget';
+  String get quickWithBudget => 'With a price';
 
   @override
   String get sortTitle => 'Sort by';
@@ -528,10 +508,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sortEndingSoon => 'Ending soonest';
 
   @override
-  String get sortBudgetDesc => 'Budget (high to low)';
+  String get sortBudgetDesc => 'Price (high to low)';
 
   @override
-  String get sortBudgetAsc => 'Budget (low to high)';
+  String get sortBudgetAsc => 'Price (low to high)';
 
   @override
   String get sortOldest => 'Oldest';
@@ -584,7 +564,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statusExpiredFilter => 'Expired';
 
   @override
-  String get filterBudget => 'Estimated budget';
+  String get filterBudget => 'Estimated price';
 
   @override
   String get filterType => 'Procurement type';
@@ -701,7 +681,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get openOnPortal => 'Open on official portal';
+  String get openOnPortal => 'Open on the portal';
 
   @override
   String get openSource => 'Open source page';
@@ -737,8 +717,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count more lots on the official portal',
-      one: '1 more lot on the official portal',
+      other: '$count more lots on the portal',
+      one: '1 more lot on the portal',
     );
     return '$_temp0';
   }
@@ -920,7 +900,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String helpBody(String contact) {
-    return 'Send a request and our specialist will contact you: $contact';
+    return 'Tell us what you need, we will answer here: $contact';
   }
 
   @override
@@ -975,7 +955,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kickerUrgent => 'URGENT';
 
   @override
-  String get kickerSubscription => 'SUBSCRIPTION';
+  String get kickerSubscription => 'PLAN';
 
   @override
   String get kickerProfile => 'PROFILE';
@@ -999,7 +979,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String notifSubscriptionTitle(String plan) {
-    return 'Your $plan plan is now active';
+    return 'Your $plan plan is open';
   }
 
   @override
@@ -1008,10 +988,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get notifProfileTitle => 'Your profile has been approved by our team';
+  String get notifProfileTitle => 'Your profile is approved';
 
   @override
-  String get notifProfileBody => 'You can now select categories';
+  String get notifProfileBody => 'Pick your field for tender e-mails';
 
   @override
   String deadlineAt(String date) {
@@ -1020,9 +1000,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get channelEmail => 'Email';
-
-  @override
-  String get channelWhatsapp => 'WhatsApp';
 
   @override
   String minutesAgo(int count) {
@@ -1045,7 +1022,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get emptyNotificationsHint =>
-      'New tenders will appear here as soon as they are published';
+      'New tenders will appear here after they are published';
 
   @override
   String get savedTitle => 'Saved';
@@ -1058,27 +1035,28 @@ class AppLocalizationsEn extends AppLocalizations {
       'Tap the bookmark icon on a tender card to save it';
 
   @override
-  String get watchedCategories => 'Watched Categories';
+  String get watchedCategories => 'Watched categories';
 
   @override
   String planCategoryLimit(int limit) {
     String _temp0 = intl.Intl.pluralLogic(
       limit,
       locale: localeName,
-      other: 'You can select up to $limit categories',
-      one: 'You can select 1 category',
+      other: 'Pick up to $limit fields for your e-mails',
+      one: 'Pick 1 field for your e-mails',
     );
     return '$_temp0';
   }
 
   @override
-  String get unlimitedCategoriesHint => 'You can select unlimited categories';
+  String get unlimitedCategoriesHint =>
+      'You can pick every field for your e-mails';
 
   @override
   String get categoriesTitle => 'Categories';
 
   @override
-  String get unlimitedChoice => 'Unlimited →';
+  String get unlimitedChoice => 'All fields →';
 
   @override
   String saveCategories(int count) {
@@ -1093,19 +1071,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get categoryLimitReached =>
-      'You\'ve reached your plan\'s limit. Upgrade to Corporate for unlimited categories.';
+      'Your plan’s fields for e-mails are full. Pro has 3, Korporativ has all.';
 
   @override
   String get categoriesSaved => 'Categories saved';
 
   @override
-  String get pricingTitle => 'Subscription Plans';
+  String get pricingTitle => 'Plans';
 
   @override
-  String get pricingEyebrow => 'Transparent pricing';
+  String get pricingEyebrow => 'No auto-renewal';
 
   @override
-  String get pricingHeadline => 'Monthly and Yearly Subscription Plans';
+  String get pricingHeadline => 'Bid knowing the prices';
 
   @override
   String get billingMonthly => 'Monthly';
@@ -1114,28 +1092,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get billingYearly => 'Yearly';
 
   @override
-  String get discountBadge => 'Save';
-
-  @override
-  String get mostPopular => 'MOST POPULAR';
-
-  @override
   String get planStarter => 'Starter';
 
   @override
-  String get planPro => 'Professional';
+  String get planPro => 'Pro';
 
   @override
-  String get planEnterprise => 'Corporate';
+  String get planEnterprise => 'Korporativ';
 
   @override
-  String get planStarterDesc => 'Sole traders and small companies';
+  String get planStarterDesc => 'For a company preparing for its first win';
 
   @override
-  String get planProDesc => 'Mid-sized businesses and active bidders';
+  String get planProDesc => 'For a company that bids every month';
 
   @override
-  String get planEnterpriseDesc => 'Large companies and tender departments';
+  String get planEnterpriseDesc => 'For a company working in many fields';
 
   @override
   String get perMonth => '/ mo';
@@ -1145,73 +1117,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String yearlyMonthlyEquivalent(String price) {
-    return 'Billed yearly it\'s $price ₼ per month';
+    return 'Billed yearly it’s $price ₼ per month';
   }
 
   @override
-  String featEmailAddresses(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count email alert addresses',
-      one: '1 email alert address',
-    );
-    return '$_temp0';
-  }
+  String get subscribeMonthly => 'Choose for 1 month';
 
   @override
-  String featTeamEmails(int count) {
-    return '$count email addresses for your team';
-  }
+  String get subscribeYearly => 'Choose for 1 year';
 
   @override
-  String get featDailyCheck => 'Continuous daily monitoring';
+  String get currentPlanBadge => 'Your plan';
 
   @override
-  String featFastCheck(int minutes) {
-    return 'Fast check every $minutes minutes';
-  }
-
-  @override
-  String get featUnlimitedEmails => 'Unlimited email alerts';
-
-  @override
-  String featCategories(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count categories',
-      one: '1 category',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get featUnlimitedCategories => 'Unlimited categories';
-
-  @override
-  String get featDirectLinks => 'Direct links to tenders';
-
-  @override
-  String get featExport => 'Excel / CSV export';
-
-  @override
-  String get featArchive => 'Tender history archive (3000+ tenders)';
-
-  @override
-  String get featWhatsapp => 'Instant WhatsApp + Email alerts';
-
-  @override
-  String get featManager => 'Personal manager and 24/7 support';
-
-  @override
-  String get subscribeMonthly => 'Subscribe for 1 month';
-
-  @override
-  String get subscribeYearly => 'Subscribe for 1 year';
-
-  @override
-  String get currentPlanBadge => 'Current plan';
+  String get renewPlan => 'Renew my plan';
 
   @override
   String get paymentTitle => 'Payment';
@@ -1223,19 +1142,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get periodYearly => 'Yearly';
 
   @override
-  String get summaryCategories => 'Categories';
+  String get summaryCategories => 'E-mail fields';
 
   @override
-  String get summaryChannel => 'Alert channel';
+  String get summaryChannel => 'New tenders';
 
   @override
-  String get channelEmailUnlimited => 'Email · unlimited';
-
-  @override
-  String get channelEmailWhatsapp => 'Email + WhatsApp';
-
-  @override
-  String get channelEmailOnly => 'Email';
+  String get channelEmailOnly => 'By e-mail';
 
   @override
   String get paymentMethod => 'Payment method';
@@ -1260,7 +1173,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paymentPending =>
-      'The payment is not confirmed yet. Your plan will start as soon as it is.';
+      'The payment is not confirmed yet. Your plan opens once it is.';
 
   @override
   String get paymentStatusCompleted => 'Paid';
@@ -1292,16 +1205,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get secure3d => 'Payment is protected by the bank with 3D Secure';
 
   @override
-  String get paymentSuccess => 'Payment successful. Your plan is active!';
+  String get paymentSuccess => 'Payment received, your plan is open.';
 
   @override
   String get errPaymentDeclined => 'The payment was declined by the bank';
 
   @override
-  String get profileTitle => 'My Account';
+  String get profileTitle => 'My account';
 
   @override
-  String get currentPackage => 'CURRENT PLAN';
+  String get currentPackage => 'YOUR PLAN';
 
   @override
   String get packageActive => 'Active';
@@ -1323,7 +1236,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get upgradePlan => 'Upgrade plan';
+  String get upgradePlan => 'Renew or change plan';
 
   @override
   String get statNotifications => 'Alerts';
@@ -1442,7 +1355,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqSearchHint => 'Search your question...';
 
   @override
-  String get faqHeadline => 'Frequently Asked Questions';
+  String get faqHeadline => 'Frequently asked questions';
 
   @override
   String get faqTopicNotifications => 'Alerts';
@@ -1457,16 +1370,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqTopicData => 'Data';
 
   @override
-  String get faqHelpTitle => 'Didn\'t find an answer?';
+  String get faqHelpTitle => 'Didn’t find an answer?';
 
   @override
-  String get faqHelpBody => 'Our team replies within 15 minutes';
+  String get faqHelpBody =>
+      'Write to info@tender.az, the answer comes by e-mail';
 
   @override
-  String get faqWhatsapp => 'WhatsApp';
-
-  @override
-  String get faqEmail => 'Send email';
+  String get faqEmail => 'Send an e-mail';
 
   @override
   String get faqEmpty => 'Nothing found';
@@ -1488,7 +1399,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get intelTitle => 'Market intelligence';
+  String get intelTitle => 'Analytics';
 
   @override
   String get pastTendersTitle => 'Past tenders';
@@ -1504,7 +1415,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String intelFreeNote(int days) {
-    return 'A free account shows the last $days days of results. The full history and company tracking come with a paid plan.';
+    return 'Without a plan you see the last $days days of results. The full history and company tracking come with every plan.';
   }
 
   @override
@@ -1522,8 +1433,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get intelNoResults => 'No results for the selected period';
 
   @override
-  String get intelNoResultsFree =>
-      'Earlier results are available with a paid plan.';
+  String get intelNoResultsFree => 'Earlier results open with a plan.';
 
   @override
   String get periodAll => 'All time';
@@ -1702,7 +1612,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get kpiWinnersTotal => 'Winners’ total';
+  String get kpiWinnersTotal => 'Total of winning prices';
 
   @override
   String get kpiWinnersAverage => 'Average winning price';
@@ -1878,11 +1788,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sectionOpenTenders => 'Open tenders';
 
   @override
-  String get openTendersLocked =>
-      'The list of open tenders comes with a paid plan.';
+  String get openTendersLocked => 'The list of open tenders opens with a plan.';
 
   @override
-  String get sectionFields => 'By category';
+  String get sectionFields => 'By field';
 
   @override
   String get sectionWinnerPrices => 'Winning price ranges';
@@ -1911,7 +1820,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sectionTopWinners => 'Top winning companies';
 
   @override
-  String get allCategories => 'All categories';
+  String get allCategories => 'All fields';
 
   @override
   String get showAll => 'See all';
@@ -2007,7 +1916,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get plansFreeNote =>
-      'A free account shows only the first purchases. All plans, search and following come with the paid plans.';
+      'Without a plan you see only the first purchases. All plans, search and following come with every plan.';
 
   @override
   String get plansFollowedEmpty => 'You are not following anything yet';
@@ -2117,8 +2026,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Neither the same nor a similar purchase by this buyer was found.';
 
   @override
-  String get historyLocked =>
-      'Who won and at what price is shown in the paid plans.';
+  String get historyLocked => 'Who won and at what price opens with a plan.';
 
   @override
   String historyAllTenders(int count) {
@@ -2139,12 +2047,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String contractsFreeNote(int days) {
-    return 'A free account shows the contracts of the last $days days. All of them come with the paid plans.';
+    return 'Without a plan you see the contracts of the last $days days. All of them come with every plan.';
   }
 
   @override
   String get contractsEndingFreeNote =>
-      'A free account shows only the first contracts. The whole list, search and filters come with the paid plans.';
+      'Without a plan you see only the first contracts. The whole list, search and filters come with every plan.';
 
   @override
   String get contractsTotal => 'Number of contracts';
@@ -2287,4 +2195,135 @@ class AppLocalizationsEn extends AppLocalizations {
   String rhythmMonths(int count) {
     return 'about every $count months';
   }
+
+  @override
+  String get trialTitle => 'Free days';
+
+  @override
+  String trialUntil(String date) {
+    return 'Korporativ is open · until $date';
+  }
+
+  @override
+  String get trialButton => 'Choose my plan';
+
+  @override
+  String get trialKept =>
+      'Pay now and your free days are not lost: the days left are added to the plan.';
+
+  @override
+  String get trialLimits =>
+      'Contacts and file downloads are closed in the free days. Contacts open with any plan, files with Pro and Korporativ.';
+
+  @override
+  String daysKept(String date) {
+    return 'Your days left are not lost: the plan will be open until $date.';
+  }
+
+  @override
+  String daysKeptMoney(
+    String from,
+    int left,
+    String plan,
+    int days,
+    String date,
+  ) {
+    return 'Days left of $from: $left, in $plan that is $days. The plan will be open until $date.';
+  }
+
+  @override
+  String payUntil(String date) {
+    return 'The plan will be open until $date.';
+  }
+
+  @override
+  String get teamPlan => 'Your team leader manages the plan.';
+
+  @override
+  String get statFreeValue => '7 days';
+
+  @override
+  String get statFree => 'Free';
+
+  @override
+  String get statCardValue => '0 ₼';
+
+  @override
+  String get statCard => 'No card needed';
+
+  @override
+  String get statFieldsValue => '10 fields';
+
+  @override
+  String get statFields => 'All open';
+
+  @override
+  String get artPrices => 'Winning prices';
+
+  @override
+  String get registerFree => '7 days free, no card needed';
+
+  @override
+  String get stepReview => 'Review';
+
+  @override
+  String get pricingNote =>
+      'The key data is open in every plan. Choose by the number of fields in your e-mails and by files.';
+
+  @override
+  String get planEvery => 'In every plan';
+
+  @override
+  String get planEveryBody =>
+      'Tenders in every field, winning prices, procurement plans, contracts, buyers and competitors, contacts.';
+
+  @override
+  String get planAdvice => 'We recommend';
+
+  @override
+  String featLetters(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'New tender e-mails: $count fields',
+      one: 'New tender e-mails: 1 field',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String featLettersAll(int count) {
+    return 'New tender e-mails: all $count fields';
+  }
+
+  @override
+  String get featAllFields => 'Tenders of every field in the app';
+
+  @override
+  String get featFiles =>
+      'Files for Excel on the site: open tenders, analytics, past tenders with winning prices';
+
+  @override
+  String get featFilesFromPro => 'File downloads start with Pro';
+
+  @override
+  String featTeam(int count) {
+    return 'Shared board for up to $count people, the head included';
+  }
+
+  @override
+  String yearlySaving(String amount) {
+    return 'Save $amount ₼';
+  }
+
+  @override
+  String get channelInfo =>
+      'New tenders in your fields come by e-mail, usually at 11:00 and 14:00.';
+
+  @override
+  String get payOnce =>
+      'The plan does not renew itself, your card is not charged again.';
+
+  @override
+  String get lockedTrialBody => 'Closed in the free days, open in every plan.';
 }

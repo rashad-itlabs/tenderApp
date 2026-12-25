@@ -222,9 +222,9 @@ class _Slide extends StatelessWidget {
             const SizedBox(height: 18),
             Row(
               children: [
-                _Stat(value: '3,100+', label: l10n.statActiveTenders, color: p.textPrimary),
-                _Stat(value: l10n.statAlertSpeedValue, label: l10n.statAlertSpeed, color: p.primary),
-                _Stat(value: '100%', label: l10n.statOfficialData, color: p.success),
+                _Stat(value: l10n.statFreeValue, label: l10n.statFree, color: p.textPrimary),
+                _Stat(value: l10n.statCardValue, label: l10n.statCard, color: p.primary),
+                _Stat(value: l10n.statFieldsValue, label: l10n.statFields, color: p.success),
               ],
             ),
           ],

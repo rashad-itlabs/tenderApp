@@ -11,6 +11,8 @@ import '../../../../../core/result/result.dart';
 import '../../../../categories/domain/repositories/category_repository.dart';
 import '../../../../tenders/domain/entities/tender_category.dart';
 import '../../../domain/entities/payment.dart';
+import '../../../domain/entities/plan_terms.dart';
+import '../../../domain/entities/price_seen.dart';
 import '../../../domain/entities/subscription_plan.dart';
 import '../../../domain/repositories/subscription_repository.dart';
 import '../../payment_args.dart';
@@ -32,6 +34,8 @@ class PaymentBloc extends Bloc<PaymentEvent, PaymentState> {
     on<PaymentSubmitted>(_onSubmitted, transformer: droppable());
     on<PaymentCheckoutClosed>(_onCheckoutClosed, transformer: droppable());
     _changes = _categories.changes.listen((_) => add(const _PaymentCategoriesChanged()));
+    // Ödəniş addımı açıldı: cavabı gözlənilmir.
+    _subscriptions.track(PriceSeen.payment(args.plan, args.period));
   }
 
   /// Bank "uğurlu" qaytarandan sonra serverin təsdiqi bir neçə saniyə gecikə bilər.
@@ -46,7 +50,8 @@ class PaymentBloc extends Bloc<PaymentEvent, PaymentState> {
 
   Future<void> _onStarted(PaymentStarted event, Emitter<PaymentState> emit) async {
     emit(state.copyWith(status: LoadStatus.loading));
-    final (plans, watched) = await (_subscriptions.getPlans(), _categories.getWatched()).wait;
+    final (plans, watched, terms) =
+        await (_subscriptions.getPlans(), _categories.getWatched(), _subscriptions.getTerms()).wait;
     final plan = plans.valueOrNull?.where((p) => p.code == state.planCode).firstOrNull;
     final failure = plans.failureOrNull ?? watched.failureOrNull;
     if (plan == null || failure != null) {
@@ -57,6 +62,8 @@ class PaymentBloc extends Bloc<PaymentEvent, PaymentState> {
       status: LoadStatus.success,
       plan: plan,
       watched: _ordered(watched.valueOrNull!.codes),
+      // Oxunmasa, bitmə tarixi bugündən sayılır.
+      kept: terms.valueOrNull?.kept(state.planCode, state.period),
     ));
   }
 

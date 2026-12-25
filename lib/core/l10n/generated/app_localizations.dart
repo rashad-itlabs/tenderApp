@@ -109,13 +109,13 @@ abstract class AppLocalizations {
   /// No description provided for @appTagline.
   ///
   /// In az, this message translates to:
-  /// **'AĞILLI TENDER MONİTORİNQİ'**
+  /// **'TENDER, QİYMƏT, PLAN'**
   String get appTagline;
 
   /// No description provided for @liveIntegration.
   ///
   /// In az, this message translates to:
-  /// **'etender.gov.az ilə 24/7 canlı inteqrasiya'**
+  /// **'Dövlət və özəl tenderlər'**
   String get liveIntegration;
 
   /// No description provided for @commonRetry.
@@ -145,7 +145,7 @@ abstract class AppLocalizations {
   /// No description provided for @errSubscriptionRequired.
   ///
   /// In az, this message translates to:
-  /// **'Bu bölmə aktiv paket tələb edir.'**
+  /// **'Bu bölmə paketlə açılır.'**
   String get errSubscriptionRequired;
 
   /// No description provided for @commonSave.
@@ -259,79 +259,79 @@ abstract class AppLocalizations {
   /// No description provided for @onbEyebrow1.
   ///
   /// In az, this message translates to:
-  /// **'etender.gov.az ilə 24/7 inteqrasiya'**
+  /// **'Şirkətlər və fərdi sahibkarlar üçün'**
   String get onbEyebrow1;
 
   /// No description provided for @onbTitle1.
   ///
   /// In az, this message translates to:
-  /// **'Dövlət Satınalmalarında Fürsətləri'**
+  /// **'İlk qələbəniz gücünüz çatan'**
   String get onbTitle1;
 
   /// No description provided for @onbHighlight1.
   ///
   /// In az, this message translates to:
-  /// **'İlk Siz Qazanın'**
+  /// **'tenderdən başlayır'**
   String get onbHighlight1;
 
   /// No description provided for @onbBody1.
   ///
   /// In az, this message translates to:
-  /// **'Sizə uyğun tenderlər dərc olunan kimi E-poçt və WhatsApp ilə anında bildiriş alın.'**
+  /// **'Sahənizin tenderləri, oxşarını kimin neçəyə qazandığı və satınalma planları.'**
   String get onbBody1;
 
   /// No description provided for @onbEyebrow2.
   ///
   /// In az, this message translates to:
-  /// **'Kateqoriya filtri'**
+  /// **'Öz sahəniz'**
   String get onbEyebrow2;
 
   /// No description provided for @onbTitle2.
   ///
   /// In az, this message translates to:
-  /// **'Yalnız Sizə Lazım Olan'**
+  /// **'Sahənizi seçin,'**
   String get onbTitle2;
 
   /// No description provided for @onbHighlight2.
   ///
   /// In az, this message translates to:
-  /// **'Tenderləri İzləyin'**
+  /// **'tenderlər e-poçta gəlsin'**
   String get onbHighlight2;
 
   /// No description provided for @onbBody2.
   ///
   /// In az, this message translates to:
-  /// **'Fəaliyyət sahənizə uyğun kateqoriyaları seçin — qalanını sistem özü izləyəcək.'**
+  /// **'Bütün 10 sahə açıqdır. Seçdiyinizin yeni tenderləri həm də e-poçtunuza gəlir.'**
   String get onbBody2;
 
   /// No description provided for @onbEyebrow3.
   ///
   /// In az, this message translates to:
-  /// **'Anında bildiriş'**
+  /// **'Son tarix'**
   String get onbEyebrow3;
 
   /// No description provided for @onbTitle3.
   ///
   /// In az, this message translates to:
-  /// **'Son Müraciət Tarixini'**
+  /// **'Son müraciət tarixini'**
   String get onbTitle3;
 
   /// No description provided for @onbHighlight3.
   ///
   /// In az, this message translates to:
-  /// **'Heç Vaxt Qaçırmayın'**
+  /// **'qaçırmayın'**
   String get onbHighlight3;
 
   /// No description provided for @onbBody3.
   ///
   /// In az, this message translates to:
-  /// **'Təcili tenderlər, rəsmi sənəd linkləri və geri sayım — hamısı bir tətbiqdə.'**
+  /// **'Tenderi yadda saxlayın: son tarix yaxınlaşanda e-poçtunuza yazacağıq.'**
   String get onbBody3;
 
   /// No description provided for @onbStart.
   ///
   /// In az, this message translates to:
-  /// **'Başlayaq'**
+  /// **'7 gün pulsuz sınayın'**
   String get onbStart;
 
   /// No description provided for @onbHaveAccount.
@@ -346,59 +346,29 @@ abstract class AppLocalizations {
   /// **'Daxil ol'**
   String get onbLogin;
 
-  /// No description provided for @statActiveTenders.
-  ///
-  /// In az, this message translates to:
-  /// **'Aktiv Tender'**
-  String get statActiveTenders;
-
-  /// No description provided for @statAlertSpeedValue.
-  ///
-  /// In az, this message translates to:
-  /// **'< 15 dəq'**
-  String get statAlertSpeedValue;
-
-  /// No description provided for @statAlertSpeed.
-  ///
-  /// In az, this message translates to:
-  /// **'Xəbərdarlıq'**
-  String get statAlertSpeed;
-
-  /// No description provided for @statOfficialData.
-  ///
-  /// In az, this message translates to:
-  /// **'Rəsmi Məlumat'**
-  String get statOfficialData;
-
   /// No description provided for @artLiveTenders.
   ///
   /// In az, this message translates to:
-  /// **'Canlı Tenderlər'**
+  /// **'Yeni tenderlər'**
   String get artLiveTenders;
 
   /// No description provided for @artNotifTitle.
   ///
   /// In az, this message translates to:
-  /// **'Tender.az Bildiriş'**
+  /// **'Tender.az məktubu'**
   String get artNotifTitle;
 
   /// No description provided for @artNotifMeta.
   ///
   /// In az, this message translates to:
-  /// **'E-poçt • İndi'**
+  /// **'E-poçt • nümunə'**
   String get artNotifMeta;
 
   /// No description provided for @artNewTender.
   ///
   /// In az, this message translates to:
-  /// **'YENİ TENDER ELANI!'**
+  /// **'YENİ TENDER'**
   String get artNewTender;
-
-  /// No description provided for @artOfficialPortal.
-  ///
-  /// In az, this message translates to:
-  /// **'Rəsmi Dövlət Portalı'**
-  String get artOfficialPortal;
 
   /// No description provided for @artSampleTender.
   ///
@@ -409,7 +379,7 @@ abstract class AppLocalizations {
   /// No description provided for @artSampleOrg.
   ///
   /// In az, this message translates to:
-  /// **'Təşkilat: İcra Hakimiyyəti'**
+  /// **'Sifarişçi: İcra Hakimiyyəti'**
   String get artSampleOrg;
 
   /// No description provided for @artUrgent.
@@ -433,13 +403,13 @@ abstract class AppLocalizations {
   /// No description provided for @loginTitle.
   ///
   /// In az, this message translates to:
-  /// **'Hesaba Daxil Olun'**
+  /// **'Hesaba daxil olun'**
   String get loginTitle;
 
   /// No description provided for @loginSubtitle.
   ///
   /// In az, this message translates to:
-  /// **'Dövlət satınalmaları monitorinq kabinetinizə daxil olun'**
+  /// **'Tenderlər, qiymətlər və planlar kabinetinizdədir'**
   String get loginSubtitle;
 
   /// No description provided for @fieldEmail.
@@ -511,7 +481,7 @@ abstract class AppLocalizations {
   /// No description provided for @registerLink.
   ///
   /// In az, this message translates to:
-  /// **'Qeydiyyatdan Keç'**
+  /// **'7 gün pulsuz sınayın'**
   String get registerLink;
 
   /// No description provided for @secureNote.
@@ -586,12 +556,6 @@ abstract class AppLocalizations {
   /// **'Təsdiq'**
   String get stepVerify;
 
-  /// No description provided for @stepPayment.
-  ///
-  /// In az, this message translates to:
-  /// **'Ödəniş'**
-  String get stepPayment;
-
   /// No description provided for @fieldFullName.
   ///
   /// In az, this message translates to:
@@ -601,7 +565,7 @@ abstract class AppLocalizations {
   /// No description provided for @fullNameHint.
   ///
   /// In az, this message translates to:
-  /// **'Rashad Aliyev'**
+  /// **'Əli Məmmədov'**
   String get fullNameHint;
 
   /// No description provided for @fieldVoen.
@@ -649,7 +613,7 @@ abstract class AppLocalizations {
   /// No description provided for @fieldPhone.
   ///
   /// In az, this message translates to:
-  /// **'Mobil nömrə (SMS OTP)'**
+  /// **'Mobil nömrə (SMS kodu)'**
   String get fieldPhone;
 
   /// No description provided for @phoneHint.
@@ -679,13 +643,13 @@ abstract class AppLocalizations {
   /// No description provided for @registerNoteTitle.
   ///
   /// In az, this message translates to:
-  /// **'Rəsmi VÖEN və 2 addımlı təsdiq'**
+  /// **'VÖEN nə üçün lazımdır'**
   String get registerNoteTitle;
 
   /// No description provided for @registerNoteBody.
   ///
   /// In az, this message translates to:
-  /// **'VÖEN Vergi bazasından real vaxtda yoxlanılır, sonra SMS və e-poçt təsdiqi tələb olunur.'**
+  /// **'Profilinizi yoxlamaq üçün. Şirkətin adını özümüz tapırıq. Bu addımda ödəniş yoxdur.'**
   String get registerNoteBody;
 
   /// No description provided for @registerButton.
@@ -715,7 +679,7 @@ abstract class AppLocalizations {
   /// No description provided for @smsCardTitle.
   ///
   /// In az, this message translates to:
-  /// **'Mobil Nömrə (SMS OTP)'**
+  /// **'Mobil nömrə'**
   String get smsCardTitle;
 
   /// No description provided for @emailCardTitle.
@@ -817,7 +781,7 @@ abstract class AppLocalizations {
   /// No description provided for @verifyInfo.
   ///
   /// In az, this message translates to:
-  /// **'Hər iki təsdiqdən sonra profiliniz əməkdaşlarımız tərəfindən yoxlanılır (adətən 1 iş saatı).'**
+  /// **'Sonra profilinizi yoxlayırıq, adətən bir gün ərzində. Təsdiqdən sonra 7 gün pulsuzdur.'**
   String get verifyInfo;
 
   /// No description provided for @verifyContinue.
@@ -829,13 +793,13 @@ abstract class AppLocalizations {
   /// No description provided for @approvalPendingTitle.
   ///
   /// In az, this message translates to:
-  /// **'Profiliniz yoxlanılır'**
+  /// **'Profilinizi yoxlayırıq'**
   String get approvalPendingTitle;
 
   /// No description provided for @approvalPendingBody.
   ///
   /// In az, this message translates to:
-  /// **'E-poçt və telefon təsdiqləndi. Əməkdaşlarımız profilinizi yoxlayan kimi daxil ola biləcəksiniz — nəticəni e-poçtla bildirəcəyik.'**
+  /// **'E-poçtunuz və nömrəniz təsdiqləndi. Cavab e-poçt və SMS ilə gələcək, adətən bir gün ərzində. Təsdiqdən sonra 7 gün pulsuz istifadə edirsiniz.'**
   String get approvalPendingBody;
 
   /// No description provided for @welcomeBack.
@@ -871,7 +835,7 @@ abstract class AppLocalizations {
   /// No description provided for @planPackage.
   ///
   /// In az, this message translates to:
-  /// **'{plan} paket'**
+  /// **'{plan} paketi'**
   String planPackage(String plan);
 
   /// No description provided for @daysLeft.
@@ -889,19 +853,19 @@ abstract class AppLocalizations {
   /// No description provided for @recommendedTenders.
   ///
   /// In az, this message translates to:
-  /// **'Sizə Uyğun Son Tenderlər'**
+  /// **'Sizə uyğun son tenderlər'**
   String get recommendedTenders;
 
   /// No description provided for @noSubscription.
   ///
   /// In az, this message translates to:
-  /// **'Aktiv paket yoxdur'**
+  /// **'Paket seçilməyib'**
   String get noSubscription;
 
   /// No description provided for @noSubscriptionHint.
   ///
   /// In az, this message translates to:
-  /// **'Bildiriş almaq üçün paket seçin'**
+  /// **'Tenderlər və qiymətlər paketlə açılır'**
   String get noSubscriptionHint;
 
   /// No description provided for @choosePlan.
@@ -913,13 +877,13 @@ abstract class AppLocalizations {
   /// No description provided for @lockedTitle.
   ///
   /// In az, this message translates to:
-  /// **'Aktiv paket tələb olunur'**
+  /// **'Bu bölmə paketlə açılır'**
   String get lockedTitle;
 
   /// No description provided for @lockedBody.
   ///
   /// In az, this message translates to:
-  /// **'Tenderlərin siyahısı və təfərrüatları paket aktiv olanda açılır.'**
+  /// **'Hər üç paketdə açıqdır: tenderlər, qaliblərin qiymətləri, satınalma planları.'**
   String get lockedBody;
 
   /// No description provided for @noCategoriesYet.
@@ -937,7 +901,7 @@ abstract class AppLocalizations {
   /// No description provided for @estimatedBudget.
   ///
   /// In az, this message translates to:
-  /// **'Ehtimal olunan büdcə'**
+  /// **'Ehtimal olunan qiymət'**
   String get estimatedBudget;
 
   /// No description provided for @deadline.
@@ -973,13 +937,13 @@ abstract class AppLocalizations {
   /// No description provided for @liveTenders.
   ///
   /// In az, this message translates to:
-  /// **'Canlı Tenderlər'**
+  /// **'Açıq tenderlər'**
   String get liveTenders;
 
   /// No description provided for @syncedAgo.
   ///
   /// In az, this message translates to:
-  /// **'etender.gov.az ilə sinxron · {minutes} dəq əvvəl'**
+  /// **'etender.gov.az yoxlanıldı · {minutes} dəq əvvəl'**
   String syncedAgo(int minutes);
 
   /// No description provided for @tenderSearchHint.
@@ -1027,7 +991,7 @@ abstract class AppLocalizations {
   /// No description provided for @quickWithBudget.
   ///
   /// In az, this message translates to:
-  /// **'Büdcəli'**
+  /// **'Qiyməti olan'**
   String get quickWithBudget;
 
   /// No description provided for @sortTitle.
@@ -1051,13 +1015,13 @@ abstract class AppLocalizations {
   /// No description provided for @sortBudgetDesc.
   ///
   /// In az, this message translates to:
-  /// **'Büdcə (yüksəkdən)'**
+  /// **'Qiymət (yüksəkdən)'**
   String get sortBudgetDesc;
 
   /// No description provided for @sortBudgetAsc.
   ///
   /// In az, this message translates to:
-  /// **'Büdcə (aşağıdan)'**
+  /// **'Qiymət (aşağıdan)'**
   String get sortBudgetAsc;
 
   /// No description provided for @sortOldest.
@@ -1159,7 +1123,7 @@ abstract class AppLocalizations {
   /// No description provided for @filterBudget.
   ///
   /// In az, this message translates to:
-  /// **'Ehtimal olunan büdcə'**
+  /// **'Ehtimal olunan qiymət'**
   String get filterBudget;
 
   /// No description provided for @filterType.
@@ -1357,7 +1321,7 @@ abstract class AppLocalizations {
   /// No description provided for @openOnPortal.
   ///
   /// In az, this message translates to:
-  /// **'Rəsmi portalda aç'**
+  /// **'Portalda aç'**
   String get openOnPortal;
 
   /// No description provided for @openSource.
@@ -1417,7 +1381,7 @@ abstract class AppLocalizations {
   /// No description provided for @moreLots.
   ///
   /// In az, this message translates to:
-  /// **'{count, plural, other{Daha {count} lot rəsmi portaldadır}}'**
+  /// **'{count, plural, other{Daha {count} lot portaldadır}}'**
   String moreLots(int count);
 
   /// No description provided for @contactsTitle.
@@ -1651,7 +1615,7 @@ abstract class AppLocalizations {
   /// No description provided for @helpBody.
   ///
   /// In az, this message translates to:
-  /// **'Sorğunu göndərin — mütəxəssisimiz sizinlə əlaqə saxlayacaq: {contact}'**
+  /// **'Nə lazım olduğunu yazın, cavabı bura göndərəcəyik: {contact}'**
   String helpBody(String contact);
 
   /// No description provided for @helpNote.
@@ -1759,7 +1723,7 @@ abstract class AppLocalizations {
   /// No description provided for @kickerSubscription.
   ///
   /// In az, this message translates to:
-  /// **'ABUNƏLİK'**
+  /// **'PAKET'**
   String get kickerSubscription;
 
   /// No description provided for @kickerProfile.
@@ -1789,7 +1753,7 @@ abstract class AppLocalizations {
   /// No description provided for @notifSubscriptionTitle.
   ///
   /// In az, this message translates to:
-  /// **'{plan} paketiniz aktivləşdirildi'**
+  /// **'{plan} paketiniz açıldı'**
   String notifSubscriptionTitle(String plan);
 
   /// No description provided for @planEndsOn.
@@ -1801,13 +1765,13 @@ abstract class AppLocalizations {
   /// No description provided for @notifProfileTitle.
   ///
   /// In az, this message translates to:
-  /// **'Profiliniz əməkdaşlarımız tərəfindən təsdiqləndi'**
+  /// **'Profiliniz təsdiqləndi'**
   String get notifProfileTitle;
 
   /// No description provided for @notifProfileBody.
   ///
   /// In az, this message translates to:
-  /// **'İndi kateqoriya seçə bilərsiniz'**
+  /// **'Sahənizi seçin, tenderlər e-poçta gəlsin'**
   String get notifProfileBody;
 
   /// No description provided for @deadlineAt.
@@ -1821,12 +1785,6 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'E-poçt'**
   String get channelEmail;
-
-  /// No description provided for @channelWhatsapp.
-  ///
-  /// In az, this message translates to:
-  /// **'WhatsApp'**
-  String get channelWhatsapp;
 
   /// No description provided for @minutesAgo.
   ///
@@ -1849,7 +1807,7 @@ abstract class AppLocalizations {
   /// No description provided for @emptyNotificationsHint.
   ///
   /// In az, this message translates to:
-  /// **'Yeni tenderlər dərc olunduqda burada görünəcək'**
+  /// **'Yeni tenderlər dərc olunduqdan sonra burada görünəcək'**
   String get emptyNotificationsHint;
 
   /// No description provided for @savedTitle.
@@ -1873,19 +1831,19 @@ abstract class AppLocalizations {
   /// No description provided for @watchedCategories.
   ///
   /// In az, this message translates to:
-  /// **'İzlənən Kateqoriyalar'**
+  /// **'İzlənən kateqoriyalar'**
   String get watchedCategories;
 
   /// No description provided for @planCategoryLimit.
   ///
   /// In az, this message translates to:
-  /// **'{limit, plural, other{{limit} kateqoriyaya qədər seçə bilərsiniz}}'**
+  /// **'{limit, plural, other{Məktublar üçün {limit} sahəyə qədər seçin}}'**
   String planCategoryLimit(int limit);
 
   /// No description provided for @unlimitedCategoriesHint.
   ///
   /// In az, this message translates to:
-  /// **'Limitsiz kateqoriya seçə bilərsiniz'**
+  /// **'Məktublar üçün bütün sahələri seçə bilərsiniz'**
   String get unlimitedCategoriesHint;
 
   /// No description provided for @categoriesTitle.
@@ -1897,7 +1855,7 @@ abstract class AppLocalizations {
   /// No description provided for @unlimitedChoice.
   ///
   /// In az, this message translates to:
-  /// **'Limitsiz seçim →'**
+  /// **'Bütün sahələr →'**
   String get unlimitedChoice;
 
   /// No description provided for @saveCategories.
@@ -1909,7 +1867,7 @@ abstract class AppLocalizations {
   /// No description provided for @categoryLimitReached.
   ///
   /// In az, this message translates to:
-  /// **'Paketinizin limiti dolub. Limitsiz seçim üçün Korporativ paketə keçin.'**
+  /// **'Paketinizdə məktub sahələri dolub. Pro paketində 3, Korporativ paketində bütün sahələr.'**
   String get categoryLimitReached;
 
   /// No description provided for @categoriesSaved.
@@ -1921,19 +1879,19 @@ abstract class AppLocalizations {
   /// No description provided for @pricingTitle.
   ///
   /// In az, this message translates to:
-  /// **'Abunəlik Paketləri'**
+  /// **'Paketlər'**
   String get pricingTitle;
 
   /// No description provided for @pricingEyebrow.
   ///
   /// In az, this message translates to:
-  /// **'Şəffaf qiymətlər'**
+  /// **'Avtomatik uzadılmır'**
   String get pricingEyebrow;
 
   /// No description provided for @pricingHeadline.
   ///
   /// In az, this message translates to:
-  /// **'Aylıq və İllik Abunəlik Paketləri'**
+  /// **'Qiymətləri bilərək təklif verin'**
   String get pricingHeadline;
 
   /// No description provided for @billingMonthly.
@@ -1948,28 +1906,16 @@ abstract class AppLocalizations {
   /// **'İllik Ödəniş'**
   String get billingYearly;
 
-  /// No description provided for @discountBadge.
-  ///
-  /// In az, this message translates to:
-  /// **'Endirimli'**
-  String get discountBadge;
-
-  /// No description provided for @mostPopular.
-  ///
-  /// In az, this message translates to:
-  /// **'ƏN ÇOX SEÇİLƏN'**
-  String get mostPopular;
-
   /// No description provided for @planStarter.
   ///
   /// In az, this message translates to:
-  /// **'Başlanğıc'**
+  /// **'Starter'**
   String get planStarter;
 
   /// No description provided for @planPro.
   ///
   /// In az, this message translates to:
-  /// **'Peşəkar'**
+  /// **'Pro'**
   String get planPro;
 
   /// No description provided for @planEnterprise.
@@ -1981,19 +1927,19 @@ abstract class AppLocalizations {
   /// No description provided for @planStarterDesc.
   ///
   /// In az, this message translates to:
-  /// **'Fərdi sahibkarlar və kiçik şirkətlər'**
+  /// **'İlk qələbəsinə hazırlaşan şirkət üçün'**
   String get planStarterDesc;
 
   /// No description provided for @planProDesc.
   ///
   /// In az, this message translates to:
-  /// **'Orta biznes və aktiv tender iştirakçıları'**
+  /// **'Hər ay təklif verən şirkət üçün'**
   String get planProDesc;
 
   /// No description provided for @planEnterpriseDesc.
   ///
   /// In az, this message translates to:
-  /// **'Böyük şirkətlər və tender şöbələri'**
+  /// **'Çox sahədə işləyən şirkət üçün'**
   String get planEnterpriseDesc;
 
   /// No description provided for @perMonth.
@@ -2014,88 +1960,16 @@ abstract class AppLocalizations {
   /// **'İllik ödənişdə ayı {price} ₼-ə düşür'**
   String yearlyMonthlyEquivalent(String price);
 
-  /// No description provided for @featEmailAddresses.
-  ///
-  /// In az, this message translates to:
-  /// **'{count, plural, other{{count} e-poçt bildiriş ünvanı}}'**
-  String featEmailAddresses(int count);
-
-  /// No description provided for @featTeamEmails.
-  ///
-  /// In az, this message translates to:
-  /// **'{count, plural, other{Komandanız üçün {count} e-poçt ünvanı}}'**
-  String featTeamEmails(int count);
-
-  /// No description provided for @featDailyCheck.
-  ///
-  /// In az, this message translates to:
-  /// **'Gündəlik fasiləsiz yoxlama'**
-  String get featDailyCheck;
-
-  /// No description provided for @featFastCheck.
-  ///
-  /// In az, this message translates to:
-  /// **'Hər {minutes} dəqiqədən bir sürətli yoxlama'**
-  String featFastCheck(int minutes);
-
-  /// No description provided for @featUnlimitedEmails.
-  ///
-  /// In az, this message translates to:
-  /// **'Limitsiz e-poçt bildirişləri'**
-  String get featUnlimitedEmails;
-
-  /// No description provided for @featCategories.
-  ///
-  /// In az, this message translates to:
-  /// **'{count, plural, other{{count} kateqoriya seçimi}}'**
-  String featCategories(int count);
-
-  /// No description provided for @featUnlimitedCategories.
-  ///
-  /// In az, this message translates to:
-  /// **'Limitsiz kateqoriya seçimi'**
-  String get featUnlimitedCategories;
-
-  /// No description provided for @featDirectLinks.
-  ///
-  /// In az, this message translates to:
-  /// **'Tenderə birbaşa keçid linkləri'**
-  String get featDirectLinks;
-
-  /// No description provided for @featExport.
-  ///
-  /// In az, this message translates to:
-  /// **'Excel / CSV ixrac imkanı'**
-  String get featExport;
-
-  /// No description provided for @featArchive.
-  ///
-  /// In az, this message translates to:
-  /// **'Tarixi tender arxivi (3000+ müsabiqə)'**
-  String get featArchive;
-
-  /// No description provided for @featWhatsapp.
-  ///
-  /// In az, this message translates to:
-  /// **'Anında WhatsApp + E-poçt bildirişləri'**
-  String get featWhatsapp;
-
-  /// No description provided for @featManager.
-  ///
-  /// In az, this message translates to:
-  /// **'Şəxsi menecer və 24/7 dəstək'**
-  String get featManager;
-
   /// No description provided for @subscribeMonthly.
   ///
   /// In az, this message translates to:
-  /// **'1 Aylıq Abunə Ol'**
+  /// **'1 aylıq paketi seç'**
   String get subscribeMonthly;
 
   /// No description provided for @subscribeYearly.
   ///
   /// In az, this message translates to:
-  /// **'1 İllik Abunə Ol'**
+  /// **'1 illik paketi seç'**
   String get subscribeYearly;
 
   /// No description provided for @currentPlanBadge.
@@ -2103,6 +1977,12 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Cari paket'**
   String get currentPlanBadge;
+
+  /// No description provided for @renewPlan.
+  ///
+  /// In az, this message translates to:
+  /// **'Paketimi uzadım'**
+  String get renewPlan;
 
   /// No description provided for @paymentTitle.
   ///
@@ -2125,31 +2005,19 @@ abstract class AppLocalizations {
   /// No description provided for @summaryCategories.
   ///
   /// In az, this message translates to:
-  /// **'Kateqoriyalar'**
+  /// **'Məktub sahələri'**
   String get summaryCategories;
 
   /// No description provided for @summaryChannel.
   ///
   /// In az, this message translates to:
-  /// **'Bildiriş kanalı'**
+  /// **'Yeni tenderlər'**
   String get summaryChannel;
-
-  /// No description provided for @channelEmailUnlimited.
-  ///
-  /// In az, this message translates to:
-  /// **'E-poçt · limitsiz'**
-  String get channelEmailUnlimited;
-
-  /// No description provided for @channelEmailWhatsapp.
-  ///
-  /// In az, this message translates to:
-  /// **'E-poçt + WhatsApp'**
-  String get channelEmailWhatsapp;
 
   /// No description provided for @channelEmailOnly.
   ///
   /// In az, this message translates to:
-  /// **'E-poçt'**
+  /// **'E-poçt ilə'**
   String get channelEmailOnly;
 
   /// No description provided for @paymentMethod.
@@ -2197,7 +2065,7 @@ abstract class AppLocalizations {
   /// No description provided for @paymentPending.
   ///
   /// In az, this message translates to:
-  /// **'Ödəniş hələ təsdiqlənməyib. Təsdiqlənən kimi paket aktiv olacaq.'**
+  /// **'Ödəniş hələ təsdiqlənməyib. Təsdiqdən sonra paket açılacaq.'**
   String get paymentPending;
 
   /// No description provided for @paymentStatusCompleted.
@@ -2257,7 +2125,7 @@ abstract class AppLocalizations {
   /// No description provided for @paymentSuccess.
   ///
   /// In az, this message translates to:
-  /// **'Ödəniş uğurla tamamlandı. Paketiniz aktivdir!'**
+  /// **'Ödəniş qəbul edildi, paketiniz açıqdır.'**
   String get paymentSuccess;
 
   /// No description provided for @errPaymentDeclined.
@@ -2299,7 +2167,7 @@ abstract class AppLocalizations {
   /// No description provided for @upgradePlan.
   ///
   /// In az, this message translates to:
-  /// **'Paketi yüksəlt'**
+  /// **'Paketi uzat və ya dəyiş'**
   String get upgradePlan;
 
   /// No description provided for @statNotifications.
@@ -2527,7 +2395,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqHeadline.
   ///
   /// In az, this message translates to:
-  /// **'Tez-tez Verilən Suallar'**
+  /// **'Tez-tez verilən suallar'**
   String get faqHeadline;
 
   /// No description provided for @faqTopicNotifications.
@@ -2563,14 +2431,8 @@ abstract class AppLocalizations {
   /// No description provided for @faqHelpBody.
   ///
   /// In az, this message translates to:
-  /// **'Komandamız 15 dəqiqə ərzində cavab verir'**
+  /// **'info@tender.az ünvanına yazın, cavab e-poçtunuza gələcək'**
   String get faqHelpBody;
-
-  /// No description provided for @faqWhatsapp.
-  ///
-  /// In az, this message translates to:
-  /// **'WhatsApp'**
-  String get faqWhatsapp;
 
   /// No description provided for @faqEmail.
   ///
@@ -2641,7 +2503,7 @@ abstract class AppLocalizations {
   /// No description provided for @intelFreeNote.
   ///
   /// In az, this message translates to:
-  /// **'Pulsuz hesabda son {days} günün nəticələri göstərilir. Bütün tarixçə və şirkət izləmə ödənişli paketlərdədir.'**
+  /// **'Paketsiz son {days} günün nəticələri görünür. Bütün tarixçə və şirkətləri izləmək hər üç paketdə var.'**
   String intelFreeNote(int days);
 
   /// No description provided for @intelSource.
@@ -2671,7 +2533,7 @@ abstract class AppLocalizations {
   /// No description provided for @intelNoResultsFree.
   ///
   /// In az, this message translates to:
-  /// **'Daha əvvəlki nəticələr ödənişli paketlərdə görünür.'**
+  /// **'Daha əvvəlki nəticələr paketlə açılır.'**
   String get intelNoResultsFree;
 
   /// No description provided for @periodAll.
@@ -3193,7 +3055,7 @@ abstract class AppLocalizations {
   /// No description provided for @openTendersLocked.
   ///
   /// In az, this message translates to:
-  /// **'Açıq tenderlərin siyahısı ödənişli paketlərdə görünür.'**
+  /// **'Açıq tenderlərin siyahısı paketlə açılır.'**
   String get openTendersLocked;
 
   /// No description provided for @sectionFields.
@@ -3373,7 +3235,7 @@ abstract class AppLocalizations {
   /// No description provided for @plansFreeNote.
   ///
   /// In az, this message translates to:
-  /// **'Pulsuz hesabda yalnız ilk satınalmalar göstərilir. Bütün planlar, axtarış və izləmə ödənişli paketlərdədir.'**
+  /// **'Paketsiz yalnız ilk satınalmalar görünür. Bütün planlar, axtarış və izləmə hər üç paketdə var.'**
   String get plansFreeNote;
 
   /// No description provided for @plansFollowedEmpty.
@@ -3565,7 +3427,7 @@ abstract class AppLocalizations {
   /// No description provided for @historyLocked.
   ///
   /// In az, this message translates to:
-  /// **'Kim qazanıb və hansı qiymətə: ödənişli paketlərdə görünür.'**
+  /// **'Kimin neçəyə qazandığı paketlə açılır.'**
   String get historyLocked;
 
   /// No description provided for @historyAllTenders.
@@ -3601,13 +3463,13 @@ abstract class AppLocalizations {
   /// No description provided for @contractsFreeNote.
   ///
   /// In az, this message translates to:
-  /// **'Pulsuz hesabda son {days} günün müqavilələri göstərilir. Hamısı ödənişli paketlərdədir.'**
+  /// **'Paketsiz son {days} günün müqavilələri görünür. Hamısı hər üç paketdə açıqdır.'**
   String contractsFreeNote(int days);
 
   /// No description provided for @contractsEndingFreeNote.
   ///
   /// In az, this message translates to:
-  /// **'Pulsuz hesabda yalnız ilk müqavilələr göstərilir. Bütün siyahı, axtarış və filtrlər ödənişli paketlərdədir.'**
+  /// **'Paketsiz yalnız ilk müqavilələr görünür. Bütün siyahı, axtarış və filtrlər hər üç paketdə var.'**
   String get contractsEndingFreeNote;
 
   /// No description provided for @contractsTotal.
@@ -3819,6 +3681,204 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'təxminən {count} aydan bir'**
   String rhythmMonths(int count);
+
+  /// No description provided for @trialTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Pulsuz günlər'**
+  String get trialTitle;
+
+  /// No description provided for @trialUntil.
+  ///
+  /// In az, this message translates to:
+  /// **'Korporativ açıqdır · {date} tarixinədək'**
+  String trialUntil(String date);
+
+  /// No description provided for @trialButton.
+  ///
+  /// In az, this message translates to:
+  /// **'Paketimi seçim'**
+  String get trialButton;
+
+  /// No description provided for @trialKept.
+  ///
+  /// In az, this message translates to:
+  /// **'İndi ödəsəniz, pulsuz günləriniz itmir: qalan günlər paketə əlavə olunur.'**
+  String get trialKept;
+
+  /// No description provided for @trialLimits.
+  ///
+  /// In az, this message translates to:
+  /// **'Pulsuz günlərdə «Əlaqələr» və fayl yükləmək bağlıdır. Əlaqələr hər paketdə, fayllar Pro və Korporativ paketlərində açılır.'**
+  String get trialLimits;
+
+  /// No description provided for @daysKept.
+  ///
+  /// In az, this message translates to:
+  /// **'Qalan günləriniz itmir: paket {date} tarixinə qədər açıq olacaq.'**
+  String daysKept(String date);
+
+  /// No description provided for @daysKeptMoney.
+  ///
+  /// In az, this message translates to:
+  /// **'{from} paketindən {left} gün qalıb, bu, {plan} paketində {days} gündür. Paket {date} tarixinə qədər açıq olacaq.'**
+  String daysKeptMoney(
+    String from,
+    int left,
+    String plan,
+    int days,
+    String date,
+  );
+
+  /// No description provided for @payUntil.
+  ///
+  /// In az, this message translates to:
+  /// **'Paket {date} tarixinə qədər açıq olacaq.'**
+  String payUntil(String date);
+
+  /// No description provided for @teamPlan.
+  ///
+  /// In az, this message translates to:
+  /// **'Paketi komandanın rəhbəri idarə edir.'**
+  String get teamPlan;
+
+  /// No description provided for @statFreeValue.
+  ///
+  /// In az, this message translates to:
+  /// **'7 gün'**
+  String get statFreeValue;
+
+  /// No description provided for @statFree.
+  ///
+  /// In az, this message translates to:
+  /// **'Pulsuz'**
+  String get statFree;
+
+  /// No description provided for @statCardValue.
+  ///
+  /// In az, this message translates to:
+  /// **'0 ₼'**
+  String get statCardValue;
+
+  /// No description provided for @statCard.
+  ///
+  /// In az, this message translates to:
+  /// **'Kart lazım deyil'**
+  String get statCard;
+
+  /// No description provided for @statFieldsValue.
+  ///
+  /// In az, this message translates to:
+  /// **'10 sahə'**
+  String get statFieldsValue;
+
+  /// No description provided for @statFields.
+  ///
+  /// In az, this message translates to:
+  /// **'Hamısı açıqdır'**
+  String get statFields;
+
+  /// No description provided for @artPrices.
+  ///
+  /// In az, this message translates to:
+  /// **'Qaliblərin qiymətləri'**
+  String get artPrices;
+
+  /// No description provided for @registerFree.
+  ///
+  /// In az, this message translates to:
+  /// **'7 gün pulsuz, kart lazım deyil'**
+  String get registerFree;
+
+  /// No description provided for @stepReview.
+  ///
+  /// In az, this message translates to:
+  /// **'Yoxlama'**
+  String get stepReview;
+
+  /// No description provided for @pricingNote.
+  ///
+  /// In az, this message translates to:
+  /// **'Ən vacib məlumat hər üç paketdə açıqdır. Paketi neçə sahə üzrə məktub alacağınıza və fayl lazım olub-olmadığına görə seçin.'**
+  String get pricingNote;
+
+  /// No description provided for @planEvery.
+  ///
+  /// In az, this message translates to:
+  /// **'Hər üç paketdə var'**
+  String get planEvery;
+
+  /// No description provided for @planEveryBody.
+  ///
+  /// In az, this message translates to:
+  /// **'Bütün sahələrin tenderləri, qaliblərin qiymətləri, satınalma planları, müqavilələr, sifarişçilər və rəqiblər, əlaqələr.'**
+  String get planEveryBody;
+
+  /// No description provided for @planAdvice.
+  ///
+  /// In az, this message translates to:
+  /// **'Tövsiyə edirik'**
+  String get planAdvice;
+
+  /// No description provided for @featLetters.
+  ///
+  /// In az, this message translates to:
+  /// **'Yeni tender məktubları: {count} sahə'**
+  String featLetters(int count);
+
+  /// No description provided for @featLettersAll.
+  ///
+  /// In az, this message translates to:
+  /// **'Yeni tender məktubları: bütün {count} sahə'**
+  String featLettersAll(int count);
+
+  /// No description provided for @featAllFields.
+  ///
+  /// In az, this message translates to:
+  /// **'Tətbiqdə bütün sahələrin tenderləri'**
+  String get featAllFields;
+
+  /// No description provided for @featFiles.
+  ///
+  /// In az, this message translates to:
+  /// **'Saytda Excel üçün fayllar: açıq tenderlər, analitika, keçmiş tenderlər qaliblərin qiymətləri ilə'**
+  String get featFiles;
+
+  /// No description provided for @featFilesFromPro.
+  ///
+  /// In az, this message translates to:
+  /// **'Fayl yükləmək Pro paketindən başlayır'**
+  String get featFilesFromPro;
+
+  /// No description provided for @featTeam.
+  ///
+  /// In az, this message translates to:
+  /// **'{count} nəfərə qədər ümumi panel'**
+  String featTeam(int count);
+
+  /// No description provided for @yearlySaving.
+  ///
+  /// In az, this message translates to:
+  /// **'{amount} ₼ qənaət'**
+  String yearlySaving(String amount);
+
+  /// No description provided for @channelInfo.
+  ///
+  /// In az, this message translates to:
+  /// **'Seçdiyiniz sahələrin yeni tenderləri e-poçtunuza gəlir, adətən saat 11:00 və 14:00-da.'**
+  String get channelInfo;
+
+  /// No description provided for @payOnce.
+  ///
+  /// In az, this message translates to:
+  /// **'Paket avtomatik uzadılmır, kartdan təkrar pul tutulmur.'**
+  String get payOnce;
+
+  /// No description provided for @lockedTrialBody.
+  ///
+  /// In az, this message translates to:
+  /// **'Pulsuz günlərdə bağlıdır, hər üç paketdə açıqdır.'**
+  String get lockedTrialBody;
 }
 
 class _AppLocalizationsDelegate

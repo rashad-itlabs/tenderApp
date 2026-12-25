@@ -17,6 +17,7 @@ final class PaymentState extends Equatable {
     required this.period,
     this.status = LoadStatus.initial,
     this.plan,
+    this.kept,
     this.watched = const [],
     this.method = PaymentMethod.bankCard,
     this.submitStatus = FormStatus.initial,
@@ -30,6 +31,9 @@ final class PaymentState extends Equatable {
   final BillingPeriod period;
   final LoadStatus status;
   final SubscriptionPlan? plan;
+
+  /// İndi ödənilsə, qalan günlər necə saxlanır; `null` — saxlanan gün yoxdur.
+  final KeptDays? kept;
   final List<CategoryCode> watched;
   final PaymentMethod method;
   final FormStatus submitStatus;
@@ -45,9 +49,13 @@ final class PaymentState extends Equatable {
   /// Server kateqoriyasız sifariş qəbul etmir.
   bool get needsCategories => watched.isEmpty;
 
+  /// Paket nə vaxta qədər açıq olacaq: qalan günlərlə serverin dediyi, yoxsa bu gündən [period].
+  DateTime endsAt(DateTime now) => kept?.end ?? now.add(period.length);
+
   PaymentState copyWith({
     LoadStatus? status,
     SubscriptionPlan? plan,
+    KeptDays? kept,
     List<CategoryCode>? watched,
     PaymentMethod? method,
     FormStatus? submitStatus,
@@ -61,6 +69,7 @@ final class PaymentState extends Equatable {
       period: period,
       status: status ?? this.status,
       plan: plan ?? this.plan,
+      kept: kept ?? this.kept,
       watched: watched ?? this.watched,
       method: method ?? this.method,
       submitStatus: submitStatus ?? this.submitStatus,
@@ -73,5 +82,5 @@ final class PaymentState extends Equatable {
 
   @override
   List<Object?> get props =>
-      [planCode, period, status, plan, watched, method, submitStatus, order, failure, actionFailure, outcome];
+      [planCode, period, status, plan, kept, watched, method, submitStatus, order, failure, actionFailure, outcome];
 }

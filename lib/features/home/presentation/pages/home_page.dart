@@ -12,6 +12,7 @@ import '../../../../core/extensions/context_x.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_dimens.dart';
 import '../../../../core/theme/app_palette.dart';
+import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/app_chip.dart';
@@ -26,6 +27,7 @@ import '../../../auth/presentation/bloc/auth/auth_bloc.dart';
 import '../../../intel/presentation/bloc/availability/intel_availability_bloc.dart';
 import '../../../notifications/presentation/bloc/notifications_bloc.dart';
 import '../../../subscription/domain/entities/subscription.dart';
+import '../../../subscription/domain/entities/subscription_plan.dart';
 import '../../../subscription/presentation/plan_labels.dart';
 import '../../../subscription/presentation/widgets/locked_view.dart';
 import '../../../tenders/presentation/bloc/tender_list/tender_list_bloc.dart';
@@ -125,7 +127,7 @@ class _HomeView extends StatelessWidget {
                           if (!state.hasData)
                             const AppCard(child: SizedBox(height: 44))
                           else
-                            _SubscriptionCard(subscription: state.subscription),
+                            _SubscriptionCard(subscription: state.subscription, teamMember: state.terms.teamMember),
                           SectionHeader(
                             title: l10n.myCategories,
                             action: l10n.commonEdit,
@@ -257,14 +259,41 @@ class _GlassStat extends StatelessWidget {
 }
 
 class _SubscriptionCard extends StatelessWidget {
-  const _SubscriptionCard({required this.subscription});
+  const _SubscriptionCard({required this.subscription, this.teamMember = false});
 
   final Subscription? subscription;
+
+  /// Paketi komandanın rəhbəri idarə edir: seçmə düyməsi yoxdur.
+  final bool teamMember;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final sub = subscription;
+    if (teamMember) {
+      return AppCard(
+        child: Row(
+          children: [
+            const IconBox(icon: Icons.groups_rounded, size: 46, iconSize: 24),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.planPackage((sub?.plan.code ?? PlanCode.enterprise).fullName(l10n)),
+                    style: context.text.titleSmall,
+                  ),
+                  const SizedBox(height: 2),
+                  Text(l10n.teamPlan, style: context.text.bodySmall),
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+    if (sub != null && sub.isTrial) return _TrialCard(subscription: sub);
     if (sub == null) {
       return AppCard(
         child: Row(
@@ -323,6 +352,54 @@ class _SubscriptionCard extends StatelessWidget {
           ),
           const SizedBox(width: 8),
           Icon(Icons.chevron_right_rounded, color: context.palette.textMuted),
+        ],
+      ),
+    );
+  }
+}
+
+/// Pulsuz günlər: paketin adı və qiyməti yox, son gün və paket seçmə düyməsi.
+class _TrialCard extends StatelessWidget {
+  const _TrialCard({required this.subscription});
+
+  final Subscription subscription;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final sub = subscription;
+    final now = DateTime.now();
+    return AppCard(
+      onTap: () => context.push(AppRoutes.pricing),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              const IconBox(icon: Icons.card_giftcard_rounded, tone: IconTone.success, size: 46, iconSize: 24),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(l10n.trialTitle, style: context.text.titleSmall),
+                    const SizedBox(height: 2),
+                    Text(l10n.trialUntil(Formatters.date(sub.expiresAt)), style: context.text.bodySmall),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              Text(l10n.daysLeft(sub.daysLeft(now)), style: context.text.bodySmall),
+            ],
+          ),
+          const SizedBox(height: 12),
+          AppProgressBar(value: sub.progress(now)),
+          const SizedBox(height: 14),
+          AppButton(
+            label: l10n.trialButton,
+            size: AppButtonSize.medium,
+            onPressed: () => context.push(AppRoutes.pricing),
+          ),
         ],
       ),
     );

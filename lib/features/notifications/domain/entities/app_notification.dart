@@ -17,7 +17,7 @@ enum NotificationType {
   bool get isTenderRelated => this == newTender || this == deadlineSoon || this == deadlineChanged;
 }
 
-enum NotificationChannel { email, whatsapp }
+enum NotificationChannel { email }
 
 /// Bildiriş. Mətnlər tipə görə UI-da lokallaşdırılır; tender adları isə data-dır.
 class AppNotification extends Equatable {

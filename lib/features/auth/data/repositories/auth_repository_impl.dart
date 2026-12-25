@@ -31,6 +31,14 @@ class AuthRepositoryImpl implements AuthRepository {
   /// Təsdiq mərhələsindən sonrakı avtomatik giriş üçün; yalnız yaddaşdadır.
   ({String email, String password, bool remember})? _pending;
 
+  /// Ən yeni `verify_ticket` (qeydiyyatın və ya təsdiqsiz girişin cavabından); yalnız
+  /// yaddaşdadır. Tətbiq yenidən açılıbsa, giriş yenisini gətirir.
+  String? _verifyTicket;
+
+  void _keepTicket(RegistrationTicketModel model) {
+    if (model.verifyTicket case final ticket?) _verifyTicket = ticket;
+  }
+
   @override
   Stream<User?> get userChanges => _controller.stream;
 
@@ -40,6 +48,7 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<void> _openSession(UserModel user, {required bool persist}) async {
     _persist = persist;
     _pending = null;
+    _verifyTicket = null;
     if (persist) {
       await _storage.setString(StorageKeys.user, jsonEncode(user.toJson()));
     } else {
@@ -52,6 +61,7 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<void> _closeSession() async {
     _user = null;
     _pending = null;
+    _verifyTicket = null;
     _controller.add(null);
     await _storage.remove(StorageKeys.user);
     await _tokens.clear();
@@ -96,7 +106,9 @@ class AuthRepositoryImpl implements AuthRepository {
     } on AppException catch (e) {
       switch (e.code) {
         case FailureCode.verificationRequired:
-          final ticket = RegistrationTicketModel.fromLogin(e.data ?? const {}, email: email).toEntity();
+          final model = RegistrationTicketModel.fromLogin(e.data ?? const {}, email: email);
+          _keepTicket(model);
+          final ticket = model.toEntity();
           _pending = (email: ticket.email, password: password, remember: remember);
           return NeedsVerification(ticket);
         case FailureCode.pendingApproval:
@@ -121,22 +133,25 @@ class AuthRepositoryImpl implements AuthRepository {
           phone: p.phone,
           password: p.password,
         );
+        _keepTicket(model);
         final ticket = model.toEntity();
         _pending = (email: ticket.email, password: p.password, remember: true);
         return ticket;
       });
 
   @override
-  Future<Result<void>> verifySms(String email, String code) => guard(() => _service.verifySms(email, code));
+  Future<Result<void>> verifySms(String email, String code) =>
+      guard(() => _service.verifySms(email, code, ticket: _verifyTicket));
 
   @override
-  Future<Result<void>> resendSms(String email) => guard(() => _service.resendSms(email));
+  Future<Result<void>> resendSms(String email) => guard(() => _service.resendSms(email, ticket: _verifyTicket));
 
   @override
-  Future<Result<void>> resendEmail(String email) => guard(() => _service.resendEmail(email));
+  Future<Result<void>> resendEmail(String email) => guard(() => _service.resendEmail(email, ticket: _verifyTicket));
 
   @override
-  Future<Result<bool>> checkEmailVerified(String email) => guard(() => _service.emailVerified(email));
+  Future<Result<bool>> checkEmailVerified(String email) =>
+      guard(() => _service.emailVerified(email, ticket: _verifyTicket));
 
   @override
   Future<Result<LoginOutcome?>> completeRegistration(String email) => guard(() async {

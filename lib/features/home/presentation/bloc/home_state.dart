@@ -5,6 +5,7 @@ final class HomeState extends Equatable {
     this.status = LoadStatus.initial,
     this.stats,
     this.subscription,
+    this.terms = const PlanTerms(),
     this.watched = const [],
     this.tenders = const [],
     this.tendersLocked = false,
@@ -16,6 +17,9 @@ final class HomeState extends Equatable {
 
   /// `null` — aktiv paket yoxdur.
   final Subscription? subscription;
+
+  /// Komanda üzvünə paket seçmə düyməsi göstərilmir.
+  final PlanTerms terms;
   final List<TenderCategory> watched;
   final List<Tender> tenders;
 
@@ -29,6 +33,7 @@ final class HomeState extends Equatable {
         status: status ?? this.status,
         stats: stats,
         subscription: subscription,
+        terms: terms,
         watched: watched,
         tenders: tenders,
         tendersLocked: tendersLocked,
@@ -36,5 +41,5 @@ final class HomeState extends Equatable {
       );
 
   @override
-  List<Object?> get props => [status, stats, subscription, watched, tenders, tendersLocked, failure];
+  List<Object?> get props => [status, stats, subscription, terms, watched, tenders, tendersLocked, failure];
 }

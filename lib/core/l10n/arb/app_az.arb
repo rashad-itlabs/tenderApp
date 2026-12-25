@@ -1,13 +1,13 @@
 {
   "@@locale": "az",
   "appName": "Tender.az",
-  "appTagline": "AĞILLI TENDER MONİTORİNQİ",
-  "liveIntegration": "etender.gov.az ilə 24/7 canlı inteqrasiya",
+  "appTagline": "TENDER, QİYMƏT, PLAN",
+  "liveIntegration": "Dövlət və özəl tenderlər",
   "commonRetry": "Yenidən cəhd et",
   "commonError": "Xəta baş verdi. Bir az sonra yenidən cəhd edin.",
   "commonNetworkError": "Serverlə əlaqə qurulmadı. İnterneti yoxlayın.",
   "errSessionExpired": "Sessiyanın vaxtı bitib. Yenidən daxil olun.",
-  "errSubscriptionRequired": "Bu bölmə aktiv paket tələb edir.",
+  "errSubscriptionRequired": "Bu bölmə paketlə açılır.",
   "commonSave": "Yadda saxla",
   "commonCancel": "Ləğv et",
   "commonOk": "Aydındır",
@@ -26,37 +26,32 @@
   "navNotifications": "Bildirişlər",
   "navSaved": "Seçilmişlər",
   "navProfile": "Kabinet",
-  "onbEyebrow1": "etender.gov.az ilə 24/7 inteqrasiya",
-  "onbTitle1": "Dövlət Satınalmalarında Fürsətləri",
-  "onbHighlight1": "İlk Siz Qazanın",
-  "onbBody1": "Sizə uyğun tenderlər dərc olunan kimi E-poçt və WhatsApp ilə anında bildiriş alın.",
-  "onbEyebrow2": "Kateqoriya filtri",
-  "onbTitle2": "Yalnız Sizə Lazım Olan",
-  "onbHighlight2": "Tenderləri İzləyin",
-  "onbBody2": "Fəaliyyət sahənizə uyğun kateqoriyaları seçin — qalanını sistem özü izləyəcək.",
-  "onbEyebrow3": "Anında bildiriş",
-  "onbTitle3": "Son Müraciət Tarixini",
-  "onbHighlight3": "Heç Vaxt Qaçırmayın",
-  "onbBody3": "Təcili tenderlər, rəsmi sənəd linkləri və geri sayım — hamısı bir tətbiqdə.",
-  "onbStart": "Başlayaq",
+  "onbEyebrow1": "Şirkətlər və fərdi sahibkarlar üçün",
+  "onbTitle1": "İlk qələbəniz gücünüz çatan",
+  "onbHighlight1": "tenderdən başlayır",
+  "onbBody1": "Sahənizin tenderləri, oxşarını kimin neçəyə qazandığı və satınalma planları.",
+  "onbEyebrow2": "Öz sahəniz",
+  "onbTitle2": "Sahənizi seçin,",
+  "onbHighlight2": "tenderlər e-poçta gəlsin",
+  "onbBody2": "Bütün 10 sahə açıqdır. Seçdiyinizin yeni tenderləri həm də e-poçtunuza gəlir.",
+  "onbEyebrow3": "Son tarix",
+  "onbTitle3": "Son müraciət tarixini",
+  "onbHighlight3": "qaçırmayın",
+  "onbBody3": "Tenderi yadda saxlayın: son tarix yaxınlaşanda e-poçtunuza yazacağıq.",
+  "onbStart": "7 gün pulsuz sınayın",
   "onbHaveAccount": "Hesabım var ·",
   "onbLogin": "Daxil ol",
-  "statActiveTenders": "Aktiv Tender",
-  "statAlertSpeedValue": "< 15 dəq",
-  "statAlertSpeed": "Xəbərdarlıq",
-  "statOfficialData": "Rəsmi Məlumat",
-  "artLiveTenders": "Canlı Tenderlər",
-  "artNotifTitle": "Tender.az Bildiriş",
-  "artNotifMeta": "E-poçt • İndi",
-  "artNewTender": "YENİ TENDER ELANI!",
-  "artOfficialPortal": "Rəsmi Dövlət Portalı",
+  "artLiveTenders": "Yeni tenderlər",
+  "artNotifTitle": "Tender.az məktubu",
+  "artNotifMeta": "E-poçt • nümunə",
+  "artNewTender": "YENİ TENDER",
   "artSampleTender": "Sumqayıt şəhərində əsaslı təmir işləri",
-  "artSampleOrg": "Təşkilat: İcra Hakimiyyəti",
+  "artSampleOrg": "Sifarişçi: İcra Hakimiyyəti",
   "artUrgent": "2 gün qalıb",
   "authTabLogin": "Giriş Et",
   "authTabRegister": "Yeni Qeydiyyat",
-  "loginTitle": "Hesaba Daxil Olun",
-  "loginSubtitle": "Dövlət satınalmaları monitorinq kabinetinizə daxil olun",
+  "loginTitle": "Hesaba daxil olun",
+  "loginSubtitle": "Tenderlər, qiymətlər və planlar kabinetinizdədir",
   "fieldEmail": "E-poçt ünvanı",
   "fieldPassword": "Şifrə",
   "emailHint": "eli@sirket.az",
@@ -68,7 +63,7 @@
   "orDivider": "və ya",
   "loginWithSms": "SMS kodu ilə daxil ol",
   "noAccount": "Hesabınız yoxdur?",
-  "registerLink": "Qeydiyyatdan Keç",
+  "registerLink": "7 gün pulsuz sınayın",
   "secureNote": "Məlumatlarınız SSL şifrələmə ilə qorunur",
   "errRequired": "Bu sahə mütləqdir",
   "errEmailInvalid": "Düzgün e-poçt ünvanı daxil edin",
@@ -81,9 +76,8 @@
   "registerTitle": "Qeydiyyat",
   "stepInfo": "Məlumatlar",
   "stepVerify": "Təsdiq",
-  "stepPayment": "Ödəniş",
   "fieldFullName": "Ad və Soyad",
-  "fullNameHint": "Rashad Aliyev",
+  "fullNameHint": "Əli Məmmədov",
   "fieldVoen": "VÖEN (10 rəqəm)",
   "voenHint": "1402715001",
   "voenCheck": "Yoxla",
@@ -91,13 +85,13 @@
   "fieldCompanyHint": "(VÖEN-dən avtomatik)",
   "companyPlaceholder": "VÖEN yoxlandıqda avtomatik gələcək",
   "autoBadge": "Avto",
-  "fieldPhone": "Mobil nömrə (SMS OTP)",
+  "fieldPhone": "Mobil nömrə (SMS kodu)",
   "phoneHint": "(50) 123-45-67",
   "pwWeak": "Zəif şifrə",
   "pwMedium": "Orta şifrə",
   "pwStrong": "Güclü şifrə",
-  "registerNoteTitle": "Rəsmi VÖEN və 2 addımlı təsdiq",
-  "registerNoteBody": "VÖEN Vergi bazasından real vaxtda yoxlanılır, sonra SMS və e-poçt təsdiqi tələb olunur.",
+  "registerNoteTitle": "VÖEN nə üçün lazımdır",
+  "registerNoteBody": "Profilinizi yoxlamaq üçün. Şirkətin adını özümüz tapırıq. Bu addımda ödəniş yoxdur.",
   "registerButton": "Qeydiyyatdan Keç",
   "verifyTitle": "Hesab Təsdiqi",
   "verifyStatus": "Təsdiq statusu",
@@ -112,7 +106,7 @@
       }
     }
   },
-  "smsCardTitle": "Mobil Nömrə (SMS OTP)",
+  "smsCardTitle": "Mobil nömrə",
   "emailCardTitle": "E-poçt Ünvanı",
   "statusPending": "Gözlənilir",
   "statusVerified": "Təsdiqləndi",
@@ -143,16 +137,16 @@
   "codeSent": "Yeni kod göndərildi",
   "emailSent": "Təsdiq məktubu göndərildi",
   "emailStillPending": "E-poçt hələ təsdiqlənməyib",
-  "verifyInfo": "Hər iki təsdiqdən sonra profiliniz əməkdaşlarımız tərəfindən yoxlanılır (adətən 1 iş saatı).",
+  "verifyInfo": "Sonra profilinizi yoxlayırıq, adətən bir gün ərzində. Təsdiqdən sonra 7 gün pulsuzdur.",
   "verifyContinue": "Davam et",
-  "approvalPendingTitle": "Profiliniz yoxlanılır",
-  "approvalPendingBody": "E-poçt və telefon təsdiqləndi. Əməkdaşlarımız profilinizi yoxlayan kimi daxil ola biləcəksiniz — nəticəni e-poçtla bildirəcəyik.",
+  "approvalPendingTitle": "Profilinizi yoxlayırıq",
+  "approvalPendingBody": "E-poçtunuz və nömrəniz təsdiqləndi. Cavab e-poçt və SMS ilə gələcək, adətən bir gün ərzində. Təsdiqdən sonra 7 gün pulsuz istifadə edirsiniz.",
   "welcomeBack": "Xoş gəlmisiniz,",
   "searchHint": "Tender adı, təşkilat, VÖEN və ya №...",
   "statActive": "Aktiv tender",
   "statNewToday": "Bugün yeni",
   "statUrgent": "Təcili",
-  "planPackage": "{plan} paket",
+  "planPackage": "{plan} paketi",
   "@planPackage": {
     "placeholders": {
       "plan": {
@@ -169,15 +163,15 @@
     }
   },
   "myCategories": "Kateqoriyalarım",
-  "recommendedTenders": "Sizə Uyğun Son Tenderlər",
-  "noSubscription": "Aktiv paket yoxdur",
-  "noSubscriptionHint": "Bildiriş almaq üçün paket seçin",
+  "recommendedTenders": "Sizə uyğun son tenderlər",
+  "noSubscription": "Paket seçilməyib",
+  "noSubscriptionHint": "Tenderlər və qiymətlər paketlə açılır",
   "choosePlan": "Paket seç",
-  "lockedTitle": "Aktiv paket tələb olunur",
-  "lockedBody": "Tenderlərin siyahısı və təfərrüatları paket aktiv olanda açılır.",
+  "lockedTitle": "Bu bölmə paketlə açılır",
+  "lockedBody": "Hər üç paketdə açıqdır: tenderlər, qaliblərin qiymətləri, satınalma planları.",
   "noCategoriesYet": "Hələ kateqoriya seçməmisiniz",
   "addCategories": "Kateqoriya əlavə et",
-  "estimatedBudget": "Ehtimal olunan büdcə",
+  "estimatedBudget": "Ehtimal olunan qiymət",
   "deadline": "Son müraciət",
   "budgetUnknown": "Məlum deyil",
   "daysShort": "{count, plural, other{{count} gün}}",
@@ -190,8 +184,8 @@
   },
   "today": "Bugün",
   "tomorrow": "Sabah",
-  "liveTenders": "Canlı Tenderlər",
-  "syncedAgo": "etender.gov.az ilə sinxron · {minutes} dəq əvvəl",
+  "liveTenders": "Açıq tenderlər",
+  "syncedAgo": "etender.gov.az yoxlanıldı · {minutes} dəq əvvəl",
   "@syncedAgo": {
     "placeholders": {
       "minutes": {
@@ -213,12 +207,12 @@
   "quickLast3": "Son 3 gün",
   "quickToday": "Bugün",
   "quickLast7": "Son 7 gün",
-  "quickWithBudget": "Büdcəli",
+  "quickWithBudget": "Qiyməti olan",
   "sortTitle": "Sıralama",
   "sortNewest": "Ən yenilər",
   "sortEndingSoon": "Ən tez bitənlər",
-  "sortBudgetDesc": "Büdcə (yüksəkdən)",
-  "sortBudgetAsc": "Büdcə (aşağıdan)",
+  "sortBudgetDesc": "Qiymət (yüksəkdən)",
+  "sortBudgetAsc": "Qiymət (aşağıdan)",
   "sortOldest": "Ən köhnələr",
   "emptyTenders": "Tender tapılmadı",
   "emptyTendersHint": "Filtrləri dəyişib yenidən yoxlayın",
@@ -242,7 +236,7 @@
   "statusUrgent3": "Təcili (3 günə bitir)",
   "statusEnding7": "7 gün ərzində bitir",
   "statusExpiredFilter": "Müddəti bitmişlər",
-  "filterBudget": "Ehtimal olunan büdcə",
+  "filterBudget": "Ehtimal olunan qiymət",
   "filterType": "Satınalma növü",
   "showResults": "{count, plural, other{{count} tenderi göstər}}",
   "@showResults": {
@@ -296,7 +290,7 @@
       }
     }
   },
-  "openOnPortal": "Rəsmi portalda aç",
+  "openOnPortal": "Portalda aç",
   "openSource": "Mənbədə aç",
   "tenderDescription": "Təsvir",
   "showMore": "Hamısını göstər",
@@ -313,7 +307,7 @@
   "viewFee": "Baxış haqqı",
   "participationFee": "İştirak haqqı",
   "lotsTitle": "Lotlar",
-  "moreLots": "{count, plural, other{Daha {count} lot rəsmi portaldadır}}",
+  "moreLots": "{count, plural, other{Daha {count} lot portaldadır}}",
   "@moreLots": {
     "placeholders": {
       "count": {
@@ -436,7 +430,7 @@
   "contactsBuyerProfile": "Təşkilatın profilinə bax",
   "contactsSource": "Şəxsləri təşkilatlar etender.gov.az portalındakı tenderlərində özləri göstərir.",
   "helpButton": "Sənəd hazırlığında kömək",
-  "helpBody": "Sorğunu göndərin — mütəxəssisimiz sizinlə əlaqə saxlayacaq: {contact}",
+  "helpBody": "Nə lazım olduğunu yazın, cavabı bura göndərəcəyik: {contact}",
   "@helpBody": {
     "placeholders": {
       "contact": {
@@ -461,7 +455,7 @@
   "groupEarlier": "ƏVVƏL",
   "kickerNewTender": "YENİ TENDER ELANI!",
   "kickerUrgent": "TƏCİLİ",
-  "kickerSubscription": "ABUNƏLİK",
+  "kickerSubscription": "PAKET",
   "kickerProfile": "PROFİL",
   "kickerChanged": "TARİX DƏYİŞİB",
   "kickerPlanEnding": "PAKET BİTİR",
@@ -473,7 +467,7 @@
       }
     }
   },
-  "notifSubscriptionTitle": "{plan} paketiniz aktivləşdirildi",
+  "notifSubscriptionTitle": "{plan} paketiniz açıldı",
   "@notifSubscriptionTitle": {
     "placeholders": {
       "plan": {
@@ -489,8 +483,8 @@
       }
     }
   },
-  "notifProfileTitle": "Profiliniz əməkdaşlarımız tərəfindən təsdiqləndi",
-  "notifProfileBody": "İndi kateqoriya seçə bilərsiniz",
+  "notifProfileTitle": "Profiliniz təsdiqləndi",
+  "notifProfileBody": "Sahənizi seçin, tenderlər e-poçta gəlsin",
   "deadlineAt": "Son müraciət: {date}",
   "@deadlineAt": {
     "placeholders": {
@@ -500,7 +494,6 @@
     }
   },
   "channelEmail": "E-poçt",
-  "channelWhatsapp": "WhatsApp",
   "minutesAgo": "{count, plural, other{{count} dəq}}",
   "@minutesAgo": {
     "placeholders": {
@@ -518,12 +511,12 @@
     }
   },
   "emptyNotifications": "Hələ bildiriş yoxdur",
-  "emptyNotificationsHint": "Yeni tenderlər dərc olunduqda burada görünəcək",
+  "emptyNotificationsHint": "Yeni tenderlər dərc olunduqdan sonra burada görünəcək",
   "savedTitle": "Seçilmişlər",
   "savedEmpty": "Seçilmiş tender yoxdur",
   "savedEmptyHint": "Tender kartındakı əlfəcin ikonuna toxunaraq yadda saxlayın",
-  "watchedCategories": "İzlənən Kateqoriyalar",
-  "planCategoryLimit": "{limit, plural, other{{limit} kateqoriyaya qədər seçə bilərsiniz}}",
+  "watchedCategories": "İzlənən kateqoriyalar",
+  "planCategoryLimit": "{limit, plural, other{Məktublar üçün {limit} sahəyə qədər seçin}}",
   "@planCategoryLimit": {
     "placeholders": {
       "limit": {
@@ -531,9 +524,9 @@
       }
     }
   },
-  "unlimitedCategoriesHint": "Limitsiz kateqoriya seçə bilərsiniz",
+  "unlimitedCategoriesHint": "Məktublar üçün bütün sahələri seçə bilərsiniz",
   "categoriesTitle": "Kateqoriyalar",
-  "unlimitedChoice": "Limitsiz seçim →",
+  "unlimitedChoice": "Bütün sahələr →",
   "saveCategories": "{count, plural, other{Yadda saxla · {count} kateqoriya}}",
   "@saveCategories": {
     "placeholders": {
@@ -542,21 +535,19 @@
       }
     }
   },
-  "categoryLimitReached": "Paketinizin limiti dolub. Limitsiz seçim üçün Korporativ paketə keçin.",
+  "categoryLimitReached": "Paketinizdə məktub sahələri dolub. Pro paketində 3, Korporativ paketində bütün sahələr.",
   "categoriesSaved": "Kateqoriyalar yadda saxlanıldı",
-  "pricingTitle": "Abunəlik Paketləri",
-  "pricingEyebrow": "Şəffaf qiymətlər",
-  "pricingHeadline": "Aylıq və İllik Abunəlik Paketləri",
+  "pricingTitle": "Paketlər",
+  "pricingEyebrow": "Avtomatik uzadılmır",
+  "pricingHeadline": "Qiymətləri bilərək təklif verin",
   "billingMonthly": "Aylıq Ödəniş",
   "billingYearly": "İllik Ödəniş",
-  "discountBadge": "Endirimli",
-  "mostPopular": "ƏN ÇOX SEÇİLƏN",
-  "planStarter": "Başlanğıc",
-  "planPro": "Peşəkar",
+  "planStarter": "Starter",
+  "planPro": "Pro",
   "planEnterprise": "Korporativ",
-  "planStarterDesc": "Fərdi sahibkarlar və kiçik şirkətlər",
-  "planProDesc": "Orta biznes və aktiv tender iştirakçıları",
-  "planEnterpriseDesc": "Böyük şirkətlər və tender şöbələri",
+  "planStarterDesc": "İlk qələbəsinə hazırlaşan şirkət üçün",
+  "planProDesc": "Hər ay təklif verən şirkət üçün",
+  "planEnterpriseDesc": "Çox sahədə işləyən şirkət üçün",
   "perMonth": "/ ay",
   "perYear": "/ il",
   "yearlyMonthlyEquivalent": "İllik ödənişdə ayı {price} ₼-ə düşür",
@@ -567,57 +558,16 @@
       }
     }
   },
-  "featEmailAddresses": "{count, plural, other{{count} e-poçt bildiriş ünvanı}}",
-  "@featEmailAddresses": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "featTeamEmails": "{count, plural, other{Komandanız üçün {count} e-poçt ünvanı}}",
-  "@featTeamEmails": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "featDailyCheck": "Gündəlik fasiləsiz yoxlama",
-  "featFastCheck": "Hər {minutes} dəqiqədən bir sürətli yoxlama",
-  "@featFastCheck": {
-    "placeholders": {
-      "minutes": {
-        "type": "int"
-      }
-    }
-  },
-  "featUnlimitedEmails": "Limitsiz e-poçt bildirişləri",
-  "featCategories": "{count, plural, other{{count} kateqoriya seçimi}}",
-  "@featCategories": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "featUnlimitedCategories": "Limitsiz kateqoriya seçimi",
-  "featDirectLinks": "Tenderə birbaşa keçid linkləri",
-  "featExport": "Excel / CSV ixrac imkanı",
-  "featArchive": "Tarixi tender arxivi (3000+ müsabiqə)",
-  "featWhatsapp": "Anında WhatsApp + E-poçt bildirişləri",
-  "featManager": "Şəxsi menecer və 24/7 dəstək",
-  "subscribeMonthly": "1 Aylıq Abunə Ol",
-  "subscribeYearly": "1 İllik Abunə Ol",
+  "subscribeMonthly": "1 aylıq paketi seç",
+  "subscribeYearly": "1 illik paketi seç",
   "currentPlanBadge": "Cari paket",
+  "renewPlan": "Paketimi uzadım",
   "paymentTitle": "Ödəniş",
   "periodMonthly": "Aylıq",
   "periodYearly": "İllik",
-  "summaryCategories": "Kateqoriyalar",
-  "summaryChannel": "Bildiriş kanalı",
-  "channelEmailUnlimited": "E-poçt · limitsiz",
-  "channelEmailWhatsapp": "E-poçt + WhatsApp",
-  "channelEmailOnly": "E-poçt",
+  "summaryCategories": "Məktub sahələri",
+  "summaryChannel": "Yeni tenderlər",
+  "channelEmailOnly": "E-poçt ilə",
   "paymentMethod": "Ödəniş üsulu",
   "methodCard": "Bank kartı",
   "methodCardHint": "Visa · Mastercard · 3D Secure",
@@ -625,7 +575,7 @@
   "methodWalletHint": "Portmanat hesabınızdan ödəniş",
   "methodCode": "Portmanat kodu",
   "methodCodeHint": "Aldığınız ödəniş kodu ilə",
-  "paymentPending": "Ödəniş hələ təsdiqlənməyib. Təsdiqlənən kimi paket aktiv olacaq.",
+  "paymentPending": "Ödəniş hələ təsdiqlənməyib. Təsdiqdən sonra paket açılacaq.",
   "paymentStatusCompleted": "Ödənilib",
   "paymentStatusPending": "Gözlənilir",
   "paymentStatusFailed": "Uğursuz",
@@ -642,7 +592,7 @@
     }
   },
   "secure3d": "Ödəniş bank tərəfindən 3D Secure ilə qorunur",
-  "paymentSuccess": "Ödəniş uğurla tamamlandı. Paketiniz aktivdir!",
+  "paymentSuccess": "Ödəniş qəbul edildi, paketiniz açıqdır.",
   "errPaymentDeclined": "Ödəniş bank tərəfindən rədd edildi",
   "profileTitle": "Şəxsi Kabinet",
   "currentPackage": "CARİ PAKET",
@@ -663,7 +613,7 @@
       }
     }
   },
-  "upgradePlan": "Paketi yüksəlt",
+  "upgradePlan": "Paketi uzat və ya dəyiş",
   "statNotifications": "Bildiriş",
   "statSaved": "Seçilmiş",
   "statCategories": "Kateqoriya",
@@ -708,14 +658,13 @@
   "themeDark": "Tünd",
   "faqTitle": "Sual-Cavab",
   "faqSearchHint": "Sualınızı axtarın...",
-  "faqHeadline": "Tez-tez Verilən Suallar",
+  "faqHeadline": "Tez-tez verilən suallar",
   "faqTopicNotifications": "Bildirişlər",
   "faqTopicPayment": "Ödəniş",
   "faqTopicAccount": "Hesab",
   "faqTopicData": "Məlumat",
   "faqHelpTitle": "Cavab tapmadınız?",
-  "faqHelpBody": "Komandamız 15 dəqiqə ərzində cavab verir",
-  "faqWhatsapp": "WhatsApp",
+  "faqHelpBody": "info@tender.az ünvanına yazın, cavab e-poçtunuza gələcək",
   "faqEmail": "E-poçt yaz",
   "faqEmpty": "Heç nə tapılmadı",
   "errFullName": "Ad və soyadınızı tam yazın",
@@ -744,7 +693,7 @@
   "competitorsTitle": "Rəqiblər",
   "buyersTitle": "Sifarişçilər",
   "analyticsTitle": "Bazar analitikası",
-  "intelFreeNote": "Pulsuz hesabda son {days} günün nəticələri göstərilir. Bütün tarixçə və şirkət izləmə ödənişli paketlərdədir.",
+  "intelFreeNote": "Paketsiz son {days} günün nəticələri görünür. Bütün tarixçə və şirkətləri izləmək hər üç paketdə var.",
   "@intelFreeNote": {
     "placeholders": {
       "days": {
@@ -756,7 +705,7 @@
   "intelArchiveLoading": "Nəticələr arxivi hələ doldurulur. Bir az sonra yenidən baxın.",
   "intelEmpty": "Heç nə tapılmadı",
   "intelNoResults": "Seçilmiş dövrdə nəticə yoxdur",
-  "intelNoResultsFree": "Daha əvvəlki nəticələr ödənişli paketlərdə görünür.",
+  "intelNoResultsFree": "Daha əvvəlki nəticələr paketlə açılır.",
   "periodAll": "Bütün dövr",
   "periodYear": "Son 12 ay",
   "periodQuarter": "Son 90 gün",
@@ -979,7 +928,7 @@
   "sectionRecentWins": "Son qələbələr",
   "sectionRecentResults": "Son nəticələr",
   "sectionOpenTenders": "Açıq tenderlər",
-  "openTendersLocked": "Açıq tenderlərin siyahısı ödənişli paketlərdə görünür.",
+  "openTendersLocked": "Açıq tenderlərin siyahısı paketlə açılır.",
   "sectionFields": "Sahələr üzrə",
   "sectionWinnerPrices": "Qalib qiymət aralıqları",
   "shareByCount": "Sayca",
@@ -1060,7 +1009,7 @@
   "plansTileOpen": "Hamıya açıq üsulla",
   "plansTileToday": "Bu gün əlavə olunub",
   "plansTileWeek": "Son 7 gündə əlavə olunub",
-  "plansFreeNote": "Pulsuz hesabda yalnız ilk satınalmalar göstərilir. Bütün planlar, axtarış və izləmə ödənişli paketlərdədir.",
+  "plansFreeNote": "Paketsiz yalnız ilk satınalmalar görünür. Bütün planlar, axtarış və izləmə hər üç paketdə var.",
   "plansFollowedEmpty": "Hələ heç nə izləmirsiniz",
   "plansFollowedHint": "Planda sizə lazım olan satınalmanın nişanına toxunun.",
   "planMethodOpenToAll": "Hamıya açıq üsullar",
@@ -1106,7 +1055,7 @@
   "historyNotSame": "Eyni satınalma tapılmadı. Aşağıdakılar yalnız oxşardır.",
   "historyNotSameFree": "Eyni satınalma tapılmadı, yalnız oxşarlar var.",
   "historyNone": "Bu sifarişçinin nə eyni, nə də oxşar satınalması tapılmadı.",
-  "historyLocked": "Kim qazanıb və hansı qiymətə: ödənişli paketlərdə görünür.",
+  "historyLocked": "Kimin neçəyə qazandığı paketlə açılır.",
   "historyAllTenders": "Bu sifarişçinin bütün tenderləri ({count})",
   "@historyAllTenders": {
     "placeholders": {
@@ -1119,7 +1068,7 @@
   "contractsTabAll": "Bütün müqavilələr",
   "contractsTabEnding": "Tezliklə bitənlər",
   "contractsSearchHint": "Müqavilənin adı...",
-  "contractsFreeNote": "Pulsuz hesabda son {days} günün müqavilələri göstərilir. Hamısı ödənişli paketlərdədir.",
+  "contractsFreeNote": "Paketsiz son {days} günün müqavilələri görünür. Hamısı hər üç paketdə açıqdır.",
   "@contractsFreeNote": {
     "placeholders": {
       "days": {
@@ -1127,7 +1076,7 @@
       }
     }
   },
-  "contractsEndingFreeNote": "Pulsuz hesabda yalnız ilk müqavilələr göstərilir. Bütün siyahı, axtarış və filtrlər ödənişli paketlərdədir.",
+  "contractsEndingFreeNote": "Paketsiz yalnız ilk müqavilələr görünür. Bütün siyahı, axtarış və filtrlər hər üç paketdə var.",
   "contractsTotal": "Müqavilə sayı",
   "contractsSumNote": "yalnız manatla olanlar",
   "contractsEndingFound": "{count, plural, other{{value} müqavilə üzrə yeni tender ola bilər}}",
@@ -1245,5 +1194,105 @@
         "type": "int"
       }
     }
-  }
+  },
+  "trialTitle": "Pulsuz günlər",
+  "trialUntil": "Korporativ açıqdır · {date} tarixinədək",
+  "@trialUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "trialButton": "Paketimi seçim",
+  "trialKept": "İndi ödəsəniz, pulsuz günləriniz itmir: qalan günlər paketə əlavə olunur.",
+  "trialLimits": "Pulsuz günlərdə «Əlaqələr» və fayl yükləmək bağlıdır. Əlaqələr hər paketdə, fayllar Pro və Korporativ paketlərində açılır.",
+  "daysKept": "Qalan günləriniz itmir: paket {date} tarixinə qədər açıq olacaq.",
+  "@daysKept": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "daysKeptMoney": "{from} paketindən {left} gün qalıb, bu, {plan} paketində {days} gündür. Paket {date} tarixinə qədər açıq olacaq.",
+  "@daysKeptMoney": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "left": {
+        "type": "int"
+      },
+      "plan": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "payUntil": "Paket {date} tarixinə qədər açıq olacaq.",
+  "@payUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "teamPlan": "Paketi komandanın rəhbəri idarə edir.",
+  "statFreeValue": "7 gün",
+  "statFree": "Pulsuz",
+  "statCardValue": "0 ₼",
+  "statCard": "Kart lazım deyil",
+  "statFieldsValue": "10 sahə",
+  "statFields": "Hamısı açıqdır",
+  "artPrices": "Qaliblərin qiymətləri",
+  "registerFree": "7 gün pulsuz, kart lazım deyil",
+  "stepReview": "Yoxlama",
+  "pricingNote": "Ən vacib məlumat hər üç paketdə açıqdır. Paketi neçə sahə üzrə məktub alacağınıza və fayl lazım olub-olmadığına görə seçin.",
+  "planEvery": "Hər üç paketdə var",
+  "planEveryBody": "Bütün sahələrin tenderləri, qaliblərin qiymətləri, satınalma planları, müqavilələr, sifarişçilər və rəqiblər, əlaqələr.",
+  "planAdvice": "Tövsiyə edirik",
+  "featLetters": "Yeni tender məktubları: {count} sahə",
+  "@featLetters": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "featLettersAll": "Yeni tender məktubları: bütün {count} sahə",
+  "@featLettersAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "featAllFields": "Tətbiqdə bütün sahələrin tenderləri",
+  "featFiles": "Saytda Excel üçün fayllar: açıq tenderlər, analitika, keçmiş tenderlər qaliblərin qiymətləri ilə",
+  "featFilesFromPro": "Fayl yükləmək Pro paketindən başlayır",
+  "featTeam": "{count} nəfərə qədər ümumi panel",
+  "@featTeam": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "yearlySaving": "{amount} ₼ qənaət",
+  "@yearlySaving": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "channelInfo": "Seçdiyiniz sahələrin yeni tenderləri e-poçtunuza gəlir, adətən saat 11:00 və 14:00-da.",
+  "payOnce": "Paket avtomatik uzadılmır, kartdan təkrar pul tutulmur.",
+  "lockedTrialBody": "Pulsuz günlərdə bağlıdır, hər üç paketdə açıqdır."
 }

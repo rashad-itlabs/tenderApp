@@ -73,7 +73,7 @@ class LiveTendersArt extends StatelessWidget {
         Positioned(
           top: 12,
           right: 12,
-          child: _FloatingPill(icon: Icons.verified_rounded, iconColor: p.success, label: l10n.artOfficialPortal, color: p.success),
+          child: _FloatingPill(icon: Icons.emoji_events_rounded, iconColor: p.success, label: l10n.artPrices, color: p.success),
         ),
         Positioned(
           left: 44,
@@ -125,7 +125,7 @@ class CategoriesArt extends StatelessWidget {
                 Row(
                   children: [
                     Expanded(child: Text(l10n.categoriesTitle, style: context.text.titleSmall)),
-                    Text('2 / 3', style: TextStyle(fontWeight: FontWeight.w800, color: p.primary)),
+                    Text('2 / ${CategoryCode.values.length}', style: TextStyle(fontWeight: FontWeight.w800, color: p.primary)),
                   ],
                 ),
                 const SizedBox(height: 8),

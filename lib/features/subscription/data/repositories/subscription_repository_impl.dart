@@ -2,6 +2,8 @@ import 'dart:async';
 
 import '../../../../core/result/result.dart';
 import '../../domain/entities/payment.dart';
+import '../../domain/entities/plan_terms.dart';
+import '../../domain/entities/price_seen.dart';
 import '../../domain/entities/subscription.dart';
 import '../../domain/entities/subscription_plan.dart';
 import '../../domain/repositories/subscription_repository.dart';
@@ -42,4 +44,13 @@ class SubscriptionRepositoryImpl implements SubscriptionRepository {
         if (status == PaymentStatus.completed) _changes.add(null);
         return status;
       });
+
+  @override
+  Future<Result<PlanTerms>> getTerms() => guard(_service.fetchTerms);
+
+  @override
+  void track(PriceSeen event) {
+    // Təkrar göndərilmir, xəta istifadəçiyə çıxmır.
+    _service.sendPricingEvent(event).ignore();
+  }
 }

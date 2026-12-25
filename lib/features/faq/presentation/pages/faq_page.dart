@@ -129,10 +129,7 @@ class _FaqViewState extends State<_FaqView> {
                     const SizedBox(height: 20),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.page),
-                      child: _HelpCard(
-                        onWhatsapp: () => _launch(AppConstants.supportWhatsappUrl),
-                        onEmail: () => _launch('mailto:${AppConstants.supportEmail}'),
-                      ),
+                      child: _HelpCard(onEmail: () => _launch('mailto:${AppConstants.supportEmail}')),
                     ),
                   ],
                 );
@@ -213,9 +210,8 @@ class _FaqTile extends StatelessWidget {
 }
 
 class _HelpCard extends StatelessWidget {
-  const _HelpCard({required this.onWhatsapp, required this.onEmail});
+  const _HelpCard({required this.onEmail});
 
-  final VoidCallback onWhatsapp;
   final VoidCallback onEmail;
 
   @override
@@ -249,26 +245,11 @@ class _HelpCard extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 12),
-        Row(
-          children: [
-            Expanded(
-              child: AppButton(
-                label: l10n.faqWhatsapp,
-                leading: Icons.chat_rounded,
-                variant: AppButtonVariant.secondary,
-                onPressed: onWhatsapp,
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: AppButton(
-                label: l10n.faqEmail,
-                leading: Icons.mail_outline_rounded,
-                variant: AppButtonVariant.secondary,
-                onPressed: onEmail,
-              ),
-            ),
-          ],
+        AppButton(
+          label: l10n.faqEmail,
+          leading: Icons.mail_outline_rounded,
+          variant: AppButtonVariant.secondary,
+          onPressed: onEmail,
         ),
       ],
     );

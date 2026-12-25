@@ -22,7 +22,7 @@ extension PlanCodeUi on PlanCode {
   String get _brand => switch (this) {
         PlanCode.starter => 'Starter',
         PlanCode.pro => 'Pro',
-        PlanCode.enterprise => 'Enterprise',
+        PlanCode.enterprise => 'Korporativ',
       };
 
   String description(AppLocalizations l10n) => switch (this) {
@@ -40,28 +40,13 @@ extension BillingPeriodUi on BillingPeriod {
 
 extension PlanFeatureUi on PlanFeature {
   String label(AppLocalizations l10n) => switch (type) {
-        PlanFeatureType.emailAddresses => l10n.featEmailAddresses(value ?? 1),
-        PlanFeatureType.teamEmails => l10n.featTeamEmails(value ?? 5),
-        PlanFeatureType.dailyCheck => l10n.featDailyCheck,
-        PlanFeatureType.fastCheck => l10n.featFastCheck(value ?? 15),
-        PlanFeatureType.unlimitedEmails => l10n.featUnlimitedEmails,
-        PlanFeatureType.categories => l10n.featCategories(value ?? 1),
-        PlanFeatureType.unlimitedCategories => l10n.featUnlimitedCategories,
-        PlanFeatureType.directLinks => l10n.featDirectLinks,
-        PlanFeatureType.export => l10n.featExport,
-        PlanFeatureType.archive => l10n.featArchive,
-        PlanFeatureType.whatsapp => l10n.featWhatsapp,
-        PlanFeatureType.manager => l10n.featManager,
+        PlanFeatureType.letters => l10n.featLetters(value ?? 1),
+        PlanFeatureType.lettersAll => l10n.featLettersAll(value ?? 1),
+        PlanFeatureType.allFields => l10n.featAllFields,
+        PlanFeatureType.files => l10n.featFiles,
+        PlanFeatureType.filesFromPro => l10n.featFilesFromPro,
+        PlanFeatureType.team => l10n.featTeam(value ?? 1),
       };
-}
-
-extension SubscriptionPlanUi on SubscriptionPlan {
-  /// Bildiriş kanalı xülasəsi.
-  String channelLabel(AppLocalizations l10n) {
-    if (hasWhatsapp) return l10n.channelEmailWhatsapp;
-    final unlimited = features.any((f) => f.type == PlanFeatureType.unlimitedEmails);
-    return unlimited ? l10n.channelEmailUnlimited : l10n.channelEmailOnly;
-  }
 }
 
 extension PaymentMethodUi on PaymentMethod {

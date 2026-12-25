@@ -53,7 +53,8 @@ class VerificationPage extends StatelessWidget {
             listener: (context, state) async {
               switch (state.completion!.value) {
                 case VerificationCompletion.loggedIn:
-                  context.go(AppRoutes.pricingFromRegistration);
+                  // Giriş açıqdır: pulsuz günlər ana səhifədə görünür, paketi sonra da seçmək olar.
+                  context.go(AppRoutes.home);
                 case VerificationCompletion.awaitingApproval:
                   await showApprovalPendingDialog(context);
                   if (context.mounted) context.go(AppRoutes.login);
@@ -116,7 +117,7 @@ class _VerificationView extends StatelessWidget {
               RegistrationStepsHeader(
                 title: l10n.verifyTitle,
                 step: 1,
-                labels: [l10n.stepInfo, l10n.stepVerify, l10n.stepPayment],
+                labels: [l10n.stepInfo, l10n.stepVerify, l10n.stepReview],
               ),
               Expanded(
                 child: ListView(

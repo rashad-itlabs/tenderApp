@@ -20,31 +20,33 @@ enum BillingPeriod {
 }
 
 enum PlanFeatureType {
-  emailAddresses,
-  teamEmails,
-  dailyCheck,
-  fastCheck,
-  unlimitedEmails,
-  categories,
-  unlimitedCategories,
-  directLinks,
-  export,
-  archive,
-  whatsapp,
-  manager,
+  /// Yeni tender məktubları: [PlanFeature.value] sahə.
+  letters,
+
+  /// Yeni tender məktubları: bütün sahələr.
+  lettersAll,
+  allFields,
+  files,
+  filesFromPro,
+
+  /// Ümumi panel: [PlanFeature.value] nəfərə qədər.
+  team,
 }
 
 class PlanFeature extends Equatable {
-  const PlanFeature(this.type, {this.value, this.highlighted = false});
+  const PlanFeature(this.type, {this.value, this.highlighted = false, this.included = true});
 
   final PlanFeatureType type;
 
-  /// Məs. e-poçt sayı, kateqoriya sayı, dəqiqə.
+  /// Məs. sahə sayı, komandada nəfər sayı.
   final int? value;
   final bool highlighted;
 
+  /// `false` — bu paketdə yoxdur: boz yazılır, işarəsiz.
+  final bool included;
+
   @override
-  List<Object?> get props => [type, value, highlighted];
+  List<Object?> get props => [type, value, highlighted, included];
 }
 
 class SubscriptionPlan extends Equatable {
@@ -55,8 +57,7 @@ class SubscriptionPlan extends Equatable {
     required this.yearlyListPrice,
     required this.features,
     this.categoryLimit,
-    this.hasWhatsapp = false,
-    this.isPopular = false,
+    this.isAdvised = false,
   });
 
   final PlanCode code;
@@ -69,13 +70,17 @@ class SubscriptionPlan extends Equatable {
 
   /// `null` — limitsiz.
   final int? categoryLimit;
-  final bool hasWhatsapp;
-  final bool isPopular;
+
+  /// Kartda "Tövsiyə edirik" yazılır.
+  final bool isAdvised;
 
   double price(BillingPeriod period) => period == BillingPeriod.monthly ? monthlyPrice : yearlyPrice;
 
   double get yearlyMonthlyEquivalent => yearlyPrice / 12;
 
+  /// İllik ödənişdə qənaət: endirimsiz qiymətlə fərq.
+  double get yearlySaving => yearlyListPrice - yearlyPrice;
+
   @override
-  List<Object?> get props => [code, monthlyPrice, yearlyPrice, yearlyListPrice, features, categoryLimit, hasWhatsapp, isPopular];
+  List<Object?> get props => [code, monthlyPrice, yearlyPrice, yearlyListPrice, features, categoryLimit, isAdvised];
 }

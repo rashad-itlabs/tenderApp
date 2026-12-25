@@ -12,10 +12,10 @@ class AppLocalizationsAz extends AppLocalizations {
   String get appName => 'Tender.az';
 
   @override
-  String get appTagline => 'AĞILLI TENDER MONİTORİNQİ';
+  String get appTagline => 'TENDER, QİYMƏT, PLAN';
 
   @override
-  String get liveIntegration => 'etender.gov.az ilə 24/7 canlı inteqrasiya';
+  String get liveIntegration => 'Dövlət və özəl tenderlər';
 
   @override
   String get commonRetry => 'Yenidən cəhd et';
@@ -31,7 +31,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get errSessionExpired => 'Sessiyanın vaxtı bitib. Yenidən daxil olun.';
 
   @override
-  String get errSubscriptionRequired => 'Bu bölmə aktiv paket tələb edir.';
+  String get errSubscriptionRequired => 'Bu bölmə paketlə açılır.';
 
   @override
   String get commonSave => 'Yadda saxla';
@@ -88,46 +88,46 @@ class AppLocalizationsAz extends AppLocalizations {
   String get navProfile => 'Kabinet';
 
   @override
-  String get onbEyebrow1 => 'etender.gov.az ilə 24/7 inteqrasiya';
+  String get onbEyebrow1 => 'Şirkətlər və fərdi sahibkarlar üçün';
 
   @override
-  String get onbTitle1 => 'Dövlət Satınalmalarında Fürsətləri';
+  String get onbTitle1 => 'İlk qələbəniz gücünüz çatan';
 
   @override
-  String get onbHighlight1 => 'İlk Siz Qazanın';
+  String get onbHighlight1 => 'tenderdən başlayır';
 
   @override
   String get onbBody1 =>
-      'Sizə uyğun tenderlər dərc olunan kimi E-poçt və WhatsApp ilə anında bildiriş alın.';
+      'Sahənizin tenderləri, oxşarını kimin neçəyə qazandığı və satınalma planları.';
 
   @override
-  String get onbEyebrow2 => 'Kateqoriya filtri';
+  String get onbEyebrow2 => 'Öz sahəniz';
 
   @override
-  String get onbTitle2 => 'Yalnız Sizə Lazım Olan';
+  String get onbTitle2 => 'Sahənizi seçin,';
 
   @override
-  String get onbHighlight2 => 'Tenderləri İzləyin';
+  String get onbHighlight2 => 'tenderlər e-poçta gəlsin';
 
   @override
   String get onbBody2 =>
-      'Fəaliyyət sahənizə uyğun kateqoriyaları seçin — qalanını sistem özü izləyəcək.';
+      'Bütün 10 sahə açıqdır. Seçdiyinizin yeni tenderləri həm də e-poçtunuza gəlir.';
 
   @override
-  String get onbEyebrow3 => 'Anında bildiriş';
+  String get onbEyebrow3 => 'Son tarix';
 
   @override
-  String get onbTitle3 => 'Son Müraciət Tarixini';
+  String get onbTitle3 => 'Son müraciət tarixini';
 
   @override
-  String get onbHighlight3 => 'Heç Vaxt Qaçırmayın';
+  String get onbHighlight3 => 'qaçırmayın';
 
   @override
   String get onbBody3 =>
-      'Təcili tenderlər, rəsmi sənəd linkləri və geri sayım — hamısı bir tətbiqdə.';
+      'Tenderi yadda saxlayın: son tarix yaxınlaşanda e-poçtunuza yazacağıq.';
 
   @override
-  String get onbStart => 'Başlayaq';
+  String get onbStart => '7 gün pulsuz sınayın';
 
   @override
   String get onbHaveAccount => 'Hesabım var ·';
@@ -136,37 +136,22 @@ class AppLocalizationsAz extends AppLocalizations {
   String get onbLogin => 'Daxil ol';
 
   @override
-  String get statActiveTenders => 'Aktiv Tender';
+  String get artLiveTenders => 'Yeni tenderlər';
 
   @override
-  String get statAlertSpeedValue => '< 15 dəq';
+  String get artNotifTitle => 'Tender.az məktubu';
 
   @override
-  String get statAlertSpeed => 'Xəbərdarlıq';
+  String get artNotifMeta => 'E-poçt • nümunə';
 
   @override
-  String get statOfficialData => 'Rəsmi Məlumat';
-
-  @override
-  String get artLiveTenders => 'Canlı Tenderlər';
-
-  @override
-  String get artNotifTitle => 'Tender.az Bildiriş';
-
-  @override
-  String get artNotifMeta => 'E-poçt • İndi';
-
-  @override
-  String get artNewTender => 'YENİ TENDER ELANI!';
-
-  @override
-  String get artOfficialPortal => 'Rəsmi Dövlət Portalı';
+  String get artNewTender => 'YENİ TENDER';
 
   @override
   String get artSampleTender => 'Sumqayıt şəhərində əsaslı təmir işləri';
 
   @override
-  String get artSampleOrg => 'Təşkilat: İcra Hakimiyyəti';
+  String get artSampleOrg => 'Sifarişçi: İcra Hakimiyyəti';
 
   @override
   String get artUrgent => '2 gün qalıb';
@@ -178,11 +163,11 @@ class AppLocalizationsAz extends AppLocalizations {
   String get authTabRegister => 'Yeni Qeydiyyat';
 
   @override
-  String get loginTitle => 'Hesaba Daxil Olun';
+  String get loginTitle => 'Hesaba daxil olun';
 
   @override
   String get loginSubtitle =>
-      'Dövlət satınalmaları monitorinq kabinetinizə daxil olun';
+      'Tenderlər, qiymətlər və planlar kabinetinizdədir';
 
   @override
   String get fieldEmail => 'E-poçt ünvanı';
@@ -218,7 +203,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get noAccount => 'Hesabınız yoxdur?';
 
   @override
-  String get registerLink => 'Qeydiyyatdan Keç';
+  String get registerLink => '7 gün pulsuz sınayın';
 
   @override
   String get secureNote => 'Məlumatlarınız SSL şifrələmə ilə qorunur';
@@ -257,13 +242,10 @@ class AppLocalizationsAz extends AppLocalizations {
   String get stepVerify => 'Təsdiq';
 
   @override
-  String get stepPayment => 'Ödəniş';
-
-  @override
   String get fieldFullName => 'Ad və Soyad';
 
   @override
-  String get fullNameHint => 'Rashad Aliyev';
+  String get fullNameHint => 'Əli Məmmədov';
 
   @override
   String get fieldVoen => 'VÖEN (10 rəqəm)';
@@ -287,7 +269,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get autoBadge => 'Avto';
 
   @override
-  String get fieldPhone => 'Mobil nömrə (SMS OTP)';
+  String get fieldPhone => 'Mobil nömrə (SMS kodu)';
 
   @override
   String get phoneHint => '(50) 123-45-67';
@@ -302,11 +284,11 @@ class AppLocalizationsAz extends AppLocalizations {
   String get pwStrong => 'Güclü şifrə';
 
   @override
-  String get registerNoteTitle => 'Rəsmi VÖEN və 2 addımlı təsdiq';
+  String get registerNoteTitle => 'VÖEN nə üçün lazımdır';
 
   @override
   String get registerNoteBody =>
-      'VÖEN Vergi bazasından real vaxtda yoxlanılır, sonra SMS və e-poçt təsdiqi tələb olunur.';
+      'Profilinizi yoxlamaq üçün. Şirkətin adını özümüz tapırıq. Bu addımda ödəniş yoxdur.';
 
   @override
   String get registerButton => 'Qeydiyyatdan Keç';
@@ -323,7 +305,7 @@ class AppLocalizationsAz extends AppLocalizations {
   }
 
   @override
-  String get smsCardTitle => 'Mobil Nömrə (SMS OTP)';
+  String get smsCardTitle => 'Mobil nömrə';
 
   @override
   String get emailCardTitle => 'E-poçt Ünvanı';
@@ -379,17 +361,17 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get verifyInfo =>
-      'Hər iki təsdiqdən sonra profiliniz əməkdaşlarımız tərəfindən yoxlanılır (adətən 1 iş saatı).';
+      'Sonra profilinizi yoxlayırıq, adətən bir gün ərzində. Təsdiqdən sonra 7 gün pulsuzdur.';
 
   @override
   String get verifyContinue => 'Davam et';
 
   @override
-  String get approvalPendingTitle => 'Profiliniz yoxlanılır';
+  String get approvalPendingTitle => 'Profilinizi yoxlayırıq';
 
   @override
   String get approvalPendingBody =>
-      'E-poçt və telefon təsdiqləndi. Əməkdaşlarımız profilinizi yoxlayan kimi daxil ola biləcəksiniz — nəticəni e-poçtla bildirəcəyik.';
+      'E-poçtunuz və nömrəniz təsdiqləndi. Cavab e-poçt və SMS ilə gələcək, adətən bir gün ərzində. Təsdiqdən sonra 7 gün pulsuz istifadə edirsiniz.';
 
   @override
   String get welcomeBack => 'Xoş gəlmisiniz,';
@@ -408,7 +390,7 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String planPackage(String plan) {
-    return '$plan paket';
+    return '$plan paketi';
   }
 
   @override
@@ -425,23 +407,23 @@ class AppLocalizationsAz extends AppLocalizations {
   String get myCategories => 'Kateqoriyalarım';
 
   @override
-  String get recommendedTenders => 'Sizə Uyğun Son Tenderlər';
+  String get recommendedTenders => 'Sizə uyğun son tenderlər';
 
   @override
-  String get noSubscription => 'Aktiv paket yoxdur';
+  String get noSubscription => 'Paket seçilməyib';
 
   @override
-  String get noSubscriptionHint => 'Bildiriş almaq üçün paket seçin';
+  String get noSubscriptionHint => 'Tenderlər və qiymətlər paketlə açılır';
 
   @override
   String get choosePlan => 'Paket seç';
 
   @override
-  String get lockedTitle => 'Aktiv paket tələb olunur';
+  String get lockedTitle => 'Bu bölmə paketlə açılır';
 
   @override
   String get lockedBody =>
-      'Tenderlərin siyahısı və təfərrüatları paket aktiv olanda açılır.';
+      'Hər üç paketdə açıqdır: tenderlər, qaliblərin qiymətləri, satınalma planları.';
 
   @override
   String get noCategoriesYet => 'Hələ kateqoriya seçməmisiniz';
@@ -450,7 +432,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get addCategories => 'Kateqoriya əlavə et';
 
   @override
-  String get estimatedBudget => 'Ehtimal olunan büdcə';
+  String get estimatedBudget => 'Ehtimal olunan qiymət';
 
   @override
   String get deadline => 'Son müraciət';
@@ -475,11 +457,11 @@ class AppLocalizationsAz extends AppLocalizations {
   String get tomorrow => 'Sabah';
 
   @override
-  String get liveTenders => 'Canlı Tenderlər';
+  String get liveTenders => 'Açıq tenderlər';
 
   @override
   String syncedAgo(int minutes) {
-    return 'etender.gov.az ilə sinxron · $minutes dəq əvvəl';
+    return 'etender.gov.az yoxlanıldı · $minutes dəq əvvəl';
   }
 
   @override
@@ -511,7 +493,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get quickLast7 => 'Son 7 gün';
 
   @override
-  String get quickWithBudget => 'Büdcəli';
+  String get quickWithBudget => 'Qiyməti olan';
 
   @override
   String get sortTitle => 'Sıralama';
@@ -523,10 +505,10 @@ class AppLocalizationsAz extends AppLocalizations {
   String get sortEndingSoon => 'Ən tez bitənlər';
 
   @override
-  String get sortBudgetDesc => 'Büdcə (yüksəkdən)';
+  String get sortBudgetDesc => 'Qiymət (yüksəkdən)';
 
   @override
-  String get sortBudgetAsc => 'Büdcə (aşağıdan)';
+  String get sortBudgetAsc => 'Qiymət (aşağıdan)';
 
   @override
   String get sortOldest => 'Ən köhnələr';
@@ -579,7 +561,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get statusExpiredFilter => 'Müddəti bitmişlər';
 
   @override
-  String get filterBudget => 'Ehtimal olunan büdcə';
+  String get filterBudget => 'Ehtimal olunan qiymət';
 
   @override
   String get filterType => 'Satınalma növü';
@@ -694,7 +676,7 @@ class AppLocalizationsAz extends AppLocalizations {
   }
 
   @override
-  String get openOnPortal => 'Rəsmi portalda aç';
+  String get openOnPortal => 'Portalda aç';
 
   @override
   String get openSource => 'Mənbədə aç';
@@ -730,7 +712,7 @@ class AppLocalizationsAz extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Daha $count lot rəsmi portaldadır',
+      other: 'Daha $count lot portaldadır',
     );
     return '$_temp0';
   }
@@ -907,7 +889,7 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String helpBody(String contact) {
-    return 'Sorğunu göndərin — mütəxəssisimiz sizinlə əlaqə saxlayacaq: $contact';
+    return 'Nə lazım olduğunu yazın, cavabı bura göndərəcəyik: $contact';
   }
 
   @override
@@ -962,7 +944,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get kickerUrgent => 'TƏCİLİ';
 
   @override
-  String get kickerSubscription => 'ABUNƏLİK';
+  String get kickerSubscription => 'PAKET';
 
   @override
   String get kickerProfile => 'PROFİL';
@@ -985,7 +967,7 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String notifSubscriptionTitle(String plan) {
-    return '$plan paketiniz aktivləşdirildi';
+    return '$plan paketiniz açıldı';
   }
 
   @override
@@ -994,11 +976,10 @@ class AppLocalizationsAz extends AppLocalizations {
   }
 
   @override
-  String get notifProfileTitle =>
-      'Profiliniz əməkdaşlarımız tərəfindən təsdiqləndi';
+  String get notifProfileTitle => 'Profiliniz təsdiqləndi';
 
   @override
-  String get notifProfileBody => 'İndi kateqoriya seçə bilərsiniz';
+  String get notifProfileBody => 'Sahənizi seçin, tenderlər e-poçta gəlsin';
 
   @override
   String deadlineAt(String date) {
@@ -1007,9 +988,6 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get channelEmail => 'E-poçt';
-
-  @override
-  String get channelWhatsapp => 'WhatsApp';
 
   @override
   String minutesAgo(int count) {
@@ -1036,7 +1014,7 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get emptyNotificationsHint =>
-      'Yeni tenderlər dərc olunduqda burada görünəcək';
+      'Yeni tenderlər dərc olunduqdan sonra burada görünəcək';
 
   @override
   String get savedTitle => 'Seçilmişlər';
@@ -1049,26 +1027,27 @@ class AppLocalizationsAz extends AppLocalizations {
       'Tender kartındakı əlfəcin ikonuna toxunaraq yadda saxlayın';
 
   @override
-  String get watchedCategories => 'İzlənən Kateqoriyalar';
+  String get watchedCategories => 'İzlənən kateqoriyalar';
 
   @override
   String planCategoryLimit(int limit) {
     String _temp0 = intl.Intl.pluralLogic(
       limit,
       locale: localeName,
-      other: '$limit kateqoriyaya qədər seçə bilərsiniz',
+      other: 'Məktublar üçün $limit sahəyə qədər seçin',
     );
     return '$_temp0';
   }
 
   @override
-  String get unlimitedCategoriesHint => 'Limitsiz kateqoriya seçə bilərsiniz';
+  String get unlimitedCategoriesHint =>
+      'Məktublar üçün bütün sahələri seçə bilərsiniz';
 
   @override
   String get categoriesTitle => 'Kateqoriyalar';
 
   @override
-  String get unlimitedChoice => 'Limitsiz seçim →';
+  String get unlimitedChoice => 'Bütün sahələr →';
 
   @override
   String saveCategories(int count) {
@@ -1082,19 +1061,19 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get categoryLimitReached =>
-      'Paketinizin limiti dolub. Limitsiz seçim üçün Korporativ paketə keçin.';
+      'Paketinizdə məktub sahələri dolub. Pro paketində 3, Korporativ paketində bütün sahələr.';
 
   @override
   String get categoriesSaved => 'Kateqoriyalar yadda saxlanıldı';
 
   @override
-  String get pricingTitle => 'Abunəlik Paketləri';
+  String get pricingTitle => 'Paketlər';
 
   @override
-  String get pricingEyebrow => 'Şəffaf qiymətlər';
+  String get pricingEyebrow => 'Avtomatik uzadılmır';
 
   @override
-  String get pricingHeadline => 'Aylıq və İllik Abunəlik Paketləri';
+  String get pricingHeadline => 'Qiymətləri bilərək təklif verin';
 
   @override
   String get billingMonthly => 'Aylıq Ödəniş';
@@ -1103,28 +1082,22 @@ class AppLocalizationsAz extends AppLocalizations {
   String get billingYearly => 'İllik Ödəniş';
 
   @override
-  String get discountBadge => 'Endirimli';
+  String get planStarter => 'Starter';
 
   @override
-  String get mostPopular => 'ƏN ÇOX SEÇİLƏN';
-
-  @override
-  String get planStarter => 'Başlanğıc';
-
-  @override
-  String get planPro => 'Peşəkar';
+  String get planPro => 'Pro';
 
   @override
   String get planEnterprise => 'Korporativ';
 
   @override
-  String get planStarterDesc => 'Fərdi sahibkarlar və kiçik şirkətlər';
+  String get planStarterDesc => 'İlk qələbəsinə hazırlaşan şirkət üçün';
 
   @override
-  String get planProDesc => 'Orta biznes və aktiv tender iştirakçıları';
+  String get planProDesc => 'Hər ay təklif verən şirkət üçün';
 
   @override
-  String get planEnterpriseDesc => 'Böyük şirkətlər və tender şöbələri';
+  String get planEnterpriseDesc => 'Çox sahədə işləyən şirkət üçün';
 
   @override
   String get perMonth => '/ ay';
@@ -1138,72 +1111,16 @@ class AppLocalizationsAz extends AppLocalizations {
   }
 
   @override
-  String featEmailAddresses(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count e-poçt bildiriş ünvanı',
-    );
-    return '$_temp0';
-  }
+  String get subscribeMonthly => '1 aylıq paketi seç';
 
   @override
-  String featTeamEmails(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Komandanız üçün $count e-poçt ünvanı',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get featDailyCheck => 'Gündəlik fasiləsiz yoxlama';
-
-  @override
-  String featFastCheck(int minutes) {
-    return 'Hər $minutes dəqiqədən bir sürətli yoxlama';
-  }
-
-  @override
-  String get featUnlimitedEmails => 'Limitsiz e-poçt bildirişləri';
-
-  @override
-  String featCategories(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count kateqoriya seçimi',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get featUnlimitedCategories => 'Limitsiz kateqoriya seçimi';
-
-  @override
-  String get featDirectLinks => 'Tenderə birbaşa keçid linkləri';
-
-  @override
-  String get featExport => 'Excel / CSV ixrac imkanı';
-
-  @override
-  String get featArchive => 'Tarixi tender arxivi (3000+ müsabiqə)';
-
-  @override
-  String get featWhatsapp => 'Anında WhatsApp + E-poçt bildirişləri';
-
-  @override
-  String get featManager => 'Şəxsi menecer və 24/7 dəstək';
-
-  @override
-  String get subscribeMonthly => '1 Aylıq Abunə Ol';
-
-  @override
-  String get subscribeYearly => '1 İllik Abunə Ol';
+  String get subscribeYearly => '1 illik paketi seç';
 
   @override
   String get currentPlanBadge => 'Cari paket';
+
+  @override
+  String get renewPlan => 'Paketimi uzadım';
 
   @override
   String get paymentTitle => 'Ödəniş';
@@ -1215,19 +1132,13 @@ class AppLocalizationsAz extends AppLocalizations {
   String get periodYearly => 'İllik';
 
   @override
-  String get summaryCategories => 'Kateqoriyalar';
+  String get summaryCategories => 'Məktub sahələri';
 
   @override
-  String get summaryChannel => 'Bildiriş kanalı';
+  String get summaryChannel => 'Yeni tenderlər';
 
   @override
-  String get channelEmailUnlimited => 'E-poçt · limitsiz';
-
-  @override
-  String get channelEmailWhatsapp => 'E-poçt + WhatsApp';
-
-  @override
-  String get channelEmailOnly => 'E-poçt';
+  String get channelEmailOnly => 'E-poçt ilə';
 
   @override
   String get paymentMethod => 'Ödəniş üsulu';
@@ -1252,7 +1163,7 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get paymentPending =>
-      'Ödəniş hələ təsdiqlənməyib. Təsdiqlənən kimi paket aktiv olacaq.';
+      'Ödəniş hələ təsdiqlənməyib. Təsdiqdən sonra paket açılacaq.';
 
   @override
   String get paymentStatusCompleted => 'Ödənilib';
@@ -1284,7 +1195,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get secure3d => 'Ödəniş bank tərəfindən 3D Secure ilə qorunur';
 
   @override
-  String get paymentSuccess => 'Ödəniş uğurla tamamlandı. Paketiniz aktivdir!';
+  String get paymentSuccess => 'Ödəniş qəbul edildi, paketiniz açıqdır.';
 
   @override
   String get errPaymentDeclined => 'Ödəniş bank tərəfindən rədd edildi';
@@ -1314,7 +1225,7 @@ class AppLocalizationsAz extends AppLocalizations {
   }
 
   @override
-  String get upgradePlan => 'Paketi yüksəlt';
+  String get upgradePlan => 'Paketi uzat və ya dəyiş';
 
   @override
   String get statNotifications => 'Bildiriş';
@@ -1432,7 +1343,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get faqSearchHint => 'Sualınızı axtarın...';
 
   @override
-  String get faqHeadline => 'Tez-tez Verilən Suallar';
+  String get faqHeadline => 'Tez-tez verilən suallar';
 
   @override
   String get faqTopicNotifications => 'Bildirişlər';
@@ -1450,10 +1361,8 @@ class AppLocalizationsAz extends AppLocalizations {
   String get faqHelpTitle => 'Cavab tapmadınız?';
 
   @override
-  String get faqHelpBody => 'Komandamız 15 dəqiqə ərzində cavab verir';
-
-  @override
-  String get faqWhatsapp => 'WhatsApp';
+  String get faqHelpBody =>
+      'info@tender.az ünvanına yazın, cavab e-poçtunuza gələcək';
 
   @override
   String get faqEmail => 'E-poçt yaz';
@@ -1494,7 +1403,7 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String intelFreeNote(int days) {
-    return 'Pulsuz hesabda son $days günün nəticələri göstərilir. Bütün tarixçə və şirkət izləmə ödənişli paketlərdədir.';
+    return 'Paketsiz son $days günün nəticələri görünür. Bütün tarixçə və şirkətləri izləmək hər üç paketdə var.';
   }
 
   @override
@@ -1512,8 +1421,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get intelNoResults => 'Seçilmiş dövrdə nəticə yoxdur';
 
   @override
-  String get intelNoResultsFree =>
-      'Daha əvvəlki nəticələr ödənişli paketlərdə görünür.';
+  String get intelNoResultsFree => 'Daha əvvəlki nəticələr paketlə açılır.';
 
   @override
   String get periodAll => 'Bütün dövr';
@@ -1859,8 +1767,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get sectionOpenTenders => 'Açıq tenderlər';
 
   @override
-  String get openTendersLocked =>
-      'Açıq tenderlərin siyahısı ödənişli paketlərdə görünür.';
+  String get openTendersLocked => 'Açıq tenderlərin siyahısı paketlə açılır.';
 
   @override
   String get sectionFields => 'Sahələr üzrə';
@@ -1985,7 +1892,7 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get plansFreeNote =>
-      'Pulsuz hesabda yalnız ilk satınalmalar göstərilir. Bütün planlar, axtarış və izləmə ödənişli paketlərdədir.';
+      'Paketsiz yalnız ilk satınalmalar görünür. Bütün planlar, axtarış və izləmə hər üç paketdə var.';
 
   @override
   String get plansFollowedEmpty => 'Hələ heç nə izləmirsiniz';
@@ -2095,8 +2002,7 @@ class AppLocalizationsAz extends AppLocalizations {
       'Bu sifarişçinin nə eyni, nə də oxşar satınalması tapılmadı.';
 
   @override
-  String get historyLocked =>
-      'Kim qazanıb və hansı qiymətə: ödənişli paketlərdə görünür.';
+  String get historyLocked => 'Kimin neçəyə qazandığı paketlə açılır.';
 
   @override
   String historyAllTenders(int count) {
@@ -2117,12 +2023,12 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String contractsFreeNote(int days) {
-    return 'Pulsuz hesabda son $days günün müqavilələri göstərilir. Hamısı ödənişli paketlərdədir.';
+    return 'Paketsiz son $days günün müqavilələri görünür. Hamısı hər üç paketdə açıqdır.';
   }
 
   @override
   String get contractsEndingFreeNote =>
-      'Pulsuz hesabda yalnız ilk müqavilələr göstərilir. Bütün siyahı, axtarış və filtrlər ödənişli paketlərdədir.';
+      'Paketsiz yalnız ilk müqavilələr görünür. Bütün siyahı, axtarış və filtrlər hər üç paketdə var.';
 
   @override
   String get contractsTotal => 'Müqavilə sayı';
@@ -2263,4 +2169,130 @@ class AppLocalizationsAz extends AppLocalizations {
   String rhythmMonths(int count) {
     return 'təxminən $count aydan bir';
   }
+
+  @override
+  String get trialTitle => 'Pulsuz günlər';
+
+  @override
+  String trialUntil(String date) {
+    return 'Korporativ açıqdır · $date tarixinədək';
+  }
+
+  @override
+  String get trialButton => 'Paketimi seçim';
+
+  @override
+  String get trialKept =>
+      'İndi ödəsəniz, pulsuz günləriniz itmir: qalan günlər paketə əlavə olunur.';
+
+  @override
+  String get trialLimits =>
+      'Pulsuz günlərdə «Əlaqələr» və fayl yükləmək bağlıdır. Əlaqələr hər paketdə, fayllar Pro və Korporativ paketlərində açılır.';
+
+  @override
+  String daysKept(String date) {
+    return 'Qalan günləriniz itmir: paket $date tarixinə qədər açıq olacaq.';
+  }
+
+  @override
+  String daysKeptMoney(
+    String from,
+    int left,
+    String plan,
+    int days,
+    String date,
+  ) {
+    return '$from paketindən $left gün qalıb, bu, $plan paketində $days gündür. Paket $date tarixinə qədər açıq olacaq.';
+  }
+
+  @override
+  String payUntil(String date) {
+    return 'Paket $date tarixinə qədər açıq olacaq.';
+  }
+
+  @override
+  String get teamPlan => 'Paketi komandanın rəhbəri idarə edir.';
+
+  @override
+  String get statFreeValue => '7 gün';
+
+  @override
+  String get statFree => 'Pulsuz';
+
+  @override
+  String get statCardValue => '0 ₼';
+
+  @override
+  String get statCard => 'Kart lazım deyil';
+
+  @override
+  String get statFieldsValue => '10 sahə';
+
+  @override
+  String get statFields => 'Hamısı açıqdır';
+
+  @override
+  String get artPrices => 'Qaliblərin qiymətləri';
+
+  @override
+  String get registerFree => '7 gün pulsuz, kart lazım deyil';
+
+  @override
+  String get stepReview => 'Yoxlama';
+
+  @override
+  String get pricingNote =>
+      'Ən vacib məlumat hər üç paketdə açıqdır. Paketi neçə sahə üzrə məktub alacağınıza və fayl lazım olub-olmadığına görə seçin.';
+
+  @override
+  String get planEvery => 'Hər üç paketdə var';
+
+  @override
+  String get planEveryBody =>
+      'Bütün sahələrin tenderləri, qaliblərin qiymətləri, satınalma planları, müqavilələr, sifarişçilər və rəqiblər, əlaqələr.';
+
+  @override
+  String get planAdvice => 'Tövsiyə edirik';
+
+  @override
+  String featLetters(int count) {
+    return 'Yeni tender məktubları: $count sahə';
+  }
+
+  @override
+  String featLettersAll(int count) {
+    return 'Yeni tender məktubları: bütün $count sahə';
+  }
+
+  @override
+  String get featAllFields => 'Tətbiqdə bütün sahələrin tenderləri';
+
+  @override
+  String get featFiles =>
+      'Saytda Excel üçün fayllar: açıq tenderlər, analitika, keçmiş tenderlər qaliblərin qiymətləri ilə';
+
+  @override
+  String get featFilesFromPro => 'Fayl yükləmək Pro paketindən başlayır';
+
+  @override
+  String featTeam(int count) {
+    return '$count nəfərə qədər ümumi panel';
+  }
+
+  @override
+  String yearlySaving(String amount) {
+    return '$amount ₼ qənaət';
+  }
+
+  @override
+  String get channelInfo =>
+      'Seçdiyiniz sahələrin yeni tenderləri e-poçtunuza gəlir, adətən saat 11:00 və 14:00-da.';
+
+  @override
+  String get payOnce =>
+      'Paket avtomatik uzadılmır, kartdan təkrar pul tutulmur.';
+
+  @override
+  String get lockedTrialBody =>
+      'Pulsuz günlərdə bağlıdır, hər üç paketdə açıqdır.';
 }

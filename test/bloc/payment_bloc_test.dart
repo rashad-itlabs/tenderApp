@@ -4,6 +4,8 @@ import 'package:tender/core/bloc/status.dart';
 import 'package:tender/core/errors/failure.dart';
 import 'package:tender/core/result/result.dart';
 import 'package:tender/features/subscription/domain/entities/payment.dart';
+import 'package:tender/features/subscription/domain/entities/plan_terms.dart';
+import 'package:tender/features/subscription/domain/entities/price_seen.dart';
 import 'package:tender/features/subscription/domain/entities/subscription_plan.dart';
 import 'package:tender/features/subscription/presentation/bloc/payment/payment_bloc.dart';
 import 'package:tender/features/subscription/presentation/checkout_form.dart';
@@ -37,6 +39,64 @@ void main() {
     b.add(PaymentCheckoutClosed(result));
     await b.stream.firstWhere((s) => !s.submitStatus.isSubmitting);
   }
+
+  test('ödəniş addımı açılanda pay_open gedir', () async {
+    final b = build();
+    expect(subscriptions.seen, [const PriceSeen.payment(PlanCode.pro, BillingPeriod.monthly)]);
+    await b.close();
+  });
+
+  test('bitmə tarixi serverin days_kept-indən, yoxdursa bugündən 30 gün', () async {
+    final end = DateTime(2027, 1, 26, 14);
+    subscriptions.terms = Ok(PlanTerms(free: {BillingPeriod.monthly: KeptDays(how: KeptHow.free, end: end)}));
+    final b = build()..add(const PaymentStarted());
+    final state = await b.stream.firstWhere((s) => s.status == LoadStatus.success);
+    expect(state.kept?.how, KeptHow.free);
+    expect(state.endsAt(DateTime(2026, 12, 24)), end);
+    await b.close();
+
+    subscriptions.terms = const Ok(PlanTerms());
+    final b2 = build()..add(const PaymentStarted());
+    final plain = await b2.stream.firstWhere((s) => s.status == LoadStatus.success);
+    expect(plain.kept, isNull);
+    expect(plain.endsAt(DateTime(2026, 12, 24)), DateTime(2026, 12, 24).add(const Duration(days: 30)));
+    await b2.close();
+  });
+
+  test('işləyən paketin günləri (days_kept_paid) pulsuz günlərdən öndə gəlir', () async {
+    final paid = KeptDays(how: KeptHow.money, end: DateTime(2027, 2, 20, 14), from: PlanCode.starter, left: 15, days: 10);
+    subscriptions.terms = Ok(PlanTerms(
+      free: {BillingPeriod.monthly: KeptDays(how: KeptHow.free, end: DateTime(2027, 1, 26, 14))},
+      paid: {PlanCode.pro: {BillingPeriod.monthly: paid}},
+    ));
+    final b = build()..add(const PaymentStarted());
+    final state = await b.stream.firstWhere((s) => s.status == LoadStatus.success);
+    expect(state.kept, paid);
+    await b.close();
+  });
+
+  test('öz paketini uzadanda bitmə tarixi days_kept_paid-dən (same): qalan günlər itmir', () async {
+    final end = DateTime(2027, 2, 20, 14);
+    subscriptions
+      ..current = FakeSubscriptionRepository.proSubscription()
+      ..terms = Ok(PlanTerms(paid: {
+        PlanCode.pro: {BillingPeriod.monthly: KeptDays(how: KeptHow.same, end: end)},
+      }));
+    final b = build()..add(const PaymentStarted());
+    final state = await b.stream.firstWhere((s) => s.status == LoadStatus.success);
+    expect(state.kept?.how, KeptHow.same);
+    expect(state.endsAt(DateTime(2026, 12, 24)), end);
+    await b.close();
+  });
+
+  test('şərtlər oxunmasa da ödəniş addımı açılır', () async {
+    subscriptions.terms = const Err(Failure(FailureCode.network));
+    final b = build()..add(const PaymentStarted());
+    final state = await b.stream.firstWhere((s) => s.status != LoadStatus.loading);
+    expect(state.status, LoadStatus.success);
+    expect(state.kept, isNull);
+    await b.close();
+  });
 
   blocTest<PaymentBloc, PaymentState>(
     'bank "uğurlu" desə də, paket serverin təsdiqindən sonra aktiv sayılır',

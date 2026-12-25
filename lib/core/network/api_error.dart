@@ -23,6 +23,8 @@ abstract final class ApiError {
       401 => FailureCode.unauthorized,
       403 when data['requires_verification'] == true => FailureCode.verificationRequired,
       403 when data['is_approved'] == false => FailureCode.pendingApproval,
+      // Komanda üzvü paket almır: serverin mətni göstərilir.
+      403 when data['team_member'] == true => FailureCode.rejected,
       403 => FailureCode.subscriptionRequired,
       404 => FailureCode.notFound,
       429 => FailureCode.rateLimited,

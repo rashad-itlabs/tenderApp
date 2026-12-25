@@ -8,6 +8,7 @@ import '../../../../core/bloc/notice.dart';
 import '../../../../core/bloc/status.dart';
 import '../../../../core/errors/failure.dart';
 import '../../../categories/domain/repositories/category_repository.dart';
+import '../../../subscription/domain/entities/plan_terms.dart';
 import '../../../subscription/domain/entities/subscription.dart';
 import '../../../subscription/domain/repositories/subscription_repository.dart';
 import '../../domain/repositories/profile_repository.dart';
@@ -34,7 +35,8 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
 
   Future<void> _onLoad(ProfileStarted event, Emitter<ProfileState> emit) async {
     if (state.status != LoadStatus.success) emit(state.copyWith(status: LoadStatus.loading));
-    final (subscription, watched) = await (_subscriptions.getCurrent(), _categories.getWatched()).wait;
+    final (subscription, watched, terms) =
+        await (_subscriptions.getCurrent(), _categories.getWatched(), _subscriptions.getTerms()).wait;
     final failure = subscription.failureOrNull ?? watched.failureOrNull;
     if (failure != null) {
       emit(state.copyWith(status: LoadStatus.failure, failure: failure));
@@ -44,6 +46,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     emit(ProfileState(
       status: LoadStatus.success,
       subscription: subscription.valueOrNull,
+      terms: terms.valueOrNull ?? const PlanTerms(),
       watchedCount: watched.valueOrNull!.codes.length,
       categoryLimit: watched.valueOrNull!.limit,
     ));

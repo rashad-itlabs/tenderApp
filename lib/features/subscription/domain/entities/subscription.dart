@@ -8,12 +8,17 @@ class Subscription extends Equatable {
     required this.period,
     required this.startedAt,
     required this.expiresAt,
+    this.isTrial = false,
   });
 
   final SubscriptionPlan plan;
   final BillingPeriod period;
   final DateTime startedAt;
   final DateTime expiresAt;
+
+  /// Yeni hesabın pulsuz günləri: paketin adı və qiyməti göstərilmir,
+  /// "7 pulsuz gün", son gün və paket seçmə düyməsi göstərilir.
+  final bool isTrial;
 
   bool isActiveAt(DateTime now) => expiresAt.isAfter(now);
 
@@ -26,5 +31,5 @@ class Subscription extends Equatable {
   double progress(DateTime now) => totalDays == 0 ? 1 : (daysUsed(now) / totalDays).clamp(0, 1).toDouble();
 
   @override
-  List<Object?> get props => [plan, period, startedAt, expiresAt];
+  List<Object?> get props => [plan, period, startedAt, expiresAt, isTrial];
 }

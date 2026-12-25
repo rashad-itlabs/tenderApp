@@ -1,6 +1,8 @@
 import '../../../../core/network/api_client.dart';
 import '../../../account/data/account_api.dart';
 import '../../domain/entities/payment.dart';
+import '../../domain/entities/plan_terms.dart';
+import '../../domain/entities/price_seen.dart';
 import '../models/payment_models.dart';
 import '../models/subscription_models.dart';
 import 'subscription_service.dart';
@@ -29,4 +31,16 @@ class RemoteSubscriptionService implements SubscriptionService {
     });
     return PaymentOrderModel.fromJson(json);
   }
+
+  @override
+  Future<PlanTerms> fetchTerms() async => (await _account.fetch()).terms;
+
+  /// Server boş 204 qaytarır; nəticəni heç kim gözləmir.
+  @override
+  Future<void> sendPricingEvent(PriceSeen event) => _api.post('/api/pricing-event', body: {
+        'event': event.event,
+        'place': 'app',
+        if (event.plan case final plan?) 'plan': plan.name,
+        if (event.period case final period?) 'cycle': period.name,
+      });
 }
