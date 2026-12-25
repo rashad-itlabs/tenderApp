@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/router/app_routes.dart';
-import '../../../../core/errors/failure_message.dart';
 import '../../../../core/extensions/context_x.dart';
 import '../../../../core/extensions/link_x.dart';
 import '../../../../core/result/result.dart';
@@ -11,6 +10,7 @@ import '../../../../core/theme/app_dimens.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/misc.dart';
 import '../../../../core/widgets/state_views.dart';
+import '../../../subscription/presentation/widgets/locked_view.dart';
 import '../../../tenders/domain/entities/tender_contacts.dart';
 import '../../../tenders/presentation/widgets/contacts_cards.dart';
 import '../../domain/entities/contacts_directory.dart';
@@ -86,8 +86,8 @@ class _ContactSheet extends StatelessWidget {
               child: BlocBuilder<ContactOpensBloc, ContactOpensState>(
                 builder: (context, state) => switch (state.row == row ? state.result : null) {
                   null => const Padding(padding: EdgeInsets.symmetric(vertical: 48), child: LoadingView()),
-                  Err(:final failure) => ErrorView(
-                      message: failure.localize(l10n),
+                  Err(:final failure) => LoadErrorView(
+                      failure: failure,
                       onRetry: () => context.read<ContactOpensBloc>().add(ContactOpenRequested(row)),
                     ),
                   Ok(value: final answer) => ListView(

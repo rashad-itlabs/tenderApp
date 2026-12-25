@@ -5,7 +5,6 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../../app/di/injection.dart';
 import '../../../../core/bloc/status.dart';
 import '../../../../core/constants/app_constants.dart';
-import '../../../../core/errors/failure_message.dart';
 import '../../../../core/extensions/context_x.dart';
 import '../../../../core/l10n/generated/app_localizations.dart';
 import '../../../../core/theme/app_dimens.dart';
@@ -15,6 +14,7 @@ import '../../../../core/widgets/gradient_header.dart';
 import '../../../../core/widgets/header_search_field.dart';
 import '../../../../core/widgets/misc.dart';
 import '../../../../core/widgets/state_views.dart';
+import '../../../subscription/presentation/widgets/locked_view.dart';
 import '../../domain/entities/faq_item.dart';
 import '../bloc/faq_bloc.dart';
 
@@ -84,8 +84,8 @@ class _FaqViewState extends State<_FaqView> {
               builder: (context, state) {
                 if (state.status.isLoading) return const LoadingView();
                 if (state.status == LoadStatus.failure) {
-                  return ErrorView(
-                    message: state.failure!.localize(l10n),
+                  return LoadErrorView(
+                    failure: state.failure!,
                     onRetry: () => bloc.add(FaqStarted(Localizations.localeOf(context).languageCode)),
                   );
                 }

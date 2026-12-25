@@ -34,7 +34,7 @@ Future<Result<T>> guard<T>(Future<T> Function() body) async {
   try {
     return Ok(await body());
   } on AppException catch (e) {
-    return Err(Failure(e.code, e.message));
+    return Err(Failure(e.code, e.message, e.status));
   } catch (e, st) {
     debugPrint('Unexpected error: $e\n$st');
     return Err(Failure(FailureCode.unknown, e.toString()));

@@ -17,6 +17,10 @@ abstract final class StorageKeys {
   static const contractsAvailable = 'contracts.available';
   static const contactsAvailable = 'contacts.available';
 
+  /// Tətbiqin hadisələri: ilk açılış deyilibmi və bildirişlərə icazənin deyilən son cavabı.
+  static const appOpened = 'events.app_opened';
+  static const pushAnswer = 'events.push_answer';
+
   // Yalnız nümunə rejimi (USE_MOCKS) və testlər üçün.
   static const mockSubscription = 'mock.subscription';
   static const mockSeeded = 'mock.seeded';

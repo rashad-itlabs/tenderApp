@@ -121,7 +121,7 @@ class _DetailView extends StatelessWidget {
                 child: switch (state.status) {
                   LoadStatus.initial || LoadStatus.loading => const LoadingView(),
                   LoadStatus.failure => state.failure!.code == FailureCode.notFound
-                      ? ErrorView(message: l10n.tenderNotFound)
+                      ? LoadErrorView(failure: state.failure!, message: l10n.tenderNotFound)
                       : FailureView(
                           failure: state.failure!,
                           onRetry: () => context.read<TenderDetailBloc>().add(const TenderDetailStarted()),
@@ -151,7 +151,10 @@ class _DetailView extends StatelessWidget {
                         child: AppButton(
                           label: tender.isPrivate ? l10n.openSource : l10n.openOnPortal,
                           trailing: Icons.open_in_new_rounded,
-                          onPressed: () => context.openLink(_link(tender)),
+                          onPressed: () {
+                            if (tender.sourceUrl case final url?) appEvents?.portalClick(url);
+                            context.openLink(_link(tender));
+                          },
                         ),
                       ),
                     ],

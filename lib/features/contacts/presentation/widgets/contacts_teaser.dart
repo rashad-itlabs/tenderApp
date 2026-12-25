@@ -2,6 +2,9 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 
+import '../../../../app/di/injection.dart';
+import '../../../../core/analytics/app_events.dart';
+import '../../../../core/analytics/on_shown.dart';
 import '../../../../core/theme/app_dimens.dart';
 import '../../domain/entities/contacts_directory.dart';
 import 'contact_row_card.dart';
@@ -18,7 +21,12 @@ class ContactsTeaser extends StatelessWidget {
   ];
 
   @override
-  Widget build(BuildContext context) => ExcludeSemantics(
+  Widget build(BuildContext context) => OnShown(
+        onShown: () => appEvents?.stop(StopWhat.contacts),
+        child: _blurred(),
+      );
+
+  Widget _blurred() => ExcludeSemantics(
         child: IgnorePointer(
           child: ImageFiltered(
             imageFilter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),

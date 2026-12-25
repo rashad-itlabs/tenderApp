@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../core/analytics/app_events.dart';
 import '../../core/config/api_config.dart';
 import '../../core/network/api_client.dart';
 import '../../core/network/server_language.dart';
@@ -110,6 +111,9 @@ import '../../features/tenders/presentation/bloc/tender_list/tender_list_bloc.da
 
 /// Service locator.
 final sl = GetIt.instance;
+
+/// Tətbiqin hadisələri; asılılıqlar qeydə alınmayıbsa (vidcet testləri), `null`.
+AppEvents? get appEvents => sl.isRegistered<AppEvents>() ? sl<AppEvents>() : null;
 
 /// Asılılıqların qeydiyyatı.
 ///
@@ -237,7 +241,14 @@ void _registerRemoteServices() {
     ..registerLazySingleton<TenderService>(() => RemoteTenderService(sl()))
     ..registerLazySingleton<CategoryService>(() => RemoteCategoryService(sl()))
     ..registerLazySingleton<PushApi>(() => PushApi(sl()))
-    ..registerLazySingleton<PushService>(() => FirebasePushService(FirebasePushMessaging(), sl()))
+    ..registerLazySingleton<PushService>(
+      () => FirebasePushService(
+        FirebasePushMessaging(),
+        sl(),
+        onPermission: (granted) => sl<AppEvents>().pushAnswer(granted: granted),
+      ),
+    )
+    ..registerLazySingleton<AppEvents>(() => AppEvents(RemoteAppEventsApi(sl()), sl()))
     ..registerLazySingleton<NotificationService>(
       () => AppNotificationService(sl(), FeedNotificationService(sl(), sl(), sl())),
     )
@@ -254,6 +265,7 @@ void _registerMockServices() {
     ..registerLazySingleton<TenderService>(() => MockTenderService(sl()))
     ..registerLazySingleton<CategoryService>(() => MockCategoryService(sl(), sl()))
     ..registerLazySingleton<PushService>(() => const NoPushService())
+    ..registerLazySingleton<AppEvents>(() => AppEvents(const SilentAppEventsApi(), sl()))
     ..registerLazySingleton<NotificationService>(MockNotificationService.new)
     ..registerLazySingleton<SubscriptionService>(() => MockSubscriptionService(sl()))
     ..registerLazySingleton<ProfileService>(MockProfileService.new)

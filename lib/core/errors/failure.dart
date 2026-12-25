@@ -35,7 +35,7 @@ enum FailureCode {
 
 /// Data qatının (service) atdığı istisna.
 class AppException implements Exception {
-  const AppException(this.code, [this.message, this.data]);
+  const AppException(this.code, [this.message, this.data, this.status]);
 
   final FailureCode code;
 
@@ -45,16 +45,22 @@ class AppException implements Exception {
   /// Xəta cavabının gövdəsi.
   final Map<String, dynamic>? data;
 
+  /// Serverin HTTP kodu; cavab gəlməyibsə, `null`.
+  final int? status;
+
   @override
   String toString() => 'AppException(${code.name}${message == null ? '' : ': $message'})';
 }
 
 /// Repository-nin presentation qatına qaytardığı xəta.
 class Failure extends Equatable {
-  const Failure(this.code, [this.message]);
+  const Failure(this.code, [this.message, this.status]);
 
   final FailureCode code;
   final String? message;
+
+  /// Serverin HTTP kodu, yalnız tətbiqin hadisələri üçün (`app_error`): müqayisədə iştirak etmir.
+  final int? status;
 
   @override
   List<Object?> get props => [code, message];

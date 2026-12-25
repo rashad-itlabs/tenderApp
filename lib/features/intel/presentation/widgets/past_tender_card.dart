@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../app/di/injection.dart';
 import '../../../../app/router/app_routes.dart';
 import '../../../../core/extensions/context_x.dart';
 import '../../../../core/extensions/link_x.dart';
@@ -27,7 +28,10 @@ class PastTenderCard extends StatelessWidget {
     final diff = t.diffPct;
     return AppCard(
       padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
-      onTap: () => context.openLink(t.sourceUrl),
+      onTap: () {
+        appEvents?.portalClick(t.sourceUrl);
+        context.openLink(t.sourceUrl);
+      },
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

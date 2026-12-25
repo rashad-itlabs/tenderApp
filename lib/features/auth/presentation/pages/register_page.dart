@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/di/injection.dart';
 import '../../../../app/router/app_routes.dart';
+import '../../../../core/analytics/app_events.dart';
+import '../../../../core/analytics/on_shown.dart';
 import '../../../../core/errors/failure_message.dart';
 import '../../../../core/extensions/context_x.dart';
 import '../../../../core/theme/app_dimens.dart';
@@ -22,6 +24,15 @@ import '../widgets/az_country_code.dart';
 class RegisterPage extends StatelessWidget {
   const RegisterPage({super.key});
 
+  /// Qeydiyyatın addımları (tətbiqin hadisələri); hər biri bir dəfə gedir.
+  static void _steps(RegisterState state) {
+    final events = appEvents;
+    if (events == null) return;
+    if (state.emailError == null && state.phoneError == null) events.registerStep(RegisterStep.contacts);
+    if (state.voenStatus == VoenStatus.verified) events.registerStep(RegisterStep.voen);
+    if (state.ticket != null) events.registerStep(RegisterStep.account);
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
@@ -37,8 +48,12 @@ class RegisterPage extends StatelessWidget {
             listenWhen: (prev, curr) => curr.ticket != null && prev.ticket != curr.ticket,
             listener: (context, state) => context.push(AppRoutes.verification, extra: state.ticket),
           ),
+          BlocListener<RegisterBloc, RegisterState>(listener: (_, state) => _steps(state)),
         ],
-        child: const _RegisterView(),
+        child: OnShown(
+          onShown: () => appEvents?.registerStep(RegisterStep.open),
+          child: const _RegisterView(),
+        ),
       ),
     );
   }

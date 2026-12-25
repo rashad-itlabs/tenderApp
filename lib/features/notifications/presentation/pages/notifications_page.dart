@@ -6,7 +6,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/router/app_routes.dart';
 import '../../../../core/bloc/status.dart';
-import '../../../../core/errors/failure_message.dart';
 import '../../../../core/extensions/context_x.dart';
 import '../../../../core/theme/app_dimens.dart';
 import '../../../../core/theme/app_palette.dart';
@@ -14,6 +13,7 @@ import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/gradient_header.dart';
 import '../../../../core/widgets/segmented_tabs.dart';
 import '../../../../core/widgets/state_views.dart';
+import '../../../subscription/presentation/widgets/locked_view.dart';
 import '../../domain/entities/app_notification.dart';
 import '../bloc/notifications_bloc.dart';
 import '../widgets/notification_tile.dart';
@@ -121,8 +121,8 @@ class NotificationsPage extends StatelessWidget {
       return ListView(
         padding: padding,
         children: [
-          ErrorView(
-            message: state.failure!.localize(l10n),
+          LoadErrorView(
+            failure: state.failure!,
             onRetry: () => context.read<NotificationsBloc>().add(const NotificationsStarted()),
           ),
         ],

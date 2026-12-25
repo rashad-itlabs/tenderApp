@@ -8,6 +8,7 @@ import '../../../../core/theme/app_dimens.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/gradient_header.dart';
 import '../../../../core/widgets/state_views.dart';
+import '../../../subscription/presentation/widgets/locked_view.dart';
 import '../bloc/push_kinds/push_kinds_bloc.dart';
 
 /// Push bildirişlərinin növləri: hər biri açılıb-bağlanır (serverdə saxlanılır).
@@ -56,8 +57,8 @@ class _PushSettingsView extends StatelessWidget {
                   return ListView(
                     padding: padding,
                     children: [
-                      ErrorView(
-                        message: state.failure!.localize(l10n),
+                      LoadErrorView(
+                        failure: state.failure!,
                         onRetry: () => context.read<PushKindsBloc>().add(const PushKindsStarted()),
                       ),
                     ],

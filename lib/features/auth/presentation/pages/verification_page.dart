@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/di/injection.dart';
 import '../../../../app/router/app_routes.dart';
+import '../../../../core/analytics/app_events.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/errors/failure_message.dart';
 import '../../../../core/extensions/context_x.dart';
@@ -62,6 +63,10 @@ class VerificationPage extends StatelessWidget {
                   context.go(AppRoutes.login);
               }
             },
+          ),
+          BlocListener<VerificationBloc, VerificationState>(
+            listenWhen: (prev, curr) => curr.smsVerified && !prev.smsVerified,
+            listener: (_, _) => appEvents?.registerStep(RegisterStep.sms),
           ),
         ],
         child: const _EmailCheckOnResume(child: _VerificationView()),
