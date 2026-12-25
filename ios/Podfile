@@ -41,3 +41,13 @@ post_install do |installer|
     flutter_additional_ios_build_settings(target)
   end
 end
+
+# ExFAT diskdə macOS hər faylın yanına "._" (AppleDouble) faylı yazır. Flutter
+# Pods-Runner qovluğundakı "._*.xcconfig" faylını UTF-8 kimi oxuya bilmir və build
+# dayanır, ona görə pod install bitəndə onlar silinir. APFS diskdə belə fayl olmur.
+post_integrate do |installer|
+  Dir.glob(File.join(installer.sandbox.root.to_s, '**', '._*'), File::FNM_DOTMATCH).each do |path|
+    next unless File.file?(path) && File.binread(path, 4) == "\x00\x05\x16\x07".b
+    File.delete(path)
+  end
+end
